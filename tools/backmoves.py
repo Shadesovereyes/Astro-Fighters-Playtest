@@ -1,0 +1,149 @@
+"""Back Control and Mount transitions (Christopher 2026-11-29 "lets build all E/W for now"; start/end readings posted in
+thread "Animate new grappling escapes and transitions (part 2)"). CANDIDATES v1, E/W, no fx (transition ruling 2026-11-29).
+Back Control pair: taker (E row, backControlTop, seated behind) and victim (W row with faceFlip, backControlBottom, back to
+the taker, both look E), partnerDx 14.
+  backControlPeel        everyone, Back Control bottom -> Mount bottom: peels the seat-belt wrist off (impact), kicks the
+                         hooks loose, turns to face the taker and falls flat; the taker climbs up astride (mountTop).
+  backControlShoulderWalk Jiu-Jitsu, Back Control bottom -> Guard top: walks the shoulders down to the mat, turns in on the
+                         impact and comes up on the knees inside the taker's legs; the taker falls back into guardBottom.
+  backControlWallWalk    Wrestler, Back Control bottom -> Free: posts, plants the feet and walks up (a wall or the ropes in
+                         the arena), breaking the grip on the impact, turns to face; the taker stands up behind.
+  mountTakeTheBack       Mount top -> Back Control top: slides an arm under the far shoulder, sits back and pulls the
+                         mounted fighter up and around onto his own hips on the impact, hooks in (backControlTop).
+Rules: the target holds its plain idle until the impact frame; impact frame held (impactHold 2), no smear.
+usage: python3 -I backmoves.py"""
+import copy, sys
+sys.path.insert(0, '/mnt/project-files/hex-sprites/tools')
+sys.path.insert(0, '/home/claude/astro-fighters-playtest/tools')
+from gen import build, save, load
+from guardmoves import fr, F, band, poses, withx, D, GT, GB, MT, MB
+CAND = 'E/W candidate v1 2026-11-29 ({}), awaiting user approval; S/N to author'
+BCT, BCB, G = load(D + 'backControlTop.json'), load(D + 'backControlBottom.json'), load(D + 'guard.json')
+GSS, GMO = load(D + 'guardScissorSweep.json'), load(D + 'guardMuscleOut.json')
+IMPACT = 3
+LAY_B, LAY_G, LAY_M = BCT['pair']['layering'], ['guardBottom far-arm', 'guardTop far-arm, body, clothing, hair, eyes', 'guardBottom body, clothing, hair, eyes', 'guardTop arms', 'guardBottom arms'], MT['pair']['layering']
+ALLP = (poses(BCT, 'hook-near', 'hook-far') + poses(BCB, 'sitx-near', 'sitx-far') + poses(MT, 'kneel-near', 'kneel-far') + poses(MB, 'lying-near', 'lying-far')
+        + poses(GB, 'cg-near', 'cg-far') + poses(G, 'guard-low-lead', 'guard-low-rear', 'stance-lead', 'stance-rear') + poses(GSS, 'sit-near', 'sit-far') + poses(GMO, 'hip-near', 'hip-far'))
+def rng(spec, n=4): return [fr(spec, k % 4) for k in range(n)]
+def base(spec):
+    s = withx(spec); s['legs']['poses'] += copy.deepcopy(ALLP)
+    seen = set(); s['legs']['poses'] = [p for p in s['legs']['poses'] if not (p['name'] in seen or seen.add(p['name']))]
+    return s
+
+def peel():
+    t, b, mt, mb = rng(BCT), rng(BCB), rng(MT), rng(MB)
+    B = [b[0],
+         F(b[0], an=band(-20, -70), af=band(-24, -80), expr='squint'),                                  # 1 both hands on the seat-belt wrist
+         F(b[0], an=band(-8, -40), af=band(-10, -46), lean=(0, 2), expr='squint'),                      # 2 strips it down
+         F(b[0], an=band(0, -10), af=band(-4, -14), lean=(1, 4), expr='squint'),                        # 3 IMPACT: wrist peeled off the chest
+         F(b[0], an=band(0, -10), af=band(-4, -14), lean=(1, 4), expr='squint'),
+         F(b[0], ln='kneel-near', lf='sitx-far', an=band(-30, -60), af=band(-20, -50), root=(1, 0), expr='squint'),  # 5 kicks the hooks loose, turns in
+         F(mb[0], rot=(270, 10, 0, True), an=band(-60, -120), af=band(-50, -110), expr='pain'),         # 6 falls flat on the back (quarter turn)
+         mb[1], mb[2], mb[3], mb[0], mb[1], mb[2], mb[3]]
+    flipB = [True] * 5 + [False] * 9
+    T = [t[0], t[1], t[2],
+         F(t[0], an=band(-20, -40), af=band(-30, -60), lean=(-1, -2), expr='pain'),                   # 3 IMPACT: the seat belt is torn off
+         F(t[0], an=band(-20, -40), af=band(-30, -60), lean=(-1, -2), expr='pain'),
+         F(t[0], ln='sitx-near', lf='sitx-far', an=band(-40, -80), af=band(-46, -90), expr='squint'), # 5 hooks kicked off, legs out
+         F(mt[0], bob=(13, 13, 14), lean=(2, 6), an=band(-60, -100), af=band(-56, -96), root=(6, 0), expr='squint'),  # 6 comes up onto the knees, climbing
+         F(mt[0], root=(6, 0)), mt[1], mt[2], mt[3], mt[0], mt[1], mt[2]]
+    return T, B, None, flipB, 'back:0-5,mount:6-'
+
+def shoulder_walk():
+    t, b, gt, gb = rng(BCT), rng(BCB), rng(GT), rng(GB)
+    B = [b[0],
+         F(b[0], bob=(15, 16, 15), lean=(-2, -5), an=band(-30, -90), af=band(-36, -96), expr='squint'),   # 1 slides down, shoulders to the mat
+         F(b[0], bob=(17, 18, 17), lean=(-3, -7), an=band(-20, -70), af=band(-26, -80), expr='squint'),   # 2 walks the shoulders across
+         F(gt[0], bob=(12, 12, 13), lean=(3, 8), an=band(-60, -90), af=band(-56, -86), root=(2, 0), expr='squint'),  # 3 IMPACT: turns in, up on the knees
+         F(gt[0], bob=(12, 12, 13), lean=(3, 8), an=band(-60, -90), af=band(-56, -86), expr='squint'),
+         F(gt[0], bob=(11, 11, 12), lean=(1, 4), an=band(-40, -76), af=band(-38, -78)),                    # 5 postures inside the legs
+         gt[0], gt[1], gt[2], gt[3], gt[0], gt[1], gt[2], gt[3]]
+    flipB = [True] * 3 + [False] * 11
+    T = [t[0], t[1], t[2],
+         F(gb[0], an=band(-70, -150), af=band(-60, -140), expr='pain'),                                    # 3 IMPACT: pulled over onto the back (a quarter turn)
+         F(gb[0], an=band(-70, -150), af=band(-60, -140), expr='pain'),
+         F(gb[0], ln='hip-near', lf='hip-far', an=band(-50, -90), af=band(-44, -80), expr='squint'),      # 5 legs come round the waist
+         gb[0], gb[1], gb[2], gb[3], gb[0], gb[1], gb[2], gb[3]]
+    return T, B, None, flipB, 'back:0-2,guardswap:3-'
+
+def wall_walk():
+    t, b, g = rng(BCT), rng(BCB), rng(G)
+    stand = lambda s, **k: F(s, ln='guard-low-rear', lf='guard-low-lead', **k)
+    B = [b[0],
+         F(b[0], ln='kneel-near', lf='sitx-far', an=band(25, 15), af=band(-20, -70), expr='squint'),          # 1 posts the hand, plants a foot (against the wall/ropes)
+         stand(g[0], bob=(8, 8, 9), lean=(1, 3), an=band(20, 10), af=band(-16, -60), root=(-3, 0), expr='squint'),  # 2 walks the feet up
+         stand(g[0], bob=(4, 4, 5), lean=(0, 1), an=band(-10, -30), af=band(-14, -40), root=(-5, 0), expr='squint'),  # 3 IMPACT: stands, grip breaks
+         stand(g[0], bob=(4, 4, 5), lean=(0, 1), an=band(-10, -30), af=band(-14, -40), expr='squint'),
+         stand(g[0], bob=(3, 3, 3), root=(-6, 0)),                                                           # 5 turns to face
+         g[1], g[2], g[0], g[1], g[2], g[0], g[1], g[2]]
+    flipB = [True] * 5 + [False] * 9
+    T = [t[0], t[1], t[2],
+         F(t[0], an=band(-90, -130), af=band(-100, -140), lean=(-1, -3), expr='pain'),                       # 3 IMPACT: the grip is broken
+         F(t[0], an=band(-90, -130), af=band(-100, -140), lean=(-1, -3), expr='pain'),
+         F(t[0], ln='sit-near', lf='sit-far', an=band(25, 15), af=band(-60, -90), expr='squint'),            # 5 sits up, posts
+         F(fr(MT), rot=(0, 0, 0, True), bob=(10, 10, 10), lean=(0, -4), ln='kneel-near', lf='sit-far', an=band(25, 15), af=band(-50, -90), root=(-1, 0)),  # 6 technical stand-up
+         stand(g[0], bob=(5, 5, 5), lean=(-1, 0), an=band(-60, -100), af=band(-70, -110), root=(-2, 0)),   # 7 rising
+         stand(g[0], bob=(3, 3, 3)), g[0], g[1], g[2], g[0], g[1]]
+    return T, B, None, flipB, 'back:0-4,sep:5-'
+
+def take_back():
+    mt, mb, t, b = rng(MT), rng(MB), rng(BCT), rng(BCB)
+    T = [mt[0],
+         F(mt[0], an=band(-40, -100), af=band(-30, -70), lean=(1, 4)),                                         # 1 arm slides under the far shoulder
+         F(mt[0], bob=(11, 11, 12), lean=(-1, -2), an=band(-50, -110), af=band(-34, -80)),                     # 2 hips back
+         F(t[0], an=band(-70, -120), af=band(-60, -100), expr='squint'),                                       # 3 IMPACT: sits back and pulls him up onto the hips
+         F(t[0], an=band(-70, -120), af=band(-60, -100), expr='squint'),
+         t[0], t[1], t[2], t[3], t[0], t[1], t[2], t[3], t[0]]
+    B = [mb[0], mb[1], mb[2],
+         F(b[0], an=band(-90, -150), af=band(-80, -140), root=(-6, 0), expr='pain'),                         # 3 IMPACT: rolled up and round, seated with his back to the taker
+         F(b[0], an=band(-90, -150), af=band(-80, -140), expr='pain'),
+         F(b[0], root=(-6, 0), expr='pain'),                                                                   # 5 dragged onto the hips, hooks in
+         b[1], b[2], b[3], b[0], b[1], b[2], b[3], b[0]]
+    flipB = [False] * 3 + [True] * 11
+    return T, B, None, flipB, "mount:0-2,back:3-"
+
+MOVES = [
+    ('backControlPeel', peel, 'victim', 'Peel', 'everyone', 'backControlBottom', 'mountBottom', 'backControlTop', 'mountTop',
+     'Peel from the bottom of Back Control (one step back = Mount): both hands strip the seat-belt wrist off the chest on the impact frame 3 (held on 4), kicks the hooks loose, turns in to face the taker and falls flat on the back into the mountBottom idle.',
+     'The taker, peeled: holds the backControlTop idle until the impact frame 3 (the seat belt is torn off, held), the hooks are kicked loose and he climbs up onto his knees astride into the mountTop idle.'),
+    ('backControlShoulderWalk', shoulder_walk, 'victim', 'Shoulder Walk', 'Jiu-Jitsu', 'backControlBottom', 'guardTop', 'backControlTop', 'guardBottom',
+     'Shoulder Walk from the bottom of Back Control (Jiu-Jitsu, defence to offence): slides down and walks the shoulders across the mat, then on the impact frame 3 turns in and comes up on the knees inside the taker\'s legs (held on 4), posturing in the guardTop idle.',
+     'The taker, shoulder-walked: holds the backControlTop idle until the impact frame 3, is pulled over onto his back (held), wraps the legs round the waist and settles in the guardBottom idle.'),
+    ('backControlWallWalk', wall_walk, 'victim', 'Wall Walk Stand-Up', 'Wrestler', 'backControlBottom', 'guard', 'backControlTop', 'guard',
+     'Wall Walk Stand-Up from the bottom of Back Control (Wrestler, straight to Free): posts a hand and plants a foot against the wall or the ropes, walks the feet up and on the impact frame 3 stands and breaks the grip (held on 4), turns to face and settles in the guard.',
+     'The taker, walked off: holds the backControlTop idle until the impact frame 3 (the grip is broken, held), sits up behind a posted hand, does a technical stand-up and settles in the guard.'),
+    ('mountTakeTheBack', take_back, 'taker', 'Take the Back', 'everyone', 'mountTop', 'backControlTop', 'mountBottom', 'backControlBottom',
+     'Take the Back from the top of the Mount: slides an arm under the far shoulder, shifts the hips back, then on the impact frame 3 sits back and pulls the mounted fighter up and round onto the hips (held on 4), hooks in and settles in the backControlTop idle.',
+     'The mounted fighter, back taken: holds the mountBottom idle until the impact frame 3, is rolled up and round to sit with the back to the taker (held), dragged onto the hips and settles in the backControlBottom idle.'),
+]
+
+def run():
+    out = []
+    for name, fn, actor, move, who, a0, a1, h0, h1, intent, hit in MOVES:
+        T, B, flipT, flipB, lay = fn()
+        n = len(T); assert n == len(B) == 14, (name, len(T), len(B))
+        e = [{'frame': i, 'type': 'startup' if i < IMPACT else 'active' if i == IMPACT else 'recovery'} for i in range(n)]
+        e[IMPACT].update({'move': move, 'damage': 'none', 'effect': '%s -> %s (%s)' % (a0, a1, who), 'impactHold': 2})
+        ev = {'rule': 'per-frame gameplay data per facing; frame 3 is the impact, held on frame 4', 'E': e, 'W': copy.deepcopy(e)}
+        pair = {'rule': 'paired transition; preview layering by frame: ' + lay, 'partnerDx': 14 if a0.startswith('back') or h0.startswith('back') else 2,
+                'layering': LAY_B if 'back' in lay.split(':')[0] else LAY_M, 'transitionLayering': lay}
+        if lay.startswith('back'): pair['legsOver'] = dict(BCT['pair']['legsOver'], untilFrame=int(lay.split(',')[0].split('-')[1]))
+        else: pair['legsOverFrom'] = 3
+        # the E-row fighter (taker side for back moves, mounter for take the back) is 'T'; actor state gets the base name
+        tname, bname = (name + 'Hit', name) if actor == 'victim' else (name, name + 'Hit')
+        tb, bb = (h0, a0) if actor == 'victim' else (a0, h0)
+        tn, bn = (h1, a1) if actor == 'victim' else (a1, h1)
+        texts = {name: intent, name + 'Hit': hit}
+        for st, frames, start, end, flip in ((tname, T, tb, tn, flipT), (bname, B, bb, bn, flipB)):
+            spec = load(D + start + '.json')
+            extra = {'faceFlip': flip} if flip and any(flip) else None
+            s = build(base(spec), st, frames, status=CAND.format('%s%s: %s -> %s' % (move, '' if st == name else ', partner side', start, end)), intent=texts[st],
+                      pair=dict(pair, partner=tname if st == bname else bname, top='self' if st == tname else 'partner'),
+                      clips={'rule': 'plays from %s; ends %s' % (start, end), st: {'frames': list(range(n)), 'fps': 10, 'next': end}},
+                      events=ev if st == name else None, rmRule='per-frame step (screen px)', rotRule='quarter turns only', fx=None, extra=extra)
+            if not extra: s.pop('faceFlip', None)
+            save(s, D + st + '.json'); out.append(st)
+    return out
+
+if __name__ == '__main__':
+    print(' '.join(run()))
