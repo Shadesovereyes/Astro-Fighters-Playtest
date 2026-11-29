@@ -1,6 +1,6 @@
 """Grappling batch 3 (Christopher 2026-11-29 "lets build all E/W for now"; readings posted in thread "Animate new grappling
 escapes and transitions (part 2)"). CANDIDATES v1, E/W, no fx on transitions (ruling 2026-11-29).
-  sideControlSprawlOut  Wrestler, Side Control bottom -> Free (two steps): turns to the knees under the top fighter, sprawls
+  sideControlScrambleOut  Wrestler, Side Control bottom -> Free (two steps): turns to the knees under the top fighter, sprawls
                         the hips back on the impact, stands; the top fighter is thrown off and gets up.
   sideControlReversal   Wrestler, Side Control bottom -> Side Control top: underhook, bridge and roll; the pair ends in Side
                         Control with the roles swapped (no root motion: the pivots already sit 4 px apart).
@@ -121,9 +121,9 @@ def feint():
             g[1], g[2], g[3]]
 
 MOVES = [
-    ('sideControlSprawlOut', sprawl, 'Sprawl Out', 'Wrestler', ('sideControlBottom', 'guard'), ('sideControlTop', 'guard'), 4,
-     'Sprawl Out from the bottom of Side Control (Wrestler, two steps back = Free) v2: frames and bridges, shrimps the hips out, turns to the knees under the top fighter, then on the impact frame 4 drives up, sprawls the hips back and shoves him off (held on 5), backs off and rises into the guard.',
-     'The top fighter, sprawled out of: holds the sideControlTop idle until the impact frame 4, is shoved off onto the seat (held), posts a hand, does a technical stand-up and settles in the guard.'),
+    ('sideControlScrambleOut', sprawl, 'Scramble Out', 'Wrestler', ('sideControlBottom', 'guard'), ('sideControlTop', 'guard'), 4,
+     'Scramble Out from the bottom of Side Control (Wrestler, two steps back = Free; renamed from Sprawl Out 2026-11-29, the name Sprawl is kept for a true takedown-defence sprawl) v2: frames and bridges, shrimps the hips out, turns to the knees under the top fighter, then on the impact frame 4 drives up, sprawls the hips back and shoves him off (held on 5), backs off and rises into the guard.',
+     'The top fighter, scrambled out from under: holds the sideControlTop idle until the impact frame 4, is shoved off onto the seat (held), posts a hand, does a technical stand-up and settles in the guard.'),
     ('sideControlReversal', reversal, 'Reversal', 'Wrestler', ('sideControlBottom', 'sideControlTop'), ('sideControlTop', 'sideControlBottom'), 4,
      'Wrestler Reversal from the bottom of Side Control v3: underhooks and bridges into the top fighter, heaves him over at the bridge peak on the impact frame 3 (held on 4), swings the hips under, rolls through onto the knees low, rises, comes up over him and drops chest-down across: the roles are swapped and the pair stays in Side Control.',
      'The top fighter, reversed: holds the sideControlTop idle until the impact frame 3, is heaved up off the chest (held), tips onto the seat, lands flat on the back and settles in the sideControlBottom idle.'),
@@ -135,7 +135,7 @@ MOVES = [
      'The holder, ducked under: holds the clinchHold idle until the impact frame 3, the arm is swept and he is turned away (held), settling in the backClinchHeld idle.'),
 ]
 
-IMP = {'sideControlSprawlOut': 4}
+IMP = {'sideControlScrambleOut': 4}
 
 def run():
     out = []

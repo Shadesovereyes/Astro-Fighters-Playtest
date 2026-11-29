@@ -1,8 +1,8 @@
 {
   "schema": "astro-fighters-character-posed-animation/v1",
   "body": "male",
-  "state": "sideControlSprawlOut",
-  "status": "E/W candidate v1 2026-11-29 (Sprawl Out: sideControlBottom -> guard), awaiting user approval; S/N to author",
+  "state": "sideControlScrambleOut",
+  "status": "E/W candidate v1 2026-11-29 (Scramble Out: sideControlBottom -> guard), awaiting user approval; S/N to author",
   "frames": 16,
   "fps": 6,
   "sourceDirection": "E",
@@ -17,7 +17,7 @@
       "frameShift": 0
     }
   },
-  "intent": "Sprawl Out from the bottom of Side Control (Wrestler, two steps back = Free) v2: frames and bridges, shrimps the hips out, turns to the knees under the top fighter, then on the impact frame 4 drives up, sprawls the hips back and shoves him off (held on 5), backs off and rises into the guard.",
+  "intent": "Scramble Out from the bottom of Side Control (Wrestler, two steps back = Free; renamed from Sprawl Out 2026-11-29, the name Sprawl is kept for a true takedown-defence sprawl) v2: frames and bridges, shrimps the hips out, turns to the knees under the top fighter, then on the impact frame 4 drives up, sprawls the hips back and shoves him off (held on 5), backs off and rises into the guard.",
   "units": "Pixels in the 64x64 frame of the source direction. x grows toward the facing (E). Rows grow downward.",
   "palette": {
     "L": "#f6a35b",
@@ -2089,7 +2089,7 @@
   },
   "clips": {
     "rule": "plays from sideControlBottom; ends guard",
-    "sideControlSprawlOut": {
+    "sideControlScrambleOut": {
       "frames": [
         0,
         1,
@@ -2116,7 +2116,7 @@
     "rule": "paired transition; the actor is the W fighter; preview layering by frame: side:0-3,sep:4-",
     "partnerDx": 4,
     "transitionLayering": "side:0-3,sep:4-",
-    "partner": "sideControlSprawlOutHit",
+    "partner": "sideControlScrambleOutHit",
     "top": "partner"
   },
   "approved": {
@@ -2149,7 +2149,7 @@
       {
         "frame": 4,
         "type": "active",
-        "move": "Sprawl Out",
+        "move": "Scramble Out",
         "damage": "none",
         "effect": "sideControlBottom -> guard (Wrestler)",
         "impactHold": 2
@@ -2219,7 +2219,7 @@
       {
         "frame": 4,
         "type": "active",
-        "move": "Sprawl Out",
+        "move": "Scramble Out",
         "damage": "none",
         "effect": "sideControlBottom -> guard (Wrestler)",
         "impactHold": 2

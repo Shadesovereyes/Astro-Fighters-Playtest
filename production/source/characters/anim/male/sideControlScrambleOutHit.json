@@ -1,8 +1,8 @@
 {
   "schema": "astro-fighters-character-posed-animation/v1",
   "body": "male",
-  "state": "sideControlSprawlOutHit",
-  "status": "E/W candidate v1 2026-11-29 (Sprawl Out, partner side: sideControlTop -> guard), awaiting user approval; S/N to author",
+  "state": "sideControlScrambleOutHit",
+  "status": "E/W candidate v1 2026-11-29 (Scramble Out, partner side: sideControlTop -> guard), awaiting user approval; S/N to author",
   "frames": 16,
   "fps": 6,
   "sourceDirection": "E",
@@ -17,7 +17,7 @@
       "frameShift": 0
     }
   },
-  "intent": "The top fighter, sprawled out of: holds the sideControlTop idle until the impact frame 4, is shoved off onto the seat (held), posts a hand, does a technical stand-up and settles in the guard.",
+  "intent": "The top fighter, scrambled out from under: holds the sideControlTop idle until the impact frame 4, is shoved off onto the seat (held), posts a hand, does a technical stand-up and settles in the guard.",
   "units": "Pixels in the 64x64 frame of the source direction. x grows toward the facing (E). Rows grow downward.",
   "palette": {
     "L": "#f6a35b",
@@ -1918,7 +1918,7 @@
   },
   "clips": {
     "rule": "plays from sideControlTop; ends guard",
-    "sideControlSprawlOutHit": {
+    "sideControlScrambleOutHit": {
       "frames": [
         0,
         1,
@@ -1945,7 +1945,7 @@
     "rule": "paired transition; the actor is the W fighter; preview layering by frame: side:0-3,sep:4-",
     "partnerDx": 4,
     "transitionLayering": "side:0-3,sep:4-",
-    "partner": "sideControlSprawlOut",
+    "partner": "sideControlScrambleOut",
     "top": "self"
   },
   "expressions": {
