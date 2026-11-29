@@ -55,26 +55,31 @@ def sprawl():
 
 def reversal():
     st, sb = rng(SCT), rng(SCB)
-    lift = tuple(v - 2 for v in st[0]['bob'])
     B = [sb[0],
          F(sb[0], ln='bridge-near', lf='bridge-far', an=band(-100, -160), af=band(-60, -90), expr='squint'),          # 1 underhook, feet planted
          F(sb[0], ln='bridge-near', lf='bridge-far', an=band(-110, -170), af=band(-40, -60), expr='squint'),          # 2 bridges into him
          F(sb[0], ln='bridge-near', lf='bridge-far', an=band(-130, -175), af=band(-30, -50), expr='squint'),          # 3 IMPACT: bridge peak, the underhook heaves him over
          F(sb[0], ln='bridge-near', lf='bridge-far', an=band(-130, -175), af=band(-30, -50), expr='squint'),
-         F(fr(MT), rot=UP, bob=(16, 16, 17), lean=(5, 12), an=band(-20, -30), af=band(-30, -40), expr='squint'),     # 5 rolls through onto the knees, low (quarter turn)
-         F(fr(GT), rot=UP, bob=(14, 14, 15), lean=(4, 10), an=band(-30, -50), af=band(-26, -46), expr='squint'),     # 6 on the knees over him, hands on the chest
-         F(fr(GT), rot=UP, bob=(13, 13, 14), lean=(3, 8), an=band(-50, -70), af=band(-40, -60), expr='squint'),      # 7 pins, about to drop
-         F(st[0], expr='squint'),                                                                                      # 8 drops chest-down across (quarter turn)
-         st[1], st[2], st[3], st[0], st[1], st[2], st[3]]
+         F(sb[0], ln='hip-near', lf='hip-far', an=band(-150, -175), af=band(-20, -40), expr='squint'),                # 5 hips swing under, turning toward him
+         F(fr(MT), rot=UP, bob=(17, 17, 18), lean=(5, 12), an=band(-10, -20), af=band(-14, -24), expr='squint'),     # 6 knees come under, low (quarter turn)
+         F(fr(MT), rot=UP, bob=(15, 15, 16), lean=(4, 10), an=band(-20, -30), af=band(-24, -36), expr='squint'),     # 7 rising on the knees
+         F(fr(GT), rot=UP, bob=(14, 14, 15), lean=(4, 10), an=band(-30, -50), af=band(-26, -46), expr='squint'),     # 8 over him, hands on the chest
+         F(fr(GT), rot=UP, bob=(13, 13, 14), lean=(3, 8), an=band(-50, -70), af=band(-40, -60), expr='squint'),      # 9 pins
+         F(fr(GT), rot=UP, bob=(15, 15, 16), lean=(5, 12), an=band(-60, -80), af=band(-50, -70), expr='squint'),     # 10 lowers the chest
+         F(st[0], expr='squint'),                                                                                      # 11 chest-down across (quarter turn)
+         st[1], st[2], st[3], st[0]]
     T = [st[0], st[1], st[2],
-         F(st[0], an=band(-60, -120), expr='pain'),                                                         # 3 IMPACT: heaved up off the chest
+         F(st[0], an=band(-60, -120), expr='pain'),                                                                   # 3 IMPACT: heaved up off the chest
          F(st[0], an=band(-60, -120), expr='pain'),
-         F(fr(GT), rot=UP, ln='sit-near', lf='sit-far', bob=(14, 14, 14), lean=(-4, -10), an=band(-120, -150), af=band(-110, -140), expr='pain'),  # 5 tipped over onto the seat (quarter turn)
-         F(sb[0], an=band(-150, -170), af=band(-140, -165), expr='pain'),                                             # 6 lands flat on the back (quarter turn)
-         F(sb[0], an=band(-110, -155), af=band(-100, -150), expr='pain'),                                             # 7 arms come down to frame
+         F(st[0], an=band(-120, -160), af=band(-110, -150), expr='pain'),                                             # 5 arms fly out, losing the base
+         F(fr(GT), rot=UP, ln='sit-near', lf='sit-far', bob=(14, 14, 14), lean=(-4, -10), an=band(-120, -150), af=band(-110, -140), expr='pain'),  # 6 tipped onto the seat (quarter turn)
+         F(fr(GT), rot=UP, ln='sit-near', lf='sit-far', bob=(15, 15, 15), lean=(-5, -12), an=band(-140, -165), af=band(-130, -160), expr='pain'),  # 7 falling back
+         F(sb[0], an=band(-150, -170), af=band(-140, -165), expr='pain'),                                             # 8 lands flat on the back (quarter turn)
+         F(sb[0], an=band(-120, -155), af=band(-110, -150), expr='pain'),
+         F(sb[0], an=band(-95, -145), af=band(-85, -138), expr='pain'),                                               # 10 arms come down to frame
          F(sb[0], an=band(-80, -140), af=band(-70, -130), expr='squint'),
-         sb[1], sb[2], sb[3], sb[0], sb[1], sb[2], sb[3]]
-    return T, B, 'side:0-4,sideswap:5-'
+         sb[1], sb[2], sb[3], sb[0]]
+    return T, B, 'side:0-7,sideswap:8-'
 
 def disengage():
     ch, cd, g = rng(CH), rng(CD), rng(G)
@@ -120,7 +125,7 @@ MOVES = [
      'Sprawl Out from the bottom of Side Control (Wrestler, two steps back = Free) v2: frames and bridges, shrimps the hips out, turns to the knees under the top fighter, then on the impact frame 4 drives up, sprawls the hips back and shoves him off (held on 5), backs off and rises into the guard.',
      'The top fighter, sprawled out of: holds the sideControlTop idle until the impact frame 4, is shoved off onto the seat (held), posts a hand, does a technical stand-up and settles in the guard.'),
     ('sideControlReversal', reversal, 'Reversal', 'Wrestler', ('sideControlBottom', 'sideControlTop'), ('sideControlTop', 'sideControlBottom'), 4,
-     'Wrestler Reversal from the bottom of Side Control v2: underhooks and bridges into the top fighter, heaves him over at the bridge peak on the impact frame 3 (held on 4), rolls through onto the knees low, comes up over him and drops chest-down across: the roles are swapped and the pair stays in Side Control.',
+     'Wrestler Reversal from the bottom of Side Control v3: underhooks and bridges into the top fighter, heaves him over at the bridge peak on the impact frame 3 (held on 4), swings the hips under, rolls through onto the knees low, rises, comes up over him and drops chest-down across: the roles are swapped and the pair stays in Side Control.',
      'The top fighter, reversed: holds the sideControlTop idle until the impact frame 3, is heaved up off the chest (held), tips onto the seat, lands flat on the back and settles in the sideControlBottom idle.'),
     ('clinchDisengage', disengage, 'Disengage', 'everyone', ('clinchHeld', 'guard'), ('clinchHold', 'guard'), 27,
      'Disengage from the Clinch (held side, one step back = Free): frames both hands on the holder\'s chest, loads the elbows and on the impact frame 3 shoves off (held on 4), stepping back into the guard.',
