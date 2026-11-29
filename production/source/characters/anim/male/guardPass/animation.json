@@ -2,7 +2,7 @@
   "schema": "astro-fighters-character-animation-output/v1",
   "body": "male",
   "state": "guardPass",
-  "status": "E/W candidate v2 2026-11-29 (Guard Pass: Guard top -> Side Control top), awaiting user approval; S/N to author",
+  "status": "E/W APPROVED by user 2026-11-29 18:02 ET (v2.1) (Guard Pass: Guard top -> Side Control top); S/N to author",
   "frames": 16,
   "fps": 6,
   "frameSize": [
@@ -18,7 +18,7 @@
       "E",
       "W"
     ],
-    "columns": "frames 0–15"
+    "columns": "frames 0\u201315"
   },
   "layers": {
     "body": "body.png",
