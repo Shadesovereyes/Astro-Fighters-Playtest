@@ -2,8 +2,8 @@
   "schema": "astro-fighters-character-posed-animation/v1",
   "body": "male",
   "state": "guardPassHit",
-  "status": "E/W candidate v1 2026-11-29 (guard passed: Guard bottom -> Side Control bottom), awaiting user approval; S/N to author",
-  "frames": 12,
+  "status": "E/W candidate v2 2026-11-29 (guard passed: Guard bottom -> Side Control bottom), awaiting user approval; S/N to author",
+  "frames": 16,
   "fps": 6,
   "sourceDirection": "E",
   "directions": [
@@ -116,6 +116,10 @@
       0,
       0,
       0,
+      0,
+      0,
+      0,
+      0,
       0
     ],
     "head": [
@@ -125,12 +129,16 @@
       0,
       0,
       0,
+      0,
+      0,
+      0,
       1,
       1,
       0,
       0,
       1,
-      1
+      1,
+      0
     ],
     "arms": [
       0,
@@ -140,10 +148,14 @@
       0,
       0,
       0,
+      0,
+      0,
+      0,
       1,
       1,
       0,
       0,
+      1,
       1
     ]
   },
@@ -163,9 +175,17 @@
         0,
         0,
         0,
+        0,
+        0,
+        0,
+        0,
         0
       ],
       "head": [
+        0,
+        0,
+        0,
+        0,
         0,
         0,
         0,
@@ -231,9 +251,41 @@
       [
         0,
         0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
       ]
     ],
     "W": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
       [
         0,
         0
@@ -700,13 +752,17 @@
       8,
       8,
       8,
-      8,
-      8,
-      8,
-      8,
-      8,
-      8,
-      8
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4
     ],
     "far": [
       7,
@@ -714,13 +770,17 @@
       9,
       9,
       9,
-      9,
-      9,
-      9,
-      9,
-      9,
-      9,
-      9
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5
     ]
   },
   "arms": {
@@ -773,6 +833,22 @@
       },
       {
         "construction": "band",
+        "angle": -60,
+        "elbow": {
+          "at": 8,
+          "angle": -110
+        }
+      },
+      {
+        "construction": "band",
+        "angle": -90,
+        "elbow": {
+          "at": 8,
+          "angle": -140
+        }
+      },
+      {
+        "construction": "band",
         "angle": -72,
         "elbow": {
           "at": 8,
@@ -784,6 +860,14 @@
         "angle": -72,
         "elbow": {
           "at": 8,
+          "angle": -155
+        }
+      },
+      {
+        "construction": "band",
+        "angle": -72,
+        "elbow": {
+          "at": 8,
           "angle": -160
         }
       },
@@ -830,6 +914,14 @@
       {
         "construction": "band",
         "angle": -70,
+        "elbow": {
+          "at": 8,
+          "angle": -160
+        }
+      },
+      {
+        "construction": "band",
+        "angle": -72,
         "elbow": {
           "at": 8,
           "angle": -160
@@ -871,6 +963,22 @@
       },
       {
         "construction": "band",
+        "angle": -50,
+        "elbow": {
+          "at": 8,
+          "angle": -96
+        }
+      },
+      {
+        "construction": "band",
+        "angle": -80,
+        "elbow": {
+          "at": 8,
+          "angle": -130
+        }
+      },
+      {
+        "construction": "band",
         "angle": -48,
         "elbow": {
           "at": 8,
@@ -879,6 +987,14 @@
       },
       {
         "construction": "band",
+        "angle": -46,
+        "elbow": {
+          "at": 8,
+          "angle": -100
+        }
+      },
+      {
+        "construction": "band",
         "angle": -45,
         "elbow": {
           "at": 8,
@@ -920,6 +1036,14 @@
       {
         "construction": "band",
         "angle": -45,
+        "elbow": {
+          "at": 8,
+          "angle": -100
+        }
+      },
+      {
+        "construction": "band",
+        "angle": -43,
         "elbow": {
           "at": 8,
           "angle": -100
@@ -1029,6 +1153,10 @@
       "bandFollowsBody": true,
       "sway": {
         "E": [
+          -1,
+          -1,
+          -1,
+          -1,
           -1,
           -1,
           -1,
@@ -1701,9 +1829,17 @@
       270,
       270,
       270,
+      270,
+      270,
+      270,
+      270,
       270
     ],
     "dx": [
+      10,
+      10,
+      10,
+      10,
       10,
       10,
       10,
@@ -1729,9 +1865,17 @@
       0,
       0,
       0,
+      0,
+      0,
+      0,
+      0,
       0
     ],
     "groundSnap": [
+      true,
+      true,
+      true,
+      true,
       true,
       true,
       true,
@@ -1761,14 +1905,18 @@
         8,
         9,
         10,
-        11
+        11,
+        12,
+        13,
+        14,
+        15
       ],
       "fps": 10,
       "next": "sideControlBottom"
     }
   },
   "pair": {
-    "rule": "paired Guard pass: the fighter in the guard (E) passes the guard player's legs (W); from frame 5 the pair is in Side Control (top drawn behind); the top's root motion closes the gap from 12 to 4 px",
+    "rule": "paired Guard pass: the fighter in the guard (E) passes the guard player's legs (W); the passer stands, throws the legs aside and steps around to the far side (drawn behind from frame 6); its root motion carries it 14 px forward, so the pivots end 2 px past each other (Side Control v5 option: top across the chest)",
     "partnerDx": 12,
     "layering": [
       "guardBottom far-arm",
@@ -1787,14 +1935,14 @@
         "guardBottom arms"
       ],
       "bottomOver": true,
-      "untilFrame": 4,
+      "untilFrame": 5,
       "orderAfter": [
         "sideControlTop far-arm, body, clothing, hair, eyes (on the far side of the bottom fighter)",
         "sideControlTop arms (crossface and underhook, behind the bottom fighter)",
         "sideControlBottom far-arm, body, clothing, hair, eyes (its bent knees in front of the top fighter's hips)",
         "sideControlBottom arms (the near arm wrapped over the top fighter's shoulder)"
       ],
-      "topBehindFrom": 5
+      "topBehindFrom": 6
     },
     "partner": "guardPass",
     "top": "partner"
@@ -1885,6 +2033,10 @@
         "pain",
         "pain",
         "squint",
+        "pain",
+        "squint",
+        "squint",
+        "squint",
         "squint",
         "squint",
         "squint",
@@ -1929,7 +2081,7 @@
           {
             "pattern": "puff",
             "at": [
-              30,
+              50,
               60
             ]
           }
