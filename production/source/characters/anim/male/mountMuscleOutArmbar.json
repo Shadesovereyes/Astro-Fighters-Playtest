@@ -2161,5 +2161,14 @@
         "type": "recovery"
       }
     ]
+  },
+  "approved": {
+    "by": "user",
+    "date": "2026-11-29",
+    "version": "v5",
+    "facings": [
+      "E",
+      "W"
+    ]
   }
 }
