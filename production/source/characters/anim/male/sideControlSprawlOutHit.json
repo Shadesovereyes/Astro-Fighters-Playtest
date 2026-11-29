@@ -3,7 +3,7 @@
   "body": "male",
   "state": "sideControlSprawlOutHit",
   "status": "E/W candidate v1 2026-11-29 (Sprawl Out, partner side: sideControlTop -> guard), awaiting user approval; S/N to author",
-  "frames": 14,
+  "frames": 16,
   "fps": 6,
   "sourceDirection": "E",
   "directions": [
@@ -17,7 +17,7 @@
       "frameShift": 0
     }
   },
-  "intent": "The top fighter, sprawled out of: holds the sideControlTop idle until the impact frame 3, is thrown off onto the knees (held), posts and does a technical stand-up into the guard.",
+  "intent": "The top fighter, sprawled out of: holds the sideControlTop idle until the impact frame 4, is shoved off onto the seat (held), posts a hand, does a technical stand-up and settles in the guard.",
   "units": "Pixels in the 64x64 frame of the source direction. x grows toward the facing (E). Rows grow downward.",
   "palette": {
     "L": "#f6a35b",
@@ -108,48 +108,54 @@
       0,
       0,
       0,
+      0,
+      14,
+      14,
       12,
-      12,
-      10,
-      5,
-      3,
+      7,
+      4,
       1,
       1,
       2,
       1,
       1,
-      2
+      2,
+      1
     ],
     "head": [
       0,
       0,
       0,
+      0,
+      14,
+      14,
       12,
-      12,
-      10,
-      5,
+      7,
+      4,
+      1,
+      1,
       3,
       1,
       1,
       3,
-      1,
-      1,
-      3
+      1
     ],
     "arms": [
       0,
       0,
       1,
-      13,
-      13,
-      10,
-      5,
-      3,
+      1,
+      15,
+      15,
+      12,
+      7,
+      4,
       2,
       1,
       2,
       2,
       1,
+      2,
       2
     ]
   },
@@ -161,10 +167,12 @@
         0,
         0,
         0,
+        0,
         -3,
         -3,
         0,
-        -1,
+        2,
+        0,
         0,
         0,
         0,
@@ -177,10 +185,12 @@
         0,
         0,
         0,
-        -6,
-        -6,
-        -4,
         0,
+        -7,
+        -7,
+        -3,
+        5,
+        2,
         2,
         2,
         2,
@@ -207,6 +217,10 @@
         0
       ],
       [
+        0,
+        0
+      ],
+      [
         -6,
         0
       ],
@@ -215,11 +229,15 @@
         0
       ],
       [
-        -5,
+        -4,
         0
       ],
       [
-        -4,
+        -3,
+        0
+      ],
+      [
+        -1,
         0
       ],
       [
@@ -265,6 +283,10 @@
         0
       ],
       [
+        0,
+        0
+      ],
+      [
         6,
         0
       ],
@@ -273,11 +295,15 @@
         0
       ],
       [
-        5,
+        4,
         0
       ],
       [
-        4,
+        3,
+        0
+      ],
+      [
+        1,
         0
       ],
       [
@@ -828,8 +854,9 @@
       6,
       6,
       6,
-      4,
-      4,
+      6,
+      12,
+      12,
       4,
       3,
       3,
@@ -838,14 +865,16 @@
       3,
       1,
       1,
-      3
+      3,
+      1
     ],
     "far": [
       7,
       7,
       7,
-      5,
-      5,
+      7,
+      13,
+      13,
       13,
       2,
       2,
@@ -854,7 +883,8 @@
       2,
       0,
       0,
-      2
+      2,
+      0
     ]
   },
   "arms": {
@@ -899,18 +929,26 @@
       },
       {
         "construction": "band",
-        "angle": -90,
+        "angle": -102,
         "elbow": {
           "at": 8,
-          "angle": -120
+          "angle": -175
         }
       },
       {
         "construction": "band",
-        "angle": -90,
+        "angle": 30,
         "elbow": {
           "at": 8,
-          "angle": -120
+          "angle": 20
+        }
+      },
+      {
+        "construction": "band",
+        "angle": 30,
+        "elbow": {
+          "at": 8,
+          "angle": 20
         }
       },
       {
@@ -927,6 +965,14 @@
         "elbow": {
           "at": 8,
           "angle": -100
+        }
+      },
+      {
+        "construction": "band",
+        "angle": -20,
+        "elbow": {
+          "at": 8,
+          "angle": 212
         }
       },
       {
@@ -1013,18 +1059,26 @@
       },
       {
         "construction": "band",
-        "angle": -100,
+        "angle": -95,
         "elbow": {
           "at": 8,
-          "angle": -130
+          "angle": -170
         }
       },
       {
         "construction": "band",
-        "angle": -100,
+        "angle": 25,
         "elbow": {
           "at": 8,
-          "angle": -130
+          "angle": 15
+        }
+      },
+      {
+        "construction": "band",
+        "angle": 25,
+        "elbow": {
+          "at": 8,
+          "angle": 15
         }
       },
       {
@@ -1041,6 +1095,14 @@
         "elbow": {
           "at": 8,
           "angle": -110
+        }
+      },
+      {
+        "construction": "band",
+        "angle": -45,
+        "elbow": {
+          "at": 8,
+          "angle": 222
         }
       },
       {
@@ -1196,6 +1258,8 @@
       "bandFollowsBody": true,
       "sway": {
         "E": [
+          -1,
+          -1,
           -1,
           -1,
           -1,
@@ -1869,16 +1933,18 @@
         10,
         11,
         12,
-        13
+        13,
+        14,
+        15
       ],
       "fps": 10,
       "next": "guard"
     }
   },
   "pair": {
-    "rule": "paired transition; the actor is the W fighter; preview layering by frame: side:0-1,sep:2-",
+    "rule": "paired transition; the actor is the W fighter; preview layering by frame: side:0-3,sep:4-",
     "partnerDx": 4,
-    "transitionLayering": "side:0-1,sep:2-",
+    "transitionLayering": "side:0-3,sep:4-",
     "partner": "sideControlSprawlOut",
     "top": "self"
   },
@@ -1958,8 +2024,10 @@
         "squint",
         "squint",
         "squint",
+        "squint",
         "pain",
         "pain",
+        "squint",
         null,
         null,
         null,
@@ -1983,6 +2051,8 @@
       90,
       90,
       90,
+      90,
+      0,
       0,
       0,
       0,
@@ -1999,6 +2069,8 @@
       -10,
       -10,
       -10,
+      -10,
+      0,
       0,
       0,
       0,
@@ -2015,6 +2087,8 @@
       1,
       1,
       1,
+      1,
+      0,
       0,
       0,
       0,
@@ -2031,9 +2105,11 @@
       false,
       false,
       false,
+      false,
       true,
       true,
       true,
+      false,
       false,
       false,
       false,

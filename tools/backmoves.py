@@ -16,6 +16,8 @@ import copy, sys
 sys.path.insert(0, '/mnt/project-files/hex-sprites/tools')
 sys.path.insert(0, '/home/claude/astro-fighters-playtest/tools')
 from gen import build, save, load
+sys.path.insert(0, '/home/user/astro-fighters-playtest/tools')
+from approvals import stamp
 from guardmoves import fr, F, band, poses, withx, D, GT, GB, MT, MB
 CAND = 'E/W candidate v1 2026-11-29 ({}), awaiting user approval; S/N to author'
 BCT, BCB, G = load(D + 'backControlTop.json'), load(D + 'backControlBottom.json'), load(D + 'guard.json')
@@ -161,7 +163,7 @@ def run():
                       clips={'rule': 'plays from %s; ends %s' % (start, end), st: {'frames': list(range(n)), 'fps': 10, 'next': end}},
                       events=ev if st == name else None, rmRule='per-frame step (screen px)', rotRule='quarter turns only', fx=None, extra=extra)
             if not extra: s.pop('faceFlip', None)
-            save(s, D + st + '.json'); out.append(st)
+            save(stamp(s), D + st + '.json'); out.append(st)
     return out
 
 if __name__ == '__main__':

@@ -2,7 +2,7 @@
   "schema": "astro-fighters-character-animation-output/v1",
   "body": "male",
   "state": "feintJab",
-  "status": "E/W candidate v1 2026-11-29 (Feint Jab: guard -> guard), awaiting user approval; S/N to author",
+  "status": "E/W APPROVED by user 2026-11-29 18:29 ET (v1) (Feint Jab: guard -> guard); S/N to author",
   "frames": 8,
   "fps": 6,
   "frameSize": [
@@ -18,7 +18,7 @@
       "E",
       "W"
     ],
-    "columns": "frames 0–7"
+    "columns": "frames 0\u20137"
   },
   "layers": {
     "body": "body.png",

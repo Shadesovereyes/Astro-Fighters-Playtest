@@ -14,6 +14,8 @@ import copy, sys
 sys.path.insert(0, '/mnt/project-files/hex-sprites/tools')
 sys.path.insert(0, '/home/claude/astro-fighters-playtest/tools')
 from gen import build, save, load
+sys.path.insert(0, '/home/user/astro-fighters-playtest/tools')
+from approvals import stamp
 from guardmoves import fr, F, band, poses, withx, D, GT, GB, MT, MB
 CAND = 'E/W candidate v1 2026-11-29 ({}), awaiting user approval; S/N to author'
 L = lambda n: load(D + n + '.json')
@@ -34,34 +36,44 @@ UP = (0, 0, 0, True)
 def sprawl():
     st, sb, g = rng(SCT), rng(SCB), rng(G)
     B = [sb[0],
-         F(sb[0], ln='bridge-near', lf='bridge-far', an=band(-60, -100), af=band(-50, -80), expr='squint'),           # 1 frames, bridges
-         F(fr(MT), rot=UP, bob=(14, 14, 15), lean=(3, 9), an=band(-20, -30), af=band(-16, -26), expr='squint'),       # 2 turns to the knees (quarter turn)
-         stand(g[0], bob=(9, 9, 10), lean=(3, 8), an=band(-60, -80), af=band(-56, -76), root=(-10, 0), expr='squint'),  # 3 IMPACT: sprawls the hips back
-         stand(g[0], bob=(9, 9, 10), lean=(3, 8), an=band(-60, -80), af=band(-56, -76), expr='squint'),
-         stand(g[0], bob=(4, 4, 5), lean=(1, 2), root=(-10, 0)),                                                         # 5 stands, backs off
-         g[1], g[2], g[0], g[1], g[2], g[0], g[1], g[2]]
-    T = [st[0], st[1], st[2],
-         F(fr(MT), rot=UP, bob=(12, 12, 13), lean=(-3, -6), an=band(-90, -120), af=band(-100, -130), root=(-6, 0), expr='pain'),  # 3 IMPACT: thrown off onto the knees
-         F(fr(MT), rot=UP, bob=(12, 12, 13), lean=(-3, -6), an=band(-90, -120), af=band(-100, -130), expr='pain'),
-         F(fr(MT), rot=UP, bob=(10, 10, 10), lean=(0, -4), ln='kneel-near', lf='sit-far', an=band(25, 15), af=band(-50, -90), root=(-5, 0)),  # 5 posts, technical stand-up
-         stand(g[0], bob=(5, 5, 5), lean=(-1, 0), an=band(-60, -100), af=band(-70, -110), root=(-4, 0)),
-         stand(g[0], bob=(3, 3, 3)), g[0], g[1], g[2], g[0], g[1], g[2]]
-    return T, B, 'side:0-1,sep:2-'
+         F(sb[0], ln='bridge-near', lf='bridge-far', an=band(-60, -100), af=band(-50, -80), expr='squint'),           # 1 frames on the hip, bridges
+         F(sb[0], ln='hip-near', lf='hip-far', an=band(-70, -90), af=band(-60, -80), expr='squint'),                  # 2 shrimps the hips out
+         F(fr(MT), rot=UP, bob=(16, 16, 17), lean=(5, 12), an=band(-10, -20), af=band(-14, -24), root=(-2, 0), expr='squint'),  # 3 turns to the knees under him (quarter turn)
+         stand(g[0], bob=(10, 10, 11), lean=(5, 12), an=band(-50, -60), af=band(-46, -56), root=(-6, 0), expr='squint'),  # 4 IMPACT: drives up, sprawls the hips back, shoves him off
+         stand(g[0], bob=(10, 10, 11), lean=(5, 12), an=band(-50, -60), af=band(-46, -56), expr='squint'),
+         stand(g[0], bob=(6, 6, 7), lean=(3, 8), an=band(-60, -80), af=band(-56, -76), root=(-6, 0), expr='squint'),     # 6 backs off, still low
+         stand(g[0], bob=(4, 4, 5), lean=(1, 3), root=(-5, 0)),                                                          # 7 rises into the guard
+         g[0], g[1], g[2], g[0], g[1], g[2], g[0], g[1]]
+    T = [st[0], st[1], st[2], st[3],
+         F(fr(MT), rot=UP, ln='sit-near', lf='sit-far', bob=(14, 14, 15), lean=(-3, -7), an=band(30, 20), af=band(25, 15), root=(-6, 0), expr='pain'),  # 4 IMPACT: shoved off onto the seat
+         F(fr(MT), rot=UP, ln='sit-near', lf='sit-far', bob=(14, 14, 15), lean=(-3, -7), an=band(30, 20), af=band(25, 15), expr='pain'),
+         F(fr(MT), rot=UP, ln='kneel-near', lf='sit-far', bob=(12, 12, 12), lean=(0, -3), an=band(25, 15), af=band(-50, -90), root=(-4, 0), expr='squint'),  # 6 posts, technical stand-up
+         stand(g[0], bob=(7, 7, 7), lean=(2, 5), an=band(-60, -100), af=band(-70, -110), root=(-3, 0)),                # 7 half up
+         stand(g[0], bob=(4, 4, 4), root=(-1, 0)),
+         g[0], g[1], g[2], g[0], g[1], g[2], g[0]]
+    return T, B, 'side:0-3,sep:4-'
 
 def reversal():
     st, sb = rng(SCT), rng(SCB)
+    lift = tuple(v - 2 for v in st[0]['bob'])
     B = [sb[0],
          F(sb[0], ln='bridge-near', lf='bridge-far', an=band(-100, -160), af=band(-60, -90), expr='squint'),          # 1 underhook, feet planted
          F(sb[0], ln='bridge-near', lf='bridge-far', an=band(-110, -170), af=band(-40, -60), expr='squint'),          # 2 bridges into him
-         F(fr(GT), rot=UP, bob=(14, 14, 15), lean=(4, 10), an=band(-30, -50), af=band(-26, -46), expr='squint'),             # 3 IMPACT: rolls through, up on the knees over him (quarter turn)
-         F(fr(GT), rot=UP, bob=(14, 14, 15), lean=(4, 10), an=band(-30, -50), af=band(-26, -46), expr='squint'),
-         F(st[0], expr='squint'),                                                                                      # 5 settles chest-down across (quarter turn)
-         st[1], st[2], st[3], st[0], st[1], st[2], st[3], st[0]]
+         F(sb[0], ln='bridge-near', lf='bridge-far', an=band(-130, -175), af=band(-30, -50), expr='squint'),          # 3 IMPACT: bridge peak, the underhook heaves him over
+         F(sb[0], ln='bridge-near', lf='bridge-far', an=band(-130, -175), af=band(-30, -50), expr='squint'),
+         F(fr(MT), rot=UP, bob=(16, 16, 17), lean=(5, 12), an=band(-20, -30), af=band(-30, -40), expr='squint'),     # 5 rolls through onto the knees, low (quarter turn)
+         F(fr(GT), rot=UP, bob=(14, 14, 15), lean=(4, 10), an=band(-30, -50), af=band(-26, -46), expr='squint'),     # 6 on the knees over him, hands on the chest
+         F(fr(GT), rot=UP, bob=(13, 13, 14), lean=(3, 8), an=band(-50, -70), af=band(-40, -60), expr='squint'),      # 7 pins, about to drop
+         F(st[0], expr='squint'),                                                                                      # 8 drops chest-down across (quarter turn)
+         st[1], st[2], st[3], st[0], st[1], st[2], st[3]]
     T = [st[0], st[1], st[2],
-         F(sb[0], an=band(-120, -160), af=band(-110, -150), expr='pain'),  # 3 IMPACT: rolled onto the back (quarter turn)
-         F(sb[0], an=band(-120, -160), af=band(-110, -150), expr='pain'),
-         F(sb[0], an=band(-90, -150), af=band(-80, -140), expr='pain'),                                               # 5 flat on the back (quarter turn)
-         sb[1], sb[2], sb[3], sb[0], sb[1], sb[2], sb[3], sb[0]]
+         F(st[0], an=band(-60, -120), expr='pain'),                                                         # 3 IMPACT: heaved up off the chest
+         F(st[0], an=band(-60, -120), expr='pain'),
+         F(fr(GT), rot=UP, ln='sit-near', lf='sit-far', bob=(14, 14, 14), lean=(-4, -10), an=band(-120, -150), af=band(-110, -140), expr='pain'),  # 5 tipped over onto the seat (quarter turn)
+         F(sb[0], an=band(-150, -170), af=band(-140, -165), expr='pain'),                                             # 6 lands flat on the back (quarter turn)
+         F(sb[0], an=band(-110, -155), af=band(-100, -150), expr='pain'),                                             # 7 arms come down to frame
+         F(sb[0], an=band(-80, -140), af=band(-70, -130), expr='squint'),
+         sb[1], sb[2], sb[3], sb[0], sb[1], sb[2], sb[3]]
     return T, B, 'side:0-4,sideswap:5-'
 
 def disengage():
@@ -105,11 +117,11 @@ def feint():
 
 MOVES = [
     ('sideControlSprawlOut', sprawl, 'Sprawl Out', 'Wrestler', ('sideControlBottom', 'guard'), ('sideControlTop', 'guard'), 4,
-     'Sprawl Out from the bottom of Side Control (Wrestler, two steps back = Free): frames and bridges, turns onto the knees under the top fighter, then on the impact frame 3 sprawls the hips back (held on 4), stands and backs off into the guard.',
-     'The top fighter, sprawled out of: holds the sideControlTop idle until the impact frame 3, is thrown off onto the knees (held), posts and does a technical stand-up into the guard.'),
+     'Sprawl Out from the bottom of Side Control (Wrestler, two steps back = Free) v2: frames and bridges, shrimps the hips out, turns to the knees under the top fighter, then on the impact frame 4 drives up, sprawls the hips back and shoves him off (held on 5), backs off and rises into the guard.',
+     'The top fighter, sprawled out of: holds the sideControlTop idle until the impact frame 4, is shoved off onto the seat (held), posts a hand, does a technical stand-up and settles in the guard.'),
     ('sideControlReversal', reversal, 'Reversal', 'Wrestler', ('sideControlBottom', 'sideControlTop'), ('sideControlTop', 'sideControlBottom'), 4,
-     'Wrestler Reversal from the bottom of Side Control: underhooks and bridges into the top fighter, then on the impact frame 3 rolls through and comes up on the knees over him (held on 4) and settles chest-down across: the roles are swapped and the pair stays in Side Control.',
-     'The top fighter, reversed: holds the sideControlTop idle until the impact frame 3, is rolled up off the chest (held) and lands flat on the back in the sideControlBottom idle.'),
+     'Wrestler Reversal from the bottom of Side Control v2: underhooks and bridges into the top fighter, heaves him over at the bridge peak on the impact frame 3 (held on 4), rolls through onto the knees low, comes up over him and drops chest-down across: the roles are swapped and the pair stays in Side Control.',
+     'The top fighter, reversed: holds the sideControlTop idle until the impact frame 3, is heaved up off the chest (held), tips onto the seat, lands flat on the back and settles in the sideControlBottom idle.'),
     ('clinchDisengage', disengage, 'Disengage', 'everyone', ('clinchHeld', 'guard'), ('clinchHold', 'guard'), 27,
      'Disengage from the Clinch (held side, one step back = Free): frames both hands on the holder\'s chest, loads the elbows and on the impact frame 3 shoves off (held on 4), stepping back into the guard.',
      'The holder, shoved off: holds the clinchHold idle until the impact frame 3, the collar tie is broken and he is knocked back (held), settling in the guard.'),
@@ -118,14 +130,16 @@ MOVES = [
      'The holder, ducked under: holds the clinchHold idle until the impact frame 3, the arm is swept and he is turned away (held), settling in the backClinchHeld idle.'),
 ]
 
+IMP = {'sideControlSprawlOut': 4}
+
 def run():
     out = []
     for name, fn, move, who, (a0, a1), (h0, h1), pdx, intent, hit in MOVES:
         r = fn(); T, B, lay = r[:3]; flipT = r[3] if len(r) > 3 else None
-        n = len(T); assert n == len(B) == 14, (name, len(T), len(B))
-        e = [{'frame': i, 'type': 'startup' if i < IMPACT else 'active' if i == IMPACT else 'recovery'} for i in range(n)]
-        e[IMPACT].update({'move': move, 'damage': 'none', 'effect': '%s -> %s (%s)' % (a0, a1, who), 'impactHold': 2})
-        ev = {'rule': 'per-frame gameplay data per facing; frame 3 is the impact, held on frame 4', 'E': e, 'W': copy.deepcopy(e)}
+        n = len(T); assert n == len(B) <= 16 and (not flipT or len(flipT) == n), (name, len(T), len(B)); I = IMP.get(name, IMPACT)
+        e = [{'frame': i, 'type': 'startup' if i < I else 'active' if i == I else 'recovery'} for i in range(n)]
+        e[I].update({'move': move, 'damage': 'none', 'effect': '%s -> %s (%s)' % (a0, a1, who), 'impactHold': 2})
+        ev = {'rule': 'per-frame gameplay data per facing; frame %d is the impact, held on frame %d' % (I, I + 1), 'E': e, 'W': copy.deepcopy(e)}
         pair = {'rule': 'paired transition; the actor is the W fighter; preview layering by frame: ' + lay, 'partnerDx': pdx, 'transitionLayering': lay}
         for st, frames, start, end, flip, text in ((name, B, a0, a1, None, intent), (name + 'Hit', T, h0, h1, flipT, hit)):
             extra = {'faceFlip': flip} if flip else None
@@ -134,7 +148,7 @@ def run():
                       clips={'rule': 'plays from %s; ends %s' % (start, end), st: {'frames': list(range(n)), 'fps': 10, 'next': end}},
                       events=ev if st == name else None, rmRule='per-frame step (screen px)', rotRule='quarter turns only', fx=None, extra=extra)
             if not flip: s.pop('faceFlip', None)
-            save(s, D + st + '.json'); out.append(st)
+            save(stamp(s), D + st + '.json'); out.append(st)
     F8 = feint()
     e = [{'frame': i, 'type': 'startup' if i < 2 else 'active' if i == 2 else 'recovery'} for i in range(len(F8))]
     e[2].update({'move': 'Feint Jab', 'damage': 'none', 'effect': 'feint: no contact', 'feint': True})
@@ -143,7 +157,7 @@ def run():
               intent='Feint Jab from the guard: the lead shoulder dips and the jab half-extends on frame 2 (held on 3, no contact), then snaps back to the guard.',
               clips={'rule': 'plays from guard; returns to guard', 'feintJab': {'frames': list(range(len(F8))), 'fps': 12, 'next': 'guard'}},
               events={'rule': 'frame 2 is the feint (no hitbox)', 'E': e, 'W': copy.deepcopy(e)}, rmRule='per-frame step (screen px)', fx=None)
-    s.pop('pair', None); save(s, D + 'feintJab.json'); out.append('feintJab')
+    s.pop('pair', None); save(stamp(s), D + 'feintJab.json'); out.append('feintJab')
     return out
 
 if __name__ == '__main__':

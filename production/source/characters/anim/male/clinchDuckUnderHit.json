@@ -2,7 +2,7 @@
   "schema": "astro-fighters-character-posed-animation/v1",
   "body": "male",
   "state": "clinchDuckUnderHit",
-  "status": "E/W candidate v1 2026-11-29 (Duck Under, partner side: clinchHold -> backClinchHeld), awaiting user approval; S/N to author",
+  "status": "E/W APPROVED by user 2026-11-29 18:29 ET (v1) (Duck Under, partner side: clinchHold -> backClinchHeld); S/N to author",
   "frames": 14,
   "fps": 6,
   "sourceDirection": "E",
@@ -1883,8 +1883,12 @@
     "top": "self"
   },
   "approved": {
-    "E": "2026-10-14",
-    "W": "2026-10-14 (mirror of E)"
+    "by": "Christopher",
+    "at": "2026-11-29 18:29 ET (v1)",
+    "directions": [
+      "E",
+      "W"
+    ]
   },
   "expressions": {
     "rule": "facial expression per frame, drawn in the eye layers (eye, lid, brow and mouth lines only, no skin): coordinates from the top-left of the frame's eye block, x toward the facing; '@dx,dy' keeps the layer's own pixel (the iris colour)",
