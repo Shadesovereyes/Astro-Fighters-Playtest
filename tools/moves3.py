@@ -54,32 +54,56 @@ def sprawl():
     return T, B, 'side:0-3,sep:4-'
 
 def reversal():
+    """v4: two chained clips (16-frame cap): sideControlReversal (bridge, roll, rise, pin) -> sideControlReversalSettle (lower, chest-down)."""
     st, sb = rng(SCT), rng(SCB)
+    br = dict(ln='bridge-near', lf='bridge-far', expr='squint')
+    hp = dict(ln='hip-near', lf='hip-far', expr='squint')
+    kt = lambda b_, l_, a_, f_, spec=MT: F(fr(spec), rot=UP, bob=b_, lean=l_, an=band(*a_), af=band(*f_), expr='squint')
     B = [sb[0],
-         F(sb[0], ln='bridge-near', lf='bridge-far', an=band(-100, -160), af=band(-60, -90), expr='squint'),          # 1 underhook, feet planted
-         F(sb[0], ln='bridge-near', lf='bridge-far', an=band(-110, -170), af=band(-40, -60), expr='squint'),          # 2 bridges into him
-         F(sb[0], ln='bridge-near', lf='bridge-far', an=band(-130, -175), af=band(-30, -50), expr='squint'),          # 3 IMPACT: bridge peak, the underhook heaves him over
-         F(sb[0], ln='bridge-near', lf='bridge-far', an=band(-130, -175), af=band(-30, -50), expr='squint'),
-         F(sb[0], ln='hip-near', lf='hip-far', an=band(-150, -175), af=band(-20, -40), expr='squint'),                # 5 hips swing under, turning toward him
-         F(fr(MT), rot=UP, bob=(17, 17, 18), lean=(5, 12), an=band(-10, -20), af=band(-14, -24), expr='squint'),     # 6 knees come under, low (quarter turn)
-         F(fr(MT), rot=UP, bob=(15, 15, 16), lean=(4, 10), an=band(-20, -30), af=band(-24, -36), expr='squint'),     # 7 rising on the knees
-         F(fr(GT), rot=UP, bob=(14, 14, 15), lean=(4, 10), an=band(-30, -50), af=band(-26, -46), expr='squint'),     # 8 over him, hands on the chest
-         F(fr(GT), rot=UP, bob=(13, 13, 14), lean=(3, 8), an=band(-50, -70), af=band(-40, -60), expr='squint'),      # 9 pins
-         F(fr(GT), rot=UP, bob=(15, 15, 16), lean=(5, 12), an=band(-60, -80), af=band(-50, -70), expr='squint'),     # 10 lowers the chest
-         F(st[0], expr='squint'),                                                                                      # 11 chest-down across (quarter turn)
-         st[1], st[2], st[3], st[0]]
+         F(sb[0], an=band(-90, -150), af=band(-60, -90), expr='squint'),                 # 1 underhook slides in
+         F(sb[0], an=band(-100, -160), af=band(-50, -80), **br),                          # 2 feet planted
+         F(sb[0], an=band(-130, -175), af=band(-30, -50), **br),                          # 3 IMPACT: bridge peak, the underhook heaves him over
+         F(sb[0], an=band(-130, -175), af=band(-30, -50), **br),
+         F(sb[0], an=band(-150, -175), af=band(-20, -40), **br),                          # 5 drives him over
+         F(sb[0], an=band(-150, -175), af=band(-20, -40), **hp),                          # 6 hips swing under
+         F(sb[0], an=band(-160, -178), af=band(-10, -30), **hp),                          # 7 turning onto the side
+         kt((18, 18, 19), (5, 12), (-10, -20), (-14, -24)),                               # 8 knees under, low (quarter turn)
+         kt((17, 17, 18), (5, 12), (-14, -24), (-18, -28)),
+         kt((16, 16, 17), (5, 11), (-18, -30), (-22, -34)),                               # 10 rising
+         kt((15, 15, 16), (4, 10), (-24, -40), (-24, -40)),
+         kt((14, 14, 15), (4, 10), (-30, -50), (-26, -46), GT),                           # 12 over him, hands on the chest
+         kt((14, 14, 15), (4, 10), (-40, -60), (-34, -54), GT),
+         kt((13, 13, 14), (3, 8), (-50, -70), (-40, -60), GT),                            # 14 pins
+         kt((13, 13, 14), (3, 8), (-55, -75), (-45, -65), GT)]
     T = [st[0], st[1], st[2],
-         F(st[0], an=band(-60, -120), expr='pain'),                                                                   # 3 IMPACT: heaved up off the chest
+         F(st[0], an=band(-60, -120), expr='pain'),                                       # 3 IMPACT: heaved up off the chest
          F(st[0], an=band(-60, -120), expr='pain'),
-         F(st[0], an=band(-120, -160), af=band(-110, -150), expr='pain'),                                             # 5 arms fly out, losing the base
-         F(fr(GT), rot=UP, ln='sit-near', lf='sit-far', bob=(14, 14, 14), lean=(-4, -10), an=band(-120, -150), af=band(-110, -140), expr='pain'),  # 6 tipped onto the seat (quarter turn)
-         F(fr(GT), rot=UP, ln='sit-near', lf='sit-far', bob=(15, 15, 15), lean=(-5, -12), an=band(-140, -165), af=band(-130, -160), expr='pain'),  # 7 falling back
-         F(sb[0], an=band(-150, -170), af=band(-140, -165), expr='pain'),                                             # 8 lands flat on the back (quarter turn)
-         F(sb[0], an=band(-120, -155), af=band(-110, -150), expr='pain'),
-         F(sb[0], an=band(-95, -145), af=band(-85, -138), expr='pain'),                                               # 10 arms come down to frame
+         F(st[0], an=band(-120, -160), af=band(-110, -150), expr='pain'),                 # 5 arms fly out, losing the base
+         F(st[0], an=band(-140, -170), af=band(-130, -165), expr='pain'),
+         F(fr(GT), rot=UP, ln='sit-near', lf='sit-far', bob=(13, 13, 13), lean=(-3, -8), an=band(-130, -160), af=band(-120, -150), expr='pain'),  # 7 tipped onto the seat
+         F(fr(GT), rot=UP, ln='sit-near', lf='sit-far', bob=(14, 14, 14), lean=(-4, -10), an=band(-135, -162), af=band(-125, -155), expr='pain'),
+         F(fr(GT), rot=UP, ln='sit-near', lf='sit-far', bob=(15, 15, 15), lean=(-5, -12), an=band(-140, -165), af=band(-130, -160), expr='pain'),  # 9 falling back
+         F(sb[0], an=band(-160, -175), af=band(-150, -172), expr='pain'),                 # 10 lands flat (quarter turn)
+         F(sb[0], an=band(-150, -170), af=band(-140, -165), expr='pain'),
+         F(sb[0], an=band(-130, -162), af=band(-120, -158), expr='pain'),                 # 12 arms come down
+         F(sb[0], an=band(-115, -155), af=band(-105, -150), expr='pain'),
+         F(sb[0], an=band(-100, -148), af=band(-90, -142), expr='pain'),
+         F(sb[0], an=band(-95, -145), af=band(-85, -138), expr='squint')]
+    return T, B, 'side:0-9,sideswap:10-'
+
+def reversal_settle():
+    st, sb = rng(SCT), rng(SCB)
+    kt = lambda b_, l_, a_, f_: F(fr(GT), rot=UP, bob=b_, lean=l_, an=band(*a_), af=band(*f_), expr='squint')
+    B = [kt((14, 14, 15), (4, 10), (-58, -78), (-48, -68)),                               # 0 lowers the chest
+         kt((15, 15, 16), (5, 12), (-60, -80), (-50, -70)),
+         kt((16, 16, 17), (5, 12), (-64, -84), (-54, -74)),
+         F(st[0], expr='squint'),                                                         # 3 chest-down across (quarter turn)
+         st[1], st[2], st[3], st[0], st[1], st[2], st[3]]
+    T = [F(sb[0], an=band(-90, -143), af=band(-80, -136), expr='squint'),
+         F(sb[0], an=band(-85, -141), af=band(-75, -134), expr='squint'),
          F(sb[0], an=band(-80, -140), af=band(-70, -130), expr='squint'),
-         sb[1], sb[2], sb[3], sb[0]]
-    return T, B, 'side:0-7,sideswap:8-'
+         sb[0], sb[1], sb[2], sb[3], sb[0], sb[1], sb[2], sb[3]]
+    return T, B, 'sideswap:0-'
 
 def disengage():
     ch, cd, g = rng(CH), rng(CD), rng(G)
@@ -124,8 +148,8 @@ MOVES = [
     ('sideControlScrambleOut', sprawl, 'Scramble Out', 'Wrestler', ('sideControlBottom', 'guard'), ('sideControlTop', 'guard'), 4,
      'Scramble Out from the bottom of Side Control (Wrestler, two steps back = Free; renamed from Sprawl Out 2026-11-29, the name Sprawl is kept for a true takedown-defence sprawl) v2: frames and bridges, shrimps the hips out, turns to the knees under the top fighter, then on the impact frame 4 drives up, sprawls the hips back and shoves him off (held on 5), backs off and rises into the guard.',
      'The top fighter, scrambled out from under: holds the sideControlTop idle until the impact frame 4, is shoved off onto the seat (held), posts a hand, does a technical stand-up and settles in the guard.'),
-    ('sideControlReversal', reversal, 'Reversal', 'Wrestler', ('sideControlBottom', 'sideControlTop'), ('sideControlTop', 'sideControlBottom'), 4,
-     'Wrestler Reversal from the bottom of Side Control v3: underhooks and bridges into the top fighter, heaves him over at the bridge peak on the impact frame 3 (held on 4), swings the hips under, rolls through onto the knees low, rises, comes up over him and drops chest-down across: the roles are swapped and the pair stays in Side Control.',
+    ('sideControlReversal', reversal, 'Reversal', 'Wrestler', ('sideControlBottom', 'sideControlReversalSettle'), ('sideControlTop', 'sideControlReversalSettleHit'), 4,
+     'Wrestler Reversal from the bottom of Side Control v4 (clip 1 of 2, chains into sideControlReversalSettle): underhooks and bridges into the top fighter, heaves him over at the bridge peak on the impact frame 3 (held on 4), swings the hips under, rolls through onto the knees low, rises, comes up over him and drops chest-down across: the roles are swapped and the pair stays in Side Control.',
      'The top fighter, reversed: holds the sideControlTop idle until the impact frame 3, is heaved up off the chest (held), tips onto the seat, lands flat on the back and settles in the sideControlBottom idle.'),
     ('clinchDisengage', disengage, 'Disengage', 'everyone', ('clinchHeld', 'guard'), ('clinchHold', 'guard'), 27,
      'Disengage from the Clinch (held side, one step back = Free): frames both hands on the holder\'s chest, loads the elbows and on the impact frame 3 shoves off (held on 4), stepping back into the guard.',
@@ -154,6 +178,15 @@ def run():
                       events=ev if st == name else None, rmRule='per-frame step (screen px)', rotRule='quarter turns only', fx=None, extra=extra)
             if not flip: s.pop('faceFlip', None)
             save(stamp(s), D + st + '.json'); out.append(st)
+    T, B, lay = reversal_settle(); n = len(T)
+    pair = {'rule': 'paired transition, second clip of the Reversal; the actor is the W fighter; preview layering by frame: ' + lay, 'partnerDx': 4, 'transitionLayering': lay}
+    for st, frames, start, end, text in (('sideControlReversalSettle', B, 'sideControlBottom', 'sideControlTop', 'Reversal clip 2 of 2: from on the knees over the reversed fighter, lowers the chest and drops chest-down across into the sideControlTop idle.'),
+                                         ('sideControlReversalSettleHit', T, 'sideControlTop', 'sideControlBottom', 'Reversal clip 2 of 2, partner side: flat on the back, the arms come down to frame and settle into the sideControlBottom idle.')):
+        s = build(base(L(start)), st, frames, status=CAND.format('Reversal settle%s: -> %s' % ('' if 'Hit' not in st else ', partner side', end)), intent=text,
+                  pair=dict(pair, partner=st[:-3] if st.endswith('Hit') else st + 'Hit', top='self' if st.endswith('Hit') else 'partner'),
+                  clips={'rule': 'plays after sideControlReversal%s; ends %s' % ('Hit' if st.endswith('Hit') else '', end), st: {'frames': list(range(n)), 'fps': 10, 'next': end}},
+                  events=None, rmRule='in place', rotRule='quarter turns only', fx=None)
+        s.pop('faceFlip', None); save(stamp(s), D + st + '.json'); out.append(st)
     F8 = feint()
     e = [{'frame': i, 'type': 'startup' if i < 2 else 'active' if i == 2 else 'recovery'} for i in range(len(F8))]
     e[2].update({'move': 'Feint Jab', 'damage': 'none', 'effect': 'feint: no contact', 'feint': True})
