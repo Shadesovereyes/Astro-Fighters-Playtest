@@ -2,7 +2,7 @@
   "schema": "astro-fighters-character-animation-output/v1",
   "body": "male",
   "state": "guardGroundStrike",
-  "status": "E/W candidate v1 2026-11-27 (Ground Strike: Guard top, position unchanged), awaiting user approval; S/N to author",
+  "status": "E/W APPROVED by user 2026-11-28 20:49 ET (v1) (Ground Strike: Guard top, position unchanged); S/N to author",
   "frames": 10,
   "fps": 6,
   "frameSize": [
@@ -18,7 +18,7 @@
       "E",
       "W"
     ],
-    "columns": "frames 0–9"
+    "columns": "frames 0\u20139"
   },
   "layers": {
     "body": "body.png",
