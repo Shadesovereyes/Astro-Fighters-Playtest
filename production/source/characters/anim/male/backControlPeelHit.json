@@ -3,7 +3,7 @@
   "body": "male",
   "state": "backControlPeelHit",
   "status": "E/W candidate v1 2026-11-29 (Peel, partner side: backControlTop -> mountTop), awaiting user approval; S/N to author",
-  "frames": 14,
+  "frames": 16,
   "fps": 6,
   "sourceDirection": "E",
   "directions": [
@@ -111,6 +111,8 @@
       9,
       9,
       9,
+      9,
+      14,
       13,
       10,
       10,
@@ -127,6 +129,8 @@
       7,
       7,
       7,
+      7,
+      14,
       13,
       10,
       10,
@@ -143,6 +147,8 @@
       9,
       9,
       9,
+      9,
+      15,
       14,
       11,
       10,
@@ -164,6 +170,8 @@
         -1,
         -1,
         0,
+        3,
+        3,
         2,
         0,
         0,
@@ -180,6 +188,8 @@
         -2,
         -2,
         3,
+        8,
+        8,
         6,
         4,
         4,
@@ -219,11 +229,19 @@
         0
       ],
       [
-        6,
+        0,
         0
       ],
       [
-        6,
+        4,
+        0
+      ],
+      [
+        4,
+        0
+      ],
+      [
+        4,
         0
       ],
       [
@@ -277,11 +295,19 @@
         0
       ],
       [
-        -6,
+        0,
         0
       ],
       [
-        -6,
+        -4,
+        0
+      ],
+      [
+        -4,
+        0
+      ],
+      [
+        -4,
         0
       ],
       [
@@ -831,6 +857,8 @@
       6,
       6,
       8,
+      8,
+      4,
       4,
       4,
       4,
@@ -847,7 +875,9 @@
       7,
       7,
       9,
+      9,
       5,
+      9,
       5,
       5,
       5,
@@ -923,10 +953,26 @@
       },
       {
         "construction": "band",
-        "angle": -60,
+        "angle": -70,
         "elbow": {
           "at": 8,
           "angle": -100
+        }
+      },
+      {
+        "construction": "band",
+        "angle": -70,
+        "elbow": {
+          "at": 8,
+          "angle": -100
+        }
+      },
+      {
+        "construction": "band",
+        "angle": -60,
+        "elbow": {
+          "at": 8,
+          "angle": -96
         }
       },
       {
@@ -1037,10 +1083,26 @@
       },
       {
         "construction": "band",
-        "angle": -56,
+        "angle": -66,
         "elbow": {
           "at": 8,
           "angle": -96
+        }
+      },
+      {
+        "construction": "band",
+        "angle": -66,
+        "elbow": {
+          "at": 8,
+          "angle": -96
+        }
+      },
+      {
+        "construction": "band",
+        "angle": -56,
+        "elbow": {
+          "at": 8,
+          "angle": -92
         }
       },
       {
@@ -1196,6 +1258,8 @@
       "bandFollowsBody": true,
       "sway": {
         "E": [
+          -1,
+          -1,
           -1,
           -1,
           -1,
@@ -1869,14 +1933,16 @@
         10,
         11,
         12,
-        13
+        13,
+        14,
+        15
       ],
       "fps": 10,
       "next": "mountTop"
     }
   },
   "pair": {
-    "rule": "paired transition; preview layering by frame: back:0-5,mount:6-",
+    "rule": "paired transition; preview layering by frame: back:0-5,sep:6-6,mount:7-",
     "partnerDx": 14,
     "layering": [
       "backControlTop far-arm, body, clothing, hair, eyes (behind)",
@@ -1885,7 +1951,7 @@
       "backControlBottom arms",
       "backControlTop arms (seat belt, wrapped in front)"
     ],
-    "transitionLayering": "back:0-5,mount:6-",
+    "transitionLayering": "back:0-5,sep:6-6,mount:7-",
     "legsOver": {
       "role": "self",
       "fromRow": 42,
@@ -1975,6 +2041,8 @@
         "pain",
         "squint",
         "squint",
+        "squint",
+        "squint",
         null,
         null,
         null,
@@ -2006,9 +2074,13 @@
       0,
       0,
       0,
+      0,
+      0,
       0
     ],
     "dx": [
+      0,
+      0,
       0,
       0,
       0,
@@ -2038,6 +2110,8 @@
       0,
       0,
       0,
+      0,
+      0,
       0
     ],
     "groundSnap": [
@@ -2047,6 +2121,8 @@
       true,
       true,
       true,
+      true,
+      false,
       false,
       false,
       false,

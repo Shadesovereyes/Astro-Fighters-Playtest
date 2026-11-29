@@ -3,7 +3,7 @@
   "body": "male",
   "state": "backControlShoulderWalkHit",
   "status": "E/W candidate v1 2026-11-29 (Shoulder Walk, partner side: backControlTop -> guardBottom), awaiting user approval; S/N to author",
-  "frames": 14,
+  "frames": 16,
   "fps": 6,
   "sourceDirection": "E",
   "directions": [
@@ -17,7 +17,7 @@
       "frameShift": 0
     }
   },
-  "intent": "The taker, shoulder-walked: holds the backControlTop idle until the impact frame 3, is pulled over onto his back (held), wraps the legs round the waist and settles in the guardBottom idle.",
+  "intent": "The taker, shoulder-walked: holds the backControlTop idle until the impact frame 4, is driven back (held) and falls onto his back, wraps the legs round the waist and settles in the guardBottom idle.",
   "units": "Pixels in the 64x64 frame of the source direction. x grows toward the facing (E). Rows grow downward.",
   "palette": {
     "L": "#f6a35b",
@@ -108,7 +108,9 @@
       9,
       9,
       9,
-      0,
+      9,
+      9,
+      9,
       0,
       0,
       0,
@@ -124,7 +126,9 @@
       7,
       7,
       8,
-      0,
+      7,
+      7,
+      7,
       0,
       0,
       0,
@@ -140,7 +144,9 @@
       9,
       10,
       10,
-      0,
+      10,
+      9,
+      9,
       0,
       0,
       0,
@@ -162,6 +168,8 @@
         0,
         0,
         0,
+        -4,
+        -4,
         0,
         0,
         0,
@@ -177,7 +185,9 @@
         3,
         3,
         3,
-        0,
+        3,
+        -10,
+        -10,
         0,
         0,
         0,
@@ -249,9 +259,25 @@
       [
         0,
         0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
       ]
     ],
     "W": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
       [
         0,
         0
@@ -828,7 +854,9 @@
       6,
       6,
       6,
-      12,
+      6,
+      6,
+      6,
       12,
       16,
       12,
@@ -844,7 +872,9 @@
       7,
       7,
       7,
-      13,
+      7,
+      7,
+      7,
       13,
       17,
       13,
@@ -899,10 +929,26 @@
       },
       {
         "construction": "band",
-        "angle": -70,
+        "angle": -66,
         "elbow": {
           "at": 8,
-          "angle": -150
+          "angle": -112
+        }
+      },
+      {
+        "construction": "band",
+        "angle": -60,
+        "elbow": {
+          "at": 8,
+          "angle": -120
+        }
+      },
+      {
+        "construction": "band",
+        "angle": -60,
+        "elbow": {
+          "at": 8,
+          "angle": -120
         }
       },
       {
@@ -1013,10 +1059,26 @@
       },
       {
         "construction": "band",
-        "angle": -60,
+        "angle": -62,
         "elbow": {
           "at": 8,
-          "angle": -140
+          "angle": -100
+        }
+      },
+      {
+        "construction": "band",
+        "angle": -50,
+        "elbow": {
+          "at": 8,
+          "angle": -110
+        }
+      },
+      {
+        "construction": "band",
+        "angle": -50,
+        "elbow": {
+          "at": 8,
+          "angle": -110
         }
       },
       {
@@ -1196,6 +1258,8 @@
       "bandFollowsBody": true,
       "sway": {
         "E": [
+          -1,
+          -1,
           -1,
           -1,
           -1,
@@ -1869,14 +1933,16 @@
         10,
         11,
         12,
-        13
+        13,
+        14,
+        15
       ],
       "fps": 10,
       "next": "guardBottom"
     }
   },
   "pair": {
-    "rule": "paired transition; preview layering by frame: back:0-2,guardswap:3-",
+    "rule": "paired transition; preview layering by frame: back:0-5,guardswap:6-",
     "partnerDx": 14,
     "layering": [
       "backControlTop far-arm, body, clothing, hair, eyes (behind)",
@@ -1885,12 +1951,12 @@
       "backControlBottom arms",
       "backControlTop arms (seat belt, wrapped in front)"
     ],
-    "transitionLayering": "back:0-2,guardswap:3-",
+    "transitionLayering": "back:0-5,guardswap:6-",
     "legsOver": {
       "role": "self",
       "fromRow": 42,
       "rule": "after the partner's body and before the arms, draw self body + look layers again, clipped to frame rows >= fromRow (the hooks in front of the partner's waist)",
-      "untilFrame": 2
+      "untilFrame": 5
     },
     "partner": "backControlShoulderWalk",
     "top": "self"
@@ -1971,6 +2037,8 @@
         "squint",
         "squint",
         "squint",
+        "squint",
+        "pain",
         "pain",
         "pain",
         "squint",
@@ -1996,7 +2064,9 @@
       0,
       0,
       0,
-      270,
+      0,
+      0,
+      0,
       270,
       270,
       270,
@@ -2012,7 +2082,9 @@
       0,
       0,
       0,
-      10,
+      0,
+      0,
+      0,
       10,
       10,
       10,
@@ -2038,9 +2110,13 @@
       0,
       0,
       0,
+      0,
+      0,
       0
     ],
     "groundSnap": [
+      true,
+      true,
       true,
       true,
       true,
