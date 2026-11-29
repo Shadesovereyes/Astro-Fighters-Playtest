@@ -32,27 +32,36 @@ def base(spec):
 
 def peel():
     t, b, mt, mb = rng(BCT), rng(BCB), rng(MT), rng(MB)
+    UPR = (0, 0, 0, True)
     B = [b[0],
          F(b[0], an=band(-20, -70), af=band(-24, -80), expr='squint'),                                  # 1 both hands on the seat-belt wrist
          F(b[0], an=band(-8, -40), af=band(-10, -46), lean=(0, 2), expr='squint'),                      # 2 strips it down
          F(b[0], an=band(0, -10), af=band(-4, -14), lean=(1, 4), expr='squint'),                        # 3 IMPACT: wrist peeled off the chest
          F(b[0], an=band(0, -10), af=band(-4, -14), lean=(1, 4), expr='squint'),
          F(b[0], ln='kneel-near', lf='sitx-far', an=band(-30, -60), af=band(-20, -50), root=(1, 0), expr='squint'),  # 5 kicks the hooks loose
-         F(fr(MT), rot=(0, 0, 0, True), bob=(13, 13, 14), lean=(-2, -5), an=band(-60, -100), af=band(-50, -90), root=(-3, 0), expr='squint'),  # 6 spins on the knees to face the taker (quarter turn)
-         F(mb[0], rot=(270, 10, 0, True), ln='cg-near', lf='cg-far', an=band(-80, -130), af=band(-70, -120), root=(5, 0), expr='pain'),  # 7 falls back, knees up, hands frame (quarter turn)
-         F(mb[0], rot=(270, 10, 0, True), an=band(-70, -125), af=band(-60, -115), expr='squint'),     # 8 legs go flat as the taker swings a knee over
+         F(b[0], ln='kneel-near', lf='kneel-far', lean=(2, 5), an=band(20, 10), af=band(-20, -60), expr='squint'),   # 6 gathers the knees under, hand posted
+         F(fr(MT), rot=UPR, bob=(13, 13, 14), lean=(1, 2), an=band(-20, -40), af=band(-24, -50), root=(-1, 0), expr='squint'),  # 7 up on the knees, hips turning (head still away)
+         F(fr(MT), rot=UPR, bob=(13, 13, 14), lean=(-2, -5), an=band(-60, -100), af=band(-50, -90), root=(-2, 0), expr='squint'),  # 8 head follows: faces the taker
+         F(fr(MT), rot=UPR, bob=(15, 15, 16), lean=(-4, -10), an=band(-70, -110), af=band(-60, -100), expr='pain'),  # 9 pushed back, sinking
+         F(mb[0], rot=(270, 10, 0, True), ln='cg-near', lf='cg-far', an=band(-80, -130), af=band(-70, -120), root=(5, 0), expr='pain'),  # 10 lands on the back, knees up (quarter turn)
+         F(mb[0], rot=(270, 10, 0, True), ln='cg-near', lf='cg-far', an=band(-75, -128), af=band(-66, -118), expr='squint'),  # 11 hands frame on the hips
+         F(mb[0], rot=(270, 10, 0, True), an=band(-70, -125), af=band(-60, -115), expr='squint'),     # 12 legs go flat as the taker swings a knee over
          F(mb[0], rot=(270, 10, 0, True), an=band(-60, -120), af=band(-50, -110), expr='pain'),
-         mb[1], mb[2], mb[3], mb[0], mb[1], mb[2]]
-    flipB = [True] * 6 + [False] * 10
+         mb[1], mb[2]]
+    flipB = [True] * 8 + [False] * 8
     T = [t[0], t[1], t[2],
          F(t[0], an=band(-20, -40), af=band(-30, -60), lean=(-1, -2), expr='pain'),                   # 3 IMPACT: the seat belt is torn off
          F(t[0], an=band(-20, -40), af=band(-30, -60), lean=(-1, -2), expr='pain'),
          F(t[0], ln='sitx-near', lf='sitx-far', an=band(-40, -80), af=band(-46, -90), expr='squint'), # 5 hooks kicked off, legs out
-         F(t[0], ln='sitx-near', lf='sitx-far', lean=(3, 8), an=band(-70, -100), af=band(-66, -96), expr='squint'),  # 6 leans in after him, reaching
-         F(mt[0], bob=(14, 14, 15), lean=(3, 8), an=band(-70, -100), af=band(-66, -96), root=(4, 0), expr='squint'),  # 7 up on the knees, hands posting on the chest
-         F(mt[0], bob=(13, 13, 14), lean=(2, 6), ln='kneel-near', lf='sitx-far', an=band(-60, -96), af=band(-56, -92), root=(4, 0), expr='squint'),  # 8 swings the far knee over
-         F(mt[0], root=(4, 0)), mt[1], mt[2], mt[3], mt[0], mt[1], mt[2]]
-    return T, B, None, flipB, 'back:0-5,sep:6-6,mount:7-'
+         F(t[0], ln='sitx-near', lf='sitx-far', lean=(1, 3), an=band(-50, -90), af=band(-56, -92), expr='squint'),  # 6 sits up after him
+         F(t[0], ln='sitx-near', lf='sitx-far', lean=(3, 8), an=band(-70, -100), af=band(-66, -96), expr='squint'),  # 7 leans in, reaching
+         F(t[0], ln='kneel-near', lf='sitx-far', lean=(4, 10), an=band(-80, -110), af=band(-76, -106), root=(1, 0), expr='squint'),  # 8 tucks a knee, rising
+         F(mt[0], bob=(15, 15, 16), lean=(4, 10), an=band(-74, -104), af=band(-70, -100), root=(3, 0), expr='squint'),  # 9 up on the knees, driving forward
+         F(mt[0], bob=(14, 14, 15), lean=(3, 8), an=band(-70, -100), af=band(-66, -96), root=(3, 0), expr='squint'),   # 10 hands post on the chest
+         F(mt[0], bob=(13, 13, 14), lean=(2, 6), ln='kneel-near', lf='sitx-far', an=band(-60, -96), af=band(-56, -92), root=(3, 0), expr='squint'),  # 11 swings the far knee over
+         F(mt[0], bob=(12, 12, 13), lean=(1, 3), root=(2, 0)),                                         # 12 settles astride
+         mt[1], mt[2], mt[3]]
+    return T, B, None, flipB, 'back:0-7,sep:8-9,mount:10-'
 
 def shoulder_walk():
     t, b, gt, gb = rng(BCT), rng(BCB), rng(GT), rng(GB)
