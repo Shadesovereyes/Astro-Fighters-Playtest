@@ -2,7 +2,7 @@
   "schema": "astro-fighters-character-posed-animation/v1",
   "body": "male",
   "state": "backControlTop",
-  "status": "E/W candidate v1 2026-11-26 (Back Control, taker), awaiting user approval; S/N to author",
+  "status": "E/W APPROVED by user 2026-11-28 20:51 ET (v4) (Back Control, taker); S/N to author",
   "frames": 4,
   "fps": 6,
   "sourceDirection": "E",
@@ -1548,6 +1548,14 @@
       true,
       true,
       true
+    ]
+  },
+  "approved": {
+    "by": "Christopher",
+    "at": "2026-11-28 20:51 ET (v4)",
+    "directions": [
+      "E",
+      "W"
     ]
   }
 }
