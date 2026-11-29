@@ -73,7 +73,7 @@ def run(V=None):
               pair=dict(pair, partner='guardPass', top='partner'),
               clips={'rule': 'plays on the guard player when the top fighter plays guardPass; ends in Side Control (next: sideControlBottom)', 'guardPassHit': {'frames': list(range(n)), 'fps': 10, 'next': 'sideControlBottom'}},
               events=None, rmRule='in place', rotRule='quarter turns only: flat on the back (270) throughout',
-              fx=fxrec(fxB, 'impact star where the ankle lock bursts open on the impact frame and the held frame; dust as the passer lands across'))
+              fx=None)   # Christopher 2026-11-29 17:13 ET: no fx on this transition (v2 star + dust removed)
     save(t, D + 'guardPass.json'); save(b, D + 'guardPassHit.json')
     return ['guardPass', 'guardPassHit']
 
