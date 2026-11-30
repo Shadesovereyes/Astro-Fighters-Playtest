@@ -54,7 +54,8 @@ def sprawl():
     return T, B, 'side:0-3,sep:4-'
 
 def reversal():
-    """v6 (Christopher 2026-11-30: "not a flip, a roll towards the camera"): a log roll about the long axis, heads stay on
+    """v7 (Christopher 2026-11-30: "not a flip, a roll towards the camera"; side-on frames approved to add): frame 6 of the roller and frame 7 of the rolled fighter are side-on lying frames pasted in by tools/sideon.py after rendering.
+    v6: a log roll about the long axis, heads stay on
     their side. The bottom fighter bridges, turns onto its front underneath and rolls toward the viewer (drawn in front),
     taking the top fighter over with it: the top comes down face-up, the roller comes up face-down on top. With heads kept
     in place the bodies end mirrored (faceFlip), i.e. Side Control with the facings swapped: the roller ends as an
@@ -72,25 +73,27 @@ def reversal():
          F(sb[0], an=band(-130, -175), af=band(-30, -50), **br),                          # 3 IMPACT: bridge, the underhook lifts him
          F(sb[0], an=band(-130, -175), af=band(-30, -50), **br),
          F(sb[0], ln='hip-near', lf='hip-far', an=band(-150, -175), af=band(-30, -50), expr='squint'),    # 5 hips turn toward the camera
-         dn(st[0], R['b6dx'], R['b6dy'], True, expr='squint'),                            # 6 rolled onto the front underneath him (quarter turn, head stays)
+         F(sb[0], ln='hip-near', lf='hip-far', expr='squint'),                           # 6 ON THE SIDE, front to the camera: replaced after rendering by tools/sideon.py (frontal S view turned)
+         dn(st[0], R['b6dx'], R['b6dy'], True, expr='squint'),                            # 7 rolled onto the front, low (quarter turn, head stays)
          dn(st[0], R['b7dx'], R['b7dy'], True, expr='squint', root=(R['b7r'], 0)),        # 7 rolling through, beside him in front
          dn(st[0], R['b8dx'], R['b8dy'], False, expr='squint', root=(R['b8r'], 0)),       # 8 comes up over him
          dn(st[0], R['b9dx'], R['b9dy'], False, expr='squint'),                           # 9 settles chest-down across
          dn(st[1], R['b9dx'], R['b9dy'], False), dn(st[2], R['b9dx'], R['b9dy'], False), dn(st[3], R['b9dx'], R['b9dy'], False),
-         dn(st[0], R['b9dx'], R['b9dy'], False), dn(st[1], R['b9dx'], R['b9dy'], False), dn(st[2], R['b9dx'], R['b9dy'], False)]
-    flipB = [False] * 6 + [True] * 10
+         dn(st[0], R['b9dx'], R['b9dy'], False), dn(st[1], R['b9dx'], R['b9dy'], False)]
+    flipB = [False] * 7 + [True] * 9
     T = [st[0], st[1], st[2],
          F(st[0], an=band(-60, -120), expr='pain'),                                       # 3 IMPACT: lifted off the chest
          F(st[0], an=band(-60, -120), expr='pain'),
          F(st[0], rot=(90, -10, -2, False), an=band(-110, -150), af=band(-100, -145), expr='pain'),   # 5 tipped toward the camera
          F(st[0], rot=(90, -10, -1, False), an=band(-130, -165), af=band(-120, -160), expr='pain'),   # 6 dragged over
-         up(sb[0], R['t7dx'], R['t7dy'], True, an=band(-150, -172), af=band(-140, -168), expr='pain', root=(R['t7r'], 0)),  # 7 rolled onto the back behind the roller (quarter turn, head stays)
+         F(sb[0], expr='pain'),                                                          # 7 ON THE SIDE, back to the camera: replaced after rendering by tools/sideon.py (frontal N view turned)
+         up(sb[0], R['t7dx'], R['t7dy'], True, an=band(-150, -172), af=band(-140, -168), expr='pain', root=(R['t7r'], 0)),  # 8 rolled onto the back behind the roller (quarter turn, head stays)
          up(sb[0], R['t8dx'], R['t8dy'], True, an=band(-140, -168), af=band(-130, -164), expr='pain', root=(R['t8r'], 0)),
          up(sb[0], R['t8dx'], R['t8dy'], True, an=band(-120, -158), af=band(-110, -154), expr='pain'),  # 9 arms come down to frame
          up(sb[0], R['t8dx'], R['t8dy'], True, an=band(-100, -148), af=band(-90, -142), expr='squint'),
-         up(sb[1], R['t8dx'], R['t8dy']), up(sb[2], R['t8dx'], R['t8dy']), up(sb[3], R['t8dx'], R['t8dy']), up(sb[0], R['t8dx'], R['t8dy']), up(sb[1], R['t8dx'], R['t8dy'])]
-    flipT = [False] * 7 + [True] * 9
-    return T, B, 'side:0-8,sideswap:9-', flipT, flipB
+         up(sb[1], R['t8dx'], R['t8dy']), up(sb[2], R['t8dx'], R['t8dy']), up(sb[3], R['t8dx'], R['t8dy']), up(sb[0], R['t8dx'], R['t8dy'])]
+    flipT = [False] * 8 + [True] * 8
+    return T, B, 'side:0-9,sideswap:10-', flipT, flipB
 V_REV = dict(b6dx=10, b6dy=0, b7dx=10, b7dy=0, b7r=-2, b8dx=10, b8dy=-3, b8r=-2, b9dx=10, b9dy=1, t7dx=-10, t7dy=0, t7r=2, t8dx=-10, t8dy=0, t8r=2)
 
 def disengage():

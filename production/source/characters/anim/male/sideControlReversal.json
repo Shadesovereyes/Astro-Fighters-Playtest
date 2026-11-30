@@ -152,11 +152,11 @@
       0,
       0,
       0,
+      0,
       1,
       1,
       0,
-      0,
-      1
+      0
     ]
   },
   "lean": {
@@ -233,15 +233,15 @@
         0
       ],
       [
-        -2,
-        0
-      ],
-      [
-        -2,
-        0
-      ],
-      [
         0,
+        0
+      ],
+      [
+        -2,
+        0
+      ],
+      [
+        -2,
         0
       ],
       [
@@ -299,15 +299,15 @@
         0
       ],
       [
-        2,
-        0
-      ],
-      [
-        2,
-        0
-      ],
-      [
         0,
+        0
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        2,
         0
       ],
       [
@@ -857,7 +857,7 @@
       16,
       16,
       14,
-      8,
+      14,
       8,
       8,
       8,
@@ -875,7 +875,7 @@
       17,
       17,
       15,
-      9,
+      15,
       9,
       9,
       9,
@@ -953,10 +953,10 @@
       },
       {
         "construction": "band",
-        "angle": -100,
+        "angle": -72,
         "elbow": {
           "at": 8,
-          "angle": -175
+          "angle": -160
         }
       },
       {
@@ -978,30 +978,6 @@
       {
         "construction": "band",
         "angle": -100,
-        "elbow": {
-          "at": 8,
-          "angle": -175
-        }
-      },
-      {
-        "construction": "band",
-        "angle": -100,
-        "elbow": {
-          "at": 8,
-          "angle": -175
-        }
-      },
-      {
-        "construction": "band",
-        "angle": -102,
-        "elbow": {
-          "at": 8,
-          "angle": -175
-        }
-      },
-      {
-        "construction": "band",
-        "angle": -102,
         "elbow": {
           "at": 8,
           "angle": -175
@@ -1026,6 +1002,30 @@
       {
         "construction": "band",
         "angle": -102,
+        "elbow": {
+          "at": 8,
+          "angle": -175
+        }
+      },
+      {
+        "construction": "band",
+        "angle": -102,
+        "elbow": {
+          "at": 8,
+          "angle": -175
+        }
+      },
+      {
+        "construction": "band",
+        "angle": -100,
+        "elbow": {
+          "at": 8,
+          "angle": -175
+        }
+      },
+      {
+        "construction": "band",
+        "angle": -100,
         "elbow": {
           "at": 8,
           "angle": -175
@@ -1083,10 +1083,10 @@
       },
       {
         "construction": "band",
-        "angle": -95,
+        "angle": -45,
         "elbow": {
           "at": 8,
-          "angle": -170
+          "angle": -100
         }
       },
       {
@@ -2059,8 +2059,8 @@
       0,
       0,
       0,
+      0,
       -3,
-      1,
       1,
       1,
       1,
@@ -2077,7 +2077,7 @@
       true,
       true,
       true,
-      false,
+      true,
       false,
       false,
       false,
@@ -2113,9 +2113,9 @@
     }
   },
   "pair": {
-    "rule": "paired transition; the actor is the W fighter; preview layering by frame: side:0-8,sideswap:9-",
+    "rule": "paired transition; the actor is the W fighter; preview layering by frame: side:0-9,sideswap:10-",
     "partnerDx": 4,
-    "transitionLayering": "side:0-8,sideswap:9-",
+    "transitionLayering": "side:0-9,sideswap:10-",
     "partner": "sideControlReversalHit",
     "top": "partner"
   },
@@ -2277,7 +2277,7 @@
     false,
     false,
     false,
-    true,
+    false,
     true,
     true,
     true,
