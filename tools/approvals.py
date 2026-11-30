@@ -6,6 +6,7 @@ APPROVED = {  # move base name -> (time ET, version); the partner '<name>Hit' st
     'clinchDisengage': ('2026-11-29 18:29 ET', 'v1'), 'clinchDuckUnder': ('2026-11-29 18:29 ET', 'v1'), 'feintJab': ('2026-11-29 18:29 ET', 'v1'),
     'backControlPeel': ('2026-11-29 18:29 ET', 'v3'),
     'sideControlReversal': ('2026-11-30 10:00 ET', 'v7'),
+    'sideControlHipEscape': ('2026-11-30 10:10 ET', 'v1'),
     'backClinchTurnIn': ('2026-11-29 18:45 ET', 'v1'), 'clinchTaiSabaki': ('2026-11-29 18:45 ET', 'v1'),
     'backClinchTurnInThrow': ('2026-11-29 18:45 ET', 'v1'), 'backClinchTurningElbow': ('2026-11-29 18:45 ET', 'v1'),
 }

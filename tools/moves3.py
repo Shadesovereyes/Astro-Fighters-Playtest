@@ -34,24 +34,30 @@ stand = lambda s, **k: F(s, ln='guard-low-rear', lf='guard-low-lead', **k)
 UP = (0, 0, 0, True)
 
 def sprawl():
+    """Scramble Out v3 (Christopher 2026-11-30: more frames, check shearing): leans capped at 9 px of head shear, the rise
+    goes knees -> foot posted -> up, impact on frame 5."""
     st, sb, g = rng(SCT), rng(SCB), rng(G)
     B = [sb[0],
          F(sb[0], ln='bridge-near', lf='bridge-far', an=band(-60, -100), af=band(-50, -80), expr='squint'),           # 1 frames on the hip, bridges
          F(sb[0], ln='hip-near', lf='hip-far', an=band(-70, -90), af=band(-60, -80), expr='squint'),                  # 2 shrimps the hips out
-         F(fr(MT), rot=UP, bob=(16, 16, 17), lean=(5, 12), an=band(-10, -20), af=band(-14, -24), root=(-2, 0), expr='squint'),  # 3 turns to the knees under him (quarter turn)
-         stand(g[0], bob=(10, 10, 11), lean=(5, 12), an=band(-50, -60), af=band(-46, -56), root=(-6, 0), expr='squint'),  # 4 IMPACT: drives up, sprawls the hips back, shoves him off
-         stand(g[0], bob=(10, 10, 11), lean=(5, 12), an=band(-50, -60), af=band(-46, -56), expr='squint'),
-         stand(g[0], bob=(6, 6, 7), lean=(3, 8), an=band(-60, -80), af=band(-56, -76), root=(-6, 0), expr='squint'),     # 6 backs off, still low
-         stand(g[0], bob=(4, 4, 5), lean=(1, 3), root=(-5, 0)),                                                          # 7 rises into the guard
-         g[0], g[1], g[2], g[0], g[1], g[2], g[0], g[1]]
-    T = [st[0], st[1], st[2], st[3],
-         F(fr(MT), rot=UP, ln='sit-near', lf='sit-far', bob=(14, 14, 15), lean=(-3, -7), an=band(30, 20), af=band(25, 15), root=(-6, 0), expr='pain'),  # 4 IMPACT: shoved off onto the seat
+         F(fr(MT), rot=UP, bob=(16, 16, 17), lean=(4, 9), an=band(-10, -20), af=band(-14, -24), root=(-2, 0), expr='squint'),  # 3 turns to the knees under him (quarter turn)
+         F(fr(MT), rot=UP, ln='kneel-near', lf='guard-low-lead', bob=(11, 11, 12), lean=(4, 9), an=band(-30, -40), af=band(-26, -36), expr='squint'),  # 4 posts a foot
+         stand(g[0], bob=(10, 10, 11), lean=(4, 9), an=band(-50, -60), af=band(-46, -56), root=(-6, 0), expr='squint'),  # 5 IMPACT: drives up, hips back, shoves him off
+         stand(g[0], bob=(10, 10, 11), lean=(4, 9), an=band(-50, -60), af=band(-46, -56), expr='squint'),
+         stand(g[0], bob=(7, 7, 8), lean=(3, 7), an=band(-60, -80), af=band(-56, -76), root=(-5, 0), expr='squint'),     # 7 backs off, low
+         stand(g[0], bob=(5, 5, 6), lean=(2, 5), an=band(-60, -90), af=band(-56, -86), root=(-4, 0)),
+         stand(g[0], bob=(4, 4, 5), lean=(1, 2), root=(-3, 0)),                                                          # 9 rises into the guard
+         g[0], g[1], g[2], g[0], g[1], g[2]]
+    T = [st[0], st[1], st[2], st[3], st[0],
+         F(fr(MT), rot=UP, ln='sit-near', lf='sit-far', bob=(14, 14, 15), lean=(-3, -7), an=band(30, 20), af=band(25, 15), root=(-6, 0), expr='pain'),  # 5 IMPACT: shoved off onto the seat
          F(fr(MT), rot=UP, ln='sit-near', lf='sit-far', bob=(14, 14, 15), lean=(-3, -7), an=band(30, 20), af=band(25, 15), expr='pain'),
-         F(fr(MT), rot=UP, ln='kneel-near', lf='sit-far', bob=(12, 12, 12), lean=(0, -3), an=band(25, 15), af=band(-50, -90), root=(-4, 0), expr='squint'),  # 6 posts, technical stand-up
-         stand(g[0], bob=(7, 7, 7), lean=(2, 5), an=band(-60, -100), af=band(-70, -110), root=(-3, 0)),                # 7 half up
-         stand(g[0], bob=(4, 4, 4), root=(-1, 0)),
-         g[0], g[1], g[2], g[0], g[1], g[2], g[0]]
-    return T, B, 'side:0-3,sep:4-'
+         F(fr(MT), rot=UP, ln='sit-near', lf='sit-far', bob=(13, 13, 14), lean=(-1, -4), an=band(28, 18), af=band(-30, -60), root=(-3, 0), expr='squint'),  # 7 rocks forward onto the post
+         F(fr(MT), rot=UP, ln='kneel-near', lf='sit-far', bob=(12, 12, 12), lean=(0, -3), an=band(25, 15), af=band(-50, -90), root=(-2, 0), expr='squint'),  # 8 technical stand-up
+         stand(g[0], bob=(7, 7, 7), lean=(2, 5), an=band(-60, -100), af=band(-70, -110), root=(-2, 0)),                # 9 half up
+         stand(g[0], bob=(5, 5, 5), lean=(1, 3), root=(-1, 0)),
+         stand(g[0], bob=(3, 3, 3)),
+         g[0], g[1], g[2], g[0]]
+    return T, B, 'side:0-4,sep:5-'
 
 def reversal():
     """v7 (Christopher 2026-11-30: "not a flip, a roll towards the camera"; side-on frames approved to add): frame 6 of the roller and frame 7 of the rolled fighter are side-on lying frames pasted in by tools/sideon.py after rendering.
@@ -137,8 +143,8 @@ def feint():
 
 MOVES = [
     ('sideControlScrambleOut', sprawl, 'Scramble Out', 'Wrestler', ('sideControlBottom', 'guard'), ('sideControlTop', 'guard'), 4,
-     'Scramble Out from the bottom of Side Control (Wrestler, two steps back = Free; renamed from Sprawl Out 2026-11-29, the name Sprawl is kept for a true takedown-defence sprawl) v2: frames and bridges, shrimps the hips out, turns to the knees under the top fighter, then on the impact frame 4 drives up, sprawls the hips back and shoves him off (held on 5), backs off and rises into the guard.',
-     'The top fighter, scrambled out from under: holds the sideControlTop idle until the impact frame 4, is shoved off onto the seat (held), posts a hand, does a technical stand-up and settles in the guard.'),
+     'Scramble Out from the bottom of Side Control (Wrestler, two steps back = Free; renamed from Sprawl Out 2026-11-29, the name Sprawl is kept for a true takedown-defence sprawl) v3: frames and bridges, shrimps the hips out, turns to the knees under the top fighter, posts a foot, then on the impact frame 5 drives up, sprawls the hips back and shoves him off (held on 6), backs off and rises into the guard over three frames.',
+     'The top fighter, scrambled out from under: holds the sideControlTop idle until the impact frame 5, is shoved off onto the seat (held), rocks forward onto a posted hand, does a technical stand-up and settles in the guard.'),
     ('sideControlReversal', reversal, 'Reversal', 'Wrestler', ('sideControlBottom', 'sideControlTop'), ('sideControlTop', 'sideControlBottom'), 4,
      'Wrestler Reversal from the bottom of Side Control v6 (a log roll toward the camera): underhooks and bridges, lifts the top fighter on the impact frame 3 (held on 4), turns onto the front underneath him and rolls toward the viewer taking him over, coming up chest-down on top; heads stay on their side, so the pair ends in Side Control with facings swapped, comes up over him and drops chest-down across: the roles are swapped and the pair stays in Side Control.',
      'The top fighter, reversed: holds the sideControlTop idle until the impact frame 3, is lifted off the chest (held), rolled over the bottom fighter\'s shoulder (upside down mid-roll), comes down flat on the back and settles in the sideControlBottom idle.'),
@@ -150,7 +156,7 @@ MOVES = [
      'The holder, ducked under: holds the clinchHold idle until the impact frame 3, the arm is swept and he is turned away (held), settling in the backClinchHeld idle.'),
 ]
 
-IMP = {'sideControlScrambleOut': 4}
+IMP = {'sideControlScrambleOut': 5}
 
 def run():
     out = []

@@ -3,7 +3,7 @@
   "body": "male",
   "state": "sideControlMuscleOut",
   "status": "E/W candidate v1 2026-11-29 (Muscle Out: Side Control bottom -> Guard bottom), awaiting user approval; S/N to author",
-  "frames": 12,
+  "frames": 16,
   "fps": 6,
   "sourceDirection": "E",
   "directions": [
@@ -17,7 +17,7 @@
       "frameShift": 0
     }
   },
-  "intent": "Muscle Out from the bottom of Side Control (STR power escape, one step back = Guard): plants the feet, gets both hands on the top fighter's chest, then on the impact frame 3 bridges and locks the arms out, pressing him up off the chest (held on 4); slides the near knee in, the legs come up around his waist and it settles into the guardBottom idle.",
+  "intent": "Muscle Out from the bottom of Side Control (STR power escape, one step back = Guard) v2: plants the feet, gets both hands on the top fighter's chest, then on the impact frame 3 bridges and starts the push (held on 4), heaves again and drives the arms to full lock-out, shoving him back up onto his knees; slides the near knee in, the legs come up around his waist and it settles into the guardBottom idle.",
   "units": "Pixels in the 64x64 frame of the source direction. x grows toward the facing (E). Rows grow downward.",
   "palette": {
     "L": "#f6a35b",
@@ -116,6 +116,10 @@
       0,
       0,
       0,
+      0,
+      0,
+      0,
+      0,
       0
     ],
     "head": [
@@ -128,8 +132,12 @@
       0,
       0,
       0,
+      0,
+      0,
+      0,
       1,
       1,
+      0,
       0
     ],
     "arms": [
@@ -142,8 +150,12 @@
       0,
       0,
       0,
+      0,
+      0,
+      0,
       1,
       1,
+      0,
       0
     ]
   },
@@ -163,9 +175,17 @@
         0,
         0,
         0,
+        0,
+        0,
+        0,
+        0,
         0
       ],
       "head": [
+        0,
+        0,
+        0,
+        0,
         0,
         0,
         0,
@@ -231,9 +251,41 @@
       [
         0,
         0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
       ]
     ],
     "W": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
       [
         0,
         0
@@ -778,8 +830,12 @@
       12,
       12,
       12,
+      12,
+      12,
+      8,
       8,
       10,
+      14,
       14,
       14,
       14,
@@ -792,8 +848,12 @@
       13,
       13,
       13,
+      13,
+      13,
       7,
       11,
+      11,
+      15,
       15,
       15,
       15,
@@ -859,10 +919,34 @@
       },
       {
         "construction": "band",
-        "angle": -40,
+        "angle": -60,
         "elbow": {
           "at": 8,
-          "angle": -60
+          "angle": -62
+        }
+      },
+      {
+        "construction": "band",
+        "angle": -78,
+        "elbow": {
+          "at": 8,
+          "angle": -80
+        }
+      },
+      {
+        "construction": "band",
+        "angle": -76,
+        "elbow": {
+          "at": 8,
+          "angle": -80
+        }
+      },
+      {
+        "construction": "band",
+        "angle": -60,
+        "elbow": {
+          "at": 8,
+          "angle": -75
         }
       },
       {
@@ -908,6 +992,14 @@
       {
         "construction": "band",
         "angle": -40,
+        "elbow": {
+          "at": 8,
+          "angle": -70
+        }
+      },
+      {
+        "construction": "band",
+        "angle": -42,
         "elbow": {
           "at": 8,
           "angle": -70
@@ -957,10 +1049,34 @@
       },
       {
         "construction": "band",
-        "angle": -36,
+        "angle": -56,
         "elbow": {
           "at": 8,
-          "angle": -56
+          "angle": -58
+        }
+      },
+      {
+        "construction": "band",
+        "angle": -74,
+        "elbow": {
+          "at": 8,
+          "angle": -76
+        }
+      },
+      {
+        "construction": "band",
+        "angle": -72,
+        "elbow": {
+          "at": 8,
+          "angle": -76
+        }
+      },
+      {
+        "construction": "band",
+        "angle": -56,
+        "elbow": {
+          "at": 8,
+          "angle": -70
         }
       },
       {
@@ -998,6 +1114,14 @@
       {
         "construction": "band",
         "angle": -38,
+        "elbow": {
+          "at": 8,
+          "angle": -66
+        }
+      },
+      {
+        "construction": "band",
+        "angle": -36,
         "elbow": {
           "at": 8,
           "angle": -66
@@ -1107,6 +1231,10 @@
       "bandFollowsBody": true,
       "sway": {
         "E": [
+          -1,
+          -1,
+          -1,
+          -1,
           -1,
           -1,
           -1,
@@ -1840,6 +1968,10 @@
         "squint",
         "squint",
         "squint",
+        "squint",
+        "squint",
+        "squint",
+        null,
         null,
         null,
         null,
@@ -1868,9 +2000,17 @@
       270,
       270,
       270,
+      270,
+      270,
+      270,
+      270,
       270
     ],
     "dx": [
+      10,
+      10,
+      10,
+      10,
       10,
       10,
       10,
@@ -1896,9 +2036,17 @@
       0,
       0,
       0,
+      0,
+      0,
+      0,
+      0,
       0
     ],
     "groundSnap": [
+      true,
+      true,
+      true,
+      true,
       true,
       true,
       true,
@@ -1928,14 +2076,18 @@
         8,
         9,
         10,
-        11
+        11,
+        12,
+        13,
+        14,
+        15
       ],
       "fps": 10,
       "next": "guardBottom"
     }
   },
   "pair": {
-    "rule": "paired Side Control escape: the bottom fighter (W) escapes to Guard; Side Control layering (top behind) to frame 4, Guard layering after; root motion opens the gap from 4 to 12 px",
+    "rule": "paired Side Control escape: the bottom fighter (W) escapes to Guard; Side Control layering (top behind) to frame 6, Guard layering after; root motion opens the gap from 4 to 12 px",
     "partnerDx": 4,
     "layering": [
       "sideControlTop far-arm, body, clothing, hair, eyes (on the far side of the bottom fighter)",
@@ -1952,7 +2104,7 @@
         "sideControlBottom far-arm, body, clothing, hair, eyes (its bent knees in front of the top fighter's hips)",
         "sideControlBottom arms (the near arm wrapped over the top fighter's shoulder)"
       ],
-      "untilFrame": 4,
+      "untilFrame": 6,
       "orderAfter": [
         "guardBottom far-arm",
         "guardTop far-arm, body, clothing, hair, eyes",
@@ -1960,7 +2112,7 @@
         "guardTop arms",
         "guardBottom arms"
       ],
-      "bottomOverFrom": 5
+      "bottomOverFrom": 7
     },
     "partner": "sideControlMuscleOutHit",
     "top": "partner"
@@ -2027,6 +2179,22 @@
       {
         "frame": 11,
         "type": "recovery"
+      },
+      {
+        "frame": 12,
+        "type": "recovery"
+      },
+      {
+        "frame": 13,
+        "type": "recovery"
+      },
+      {
+        "frame": 14,
+        "type": "recovery"
+      },
+      {
+        "frame": 15,
+        "type": "recovery"
       }
     ],
     "W": [
@@ -2080,6 +2248,22 @@
       },
       {
         "frame": 11,
+        "type": "recovery"
+      },
+      {
+        "frame": 12,
+        "type": "recovery"
+      },
+      {
+        "frame": 13,
+        "type": "recovery"
+      },
+      {
+        "frame": 14,
+        "type": "recovery"
+      },
+      {
+        "frame": 15,
         "type": "recovery"
       }
     ]

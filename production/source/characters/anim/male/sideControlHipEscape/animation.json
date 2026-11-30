@@ -2,7 +2,7 @@
   "schema": "astro-fighters-character-animation-output/v1",
   "body": "male",
   "state": "sideControlHipEscape",
-  "status": "E/W candidate v1 2026-11-29 (Hip Escape: Side Control bottom -> Guard bottom), awaiting user approval; S/N to author",
+  "status": "E/W APPROVED by user 2026-11-30 10:10 ET (v1) (Hip Escape: Side Control bottom -> Guard bottom); S/N to author",
   "frames": 12,
   "fps": 6,
   "frameSize": [
@@ -18,7 +18,7 @@
       "E",
       "W"
     ],
-    "columns": "frames 0–11"
+    "columns": "frames 0\u201311"
   },
   "layers": {
     "body": "body.png",

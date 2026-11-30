@@ -3,7 +3,7 @@
   "body": "male",
   "state": "sideControlMuscleOutHit",
   "status": "E/W candidate v1 2026-11-29 (Muscle Out, top side: Side Control top -> Guard top), awaiting user approval; S/N to author",
-  "frames": 12,
+  "frames": 16,
   "fps": 6,
   "sourceDirection": "E",
   "directions": [
@@ -110,8 +110,12 @@
       0,
       0,
       0,
+      0,
+      6,
+      7,
       8,
       9,
+      10,
       10,
       10,
       10,
@@ -124,11 +128,15 @@
       0,
       0,
       0,
-      7,
+      0,
+      5,
+      6,
+      8,
       9,
       10,
       10,
       11,
+      10,
       10,
       10
     ],
@@ -138,13 +146,17 @@
       1,
       0,
       0,
-      8,
+      0,
+      6,
+      7,
+      9,
       10,
       11,
       12,
       12,
       12,
-      11
+      11,
+      12
     ]
   },
   "lean": {
@@ -157,8 +169,12 @@
         0,
         0,
         0,
+        0,
+        -4,
+        -3,
         -2,
         -1,
+        0,
         0,
         0,
         0,
@@ -171,8 +187,12 @@
         0,
         0,
         0,
+        0,
+        -10,
+        -8,
         -5,
         -2,
+        1,
         1,
         1,
         1,
@@ -197,7 +217,11 @@
         0
       ],
       [
-        -3,
+        -2,
+        0
+      ],
+      [
+        0,
         0
       ],
       [
@@ -210,6 +234,18 @@
       ],
       [
         -2,
+        0
+      ],
+      [
+        -1,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
         0
       ],
       [
@@ -247,7 +283,11 @@
         0
       ],
       [
-        3,
+        2,
+        0
+      ],
+      [
+        0,
         0
       ],
       [
@@ -260,6 +300,18 @@
       ],
       [
         2,
+        0
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
         0
       ],
       [
@@ -678,6 +730,10 @@
       6,
       6,
       6,
+      6,
+      4,
+      4,
+      4,
       4,
       4,
       4,
@@ -692,6 +748,10 @@
       7,
       7,
       7,
+      7,
+      5,
+      5,
+      5,
       5,
       5,
       5,
@@ -759,10 +819,34 @@
       },
       {
         "construction": "band",
+        "angle": -100,
+        "elbow": {
+          "at": 8,
+          "angle": -140
+        }
+      },
+      {
+        "construction": "band",
+        "angle": -100,
+        "elbow": {
+          "at": 8,
+          "angle": -140
+        }
+      },
+      {
+        "construction": "band",
         "angle": -90,
         "elbow": {
           "at": 8,
-          "angle": -120
+          "angle": -130
+        }
+      },
+      {
+        "construction": "band",
+        "angle": -80,
+        "elbow": {
+          "at": 8,
+          "angle": -110
         }
       },
       {
@@ -808,6 +892,14 @@
       {
         "construction": "band",
         "angle": -30,
+        "elbow": {
+          "at": 8,
+          "angle": -70
+        }
+      },
+      {
+        "construction": "band",
+        "angle": -29,
         "elbow": {
           "at": 8,
           "angle": -70
@@ -857,10 +949,34 @@
       },
       {
         "construction": "band",
+        "angle": -110,
+        "elbow": {
+          "at": 8,
+          "angle": -150
+        }
+      },
+      {
+        "construction": "band",
+        "angle": -110,
+        "elbow": {
+          "at": 8,
+          "angle": -150
+        }
+      },
+      {
+        "construction": "band",
         "angle": -100,
         "elbow": {
           "at": 8,
-          "angle": -130
+          "angle": -140
+        }
+      },
+      {
+        "construction": "band",
+        "angle": -80,
+        "elbow": {
+          "at": 8,
+          "angle": -110
         }
       },
       {
@@ -898,6 +1014,14 @@
       {
         "construction": "band",
         "angle": -35,
+        "elbow": {
+          "at": 8,
+          "angle": -76
+        }
+      },
+      {
+        "construction": "band",
+        "angle": -36,
         "elbow": {
           "at": 8,
           "angle": -76
@@ -1008,6 +1132,10 @@
       "bandFollowsBody": true,
       "sway": {
         "E": [
+          -1,
+          -1,
+          -1,
+          -1,
           -1,
           -1,
           -1,
@@ -1677,14 +1805,18 @@
         8,
         9,
         10,
-        11
+        11,
+        12,
+        13,
+        14,
+        15
       ],
       "fps": 10,
       "next": "guardTop"
     }
   },
   "pair": {
-    "rule": "paired Side Control escape: the bottom fighter (W) escapes to Guard; Side Control layering (top behind) to frame 4, Guard layering after; root motion opens the gap from 4 to 12 px",
+    "rule": "paired Side Control escape: the bottom fighter (W) escapes to Guard; Side Control layering (top behind) to frame 6, Guard layering after; root motion opens the gap from 4 to 12 px",
     "partnerDx": 4,
     "layering": [
       "sideControlTop far-arm, body, clothing, hair, eyes (on the far side of the bottom fighter)",
@@ -1701,7 +1833,7 @@
         "sideControlBottom far-arm, body, clothing, hair, eyes (its bent knees in front of the top fighter's hips)",
         "sideControlBottom arms (the near arm wrapped over the top fighter's shoulder)"
       ],
-      "untilFrame": 4,
+      "untilFrame": 6,
       "orderAfter": [
         "guardBottom far-arm",
         "guardTop far-arm, body, clothing, hair, eyes",
@@ -1709,7 +1841,7 @@
         "guardTop arms",
         "guardBottom arms"
       ],
-      "bottomOverFrom": 5
+      "bottomOverFrom": 7
     },
     "partner": "sideControlMuscleOut",
     "top": "self"
@@ -1794,6 +1926,10 @@
         "pain",
         "pain",
         "pain",
+        "pain",
+        "pain",
+        "pain",
+        "squint",
         "squint",
         "squint",
         "squint",
@@ -1815,6 +1951,10 @@
       90,
       90,
       90,
+      90,
+      0,
+      0,
+      0,
       0,
       0,
       0,
@@ -1829,6 +1969,10 @@
       -10,
       -10,
       -10,
+      -10,
+      0,
+      0,
+      0,
       0,
       0,
       0,
@@ -1843,6 +1987,10 @@
       1,
       -6,
       -6,
+      -8,
+      0,
+      0,
+      0,
       0,
       0,
       0,
@@ -1852,6 +2000,10 @@
       0
     ],
     "groundSnap": [
+      false,
+      false,
+      false,
+      false,
       false,
       false,
       false,

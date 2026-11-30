@@ -3,7 +3,7 @@
   "body": "male",
   "state": "mountTakeTheBack",
   "status": "E/W candidate v1 2026-11-29 (Take the Back: mountTop -> backControlTop), awaiting user approval; S/N to author",
-  "frames": 14,
+  "frames": 16,
   "fps": 6,
   "sourceDirection": "E",
   "directions": [
@@ -17,7 +17,7 @@
       "frameShift": 0
     }
   },
-  "intent": "Take the Back from the top of the Mount: slides an arm under the far shoulder, shifts the hips back, then on the impact frame 3 sits back and pulls the mounted fighter up and round onto the hips (held on 4), hooks in and settles in the backControlTop idle.",
+  "intent": "Take the Back from the top of the Mount: slides an arm under the far shoulder, shifts the hips back, then on the impact frame 3 sits back pulling the mounted fighter up by the shoulder (held on 4), sits down onto the hips, wraps the turning body and drags him back as the hooks go in, settling in the backControlTop idle (v2).",
   "units": "Pixels in the 64x64 frame of the source direction. x grows toward the facing (E). Rows grow downward.",
   "palette": {
     "L": "#f6a35b",
@@ -108,7 +108,9 @@
       10,
       10,
       11,
-      9,
+      11,
+      11,
+      14,
       9,
       9,
       9,
@@ -124,6 +126,9 @@
       10,
       10,
       11,
+      11,
+      11,
+      14,
       7,
       7,
       7,
@@ -133,13 +138,15 @@
       7,
       7,
       8,
-      7,
       7
     ],
     "arms": [
       11,
       11,
       12,
+      12,
+      12,
+      15,
       9,
       9,
       9,
@@ -149,8 +156,7 @@
       9,
       10,
       10,
-      10,
-      9
+      10
     ]
   },
   "lean": {
@@ -161,7 +167,9 @@
         0,
         1,
         -1,
-        0,
+        -2,
+        -2,
+        -2,
         0,
         0,
         0,
@@ -177,7 +185,9 @@
         4,
         4,
         -2,
-        3,
+        -5,
+        -5,
+        -5,
         3,
         3,
         3,
@@ -249,9 +259,25 @@
       [
         0,
         0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
       ]
     ],
     "W": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
       [
         0,
         0
@@ -828,7 +854,9 @@
       4,
       4,
       4,
-      6,
+      4,
+      4,
+      14,
       6,
       6,
       6,
@@ -844,7 +872,9 @@
       5,
       5,
       5,
-      7,
+      5,
+      5,
+      15,
       7,
       7,
       7,
@@ -915,18 +945,34 @@
       },
       {
         "construction": "band",
-        "angle": -66,
+        "angle": -70,
         "elbow": {
           "at": 8,
-          "angle": -112
+          "angle": -110
         }
       },
       {
         "construction": "band",
-        "angle": -66,
+        "angle": -70,
         "elbow": {
           "at": 8,
-          "angle": -112
+          "angle": -120
+        }
+      },
+      {
+        "construction": "band",
+        "angle": -64,
+        "elbow": {
+          "at": 8,
+          "angle": -110
+        }
+      },
+      {
+        "construction": "band",
+        "angle": -60,
+        "elbow": {
+          "at": 8,
+          "angle": -104
         }
       },
       {
@@ -1016,6 +1062,22 @@
         "angle": -60,
         "elbow": {
           "at": 8,
+          "angle": -110
+        }
+      },
+      {
+        "construction": "band",
+        "angle": -60,
+        "elbow": {
+          "at": 8,
+          "angle": -110
+        }
+      },
+      {
+        "construction": "band",
+        "angle": -60,
+        "elbow": {
+          "at": 8,
           "angle": -100
         }
       },
@@ -1029,18 +1091,18 @@
       },
       {
         "construction": "band",
-        "angle": -62,
+        "angle": -56,
         "elbow": {
           "at": 8,
-          "angle": -100
+          "angle": -96
         }
       },
       {
         "construction": "band",
-        "angle": -62,
+        "angle": -54,
         "elbow": {
           "at": 8,
-          "angle": -100
+          "angle": -92
         }
       },
       {
@@ -1196,6 +1258,8 @@
       "bandFollowsBody": true,
       "sway": {
         "E": [
+          -1,
+          -1,
           -1,
           -1,
           -1,
@@ -1869,14 +1933,16 @@
         10,
         11,
         12,
-        13
+        13,
+        14,
+        15
       ],
       "fps": 10,
       "next": "backControlTop"
     }
   },
   "pair": {
-    "rule": "paired transition; preview layering by frame: mount:0-2,back:3-",
+    "rule": "paired transition; preview layering by frame: mount:0-4,sep:5-5,back:6-",
     "partnerDx": 2,
     "layering": [
       "mountBottom body, clothing, hair, eyes",
@@ -1884,7 +1950,7 @@
       "mountBottom arms",
       "mountTop arms"
     ],
-    "transitionLayering": "mount:0-2,back:3-",
+    "transitionLayering": "mount:0-4,sep:5-5,back:6-",
     "legsOverFrom": 3,
     "partner": "mountTakeTheBackHit",
     "top": "self"
@@ -1975,6 +2041,8 @@
         "squint",
         "squint",
         "squint",
+        "squint",
+        "squint",
         "squint"
       ]
     },
@@ -1987,6 +2055,8 @@
       44
     ],
     "angle": [
+      0,
+      0,
       0,
       0,
       0,
@@ -2016,6 +2086,8 @@
       0,
       0,
       0,
+      0,
+      0,
       0
     ],
     "dy": [
@@ -2032,9 +2104,13 @@
       0,
       0,
       0,
+      0,
+      0,
       0
     ],
     "groundSnap": [
+      false,
+      false,
       false,
       false,
       false,
@@ -2113,6 +2189,14 @@
       {
         "frame": 13,
         "type": "recovery"
+      },
+      {
+        "frame": 14,
+        "type": "recovery"
+      },
+      {
+        "frame": 15,
+        "type": "recovery"
       }
     ],
     "W": [
@@ -2174,6 +2258,14 @@
       },
       {
         "frame": 13,
+        "type": "recovery"
+      },
+      {
+        "frame": 14,
+        "type": "recovery"
+      },
+      {
+        "frame": 15,
         "type": "recovery"
       }
     ]
