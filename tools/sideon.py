@@ -4,6 +4,7 @@ rendering: the frontal S (front) or N (back) cell of a source state is turned a 
 pasted into the target state's frame on every layer (all layers take the same mapping, so they stay registered).
 The cell is authored for the row named in 'row' and mirrored into the other row.
 usage: python3 -I sideon.py   (run after character-posed.mjs renders the states listed in JOBS)"""
+import sys
 from PIL import Image
 D = '/home/user/astro-fighters-playtest/production/source/characters/anim/male/'
 F = 64
@@ -11,11 +12,14 @@ F = 64
 JOBS = [
     ('sideControlReversal', 6, 'W', 'guard', 'S', 0, 'cw', 2, 0),      # the roller on its side, front to the camera
     ('sideControlReversalHit', 7, 'E', 'guard', 'N', 0, 'cw', -2, 0),  # the rolled fighter on its side, back to the camera
+    ('mountTakeTheBackHit', 5, 'W', 'guard', 'S', 0, 'cw', 0, 0),      # the mounted fighter turning away onto the side, front to the camera
 ]
 SRC_ROWS = ['S', 'E', 'N', 'W']
 def run():
     import os
+    only = set(sys.argv[1:])
     for st, k, row, src, view, sk, turn, dx, dy in JOBS:
+        if only and st not in only: continue
         rows = ['E', 'W']
         sr = SRC_ROWS.index(view)
         body = Image.open(D + src + '/body.png').convert('RGBA').crop((sk * F, sr * F, sk * F + F, sr * F + F))

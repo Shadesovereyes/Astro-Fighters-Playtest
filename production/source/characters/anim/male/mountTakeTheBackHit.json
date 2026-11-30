@@ -17,7 +17,7 @@
       "frameShift": 0
     }
   },
-  "intent": "The mounted fighter, back taken: holds the mountBottom idle until the impact frame 3, is pulled up to sitting facing the taker, turned round with the back to him and dragged back onto the hips over three frames, settling in the backControlBottom idle (v2).",
+  "intent": "The mounted fighter, back taken: holds the mountBottom idle until the impact frame 3, turns away onto the side and the belly, is pulled up onto the knees with the back to the taker and dragged back onto the hips over three frames, settling in the backControlBottom idle (v3).",
   "units": "Pixels in the 64x64 frame of the source direction. x grows toward the facing (E). Rows grow downward.",
   "palette": {
     "L": "#f6a35b",
@@ -110,9 +110,9 @@
       0,
       0,
       0,
+      0,
+      0,
       14,
-      13,
-      13,
       13,
       13,
       13,
@@ -128,7 +128,8 @@
       0,
       0,
       0,
-      14,
+      0,
+      0,
       14,
       14,
       14,
@@ -137,8 +138,7 @@
       14,
       14,
       15,
-      15,
-      14
+      15
     ],
     "arms": [
       0,
@@ -146,16 +146,16 @@
       0,
       0,
       0,
+      0,
+      0,
       15,
       13,
       13,
       13,
-      13,
       14,
       14,
       13,
       13,
-      14,
       14
     ]
   },
@@ -169,9 +169,9 @@
         0,
         0,
         0,
-        -3,
-        -2,
-        -1,
+        0,
+        0,
+        1,
         -1,
         -1,
         -1,
@@ -187,9 +187,9 @@
         1,
         0,
         0,
-        -8,
-        -5,
-        -3,
+        0,
+        0,
+        2,
         -3,
         -3,
         -3,
@@ -225,23 +225,23 @@
         0
       ],
       [
-        -6,
-        0
-      ],
-      [
-        -2,
-        0
-      ],
-      [
-        -2,
-        0
-      ],
-      [
-        -2,
+        0,
         0
       ],
       [
         0,
+        0
+      ],
+      [
+        -4,
+        0
+      ],
+      [
+        -4,
+        0
+      ],
+      [
+        -4,
         0
       ],
       [
@@ -291,23 +291,23 @@
         0
       ],
       [
-        6,
-        0
-      ],
-      [
-        2,
-        0
-      ],
-      [
-        2,
-        0
-      ],
-      [
-        2,
+        0,
         0
       ],
       [
         0,
+        0
+      ],
+      [
+        4,
+        0
+      ],
+      [
+        4,
+        0
+      ],
+      [
+        4,
         0
       ],
       [
@@ -694,6 +694,32 @@
         "foot": "flat"
       },
       {
+        "name": "sc-near",
+        "construction": "band",
+        "hipX": 33,
+        "hipRow": 42,
+        "kneeX": 46,
+        "kneeRow": 44,
+        "ankle": [
+          45,
+          54
+        ],
+        "foot": "pointDR"
+      },
+      {
+        "name": "sc-far",
+        "construction": "band",
+        "hipX": 31,
+        "hipRow": 42,
+        "kneeX": 45,
+        "kneeRow": 44,
+        "ankle": [
+          45,
+          54
+        ],
+        "foot": "pointDR"
+      },
+      {
         "name": "hook-near",
         "construction": "band",
         "hipX": 33,
@@ -856,17 +882,17 @@
       4,
       4,
       4,
-      14,
-      8,
-      8,
-      8,
-      8,
-      8,
-      8,
-      8,
-      8,
-      8,
-      8
+      4,
+      6,
+      12,
+      10,
+      10,
+      10,
+      10,
+      10,
+      10,
+      10,
+      10
     ],
     "far": [
       5,
@@ -874,17 +900,17 @@
       5,
       5,
       5,
-      15,
-      9,
-      9,
-      9,
-      9,
-      9,
-      9,
-      9,
-      9,
-      9,
-      9
+      5,
+      7,
+      13,
+      11,
+      11,
+      11,
+      11,
+      11,
+      11,
+      11,
+      11
     ]
   },
   "arms": {
@@ -945,15 +971,7 @@
       },
       {
         "construction": "band",
-        "angle": -60,
-        "elbow": {
-          "at": 8,
-          "angle": -110
-        }
-      },
-      {
-        "construction": "band",
-        "angle": -90,
+        "angle": -70,
         "elbow": {
           "at": 8,
           "angle": -150
@@ -961,10 +979,26 @@
       },
       {
         "construction": "band",
-        "angle": -70,
+        "angle": -100,
         "elbow": {
           "at": 8,
-          "angle": -130
+          "angle": -175
+        }
+      },
+      {
+        "construction": "band",
+        "angle": -20,
+        "elbow": {
+          "at": 8,
+          "angle": -30
+        }
+      },
+      {
+        "construction": "band",
+        "angle": -60,
+        "elbow": {
+          "at": 8,
+          "angle": -120
         }
       },
       {
@@ -972,7 +1006,7 @@
         "angle": -40,
         "elbow": {
           "at": 8,
-          "angle": -170
+          "angle": -90
         }
       },
       {
@@ -1018,14 +1052,6 @@
       {
         "construction": "band",
         "angle": -37,
-        "elbow": {
-          "at": 8,
-          "angle": -170
-        }
-      },
-      {
-        "construction": "band",
-        "angle": -40,
         "elbow": {
           "at": 8,
           "angle": -170
@@ -1075,15 +1101,7 @@
       },
       {
         "construction": "band",
-        "angle": -50,
-        "elbow": {
-          "at": 8,
-          "angle": -100
-        }
-      },
-      {
-        "construction": "band",
-        "angle": -80,
+        "angle": -60,
         "elbow": {
           "at": 8,
           "angle": -140
@@ -1091,10 +1109,34 @@
       },
       {
         "construction": "band",
-        "angle": -60,
+        "angle": -95,
         "elbow": {
           "at": 8,
-          "angle": -120
+          "angle": -170
+        }
+      },
+      {
+        "construction": "band",
+        "angle": -16,
+        "elbow": {
+          "at": 8,
+          "angle": -26
+        }
+      },
+      {
+        "construction": "band",
+        "angle": -50,
+        "elbow": {
+          "at": 8,
+          "angle": -110
+        }
+      },
+      {
+        "construction": "band",
+        "angle": -36,
+        "elbow": {
+          "at": 8,
+          "angle": -86
         }
       },
       {
@@ -1107,7 +1149,7 @@
       },
       {
         "construction": "band",
-        "angle": -46,
+        "angle": -43,
         "elbow": {
           "at": 8,
           "angle": -160
@@ -1123,14 +1165,6 @@
       },
       {
         "construction": "band",
-        "angle": -43,
-        "elbow": {
-          "at": 8,
-          "angle": -160
-        }
-      },
-      {
-        "construction": "band",
         "angle": -46,
         "elbow": {
           "at": 8,
@@ -1140,14 +1174,6 @@
       {
         "construction": "band",
         "angle": -46,
-        "elbow": {
-          "at": 8,
-          "angle": -160
-        }
-      },
-      {
-        "construction": "band",
-        "angle": -43,
         "elbow": {
           "at": 8,
           "angle": -160
@@ -1997,7 +2023,7 @@
         "pain",
         "pain",
         "pain",
-        "squint",
+        "pain",
         "squint",
         "squint",
         "squint",
@@ -2020,8 +2046,8 @@
       270,
       270,
       270,
-      0,
-      0,
+      270,
+      270,
       0,
       0,
       0,
@@ -2038,8 +2064,8 @@
       10,
       10,
       10,
-      0,
-      0,
+      10,
+      10,
       0,
       0,
       0,
@@ -2113,7 +2139,7 @@
     }
   },
   "pair": {
-    "rule": "paired transition; preview layering by frame: mount:0-4,sep:5-5,back:6-",
+    "rule": "paired transition; preview layering by frame: mount:0-6,back:7-",
     "partnerDx": 2,
     "layering": [
       "mountBottom body, clothing, hair, eyes",
@@ -2121,7 +2147,7 @@
       "mountBottom arms",
       "mountTop arms"
     ],
-    "transitionLayering": "mount:0-4,sep:5-5,back:6-",
+    "transitionLayering": "mount:0-6,back:7-",
     "legsOverFrom": 3,
     "partner": "mountTakeTheBack",
     "top": "partner"

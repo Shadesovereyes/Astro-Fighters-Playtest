@@ -724,6 +724,32 @@
         "foot": "pointDR"
       },
       {
+        "name": "sc-near",
+        "construction": "band",
+        "hipX": 33,
+        "hipRow": 42,
+        "kneeX": 46,
+        "kneeRow": 44,
+        "ankle": [
+          45,
+          54
+        ],
+        "foot": "pointDR"
+      },
+      {
+        "name": "sc-far",
+        "construction": "band",
+        "hipX": 31,
+        "hipRow": 42,
+        "kneeX": 45,
+        "kneeRow": 44,
+        "ankle": [
+          45,
+          54
+        ],
+        "foot": "pointDR"
+      },
+      {
         "name": "sitx-near",
         "construction": "band",
         "hipX": 33,
@@ -856,9 +882,9 @@
       6,
       6,
       6,
-      8,
-      8,
-      8,
+      10,
+      10,
+      10,
       4,
       4,
       4,
@@ -874,13 +900,13 @@
       7,
       7,
       7,
-      9,
-      9,
-      9,
-      9,
+      11,
+      11,
+      11,
+      11,
       5,
       5,
-      9,
+      11,
       5,
       5,
       5,

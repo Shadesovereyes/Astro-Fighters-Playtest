@@ -34,26 +34,26 @@ stand = lambda s, **k: F(s, ln='guard-low-rear', lf='guard-low-lead', **k)
 UP = (0, 0, 0, True)
 
 def sprawl():
-    """Scramble Out v3 (Christopher 2026-11-30: more frames, check shearing): leans capped at 9 px of head shear, the rise
+    """Scramble Out v3 (Christopher 2026-11-30: more frames, check shearing): v3.1: head leans capped at 5 px (larger leans tore long hair), the rise
     goes knees -> foot posted -> up, impact on frame 5."""
     st, sb, g = rng(SCT), rng(SCB), rng(G)
     B = [sb[0],
          F(sb[0], ln='bridge-near', lf='bridge-far', an=band(-60, -100), af=band(-50, -80), expr='squint'),           # 1 frames on the hip, bridges
          F(sb[0], ln='hip-near', lf='hip-far', an=band(-70, -90), af=band(-60, -80), expr='squint'),                  # 2 shrimps the hips out
-         F(fr(MT), rot=UP, bob=(16, 16, 17), lean=(4, 9), an=band(-10, -20), af=band(-14, -24), root=(-2, 0), expr='squint'),  # 3 turns to the knees under him (quarter turn)
-         F(fr(MT), rot=UP, ln='kneel-near', lf='guard-low-lead', bob=(11, 11, 12), lean=(4, 9), an=band(-30, -40), af=band(-26, -36), expr='squint'),  # 4 posts a foot
-         stand(g[0], bob=(10, 10, 11), lean=(4, 9), an=band(-50, -60), af=band(-46, -56), root=(-6, 0), expr='squint'),  # 5 IMPACT: drives up, hips back, shoves him off
-         stand(g[0], bob=(10, 10, 11), lean=(4, 9), an=band(-50, -60), af=band(-46, -56), expr='squint'),
-         stand(g[0], bob=(7, 7, 8), lean=(3, 7), an=band(-60, -80), af=band(-56, -76), root=(-5, 0), expr='squint'),     # 7 backs off, low
-         stand(g[0], bob=(5, 5, 6), lean=(2, 5), an=band(-60, -90), af=band(-56, -86), root=(-4, 0)),
+         F(fr(MT), rot=UP, bob=(16, 16, 17), lean=(3, 5), an=band(-10, -20), af=band(-14, -24), root=(-2, 0), expr='squint'),  # 3 turns to the knees under him (quarter turn)
+         F(fr(MT), rot=UP, ln='kneel-near', lf='guard-low-lead', bob=(11, 11, 12), lean=(3, 5), an=band(-30, -40), af=band(-26, -36), expr='squint'),  # 4 posts a foot
+         stand(g[0], bob=(10, 10, 11), lean=(3, 5), an=band(-50, -60), af=band(-46, -56), root=(-6, 0), expr='squint'),  # 5 IMPACT: drives up, hips back, shoves him off
+         stand(g[0], bob=(10, 10, 11), lean=(3, 5), an=band(-50, -60), af=band(-46, -56), expr='squint'),
+         stand(g[0], bob=(7, 7, 8), lean=(2, 4), an=band(-60, -80), af=band(-56, -76), root=(-5, 0), expr='squint'),     # 7 backs off, low
+         stand(g[0], bob=(5, 5, 6), lean=(1, 3), an=band(-60, -90), af=band(-56, -86), root=(-4, 0)),
          stand(g[0], bob=(4, 4, 5), lean=(1, 2), root=(-3, 0)),                                                          # 9 rises into the guard
          g[0], g[1], g[2], g[0], g[1], g[2]]
     T = [st[0], st[1], st[2], st[3], st[0],
-         F(fr(MT), rot=UP, ln='sit-near', lf='sit-far', bob=(14, 14, 15), lean=(-3, -7), an=band(30, 20), af=band(25, 15), root=(-6, 0), expr='pain'),  # 5 IMPACT: shoved off onto the seat
-         F(fr(MT), rot=UP, ln='sit-near', lf='sit-far', bob=(14, 14, 15), lean=(-3, -7), an=band(30, 20), af=band(25, 15), expr='pain'),
-         F(fr(MT), rot=UP, ln='sit-near', lf='sit-far', bob=(13, 13, 14), lean=(-1, -4), an=band(28, 18), af=band(-30, -60), root=(-3, 0), expr='squint'),  # 7 rocks forward onto the post
-         F(fr(MT), rot=UP, ln='kneel-near', lf='sit-far', bob=(12, 12, 12), lean=(0, -3), an=band(25, 15), af=band(-50, -90), root=(-2, 0), expr='squint'),  # 8 technical stand-up
-         stand(g[0], bob=(7, 7, 7), lean=(2, 5), an=band(-60, -100), af=band(-70, -110), root=(-2, 0)),                # 9 half up
+         F(fr(MT), rot=UP, ln='sit-near', lf='sit-far', bob=(14, 14, 15), lean=(-2, -4), an=band(30, 20), af=band(25, 15), root=(-6, 0), expr='pain'),  # 5 IMPACT: shoved off onto the seat
+         F(fr(MT), rot=UP, ln='sit-near', lf='sit-far', bob=(14, 14, 15), lean=(-2, -4), an=band(30, 20), af=band(25, 15), expr='pain'),
+         F(fr(MT), rot=UP, ln='sit-near', lf='sit-far', bob=(13, 13, 14), lean=(-1, -2), an=band(28, 18), af=band(-30, -60), root=(-3, 0), expr='squint'),  # 7 rocks forward onto the post
+         F(fr(MT), rot=UP, ln='kneel-near', lf='sit-far', bob=(12, 12, 12), lean=(0, -2), an=band(25, 15), af=band(-50, -90), root=(-2, 0), expr='squint'),  # 8 technical stand-up
+         stand(g[0], bob=(7, 7, 7), lean=(1, 3), an=band(-60, -100), af=band(-70, -110), root=(-2, 0)),                # 9 half up
          stand(g[0], bob=(5, 5, 5), lean=(1, 3), root=(-1, 0)),
          stand(g[0], bob=(3, 3, 3)),
          g[0], g[1], g[2], g[0]]

@@ -22,9 +22,10 @@ from guardmoves import fr, F, band, poses, withx, D, GT, GB, MT, MB
 CAND = 'E/W candidate v1 2026-11-29 ({}), awaiting user approval; S/N to author'
 BCT, BCB, G = load(D + 'backControlTop.json'), load(D + 'backControlBottom.json'), load(D + 'guard.json')
 GSS, GMO = load(D + 'guardScissorSweep.json'), load(D + 'guardMuscleOut.json')
+SCT = load(D + 'sideControlTop.json')
 IMPACT = 3
 LAY_B, LAY_G, LAY_M = BCT['pair']['layering'], ['guardBottom far-arm', 'guardTop far-arm, body, clothing, hair, eyes', 'guardBottom body, clothing, hair, eyes', 'guardTop arms', 'guardBottom arms'], MT['pair']['layering']
-ALLP = (poses(BCT, 'hook-near', 'hook-far') + poses(BCB, 'sitx-near', 'sitx-far') + poses(MT, 'kneel-near', 'kneel-far') + poses(MB, 'lying-near', 'lying-far')
+ALLP = (poses(SCT, 'sc-near', 'sc-far') + poses(BCT, 'hook-near', 'hook-far') + poses(BCB, 'sitx-near', 'sitx-far') + poses(MT, 'kneel-near', 'kneel-far') + poses(MB, 'lying-near', 'lying-far')
         + poses(GB, 'cg-near', 'cg-far') + poses(G, 'guard-low-lead', 'guard-low-rear', 'stance-lead', 'stance-rear') + poses(GSS, 'sit-near', 'sit-far') + poses(GMO, 'hip-near', 'hip-far'))
 def rng(spec, n=4): return [fr(spec, k % 4) for k in range(n)]
 def base(spec):
@@ -106,30 +107,33 @@ def wall_walk():
     return T, B, None, flipB, 'back:0-4,sep:5-'
 
 def take_back():
-    """v2 (Christopher 2026-11-30: Mount -> Back Control too abrupt): the mounted fighter is pulled up to sitting facing
-    the taker, turned (faceFlip) and dragged back onto the hips over four frames while the taker sits down behind."""
+    """v3 (Christopher 2026-11-30: long-hair shear; the bottom just jumped into Back Control): the mounted fighter turns
+    away onto the side (side-on frame 5 pasted by tools/sideon.py) and onto the belly, and the taker pulls him up and back
+    onto the hips in small steps; leans kept tiny (lean is a row shear that tears long hair)."""
     mt, mb, t, b = rng(MT), rng(MB), rng(BCT), rng(BCB)
     UPR = (0, 0, 0, True)
     T = [mt[0],
-         F(mt[0], an=band(-40, -100), af=band(-30, -70), lean=(1, 4)),                                         # 1 arm slides under the far shoulder
-         F(mt[0], bob=(11, 11, 12), lean=(-1, -2), an=band(-50, -110), af=band(-34, -80)),                     # 2 hips back
-         F(mt[0], bob=(11, 11, 12), lean=(-2, -5), an=band(-70, -120), af=band(-60, -110), expr='squint'),     # 3 IMPACT: sits back, pulling him up by the shoulder
-         F(mt[0], bob=(11, 11, 12), lean=(-2, -5), an=band(-70, -120), af=band(-60, -110), expr='squint'),
-         F(fr(MT), rot=UPR, ln='sit-near', lf='sit-far', bob=(14, 14, 15), lean=(-2, -5), an=band(-70, -110), af=band(-60, -100), expr='squint'),  # 5 sits down onto the hips, legs out
-         F(t[0], an=band(-70, -120), af=band(-60, -100), expr='squint'),                                       # 6 arms wrap the turning body
-         F(t[0], an=band(-64, -110), af=band(-56, -96), expr='squint'),                                        # 7 drags him in, hooks going in
-         F(t[0], an=band(-60, -104), af=band(-54, -92)),
-         t[1], t[2], t[3], t[0], t[1], t[2], t[3]]
+         F(mt[0], an=band(-40, -100), af=band(-30, -70), lean=(1, 3)),                                         # 1 arm slides under the far shoulder
+         F(mt[0], bob=(11, 11, 12), lean=(0, -1), an=band(-50, -110), af=band(-34, -80)),                      # 2 hips back
+         F(mt[0], bob=(11, 11, 12), lean=(-1, -2), an=band(-70, -120), af=band(-60, -110), expr='squint'),     # 3 IMPACT: hooks the shoulder and pulls
+         F(mt[0], bob=(11, 11, 12), lean=(-1, -2), an=band(-70, -120), af=band(-60, -110), expr='squint'),
+         F(mt[0], lean=(1, 3), an=band(-80, -110), af=band(-74, -104), expr='squint'),                          # 5 follows him as he turns
+         F(mt[0], bob=(12, 12, 13), lean=(1, 3), an=band(-74, -100), af=band(-70, -96), expr='squint'),         # 6 seat belt round the chest
+         F(fr(MT), rot=UPR, ln='sit-near', lf='sit-far', bob=(14, 14, 15), lean=(0, -1), an=band(-64, -92), af=band(-60, -88), expr='squint'),  # 7 sits down, pulling him up
+         F(t[0], an=band(-66, -110), af=band(-58, -98), expr='squint'),                                        # 8 drags him back onto the hips
+         F(t[0], an=band(-62, -104), af=band(-54, -92), expr='squint'),                                        # 9 hooks in
+         t[0], t[1], t[2], t[3], t[0], t[1]]
     B = [mb[0], mb[1], mb[2],
-         F(mb[0], an=band(-90, -150), af=band(-80, -140), expr='pain'),                                      # 3 IMPACT: far shoulder hooked, arms thrown up
+         F(mb[0], an=band(-90, -150), af=band(-80, -140), expr='pain'),                                      # 3 IMPACT: far shoulder hooked
          F(mb[0], an=band(-90, -150), af=band(-80, -140), expr='pain'),
-         F(fr(MT), rot=UPR, ln='sit-near', lf='sit-far', bob=(14, 14, 15), lean=(-3, -8), an=band(-60, -110), af=band(-50, -100), root=(-6, 0), expr='pain'),  # 5 pulled up to sitting, facing him (quarter turn)
-         F(b[0], lean=(-2, -5), an=band(-90, -150), af=band(-80, -140), root=(-2, 0), expr='pain'),          # 6 turned round, back to him
-         F(b[0], lean=(-1, -3), an=band(-70, -130), af=band(-60, -120), root=(-2, 0), expr='pain'),          # 7 dragged back onto the hips
-         F(b[0], root=(-2, 0), expr='pain'),                                                                   # 8 hooks in
-         b[1], b[2], b[3], b[0], b[1], b[2], b[3]]
+         F(mb[0], expr='pain'),                                                                                # 5 ON THE SIDE, turning away: replaced after rendering by tools/sideon.py
+         F(fr(SCT), rot=(270, 10, 0, True), expr='pain'),                                                   # 6 onto the belly (quarter turn, head stays: chest-down body turned the other way + faceFlip)
+         F(fr(MT), rot=UPR, bob=(14, 14, 15), lean=(1, 2), an=band(-20, -30), af=band(-16, -26), root=(-4, 0), expr='pain'),  # 7 pulled up onto the knees, back to him
+         F(b[0], an=band(-60, -120), af=band(-50, -110), root=(-4, 0), expr='pain'),                        # 8 pulled back onto his hips
+         F(b[0], an=band(-40, -90), af=band(-36, -86), root=(-4, 0), expr='pain'),                          # 9 hooks in
+         b[1], b[2], b[3], b[0], b[1], b[2]]
     flipB = [False] * 6 + [True] * 10
-    return T, B, None, flipB, "mount:0-4,sep:5-5,back:6-"
+    return T, B, None, flipB, "mount:0-6,back:7-"
 
 MOVES = [
     ('backControlPeel', peel, 'victim', 'Peel', 'everyone', 'backControlBottom', 'mountBottom', 'backControlTop', 'mountTop',
@@ -142,8 +146,8 @@ MOVES = [
      'Wall Walk Stand-Up from the bottom of Back Control (Wrestler, straight to Free): posts a hand and plants a foot against the wall or the ropes, walks the feet up and on the impact frame 3 stands and breaks the grip (held on 4), turns to face and settles in the guard.',
      'The taker, walked off: holds the backControlTop idle until the impact frame 3 (the grip is broken, held), sits up behind a posted hand, does a technical stand-up and settles in the guard.'),
     ('mountTakeTheBack', take_back, 'taker', 'Take the Back', 'everyone', 'mountTop', 'backControlTop', 'mountBottom', 'backControlBottom',
-     'Take the Back from the top of the Mount: slides an arm under the far shoulder, shifts the hips back, then on the impact frame 3 sits back pulling the mounted fighter up by the shoulder (held on 4), sits down onto the hips, wraps the turning body and drags him back as the hooks go in, settling in the backControlTop idle (v2).',
-     'The mounted fighter, back taken: holds the mountBottom idle until the impact frame 3, is pulled up to sitting facing the taker, turned round with the back to him and dragged back onto the hips over three frames, settling in the backControlBottom idle (v2).'),
+     'Take the Back from the top of the Mount: slides an arm under the far shoulder, shifts the hips back, then on the impact frame 3 hooks the shoulder and pulls (held on 4); the mounted fighter turns away onto the belly, the taker belts the chest, sits down and drags him back onto the hips as the hooks go in, settling in the backControlTop idle (v3).',
+     'The mounted fighter, back taken: holds the mountBottom idle until the impact frame 3, turns away onto the side and the belly, is pulled up onto the knees with the back to the taker and dragged back onto the hips over three frames, settling in the backControlBottom idle (v3).'),
 ]
 
 IMP = {'backControlShoulderWalk': 4}
