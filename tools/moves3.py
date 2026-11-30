@@ -54,40 +54,44 @@ def sprawl():
     return T, B, 'side:0-3,sep:4-'
 
 def reversal():
-    """v5 (Christopher 2026-11-29: "more of a roll where the bottom fighter rolls on top of the other"): both bodies turn
-    the same way in quarter turns, so the pair rolls over together: the top goes 90 -> 180 (over the bridge) -> 270 (on his
-    back), the bottom goes 270 -> 0 (rolls up through sitting) -> 90 (chest-down on top)."""
-    st, sb, HT = rng(SCT), rng(SCB), L('clinchHoldHipTossHit')
+    """v6 (Christopher 2026-11-30: "not a flip, a roll towards the camera"): a log roll about the long axis, heads stay on
+    their side. The bottom fighter bridges, turns onto its front underneath and rolls toward the viewer (drawn in front),
+    taking the top fighter over with it: the top comes down face-up, the roller comes up face-down on top. With heads kept
+    in place the bodies end mirrored (faceFlip), i.e. Side Control with the facings swapped: the roller ends as an
+    E-facing sideControlTop and the reversed fighter as a W-facing sideControlBottom, the pivots trading places (roots
+    -4 / +4), so the engine's auto-face hands over to the plain idles."""
+    st, sb = rng(SCT), rng(SCB)
     br = dict(ln='bridge-near', lf='bridge-far', expr='squint')
-    kt = lambda b_, l_, a_, f_, spec=MT: F(fr(spec), rot=UP, bob=b_, lean=l_, an=band(*a_), af=band(*f_), expr='squint')
+    R = V_REV
+    # the roller face-down with its head kept on its own side: SCT turned the other way plus faceFlip
+    dn = lambda f, dx, dy, snap=False, **k: F(f, rot=(270, dx, dy, snap), **k)
+    up = lambda f, dx, dy, snap=True, **k: F(f, rot=(90, dx, dy, snap), **k)
     B = [sb[0],
          F(sb[0], an=band(-90, -150), af=band(-60, -90), expr='squint'),                 # 1 underhook slides in
          F(sb[0], an=band(-100, -160), af=band(-50, -80), **br),                          # 2 feet planted
-         F(sb[0], an=band(-130, -175), af=band(-30, -50), **br),                          # 3 IMPACT: bridge peak, the underhook lifts him
+         F(sb[0], an=band(-130, -175), af=band(-30, -50), **br),                          # 3 IMPACT: bridge, the underhook lifts him
          F(sb[0], an=band(-130, -175), af=band(-30, -50), **br),
-         F(sb[0], an=band(-150, -175), af=band(-20, -40), **br),                          # 5 drives him over the shoulder
-         F(sb[0], ln='hip-near', lf='hip-far', an=band(-160, -178), af=band(-10, -30), expr='squint'),  # 6 rolls with him
-         F(fr(GT), rot=UP, ln='sit-near', lf='sit-far', bob=(14, 14, 15), lean=(5, 12), an=band(-70, -100), af=band(-60, -90), expr='squint'),  # 7 rolls up through sitting (quarter turn)
-         kt((17, 17, 18), (5, 12), (-40, -60), (-36, -56)),                               # 8 onto the knees, low
-         kt((16, 16, 17), (5, 12), (-50, -70), (-44, -64)),
-         kt((15, 15, 16), (5, 12), (-60, -80), (-50, -70), GT),                           # 10 chest lowering onto him
-         F(st[0], expr='squint'),                                                         # 11 chest-down across (quarter turn)
-         st[1], st[2], st[3], st[0]]
+         F(sb[0], ln='hip-near', lf='hip-far', an=band(-150, -175), af=band(-30, -50), expr='squint'),    # 5 hips turn toward the camera
+         dn(st[0], R['b6dx'], R['b6dy'], True, expr='squint'),                            # 6 rolled onto the front underneath him (quarter turn, head stays)
+         dn(st[0], R['b7dx'], R['b7dy'], True, expr='squint', root=(R['b7r'], 0)),        # 7 rolling through, beside him in front
+         dn(st[0], R['b8dx'], R['b8dy'], False, expr='squint', root=(R['b8r'], 0)),       # 8 comes up over him
+         dn(st[0], R['b9dx'], R['b9dy'], False, expr='squint'),                           # 9 settles chest-down across
+         dn(st[1], R['b9dx'], R['b9dy'], False), dn(st[2], R['b9dx'], R['b9dy'], False), dn(st[3], R['b9dx'], R['b9dy'], False),
+         dn(st[0], R['b9dx'], R['b9dy'], False), dn(st[1], R['b9dx'], R['b9dy'], False), dn(st[2], R['b9dx'], R['b9dy'], False)]
+    flipB = [False] * 6 + [True] * 10
     T = [st[0], st[1], st[2],
          F(st[0], an=band(-60, -120), expr='pain'),                                       # 3 IMPACT: lifted off the chest
          F(st[0], an=band(-60, -120), expr='pain'),
-         F(st[0], rot=(90, -10, -3, False), an=band(-120, -160), af=band(-110, -150), expr='pain'),   # 5 hips go up, losing the base
-         F(st[0], rot=(90, -6, -8, False), an=band(-140, -170), af=band(-130, -165), expr='pain'),    # 6 rolled up over the shoulder
-         F(fr(HT, 7), rot=(180, -2, -12, False), expr='pain'),                            # 7 upside down over him (quarter turn)
-         F(fr(HT, 7), rot=(180, 2, -10, False), expr='pain'),
-         F(fr(HT, 8), rot=(270, 8, -4, False), expr='pain'),                              # 9 coming down on the back (quarter turn)
-         F(sb[0], an=band(-160, -175), af=band(-150, -172), expr='pain'),                 # 10 lands flat
-         F(sb[0], an=band(-140, -168), af=band(-130, -165), expr='pain'),
-         F(sb[0], an=band(-120, -158), af=band(-110, -154), expr='pain'),                 # 12 arms come down to frame
-         F(sb[0], an=band(-105, -150), af=band(-95, -145), expr='pain'),
-         F(sb[0], an=band(-95, -145), af=band(-85, -138), expr='squint'),
-         F(sb[0], an=band(-90, -143), af=band(-80, -136), expr='squint')]
-    return T, B, 'side:0-6,sideswap:7-'
+         F(st[0], rot=(90, -10, -2, False), an=band(-110, -150), af=band(-100, -145), expr='pain'),   # 5 tipped toward the camera
+         F(st[0], rot=(90, -10, -1, False), an=band(-130, -165), af=band(-120, -160), expr='pain'),   # 6 dragged over
+         up(sb[0], R['t7dx'], R['t7dy'], True, an=band(-150, -172), af=band(-140, -168), expr='pain', root=(R['t7r'], 0)),  # 7 rolled onto the back behind the roller (quarter turn, head stays)
+         up(sb[0], R['t8dx'], R['t8dy'], True, an=band(-140, -168), af=band(-130, -164), expr='pain', root=(R['t8r'], 0)),
+         up(sb[0], R['t8dx'], R['t8dy'], True, an=band(-120, -158), af=band(-110, -154), expr='pain'),  # 9 arms come down to frame
+         up(sb[0], R['t8dx'], R['t8dy'], True, an=band(-100, -148), af=band(-90, -142), expr='squint'),
+         up(sb[1], R['t8dx'], R['t8dy']), up(sb[2], R['t8dx'], R['t8dy']), up(sb[3], R['t8dx'], R['t8dy']), up(sb[0], R['t8dx'], R['t8dy']), up(sb[1], R['t8dx'], R['t8dy'])]
+    flipT = [False] * 7 + [True] * 9
+    return T, B, 'side:0-8,sideswap:9-', flipT, flipB
+V_REV = dict(b6dx=10, b6dy=0, b7dx=10, b7dy=0, b7r=-2, b8dx=10, b8dy=-3, b8r=-2, b9dx=10, b9dy=1, t7dx=-10, t7dy=0, t7r=2, t8dx=-10, t8dy=0, t8r=2)
 
 def disengage():
     ch, cd, g = rng(CH), rng(CD), rng(G)
@@ -133,7 +137,7 @@ MOVES = [
      'Scramble Out from the bottom of Side Control (Wrestler, two steps back = Free; renamed from Sprawl Out 2026-11-29, the name Sprawl is kept for a true takedown-defence sprawl) v2: frames and bridges, shrimps the hips out, turns to the knees under the top fighter, then on the impact frame 4 drives up, sprawls the hips back and shoves him off (held on 5), backs off and rises into the guard.',
      'The top fighter, scrambled out from under: holds the sideControlTop idle until the impact frame 4, is shoved off onto the seat (held), posts a hand, does a technical stand-up and settles in the guard.'),
     ('sideControlReversal', reversal, 'Reversal', 'Wrestler', ('sideControlBottom', 'sideControlTop'), ('sideControlTop', 'sideControlBottom'), 4,
-     'Wrestler Reversal from the bottom of Side Control v5 (a roll): underhooks and bridges, lifts the top fighter at the bridge peak on the impact frame 3 (held on 4), drives him over the shoulder and rolls with him, coming up through sitting onto the knees on top, comes up over him and drops chest-down across: the roles are swapped and the pair stays in Side Control.',
+     'Wrestler Reversal from the bottom of Side Control v6 (a log roll toward the camera): underhooks and bridges, lifts the top fighter on the impact frame 3 (held on 4), turns onto the front underneath him and rolls toward the viewer taking him over, coming up chest-down on top; heads stay on their side, so the pair ends in Side Control with facings swapped, comes up over him and drops chest-down across: the roles are swapped and the pair stays in Side Control.',
      'The top fighter, reversed: holds the sideControlTop idle until the impact frame 3, is lifted off the chest (held), rolled over the bottom fighter\'s shoulder (upside down mid-roll), comes down flat on the back and settles in the sideControlBottom idle.'),
     ('clinchDisengage', disengage, 'Disengage', 'everyone', ('clinchHeld', 'guard'), ('clinchHold', 'guard'), 27,
      'Disengage from the Clinch (held side, one step back = Free): frames both hands on the holder\'s chest, loads the elbows and on the impact frame 3 shoves off (held on 4), stepping back into the guard.',
@@ -148,13 +152,13 @@ IMP = {'sideControlScrambleOut': 4}
 def run():
     out = []
     for name, fn, move, who, (a0, a1), (h0, h1), pdx, intent, hit in MOVES:
-        r = fn(); T, B, lay = r[:3]; flipT = r[3] if len(r) > 3 else None
+        r = fn(); T, B, lay = r[:3]; flipT = r[3] if len(r) > 3 else None; flipB = r[4] if len(r) > 4 else None
         n = len(T); assert n == len(B) <= 16 and (not flipT or len(flipT) == n), (name, len(T), len(B)); I = IMP.get(name, IMPACT)
         e = [{'frame': i, 'type': 'startup' if i < I else 'active' if i == I else 'recovery'} for i in range(n)]
         e[I].update({'move': move, 'damage': 'none', 'effect': '%s -> %s (%s)' % (a0, a1, who), 'impactHold': 2})
         ev = {'rule': 'per-frame gameplay data per facing; frame %d is the impact, held on frame %d' % (I, I + 1), 'E': e, 'W': copy.deepcopy(e)}
         pair = {'rule': 'paired transition; the actor is the W fighter; preview layering by frame: ' + lay, 'partnerDx': pdx, 'transitionLayering': lay}
-        for st, frames, start, end, flip, text in ((name, B, a0, a1, None, intent), (name + 'Hit', T, h0, h1, flipT, hit)):
+        for st, frames, start, end, flip, text in ((name, B, a0, a1, flipB, intent), (name + 'Hit', T, h0, h1, flipT, hit)):
             extra = {'faceFlip': flip} if flip else None
             s = build(base(L(start)), st, frames, status=CAND.format('%s%s: %s -> %s' % (move, '' if st == name else ', partner side', start, end)), intent=text,
                       pair=dict(pair, partner=name + 'Hit' if st == name else name, top='partner' if st == name else 'self'),
