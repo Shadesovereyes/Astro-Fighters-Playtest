@@ -92,19 +92,29 @@ def side_to_guard(kind):
     return T, B, None, None
 
 def mount_to_side():
+    """v2 (Christopher 2026-11-30: the top looked like he gave up the position): an arms-only push the mounter fights:
+    he is rocked back, leans into it to hold the Mount, is overpowered by the second push and tipped off the far side."""
     mt, mb, st, sb = rng(MT, 4), rng(MB, 4), rng(SCT, 4), rng(SCB, 4)
     T = [mt[0], mt[1], mt[2],
-         F(mt[0], rot=(0, 0, -5, False), lean=(-2, -5), an=band(-70, -120), af=band(-80, -130), expr='pain'),   # 3 IMPACT: bucked up off the hips (whole body lifted, v2 no torso shear)
-         F(mt[0], rot=(0, 0, -5, False), lean=(-2, -5), an=band(-70, -120), af=band(-80, -130), expr='pain'),
-         F(mt[0], rot=(0, 0, -2, False), lean=(2, 5), an=band(-100, -130), af=band(-90, -120), root=(-1, 0), expr='pain'),  # 5 spills forward over the far side
-         F(st[0], root=(-1, 0), expr='pain'),                                                                 # 6 lands chest-down across (a quarter turn)
+         F(mt[0], rot=(0, 0, -4, False), lean=(-2, -5), an=band(-70, -110), af=band(-76, -116), expr='pain'),     # 3 IMPACT: rocked back by the push, hands bracing
+         F(mt[0], rot=(0, 0, -4, False), lean=(-2, -5), an=band(-70, -110), af=band(-76, -116), expr='pain'),
+         F(mt[0], rot=(0, 0, -2, False), lean=(2, 6), an=band(-80, -100), af=band(-84, -104), expr='squint'),     # 5 leans into it, fighting to keep the Mount
+         F(mt[0], lean=(1, 3), an=band(-84, -104), af=band(-88, -108), expr='squint'),
+         F(mt[0], rot=(0, 0, -7, False), lean=(-3, -8), an=band(-110, -150), af=band(-120, -155), root=(-1, 0), expr='pain'),  # 7 overpowered: driven up and back
+         F(st[0], rot=(90, -10, -5, False), an=band(-120, -160), af=band(-110, -150), root=(-1, 0), expr='pain'),  # 8 tipped off the far side (a quarter turn)
+         F(st[0], rot=(90, -10, -2, False), expr='pain'),
+         F(st[0], expr='pain'),                                                                                     # 10 lands chest-down across
          st[1], st[2], st[3], st[0], st[1]]
     B = [mb[0],
-         F(mb[0], ln='bridge-near', lf='bridge-far', an=band(-20, -60), af=band(-15, -50), expr='squint'),          # 1 feet planted, hands on his hips
-         F(mb[0], ln='bridge-near', lf='bridge-far', an=band(-15, -40), af=band(-10, -30), expr='squint'),
-         F(mb[0], ln='bridge-near', lf='bridge-far', an=band(-5, -5), af=band(-6, -6), expr='squint'),               # 3 IMPACT: big bridge, arms lock out
-         F(mb[0], ln='bridge-near', lf='bridge-far', an=band(-5, -5), af=band(-6, -6), expr='squint'),
-         F(mb[0], ln='scb-near', lf='scb-far', an=band(-60, -110), af=band(-50, -96), expr='squint'),               # 5 hips drop, knees up
+         F(mb[0], an=band(-20, -60), af=band(-15, -50), expr='squint'),                     # 1 hands to his hips, legs stay down
+         F(mb[0], an=band(-40, -100), af=band(-35, -90), expr='squint'),                    # 2 elbows load under his chest
+         F(mb[0], an=band(-70, -72), af=band(-66, -68), expr='squint'),                     # 3 IMPACT: first push, arms lock out
+         F(mb[0], an=band(-70, -72), af=band(-66, -68), expr='squint'),
+         F(mb[0], an=band(-58, -90), af=band(-54, -86), expr='squint'),                     # 5 he leans back in, elbows bend
+         F(mb[0], an=band(-50, -90), af=band(-46, -86), expr='squint'),                     # 6 reloads
+         F(mb[0], an=band(-60, -62), af=band(-56, -58), expr='squint'),                     # 7 second push, drives him up and over
+         F(mb[0], an=band(-50, -52), af=band(-46, -48), expr='squint'),                     # 8 follows through to full extension
+         F(mb[0], an=band(-56, -90), af=band(-50, -84), expr='squint'),
          F(sb[0], expr='squint'), sb[1], sb[2], sb[3], sb[0], sb[1]]
     return T, B
 
@@ -149,18 +159,18 @@ def run(V=None):
                   events=None, rmRule='per-frame step (screen px)', rotRule='quarter turns only: chest-down (90) to frame 4 (or 5), kneeling upright after', fx=None)
         save(stamp(b), D + name + '.json'); save(stamp(t), D + name + 'Hit.json'); names += [name, name + 'Hit']
     T, B = mount_to_side(); n = len(T)
-    pair = {'rule': 'paired Mount escape: the mounted fighter (W) bucks the mounter off into Side Control; Mount layering to frame 5, Side Control layering (top behind) from 6',
-            'partnerDx': 2, 'layering': LAY_M, 'mountLayering': {'fromFrame': 0, 'order': LAY_M, 'untilFrame': 5, 'orderAfter': LAY_S, 'topBehindFrom': 6}}
+    pair = {'rule': 'paired Mount escape: the mounted fighter (W) pushes the mounter off into Side Control; Mount layering to frame 7, Side Control layering (top behind) from 8',
+            'partnerDx': 2, 'layering': LAY_M, 'mountLayering': {'fromFrame': 0, 'order': LAY_M, 'untilFrame': 7, 'orderAfter': LAY_S, 'topBehindFrom': 8}}
     b = build(base(MB, poses_b), 'mountMuscleOut', B, status=CAND.format('Muscle Out: Mount bottom -> Side Control bottom'),
-              intent='Muscle Out from under a plain Mount (STR power escape, one step back = Side Control): plants the feet with both hands on the mounter\'s hips, then on the impact frame 3 bridges hard and locks the arms out (held on 4), bucking him off the hips; the hips drop, the knees come up and it settles into the sideControlBottom idle.',
+              intent='Muscle Out from under a plain Mount (STR power escape, one step back = Side Control): v2, upper body only: hands to the mounter\'s hips and chest, then on the impact frame 3 pushes to lock-out (held on 4); he leans back in, the elbows reload and the second push drives him up and off the far side; it settles into the sideControlBottom idle.',
               pair=dict(pair, partner='mountMuscleOutHit', top='partner'),
               clips={'rule': 'plays from mountBottom; ends in Side Control (next: sideControlBottom)', 'mountMuscleOut': {'frames': list(range(n)), 'fps': 10, 'next': 'sideControlBottom'}},
               events=events(n, 'Muscle Out', 'escape one step back: Mount -> Side Control (everyone)'), rmRule='in place', rotRule='flat on the back (270) throughout', fx=None)
     t = build(base(MT, poses_t), 'mountMuscleOutHit', T, status=CAND.format('Muscle Out, top side: Mount top -> Side Control top'),
-              intent='The mounter, muscled off: holds the mountTop idle until the impact frame 3, is bucked up off the hips (held), spills forward over the far side and lands chest-down across the chest in the sideControlTop idle.',
+              intent='The mounter, muscled off: holds the mountTop idle until the impact frame 3, is rocked back by the push (held), leans into it fighting to keep the Mount, is overpowered by the second push, driven up and tipped off the far side, landing chest-down across in the sideControlTop idle (v2).',
               pair=dict(pair, partner='mountMuscleOut', top='self'),
               clips={'rule': 'plays on the mounter; ends in Side Control (next: sideControlTop)', 'mountMuscleOutHit': {'frames': list(range(n)), 'fps': 10, 'next': 'sideControlTop'}},
-              events=None, rmRule='per-frame step (screen px): 2 px back so the pair ends 4 px apart', rotRule='quarter turns only: kneeling astride to frame 5, chest-down (90) from 6', fx=None)
+              events=None, rmRule='per-frame step (screen px): 2 px back so the pair ends 4 px apart', rotRule='quarter turns only: kneeling astride to frame 7, chest-down (90) from 8', fx=None)
     save(stamp(b), D + 'mountMuscleOut.json'); save(stamp(t), D + 'mountMuscleOutHit.json'); names += ['mountMuscleOut', 'mountMuscleOutHit']
     return names
 

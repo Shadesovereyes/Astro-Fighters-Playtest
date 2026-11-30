@@ -3,7 +3,7 @@
   "body": "male",
   "state": "mountMuscleOut",
   "status": "E/W candidate v1 2026-11-29 (Muscle Out: Mount bottom -> Side Control bottom), awaiting user approval; S/N to author",
-  "frames": 12,
+  "frames": 16,
   "fps": 6,
   "sourceDirection": "E",
   "directions": [
@@ -17,7 +17,7 @@
       "frameShift": 0
     }
   },
-  "intent": "Muscle Out from under a plain Mount (STR power escape, one step back = Side Control): plants the feet with both hands on the mounter's hips, then on the impact frame 3 bridges hard and locks the arms out (held on 4), bucking him off the hips; the hips drop, the knees come up and it settles into the sideControlBottom idle.",
+  "intent": "Muscle Out from under a plain Mount (STR power escape, one step back = Side Control): v2, upper body only: hands to the mounter's hips and chest, then on the impact frame 3 pushes to lock-out (held on 4); he leans back in, the elbows reload and the second push drives him up and off the far side; it settles into the sideControlBottom idle.",
   "units": "Pixels in the 64x64 frame of the source direction. x grows toward the facing (E). Rows grow downward.",
   "palette": {
     "L": "#f6a35b",
@@ -116,9 +116,17 @@
       0,
       0,
       0,
+      0,
+      0,
+      0,
+      0,
       0
     ],
     "head": [
+      0,
+      0,
+      0,
+      0,
       0,
       0,
       0,
@@ -133,6 +141,10 @@
       1
     ],
     "arms": [
+      0,
+      0,
+      0,
+      0,
       0,
       0,
       0,
@@ -163,9 +175,17 @@
         0,
         0,
         0,
+        0,
+        0,
+        0,
+        0,
         0
       ],
       "head": [
+        0,
+        0,
+        0,
+        0,
         0,
         0,
         0,
@@ -231,9 +251,41 @@
       [
         0,
         0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
       ]
     ],
     "W": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
       [
         0,
         0
@@ -774,11 +826,15 @@
     ],
     "near": [
       4,
-      12,
-      12,
-      12,
-      12,
-      6,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
       6,
       6,
       6,
@@ -788,11 +844,15 @@
     ],
     "far": [
       5,
-      13,
-      13,
-      13,
-      13,
-      7,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
       7,
       7,
       7,
@@ -835,26 +895,42 @@
       },
       {
         "construction": "band",
-        "angle": -15,
+        "angle": -40,
         "elbow": {
           "at": 8,
-          "angle": -40
+          "angle": -100
         }
       },
       {
         "construction": "band",
-        "angle": -5,
+        "angle": -70,
         "elbow": {
           "at": 8,
-          "angle": -5
+          "angle": -72
         }
       },
       {
         "construction": "band",
-        "angle": -5,
+        "angle": -70,
         "elbow": {
           "at": 8,
-          "angle": -5
+          "angle": -72
+        }
+      },
+      {
+        "construction": "band",
+        "angle": -58,
+        "elbow": {
+          "at": 8,
+          "angle": -90
+        }
+      },
+      {
+        "construction": "band",
+        "angle": -50,
+        "elbow": {
+          "at": 8,
+          "angle": -90
         }
       },
       {
@@ -862,7 +938,23 @@
         "angle": -60,
         "elbow": {
           "at": 8,
-          "angle": -110
+          "angle": -62
+        }
+      },
+      {
+        "construction": "band",
+        "angle": -50,
+        "elbow": {
+          "at": 8,
+          "angle": -52
+        }
+      },
+      {
+        "construction": "band",
+        "angle": -56,
+        "elbow": {
+          "at": 8,
+          "angle": -90
         }
       },
       {
@@ -933,26 +1025,58 @@
       },
       {
         "construction": "band",
-        "angle": -10,
+        "angle": -35,
         "elbow": {
           "at": 8,
-          "angle": -30
+          "angle": -90
         }
       },
       {
         "construction": "band",
-        "angle": -6,
+        "angle": -66,
         "elbow": {
           "at": 8,
-          "angle": -6
+          "angle": -68
         }
       },
       {
         "construction": "band",
-        "angle": -6,
+        "angle": -66,
         "elbow": {
           "at": 8,
-          "angle": -6
+          "angle": -68
+        }
+      },
+      {
+        "construction": "band",
+        "angle": -54,
+        "elbow": {
+          "at": 8,
+          "angle": -86
+        }
+      },
+      {
+        "construction": "band",
+        "angle": -46,
+        "elbow": {
+          "at": 8,
+          "angle": -86
+        }
+      },
+      {
+        "construction": "band",
+        "angle": -56,
+        "elbow": {
+          "at": 8,
+          "angle": -58
+        }
+      },
+      {
+        "construction": "band",
+        "angle": -46,
+        "elbow": {
+          "at": 8,
+          "angle": -48
         }
       },
       {
@@ -960,7 +1084,7 @@
         "angle": -50,
         "elbow": {
           "at": 8,
-          "angle": -96
+          "angle": -84
         }
       },
       {
@@ -1107,6 +1231,10 @@
       "bandFollowsBody": true,
       "sway": {
         "E": [
+          -1,
+          -1,
+          -1,
+          -1,
           -1,
           -1,
           -1,
@@ -1845,6 +1973,10 @@
         "squint",
         "squint",
         "squint",
+        "squint",
+        "squint",
+        "squint",
+        "squint",
         "squint"
       ]
     },
@@ -1857,6 +1989,10 @@
       44
     ],
     "angle": [
+      270,
+      270,
+      270,
+      270,
       270,
       270,
       270,
@@ -1882,6 +2018,10 @@
       10,
       10,
       10,
+      10,
+      10,
+      10,
+      10,
       10
     ],
     "dy": [
@@ -1896,9 +2036,17 @@
       0,
       0,
       0,
+      0,
+      0,
+      0,
+      0,
       0
     ],
     "groundSnap": [
+      true,
+      true,
+      true,
+      true,
       true,
       true,
       true,
@@ -1928,14 +2076,18 @@
         8,
         9,
         10,
-        11
+        11,
+        12,
+        13,
+        14,
+        15
       ],
       "fps": 10,
       "next": "sideControlBottom"
     }
   },
   "pair": {
-    "rule": "paired Mount escape: the mounted fighter (W) bucks the mounter off into Side Control; Mount layering to frame 5, Side Control layering (top behind) from 6",
+    "rule": "paired Mount escape: the mounted fighter (W) pushes the mounter off into Side Control; Mount layering to frame 7, Side Control layering (top behind) from 8",
     "partnerDx": 2,
     "layering": [
       "mountBottom body, clothing, hair, eyes",
@@ -1951,14 +2103,14 @@
         "mountBottom arms",
         "mountTop arms"
       ],
-      "untilFrame": 5,
+      "untilFrame": 7,
       "orderAfter": [
         "sideControlTop far-arm, body, clothing, hair, eyes (on the far side of the bottom fighter)",
         "sideControlTop arms (crossface and underhook, behind the bottom fighter)",
         "sideControlBottom far-arm, body, clothing, hair, eyes (its bent knees in front of the top fighter's hips)",
         "sideControlBottom arms (the near arm wrapped over the top fighter's shoulder)"
       ],
-      "topBehindFrom": 6
+      "topBehindFrom": 8
     },
     "partner": "mountMuscleOutHit",
     "top": "partner"
@@ -2017,6 +2169,22 @@
       {
         "frame": 11,
         "type": "recovery"
+      },
+      {
+        "frame": 12,
+        "type": "recovery"
+      },
+      {
+        "frame": 13,
+        "type": "recovery"
+      },
+      {
+        "frame": 14,
+        "type": "recovery"
+      },
+      {
+        "frame": 15,
+        "type": "recovery"
       }
     ],
     "W": [
@@ -2070,6 +2238,22 @@
       },
       {
         "frame": 11,
+        "type": "recovery"
+      },
+      {
+        "frame": 12,
+        "type": "recovery"
+      },
+      {
+        "frame": 13,
+        "type": "recovery"
+      },
+      {
+        "frame": 14,
+        "type": "recovery"
+      },
+      {
+        "frame": 15,
         "type": "recovery"
       }
     ]
