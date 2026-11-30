@@ -93,7 +93,7 @@ def side_to_guard(kind):
 
 def mount_to_side():
     """v2 (Christopher 2026-11-30: the top looked like he gave up the position): an arms-only push the mounter fights:
-    v2.3 (Christopher: keep the v2 motion, fix the torso/hip shear, the buttock looked chipped): the v2 pelvis lean (which slid the hips off the legs) becomes a whole-body shift (rot dx), the torso lean is the remainder above a still pelvis; after rendering run tools/hipfill.py mountMuscleOutHit 0-7 34 50 (closes the bare notch at the buttock); he is rocked back, leans into it to hold the Mount, is overpowered by the second push and tipped off the far side."""
+    v2.3 (Christopher: keep the v2 motion, fix the torso/hip shear, the buttock looked chipped): the v2 pelvis lean (which slid the hips off the legs) becomes a whole-body shift (rot dx), the torso lean is the remainder above a still pelvis; after rendering run tools/hipfill.py mountMuscleOutHit 0-7 34 50 and tools/hipfill.py mountMuscleOutHit 8-15 v 20 27 (closes the bare notch at the buttock); he is rocked back, leans into it to hold the Mount, is overpowered by the second push and tipped off the far side."""
     mt, mb, st, sb = rng(MT, 4), rng(MB, 4), rng(SCT, 4), rng(SCB, 4)
     T = [mt[0], mt[1], mt[2],
          F(mt[0], rot=(0, -2, -4, False), lean=(0, -3), an=band(-70, -110), af=band(-76, -116), expr='pain'),     # 3 IMPACT: rocked back by the push, hands bracing
