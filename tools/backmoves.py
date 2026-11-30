@@ -4,8 +4,14 @@ Back Control pair: taker (E row, backControlTop, seated behind) and victim (W ro
 the taker, both look E), partnerDx 14.
   backControlPeel        everyone, Back Control bottom -> Mount bottom: peels the seat-belt wrist off (impact), kicks the
                          hooks loose, turns to face the taker and falls flat; the taker climbs up astride (mountTop).
-  backControlShoulderWalk Jiu-Jitsu, Back Control bottom -> Guard top: walks the shoulders down to the mat, turns in on the
-                         impact and comes up on the knees inside the taker's legs; the taker falls back into guardBottom.
+  backControlEscapeToTop  Jiu-Jitsu, Back Control bottom -> Guard top (engine jjEscapeToTop): walks the shoulders down, turns in
+                         and comes up on the knees inside the taker's legs; the taker falls back into guardBottom.
+  backControlShoulderWalk Jiu-Jitsu, Back Control bottom -> Guard bottom (engine jjShoulderWalk): walks the shoulders out,
+                         turns in onto the back and closes the guard; the taker comes up into guardTop.
+  backControlStandUp     Wrestler, Back Control bottom -> Back Clinched (engine wrStandUp): posts, plants a foot and stands
+                         with the taker on his back; the taker rises behind into the standing back clinch.
+  backControlBackEscape  Jiu-Jitsu, Back Control bottom -> Free (engine Back Escape): shrimps out, turns in on the seat,
+                         both stand apart into the guard.
   backControlBreakFree   Wrestler, Back Control bottom -> Free, usable anywhere (renamed from Wall Walk Stand-Up and the
                          boundary rule dropped, Christopher 2026-11-30): posts a hand, plants a foot and stands, breaking
                          the grip on the impact, turns to face; the taker stands up behind.
@@ -24,6 +30,7 @@ CAND = 'E/W candidate v1 2026-11-29 ({}), awaiting user approval; S/N to author'
 BCT, BCB, G = load(D + 'backControlTop.json'), load(D + 'backControlBottom.json'), load(D + 'guard.json')
 GSS, GMO = load(D + 'guardScissorSweep.json'), load(D + 'guardMuscleOut.json')
 SCT = load(D + 'sideControlTop.json')
+BKH, BKD = load(D + 'backClinchHold.json'), load(D + 'backClinchHeld.json')
 IMPACT = 3
 LAY_B, LAY_G, LAY_M = BCT['pair']['layering'], ['guardBottom far-arm', 'guardTop far-arm, body, clothing, hair, eyes', 'guardBottom body, clothing, hair, eyes', 'guardTop arms', 'guardBottom arms'], MT['pair']['layering']
 ALLP = (poses(SCT, 'sc-near', 'sc-far') + poses(BCT, 'hook-near', 'hook-far') + poses(BCB, 'sitx-near', 'sitx-far') + poses(MT, 'kneel-near', 'kneel-far') + poses(MB, 'lying-near', 'lying-far')
@@ -128,7 +135,7 @@ def take_back():
          F(mb[0], an=band(-90, -150), af=band(-80, -140), expr='pain'),                                      # 3 IMPACT: far shoulder hooked
          F(mb[0], an=band(-90, -150), af=band(-80, -140), expr='pain'),
          F(mb[0], expr='pain'),                                                                                # 5 ON THE SIDE, turning away: replaced after rendering by tools/sideon.py
-         F(fr(SCT), rot=(270, 10, 0, True), expr='pain'),                                                   # 6 onto the belly (quarter turn, head stays: chest-down body turned the other way + faceFlip)
+         F(fr(SCT), rot=(270, 10, 0, True), lean=(0, 0), expr='pain'),                                                   # 6 onto the belly (quarter turn, head stays: chest-down body turned the other way + faceFlip)
          F(fr(MT), rot=UPR, bob=(14, 14, 15), lean=(1, 2), an=band(-20, -30), af=band(-16, -26), root=(-4, 0), expr='pain'),  # 7 pulled up onto the knees, back to him
          F(b[0], an=band(-60, -120), af=band(-50, -110), root=(-4, 0), expr='pain'),                        # 8 pulled back onto his hips
          F(b[0], an=band(-40, -90), af=band(-36, -86), root=(-4, 0), expr='pain'),                          # 9 hooks in
@@ -136,13 +143,95 @@ def take_back():
     flipB = [False] * 6 + [True] * 10
     return T, B, None, flipB, "mount:0-6,back:7-"
 
+def shoulder_walk_guard():
+    """Shoulder-Walk Escape (engine jjShoulderWalk, Jiu-Jitsu, Back Control bottom -> Guard bottom): slides down and walks the
+    shoulders out from under the hooks, turns in on the seat to face the taker (impact), then lies back and closes the guard.
+    v1.1: no lying head-swap; the turn happens seated. Head leans <= 5 (long hair)."""
+    t, b, gt, gb = rng(BCT), rng(BCB), rng(GT), rng(GB)
+    B = [b[0],
+         F(b[0], bob=(15, 16, 15), lean=(-1, -3), an=band(-30, -90), af=band(-36, -96), expr='squint'),   # 1 slides down, shoulders to the mat
+         F(b[0], bob=(17, 18, 17), lean=(-2, -4), an=band(-20, -70), af=band(-26, -80), root=(-2, 0), expr='squint'),   # 2 walks the shoulders across, hips out
+         F(b[0], bob=(16, 17, 16), lean=(-2, -5), an=band(20, 10), af=band(-30, -84), root=(-2, 0), expr='squint'),     # 3 posts a hand, hips clear of the hooks
+         F(b[0], bob=(14, 14, 14), an=band(-60, -110), af=band(-50, -100), root=(-3, 0), expr='squint'),     # 4 IMPACT: turned in on the seat, facing him, hands framing
+         F(b[0], bob=(14, 14, 14), an=band(-60, -110), af=band(-50, -100), expr='squint'),
+         F(b[0], bob=(17, 18, 17), lean=(-2, -4), an=band(-64, -116), af=band(-54, -106), root=(3, 0), expr='squint'),  # 6 leans back, pulling him in
+         F(gb[0], ln='hip-near', lf='hip-far', an=band(-64, -110), af=band(-54, -100), root=(2, 0), expr='squint'),  # 7 lies back, knees up between them
+         F(gb[0], ln='hip-near', lf='hip-far', an=band(-60, -100), af=band(-50, -96)),                      # 8 legs swing round his waist
+         gb[0], gb[1], gb[2], gb[3], gb[0], gb[1], gb[2]]
+    flipB = [True] * 4 + [False] * 12
+    T = [t[0], t[1], t[2], t[3],
+         F(t[0], lean=(1, 3), an=band(-70, -100), af=band(-60, -90), expr='pain'),                         # 4 IMPACT: the hooks are lost, he tips forward after him
+         F(t[0], lean=(1, 3), an=band(-70, -100), af=band(-60, -90), expr='pain'),
+         F(t[0], lean=(2, 4), an=band(-80, -110), af=band(-70, -100), expr='squint'),                      # 6 pulled forward over him
+         F(gt[0], bob=(15, 15, 16), lean=(1, 3), an=band(-70, -100), af=band(-66, -96), expr='squint'),     # 7 comes up onto the knees, low, inside the legs
+         F(gt[0], bob=(13, 13, 14), lean=(1, 2), an=band(-60, -90), af=band(-56, -86)),                     # 8 postures as the legs close
+         gt[0], gt[1], gt[2], gt[3], gt[0], gt[1], gt[2]]
+    return T, B, None, flipB, 'back:0-3,sep:4-6,guard:7-'
+
+def stand_up():
+    """Stand-Up (engine wrStandUp, Wrestler, Back Control bottom -> Back Clinched): posts a hand, comes up on a knee and stands
+    with the taker still locked on his back; the taker comes up with him into the standing back clinch."""
+    t, b, g, kh, kd = rng(BCT), rng(BCB), rng(G), rng(BKH), rng(BKD)
+    stand = lambda s, **k: F(s, ln='guard-low-rear', lf='guard-low-lead', **k)
+    UPR = (0, 0, 0, True)
+    B = [b[0],
+         F(b[0], ln='kneel-near', lf='sitx-far', an=band(25, 15), af=band(-20, -70), expr='squint'),          # 1 posts the hand, plants a foot
+         F(fr(MT), rot=UPR, bob=(11, 11, 11), lean=(0, 2), ln='kneel-near', lf='sit-far', an=band(20, 10), af=band(-30, -70), root=(-1, 0), expr='squint'),  # 2 up on a knee
+         stand(g[0], bob=(7, 7, 8), lean=(0, 2), an=band(-40, -70), af=band(-44, -76), root=(-1, 0), expr='squint'),  # 3 IMPACT: up on the feet, prying at the hands
+         stand(g[0], bob=(7, 7, 8), lean=(0, 2), an=band(-40, -70), af=band(-44, -76), expr='squint'),
+         stand(g[0], bob=(4, 4, 5), lean=(0, 1), an=band(-36, -66), af=band(-40, -70), expr='squint'),       # 5 standing tall, fighting the hands
+         kd[0], kd[1], kd[2], kd[3], kd[0], kd[1], kd[2], kd[3], kd[0], kd[1]]
+    flipB = [True] * 16
+    T = [t[0], t[1], t[2],
+         F(t[0], lean=(1, 3), an=band(-70, -100), af=band(-66, -96), expr='pain'),                         # 3 IMPACT: the hooks slip, he leans after him
+         F(t[0], lean=(1, 3), an=band(-70, -100), af=band(-66, -96), expr='pain'),
+         F(fr(MT), rot=UPR, bob=(10, 10, 10), lean=(0, 2), ln='kneel-near', lf='sit-far', an=band(-60, -90), af=band(-56, -86), root=(1, 0), expr='squint'),  # 5 up on a knee, arms round the waist
+         stand(g[0], bob=(6, 6, 6), lean=(1, 2), an=band(-60, -90), af=band(-56, -86), root=(2, 0), expr='squint'),   # 6 rises behind him
+         F(kh[0], root=(1, 0)),                                                                              # 7 locks the body lock standing
+         kh[1], kh[2], kh[3], kh[0], kh[1], kh[2], kh[3], kh[0]]
+    return T, B, None, flipB, 'back:0-4,sep:5-6,back:7-'
+
+def back_escape():
+    """Back Escape (engine Back Escape, Jiu-Jitsu, Back Control bottom -> Free): shrimps the hips out from under the hooks, turns
+    in on the seat to face the taker (impact), then both come up into their guard stances, apart."""
+    t, b, g = rng(BCT), rng(BCB), rng(G)
+    stand = lambda s, **k: F(s, ln='guard-low-rear', lf='guard-low-lead', **k)
+    UPR = (0, 0, 0, True)
+    B = [b[0],
+         F(b[0], bob=(15, 16, 15), lean=(-1, -3), an=band(-30, -90), af=band(-36, -96), expr='squint'),   # 1 slides the hips down
+         F(b[0], bob=(16, 17, 16), lean=(-2, -4), an=band(20, 10), af=band(-26, -80), root=(-2, 0), expr='squint'),   # 2 posts, shrimps the hips out
+         F(b[0], bob=(14, 14, 14), an=band(-60, -110), af=band(-50, -100), root=(-3, 0), expr='squint'),     # 3 IMPACT: turned in on the seat, facing him
+         F(b[0], bob=(14, 14, 14), an=band(-60, -110), af=band(-50, -100), expr='squint'),
+         F(fr(MT), rot=UPR, bob=(11, 11, 11), lean=(0, -2), ln='kneel-near', lf='sit-far', an=band(-40, -80), af=band(-44, -84), root=(-2, 0), expr='squint'),  # 5 technical stand-up, backing off
+         stand(g[0], bob=(6, 6, 6), lean=(0, -1), an=band(-30, -70), af=band(-34, -74), root=(-2, 0), expr='squint'),  # 6 rising
+         stand(g[0], bob=(3, 3, 3), root=(-1, 0)),                                                           # 7 up
+         g[1], g[2], g[0], g[1], g[2], g[0], g[1], g[2]]
+    flipB = [True] * 3 + [False] * 13
+    T = [t[0], t[1], t[2],
+         F(t[0], lean=(1, 3), an=band(-70, -100), af=band(-60, -90), expr='pain'),                         # 3 IMPACT: the hooks are lost, he tips forward
+         F(t[0], lean=(1, 3), an=band(-70, -100), af=band(-60, -90), expr='pain'),
+         F(t[0], ln='sit-near', lf='sit-far', an=band(25, 15), af=band(-60, -90), expr='squint'),            # 5 sits up, posts
+         F(fr(MT), rot=UPR, bob=(10, 10, 10), lean=(0, -2), ln='kneel-near', lf='sit-far', an=band(25, 15), af=band(-50, -90), root=(-1, 0)),  # 6 technical stand-up
+         stand(g[0], bob=(5, 5, 5), an=band(-60, -100), af=band(-70, -110), root=(-1, 0)),                  # 7 rising
+         stand(g[0], bob=(3, 3, 3)), g[0], g[1], g[2], g[0], g[1], g[2], g[0]]
+    return T, B, None, flipB, 'back:0-2,sep:3-'
+
 MOVES = [
     ('backControlPeel', peel, 'victim', 'Peel', 'everyone', 'backControlBottom', 'mountBottom', 'backControlTop', 'mountTop',
      'Peel from the bottom of Back Control (one step back = Mount): both hands strip the seat-belt wrist off the chest on the impact frame 3 (held on 4), kicks the hooks loose, turns in to face the taker and falls flat on the back into the mountBottom idle.',
      'The taker, peeled: holds the backControlTop idle until the impact frame 3 (the seat belt is torn off, held), the hooks are kicked loose and he climbs up onto his knees astride into the mountTop idle.'),
-    ('backControlShoulderWalk', shoulder_walk, 'victim', 'Shoulder Walk', 'Jiu-Jitsu', 'backControlBottom', 'guardTop', 'backControlTop', 'guardBottom',
-     'Shoulder Walk from the bottom of Back Control (Jiu-Jitsu, defence to offence): slides down and walks the shoulders across the mat, then on the impact frame 4 turns in and comes up on the knees inside the taker\'s legs (held on 5), posturing in the guardTop idle.',
-     'The taker, shoulder-walked: holds the backControlTop idle until the impact frame 4, is driven back (held) and falls onto his back, wraps the legs round the waist and settles in the guardBottom idle.'),
+    ('backControlEscapeToTop', shoulder_walk, 'victim', 'Escape to Top', 'Jiu-Jitsu', 'backControlBottom', 'guardTop', 'backControlTop', 'guardBottom',
+     'Escape to Top from the bottom of Back Control (Jiu-Jitsu, engine jjEscapeToTop; was the Shoulder Walk v2 clip): slides down and walks the shoulders across the mat, then on the impact frame 4 turns in and comes up on the knees inside the taker\'s legs (held on 5), posturing in the guardTop idle.',
+     'The taker, escaped to the top: holds the backControlTop idle until the impact frame 4, is driven back (held) and falls onto his back, wraps the legs round the waist and settles in the guardBottom idle.'),
+    ('backControlShoulderWalk', shoulder_walk_guard, 'victim', 'Shoulder-Walk Escape', 'Jiu-Jitsu', 'backControlBottom', 'guardBottom', 'backControlTop', 'guardTop',
+     'Shoulder-Walk Escape from the bottom of Back Control (Jiu-Jitsu, engine jjShoulderWalk, one step back = Guard bottom): slides down, walks the shoulders across the mat and swings the hips out from under the hooks, then on the impact frame 4 turns in on the seat to face the taker (held on 5), lies back with the knees up and the legs close round his waist into the guardBottom idle.',
+     'The taker, shoulder-walked: holds the backControlTop idle until the impact frame 4 (the hooks are lost and he tips forward after him, held), comes up onto his knees inside the legs and postures into the guardTop idle.'),
+    ('backControlStandUp', stand_up, 'victim', 'Stand-Up', 'Wrestler', 'backControlBottom', 'backClinchHeld', 'backControlTop', 'backClinchHold',
+     'Stand-Up from the bottom of Back Control (Wrestler, engine wrStandUp, one step back = Back Clinched): posts a hand and plants a foot, drives up and on the impact frame 3 is up on the feet prying at the hands (held on 4), stands tall with the taker locked on his back and settles into the backClinchHeld idle.',
+     'The taker, stood up on: holds the backControlTop idle until the impact frame 3 (the hooks slip, he leans after him, held), sits up with the arms still round the waist, comes up on a knee and rises behind him into the backClinchHold idle.'),
+    ('backControlBackEscape', back_escape, 'victim', 'Back Escape', 'Jiu-Jitsu', 'backControlBottom', 'guard', 'backControlTop', 'guard',
+     'Back Escape from the bottom of Back Control (Jiu-Jitsu, engine Back Escape, straight to Free): slides and shrimps the hips out from under the hooks, on the impact frame 3 turns in on the seat to face the taker (held on 4), then backs off with a technical stand-up into the guard.',
+     'The taker, escaped: holds the backControlTop idle until the impact frame 3 (the hooks are lost and he tips forward, held), sits up behind a posted hand, does a technical stand-up and settles in the guard.'),
     ('backControlBreakFree', break_free, 'victim', 'Break Free', 'Wrestler', 'backControlBottom', 'guard', 'backControlTop', 'guard',
      'Break Free from the bottom of Back Control (Wrestler, straight to Free, usable anywhere): posts a hand and plants a foot, drives up and on the impact frame 3 stands and breaks the grip (held on 4), turns to face and settles in the guard.',
      'The taker, walked off: holds the backControlTop idle until the impact frame 3 (the grip is broken, held), sits up behind a posted hand, does a technical stand-up and settles in the guard.'),
@@ -151,7 +240,7 @@ MOVES = [
      'The mounted fighter, back taken: holds the mountBottom idle until the impact frame 3, turns away onto the side and the belly, is pulled up onto the knees with the back to the taker and dragged back onto the hips over three frames, settling in the backControlBottom idle (v3).'),
 ]
 
-IMP = {'backControlShoulderWalk': 4}
+IMP = {'backControlEscapeToTop': 4, 'backControlShoulderWalk': 4}
 
 def run():
     out = []

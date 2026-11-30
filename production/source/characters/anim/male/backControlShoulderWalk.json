@@ -2,7 +2,7 @@
   "schema": "astro-fighters-character-posed-animation/v1",
   "body": "male",
   "state": "backControlShoulderWalk",
-  "status": "E/W candidate v1 2026-11-29 (Shoulder Walk: backControlBottom -> guardTop), awaiting user approval; S/N to author",
+  "status": "E/W candidate v1 2026-11-29 (Shoulder-Walk Escape: backControlBottom -> guardBottom), awaiting user approval; S/N to author",
   "frames": 16,
   "fps": 6,
   "sourceDirection": "E",
@@ -17,7 +17,7 @@
       "frameShift": 0
     }
   },
-  "intent": "Shoulder Walk from the bottom of Back Control (Jiu-Jitsu, defence to offence): slides down and walks the shoulders across the mat, then on the impact frame 4 turns in and comes up on the knees inside the taker's legs (held on 5), posturing in the guardTop idle.",
+  "intent": "Shoulder-Walk Escape from the bottom of Back Control (Jiu-Jitsu, engine jjShoulderWalk, one step back = Guard bottom): slides down, walks the shoulders across the mat and swings the hips out from under the hooks, then on the impact frame 4 turns in on the seat to face the taker (held on 5), lies back with the knees up and the legs close round his waist into the guardBottom idle.",
   "units": "Pixels in the 64x64 frame of the source direction. x grows toward the facing (E). Rows grow downward.",
   "palette": {
     "L": "#f6a35b",
@@ -108,55 +108,55 @@
       13,
       15,
       17,
-      18,
+      16,
       14,
       14,
-      12,
-      11,
-      10,
-      10,
-      10,
-      10,
-      10,
-      10,
-      10,
-      10
+      17,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
     ],
     "head": [
       14,
       16,
       18,
-      19,
+      17,
       14,
       14,
-      12,
-      11,
-      10,
-      10,
-      11,
-      10,
-      10,
-      10,
-      11,
-      10
+      18,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      0,
+      0,
+      1
     ],
     "arms": [
       13,
       15,
       17,
-      18,
-      15,
-      15,
-      13,
-      12,
-      11,
-      12,
-      12,
-      12,
-      11,
-      12,
-      12,
-      12
+      16,
+      14,
+      14,
+      17,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      0,
+      0,
+      1
     ]
   },
   "lean": {
@@ -165,13 +165,13 @@
     "dx": {
       "pelvis": [
         -1,
+        -1,
         -2,
-        -3,
-        -4,
-        4,
-        4,
-        3,
-        1,
+        -2,
+        -1,
+        -1,
+        -2,
+        0,
         0,
         0,
         0,
@@ -183,21 +183,21 @@
       ],
       "head": [
         -3,
+        -3,
+        -4,
         -5,
-        -7,
-        -9,
-        10,
-        10,
-        8,
-        4,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1
+        -3,
+        -3,
+        -4,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
       ]
     }
   },
@@ -213,27 +213,27 @@
         0
       ],
       [
-        0,
+        -2,
+        0
+      ],
+      [
+        -2,
+        0
+      ],
+      [
+        -3,
         0
       ],
       [
         0,
+        0
+      ],
+      [
+        3,
         0
       ],
       [
         2,
-        0
-      ],
-      [
-        0,
-        0
-      ],
-      [
-        0,
-        0
-      ],
-      [
-        0,
         0
       ],
       [
@@ -279,27 +279,27 @@
         0
       ],
       [
-        0,
+        2,
+        0
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        3,
         0
       ],
       [
         0,
+        0
+      ],
+      [
+        -3,
         0
       ],
       [
         -2,
-        0
-      ],
-      [
-        0,
-        0
-      ],
-      [
-        0,
-        0
-      ],
-      [
-        0,
         0
       ],
       [
@@ -881,36 +881,36 @@
       6,
       6,
       6,
-      4,
-      4,
-      4,
-      4,
-      4,
-      4,
-      4,
-      4,
-      4,
-      4,
-      4,
-      4
+      6,
+      6,
+      6,
+      18,
+      18,
+      14,
+      14,
+      14,
+      14,
+      14,
+      14,
+      14
     ],
     "far": [
       7,
       7,
       7,
       7,
-      5,
-      5,
-      5,
-      5,
-      5,
-      5,
-      5,
-      5,
-      5,
-      5,
-      5,
-      5
+      7,
+      7,
+      7,
+      19,
+      19,
+      15,
+      15,
+      15,
+      15,
+      15,
+      15,
+      15
     ]
   },
   "arms": {
@@ -963,18 +963,10 @@
       },
       {
         "construction": "band",
-        "angle": -70,
+        "angle": -60,
         "elbow": {
           "at": 8,
-          "angle": -100
-        }
-      },
-      {
-        "construction": "band",
-        "angle": -70,
-        "elbow": {
-          "at": 8,
-          "angle": -100
+          "angle": -110
         }
       },
       {
@@ -982,7 +974,31 @@
         "angle": -60,
         "elbow": {
           "at": 8,
-          "angle": -90
+          "angle": -110
+        }
+      },
+      {
+        "construction": "band",
+        "angle": -64,
+        "elbow": {
+          "at": 8,
+          "angle": -116
+        }
+      },
+      {
+        "construction": "band",
+        "angle": -64,
+        "elbow": {
+          "at": 8,
+          "angle": -110
+        }
+      },
+      {
+        "construction": "band",
+        "angle": -60,
+        "elbow": {
+          "at": 8,
+          "angle": -100
         }
       },
       {
@@ -990,12 +1006,12 @@
         "angle": -40,
         "elbow": {
           "at": 8,
-          "angle": -76
+          "angle": -70
         }
       },
       {
         "construction": "band",
-        "angle": -30,
+        "angle": -42,
         "elbow": {
           "at": 8,
           "angle": -70
@@ -1003,7 +1019,7 @@
       },
       {
         "construction": "band",
-        "angle": -29,
+        "angle": -42,
         "elbow": {
           "at": 8,
           "angle": -70
@@ -1011,7 +1027,7 @@
       },
       {
         "construction": "band",
-        "angle": -29,
+        "angle": -40,
         "elbow": {
           "at": 8,
           "angle": -70
@@ -1019,7 +1035,7 @@
       },
       {
         "construction": "band",
-        "angle": -30,
+        "angle": -40,
         "elbow": {
           "at": 8,
           "angle": -70
@@ -1027,7 +1043,7 @@
       },
       {
         "construction": "band",
-        "angle": -30,
+        "angle": -42,
         "elbow": {
           "at": 8,
           "angle": -70
@@ -1035,23 +1051,7 @@
       },
       {
         "construction": "band",
-        "angle": -29,
-        "elbow": {
-          "at": 8,
-          "angle": -70
-        }
-      },
-      {
-        "construction": "band",
-        "angle": -29,
-        "elbow": {
-          "at": 8,
-          "angle": -70
-        }
-      },
-      {
-        "construction": "band",
-        "angle": -30,
+        "angle": -42,
         "elbow": {
           "at": 8,
           "angle": -70
@@ -1093,7 +1093,39 @@
       },
       {
         "construction": "band",
-        "angle": -66,
+        "angle": -50,
+        "elbow": {
+          "at": 8,
+          "angle": -100
+        }
+      },
+      {
+        "construction": "band",
+        "angle": -50,
+        "elbow": {
+          "at": 8,
+          "angle": -100
+        }
+      },
+      {
+        "construction": "band",
+        "angle": -54,
+        "elbow": {
+          "at": 8,
+          "angle": -106
+        }
+      },
+      {
+        "construction": "band",
+        "angle": -54,
+        "elbow": {
+          "at": 8,
+          "angle": -100
+        }
+      },
+      {
+        "construction": "band",
+        "angle": -50,
         "elbow": {
           "at": 8,
           "angle": -96
@@ -1101,18 +1133,18 @@
       },
       {
         "construction": "band",
-        "angle": -66,
+        "angle": -36,
         "elbow": {
           "at": 8,
-          "angle": -96
+          "angle": -66
         }
       },
       {
         "construction": "band",
-        "angle": -56,
+        "angle": -36,
         "elbow": {
           "at": 8,
-          "angle": -86
+          "angle": -66
         }
       },
       {
@@ -1120,7 +1152,15 @@
         "angle": -38,
         "elbow": {
           "at": 8,
-          "angle": -78
+          "angle": -66
+        }
+      },
+      {
+        "construction": "band",
+        "angle": -38,
+        "elbow": {
+          "at": 8,
+          "angle": -66
         }
       },
       {
@@ -1128,7 +1168,7 @@
         "angle": -36,
         "elbow": {
           "at": 8,
-          "angle": -76
+          "angle": -66
         }
       },
       {
@@ -1136,55 +1176,15 @@
         "angle": -36,
         "elbow": {
           "at": 8,
-          "angle": -76
+          "angle": -66
         }
       },
       {
         "construction": "band",
-        "angle": -35,
+        "angle": -38,
         "elbow": {
           "at": 8,
-          "angle": -76
-        }
-      },
-      {
-        "construction": "band",
-        "angle": -35,
-        "elbow": {
-          "at": 8,
-          "angle": -76
-        }
-      },
-      {
-        "construction": "band",
-        "angle": -36,
-        "elbow": {
-          "at": 8,
-          "angle": -76
-        }
-      },
-      {
-        "construction": "band",
-        "angle": -36,
-        "elbow": {
-          "at": 8,
-          "angle": -76
-        }
-      },
-      {
-        "construction": "band",
-        "angle": -35,
-        "elbow": {
-          "at": 8,
-          "angle": -76
-        }
-      },
-      {
-        "construction": "band",
-        "angle": -35,
-        "elbow": {
-          "at": 8,
-          "angle": -76
+          "angle": -66
         }
       }
     ],
@@ -1943,7 +1943,7 @@
     }
   },
   "clips": {
-    "rule": "plays from backControlBottom; ends guardTop",
+    "rule": "plays from backControlBottom; ends guardBottom",
     "backControlShoulderWalk": {
       "frames": [
         0,
@@ -1964,11 +1964,11 @@
         15
       ],
       "fps": 10,
-      "next": "guardTop"
+      "next": "guardBottom"
     }
   },
   "pair": {
-    "rule": "paired transition; preview layering by frame: back:0-5,guardswap:6-",
+    "rule": "paired transition; preview layering by frame: back:0-3,sep:4-6,guard:7-",
     "partnerDx": 14,
     "layering": [
       "backControlTop far-arm, body, clothing, hair, eyes (behind)",
@@ -1977,12 +1977,12 @@
       "backControlBottom arms",
       "backControlTop arms (seat belt, wrapped in front)"
     ],
-    "transitionLayering": "back:0-5,guardswap:6-",
+    "transitionLayering": "back:0-3,sep:4-6,guard:7-",
     "legsOver": {
       "role": "self",
       "fromRow": 42,
       "rule": "after the partner's body and before the arms, draw self body + look layers again, clipped to frame rows >= fromRow (the hooks in front of the partner's waist)",
-      "untilFrame": 5
+      "untilFrame": 3
     },
     "partner": "backControlShoulderWalkHit",
     "top": "partner"
@@ -2068,14 +2068,14 @@
         "squint",
         "squint",
         "squint",
-        "squint",
-        "squint",
-        "squint",
-        "squint",
-        "squint",
-        "squint",
-        "squint",
-        "squint"
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
       ]
     },
     "intent": "strained: eyes squeezed under the weight"
@@ -2094,15 +2094,15 @@
       0,
       0,
       0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0
+      270,
+      270,
+      270,
+      270,
+      270,
+      270,
+      270,
+      270,
+      270
     ],
     "dx": [
       0,
@@ -2112,15 +2112,15 @@
       0,
       0,
       0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0
+      10,
+      10,
+      10,
+      10,
+      10,
+      10,
+      10,
+      10,
+      10
     ],
     "dy": [
       0,
@@ -2145,18 +2145,18 @@
       true,
       true,
       true,
-      false,
-      false,
-      false,
-      false,
-      false,
-      false,
-      false,
-      false,
-      false,
-      false,
-      false,
-      false
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
     ]
   },
   "faceFlip": [
@@ -2207,9 +2207,9 @@
       {
         "frame": 4,
         "type": "active",
-        "move": "Shoulder Walk",
+        "move": "Shoulder-Walk Escape",
         "damage": "none",
-        "effect": "backControlBottom -> guardTop (Jiu-Jitsu)",
+        "effect": "backControlBottom -> guardBottom (Jiu-Jitsu)",
         "impactHold": 2
       },
       {
@@ -2277,9 +2277,9 @@
       {
         "frame": 4,
         "type": "active",
-        "move": "Shoulder Walk",
+        "move": "Shoulder-Walk Escape",
         "damage": "none",
-        "effect": "backControlBottom -> guardTop (Jiu-Jitsu)",
+        "effect": "backControlBottom -> guardBottom (Jiu-Jitsu)",
         "impactHold": 2
       },
       {
