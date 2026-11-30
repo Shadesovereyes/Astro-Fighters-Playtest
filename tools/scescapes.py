@@ -34,23 +34,23 @@ def side_to_guard(kind):
     lift = lambda dy, **k: F(st[0], rot=(90, -10, dy, False), expr='pain', **k)
     kneel_back = lambda **k: F(gt[0], expr='pain', **k)
     if kind == 'muscle':
-        # v2 (Christopher 2026-11-30 "more of a push off"): two heaves, the arms drive all the way to lock-out and push
+        # v2.1 (Christopher 2026-11-30: push off is upper body only, legs stay down; no torso/leg shear) v2 ("more of a push off"): two heaves, the arms drive all the way to lock-out and push
         # him back up onto his knees before the knee slides in
         T = [st[0], st[1], st[2],
              lift(-6, root=(-2, 0)), lift(-6),                                                            # 3 IMPACT: pressed up off the chest, held
              lift(-8, an=band(-100, -140), af=band(-110, -150)),                                          # 5 second heave lifts him higher
-             kneel_back(bob=(6, 5, 6), lean=(-4, -10), an=band(-100, -140), af=band(-110, -150), root=(-3, 0)),  # 6 shoved back up onto the knees
-             kneel_back(bob=(7, 6, 7), lean=(-3, -8), an=band(-90, -130), af=band(-100, -140), root=(-2, 0)),
-             kneel_back(bob=(8, 8, 9), lean=(-2, -5), an=band(-80, -110), af=band(-80, -110), root=(-1, 0)),   # 8 catches his balance
-             kneel_back(bob=(9, 9, 10), lean=(-1, -2), an=band(-60, -100), af=band(-60, -100)),               # 9 legs wrap him
+             kneel_back(rot=(0, 0, -2, False), lean=(-3, -8), an=band(-100, -140), af=band(-110, -150), root=(-3, 0)),  # 6 shoved back up onto the knees
+             kneel_back(lean=(-3, -7), an=band(-90, -130), af=band(-100, -140), root=(-2, 0)),
+             kneel_back(lean=(-2, -5), an=band(-80, -110), af=band(-80, -110), root=(-1, 0)),   # 8 catches his balance
+             kneel_back(lean=(-1, -2), an=band(-60, -100), af=band(-60, -100)),               # 9 legs wrap him
              F(gt[0], expr='squint'), gt[1], gt[2], gt[3], gt[0], gt[1]]
         B = [sb[0],
-             F(sb[0], ln='bridge-near', lf='bridge-far', an=band(-60, -90), af=band(-50, -80), expr='squint'),        # 1 feet planted, hands to the chest
-             F(sb[0], ln='bridge-near', lf='bridge-far', an=band(-55, -70), af=band(-45, -60), expr='squint'),        # 2 elbows load
-             F(sb[0], ln='bridge-near', lf='bridge-far', an=band(-40, -42), af=band(-36, -38), expr='squint'),        # 3 IMPACT: bridge, the push starts
-             F(sb[0], ln='bridge-near', lf='bridge-far', an=band(-40, -42), af=band(-36, -38), expr='squint'),
-             F(sb[0], ln='bridge-near', lf='bridge-far', an=band(-60, -62), af=band(-56, -58), expr='squint'),        # 5 second heave, arms driving up
-             F(sb[0], ln='bridge-near', lf='bridge-far', an=band(-78, -80), af=band(-74, -76), expr='squint'),        # 6 full lock-out, shoves him off
+             F(sb[0], an=band(-60, -90), af=band(-50, -80), expr='squint'),        # 1 feet planted, hands to the chest
+             F(sb[0], an=band(-55, -70), af=band(-45, -60), expr='squint'),        # 2 elbows load
+             F(sb[0], an=band(-40, -42), af=band(-36, -38), expr='squint'),        # 3 IMPACT: bridge, the push starts
+             F(sb[0], an=band(-40, -42), af=band(-36, -38), expr='squint'),
+             F(sb[0], an=band(-60, -62), af=band(-56, -58), expr='squint'),        # 5 second heave, arms driving up
+             F(sb[0], an=band(-78, -80), af=band(-74, -76), expr='squint'),        # 6 full lock-out, shoves him off
              F(gb[0], ln='shield-near', lf='scb-far', an=band(-76, -80), af=band(-72, -76), expr='squint'),           # 7 hips drop, knee slides in, arms still out
              F(gb[0], ln='shield-near', lf='hip-far', an=band(-60, -75), af=band(-56, -70), expr='squint'),
              F(gb[0], ln='hip-near', lf='hip-far', an=band(-40, -70), af=band(-36, -66)),                             # 9 legs come up around the waist
@@ -110,7 +110,7 @@ def mount_to_side():
 
 SPEC = {
     'sideControlMuscleOut': dict(kind='muscle', move='Muscle Out', who='everyone', end='Guard',
-        intent='Muscle Out from the bottom of Side Control (STR power escape, one step back = Guard) v2: plants the feet, gets both hands on the top fighter\'s chest, then on the impact frame 3 bridges and starts the push (held on 4), heaves again and drives the arms to full lock-out, shoving him back up onto his knees; slides the near knee in, the legs come up around his waist and it settles into the guardBottom idle.',
+        intent='Muscle Out from the bottom of Side Control (STR power escape, one step back = Guard) v2: keeps the legs flat and gets both hands on the top fighter\'s chest, then on the impact frame 3 starts the push with the arms only (held on 4), pushes again and drives the arms to full lock-out, shoving him back up onto his knees; slides the near knee in, the legs come up around his waist and it settles into the guardBottom idle.',
         hit='The top fighter, muscled out of Side Control: holds the sideControlTop idle until the impact frame 3, is pressed up off the chest (held), is pushed back up to the knees and the guard player\'s legs wrap his waist; settles into the guardTop idle.'),
     'sideControlHipEscape': dict(kind='hip', move='Hip Escape', who='Judo, Jiu-Jitsu', end='Guard',
         intent='Hip Escape from the bottom of Side Control (Judo and Jiu-Jitsu, ruled 2026-11-27): forearm frame across the top fighter\'s neck, plants the feet, then on the impact frame 3 shoots the hips away (shrimp, held on 4), a second hip move makes room for the knee shield and the legs come back over into the guardBottom idle.',
