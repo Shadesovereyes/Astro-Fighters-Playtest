@@ -2,7 +2,7 @@
   "schema": "astro-fighters-character-posed-animation/v1",
   "body": "male",
   "state": "sideControlReversal",
-  "status": "E/W candidate v1 2026-11-29 (Reversal: sideControlBottom -> sideControlReversalSettle), awaiting user approval; S/N to author",
+  "status": "E/W candidate v1 2026-11-29 (Reversal: sideControlBottom -> sideControlTop), awaiting user approval; S/N to author",
   "frames": 16,
   "fps": 6,
   "sourceDirection": "E",
@@ -17,7 +17,7 @@
       "frameShift": 0
     }
   },
-  "intent": "Wrestler Reversal from the bottom of Side Control v4 (clip 1 of 2, chains into sideControlReversalSettle): underhooks and bridges into the top fighter, heaves him over at the bridge peak on the impact frame 3 (held on 4), swings the hips under, rolls through onto the knees low, rises, comes up over him and drops chest-down across: the roles are swapped and the pair stays in Side Control.",
+  "intent": "Wrestler Reversal from the bottom of Side Control v5 (a roll): underhooks and bridges, lifts the top fighter at the bridge peak on the impact frame 3 (held on 4), drives him over the shoulder and rolls with him, coming up through sitting onto the knees on top, comes up over him and drops chest-down across: the roles are swapped and the pair stays in Side Control.",
   "units": "Pixels in the 64x64 frame of the source direction. x grows toward the facing (E). Rows grow downward.",
   "palette": {
     "L": "#f6a35b",
@@ -112,15 +112,15 @@
       0,
       0,
       0,
-      0,
-      18,
+      14,
       17,
       16,
       15,
-      14,
-      14,
-      13,
-      13
+      0,
+      0,
+      0,
+      0,
+      0
     ],
     "head": [
       0,
@@ -130,15 +130,15 @@
       0,
       0,
       0,
-      0,
-      18,
+      14,
       17,
       16,
       15,
-      14,
-      14,
-      13,
-      13
+      0,
+      0,
+      0,
+      0,
+      0
     ],
     "arms": [
       0,
@@ -148,15 +148,15 @@
       0,
       0,
       0,
-      0,
-      19,
+      15,
       18,
       17,
       16,
-      15,
-      15,
-      14,
-      14
+      0,
+      0,
+      1,
+      1,
+      0
     ]
   },
   "lean": {
@@ -171,15 +171,15 @@
         0,
         0,
         0,
+        5,
+        5,
+        5,
+        5,
         0,
-        5,
-        5,
-        5,
-        4,
-        4,
-        4,
-        3,
-        3
+        0,
+        0,
+        0,
+        0
       ],
       "head": [
         0,
@@ -189,15 +189,15 @@
         0,
         0,
         0,
+        12,
+        12,
+        12,
+        12,
         0,
-        12,
-        12,
-        11,
-        10,
-        10,
-        10,
-        8,
-        8
+        0,
+        0,
+        0,
+        0
       ]
     }
   },
@@ -858,15 +858,15 @@
       16,
       16,
       14,
-      14,
+      12,
       10,
       10,
       10,
-      10,
-      10,
-      10,
-      10,
-      10
+      8,
+      8,
+      8,
+      8,
+      8
     ],
     "far": [
       7,
@@ -876,15 +876,15 @@
       17,
       17,
       15,
-      15,
+      13,
       11,
       11,
       11,
-      11,
-      11,
-      11,
-      11,
-      11
+      9,
+      9,
+      9,
+      9,
+      9
     ]
   },
   "arms": {
@@ -953,14 +953,6 @@
       },
       {
         "construction": "band",
-        "angle": -150,
-        "elbow": {
-          "at": 8,
-          "angle": -175
-        }
-      },
-      {
-        "construction": "band",
         "angle": -160,
         "elbow": {
           "at": 8,
@@ -969,42 +961,10 @@
       },
       {
         "construction": "band",
-        "angle": -10,
+        "angle": -70,
         "elbow": {
           "at": 8,
-          "angle": -20
-        }
-      },
-      {
-        "construction": "band",
-        "angle": -14,
-        "elbow": {
-          "at": 8,
-          "angle": -24
-        }
-      },
-      {
-        "construction": "band",
-        "angle": -18,
-        "elbow": {
-          "at": 8,
-          "angle": -30
-        }
-      },
-      {
-        "construction": "band",
-        "angle": -24,
-        "elbow": {
-          "at": 8,
-          "angle": -40
-        }
-      },
-      {
-        "construction": "band",
-        "angle": -30,
-        "elbow": {
-          "at": 8,
-          "angle": -50
+          "angle": -100
         }
       },
       {
@@ -1025,10 +985,50 @@
       },
       {
         "construction": "band",
-        "angle": -55,
+        "angle": -60,
         "elbow": {
           "at": 8,
-          "angle": -75
+          "angle": -80
+        }
+      },
+      {
+        "construction": "band",
+        "angle": -100,
+        "elbow": {
+          "at": 8,
+          "angle": -175
+        }
+      },
+      {
+        "construction": "band",
+        "angle": -100,
+        "elbow": {
+          "at": 8,
+          "angle": -175
+        }
+      },
+      {
+        "construction": "band",
+        "angle": -102,
+        "elbow": {
+          "at": 8,
+          "angle": -175
+        }
+      },
+      {
+        "construction": "band",
+        "angle": -102,
+        "elbow": {
+          "at": 8,
+          "angle": -175
+        }
+      },
+      {
+        "construction": "band",
+        "angle": -100,
+        "elbow": {
+          "at": 8,
+          "angle": -175
         }
       }
     ],
@@ -1083,14 +1083,6 @@
       },
       {
         "construction": "band",
-        "angle": -20,
-        "elbow": {
-          "at": 8,
-          "angle": -40
-        }
-      },
-      {
-        "construction": "band",
         "angle": -10,
         "elbow": {
           "at": 8,
@@ -1099,66 +1091,74 @@
       },
       {
         "construction": "band",
-        "angle": -14,
+        "angle": -60,
         "elbow": {
           "at": 8,
-          "angle": -24
+          "angle": -90
         }
       },
       {
         "construction": "band",
-        "angle": -18,
+        "angle": -36,
         "elbow": {
           "at": 8,
-          "angle": -28
+          "angle": -56
         }
       },
       {
         "construction": "band",
-        "angle": -22,
+        "angle": -44,
         "elbow": {
           "at": 8,
-          "angle": -34
+          "angle": -64
         }
       },
       {
         "construction": "band",
-        "angle": -24,
+        "angle": -50,
         "elbow": {
           "at": 8,
-          "angle": -40
+          "angle": -70
         }
       },
       {
         "construction": "band",
-        "angle": -26,
+        "angle": -95,
         "elbow": {
           "at": 8,
-          "angle": -46
+          "angle": -170
         }
       },
       {
         "construction": "band",
-        "angle": -34,
+        "angle": -95,
         "elbow": {
           "at": 8,
-          "angle": -54
+          "angle": -170
         }
       },
       {
         "construction": "band",
-        "angle": -40,
+        "angle": -95,
         "elbow": {
           "at": 8,
-          "angle": -60
+          "angle": -170
         }
       },
       {
         "construction": "band",
-        "angle": -45,
+        "angle": -95,
         "elbow": {
           "at": 8,
-          "angle": -65
+          "angle": -170
+        }
+      },
+      {
+        "construction": "band",
+        "angle": -95,
+        "elbow": {
+          "at": 8,
+          "angle": -170
         }
       }
     ],
@@ -2022,15 +2022,15 @@
       270,
       270,
       270,
-      270,
       0,
       0,
       0,
       0,
-      0,
-      0,
-      0,
-      0
+      90,
+      90,
+      90,
+      90,
+      90
     ],
     "dx": [
       10,
@@ -2040,15 +2040,15 @@
       10,
       10,
       10,
-      10,
       0,
       0,
       0,
       0,
-      0,
-      0,
-      0,
-      0
+      -10,
+      -10,
+      -10,
+      -10,
+      -10
     ],
     "dy": [
       0,
@@ -2062,11 +2062,11 @@
       0,
       0,
       0,
-      0,
-      0,
-      0,
-      0,
-      0
+      1,
+      1,
+      1,
+      1,
+      1
     ],
     "groundSnap": [
       true,
@@ -2080,15 +2080,15 @@
       true,
       true,
       true,
-      true,
-      true,
-      true,
-      true,
-      true
+      false,
+      false,
+      false,
+      false,
+      false
     ]
   },
   "clips": {
-    "rule": "plays from sideControlBottom; ends sideControlReversalSettle",
+    "rule": "plays from sideControlBottom; ends sideControlTop",
     "sideControlReversal": {
       "frames": [
         0,
@@ -2109,13 +2109,13 @@
         15
       ],
       "fps": 10,
-      "next": "sideControlReversalSettle"
+      "next": "sideControlTop"
     }
   },
   "pair": {
-    "rule": "paired transition; the actor is the W fighter; preview layering by frame: side:0-9,sideswap:10-",
+    "rule": "paired transition; the actor is the W fighter; preview layering by frame: side:0-6,sideswap:7-",
     "partnerDx": 4,
-    "transitionLayering": "side:0-9,sideswap:10-",
+    "transitionLayering": "side:0-6,sideswap:7-",
     "partner": "sideControlReversalHit",
     "top": "partner"
   },
@@ -2147,7 +2147,7 @@
         "type": "active",
         "move": "Reversal",
         "damage": "none",
-        "effect": "sideControlBottom -> sideControlReversalSettle (Wrestler)",
+        "effect": "sideControlBottom -> sideControlTop (Wrestler)",
         "impactHold": 2
       },
       {
@@ -2217,7 +2217,7 @@
         "type": "active",
         "move": "Reversal",
         "damage": "none",
-        "effect": "sideControlBottom -> sideControlReversalSettle (Wrestler)",
+        "effect": "sideControlBottom -> sideControlTop (Wrestler)",
         "impactHold": 2
       },
       {

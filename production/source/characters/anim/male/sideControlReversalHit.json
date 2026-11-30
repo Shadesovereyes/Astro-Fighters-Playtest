@@ -2,7 +2,7 @@
   "schema": "astro-fighters-character-posed-animation/v1",
   "body": "male",
   "state": "sideControlReversalHit",
-  "status": "E/W candidate v1 2026-11-29 (Reversal, partner side: sideControlTop -> sideControlReversalSettleHit), awaiting user approval; S/N to author",
+  "status": "E/W candidate v1 2026-11-29 (Reversal, partner side: sideControlTop -> sideControlBottom), awaiting user approval; S/N to author",
   "frames": 16,
   "fps": 6,
   "sourceDirection": "E",
@@ -17,7 +17,7 @@
       "frameShift": 0
     }
   },
-  "intent": "The top fighter, reversed: holds the sideControlTop idle until the impact frame 3, is heaved up off the chest (held), tips onto the seat, lands flat on the back and settles in the sideControlBottom idle.",
+  "intent": "The top fighter, reversed: holds the sideControlTop idle until the impact frame 3, is lifted off the chest (held), rolled over the bottom fighter's shoulder (upside down mid-roll), comes down flat on the back and settles in the sideControlBottom idle.",
   "units": "Pixels in the 64x64 frame of the source direction. x grows toward the facing (E). Rows grow downward.",
   "palette": {
     "L": "#f6a35b",
@@ -112,9 +112,9 @@
       0,
       0,
       0,
-      13,
-      14,
-      15,
+      2,
+      2,
+      2,
       0,
       0,
       0,
@@ -130,9 +130,9 @@
       0,
       0,
       0,
-      13,
-      14,
-      15,
+      5,
+      5,
+      5,
       0,
       0,
       0,
@@ -148,9 +148,9 @@
       0,
       0,
       0,
-      13,
-      14,
-      15,
+      2,
+      2,
+      2,
       0,
       0,
       0,
@@ -171,9 +171,9 @@
         0,
         0,
         0,
-        -3,
-        -4,
-        -5,
+        0,
+        0,
+        0,
         0,
         0,
         0,
@@ -189,9 +189,9 @@
         0,
         0,
         0,
-        -8,
-        -10,
-        -12,
+        6,
+        6,
+        6,
         0,
         0,
         0,
@@ -858,9 +858,9 @@
       6,
       6,
       6,
-      12,
-      12,
-      12,
+      3,
+      3,
+      3,
       8,
       8,
       8,
@@ -876,9 +876,9 @@
       7,
       7,
       7,
-      13,
-      13,
-      13,
+      2,
+      2,
+      2,
       9,
       9,
       9,
@@ -961,26 +961,26 @@
       },
       {
         "construction": "band",
-        "angle": -130,
+        "angle": -62,
         "elbow": {
           "at": 8,
-          "angle": -160
+          "angle": -100
         }
       },
       {
         "construction": "band",
-        "angle": -135,
+        "angle": -62,
         "elbow": {
           "at": 8,
-          "angle": -162
+          "angle": -100
         }
       },
       {
         "construction": "band",
-        "angle": -140,
+        "angle": -10,
         "elbow": {
           "at": 8,
-          "angle": -165
+          "angle": -16
         }
       },
       {
@@ -993,34 +993,26 @@
       },
       {
         "construction": "band",
-        "angle": -150,
+        "angle": -140,
         "elbow": {
           "at": 8,
-          "angle": -170
+          "angle": -168
         }
       },
       {
         "construction": "band",
-        "angle": -130,
+        "angle": -120,
         "elbow": {
           "at": 8,
-          "angle": -162
+          "angle": -158
         }
       },
       {
         "construction": "band",
-        "angle": -115,
+        "angle": -105,
         "elbow": {
           "at": 8,
-          "angle": -155
-        }
-      },
-      {
-        "construction": "band",
-        "angle": -100,
-        "elbow": {
-          "at": 8,
-          "angle": -148
+          "angle": -150
         }
       },
       {
@@ -1029,6 +1021,14 @@
         "elbow": {
           "at": 8,
           "angle": -145
+        }
+      },
+      {
+        "construction": "band",
+        "angle": -90,
+        "elbow": {
+          "at": 8,
+          "angle": -143
         }
       }
     ],
@@ -1091,26 +1091,26 @@
       },
       {
         "construction": "band",
-        "angle": -120,
+        "angle": -58,
         "elbow": {
           "at": 8,
-          "angle": -150
+          "angle": -96
         }
       },
       {
         "construction": "band",
-        "angle": -125,
+        "angle": -58,
         "elbow": {
           "at": 8,
-          "angle": -155
+          "angle": -96
         }
       },
       {
         "construction": "band",
-        "angle": -130,
+        "angle": -8,
         "elbow": {
           "at": 8,
-          "angle": -160
+          "angle": -12
         }
       },
       {
@@ -1123,7 +1123,7 @@
       },
       {
         "construction": "band",
-        "angle": -140,
+        "angle": -130,
         "elbow": {
           "at": 8,
           "angle": -165
@@ -1131,26 +1131,18 @@
       },
       {
         "construction": "band",
-        "angle": -120,
+        "angle": -110,
         "elbow": {
           "at": 8,
-          "angle": -158
+          "angle": -154
         }
       },
       {
         "construction": "band",
-        "angle": -105,
+        "angle": -95,
         "elbow": {
           "at": 8,
-          "angle": -150
-        }
-      },
-      {
-        "construction": "band",
-        "angle": -90,
-        "elbow": {
-          "at": 8,
-          "angle": -142
+          "angle": -145
         }
       },
       {
@@ -1159,6 +1151,14 @@
         "elbow": {
           "at": 8,
           "angle": -138
+        }
+      },
+      {
+        "construction": "band",
+        "angle": -80,
+        "elbow": {
+          "at": 8,
+          "angle": -136
         }
       }
     ],
@@ -1917,7 +1917,7 @@
     }
   },
   "clips": {
-    "rule": "plays from sideControlTop; ends sideControlReversalSettleHit",
+    "rule": "plays from sideControlTop; ends sideControlBottom",
     "sideControlReversalHit": {
       "frames": [
         0,
@@ -1938,13 +1938,13 @@
         15
       ],
       "fps": 10,
-      "next": "sideControlReversalSettleHit"
+      "next": "sideControlBottom"
     }
   },
   "pair": {
-    "rule": "paired transition; the actor is the W fighter; preview layering by frame: side:0-9,sideswap:10-",
+    "rule": "paired transition; the actor is the W fighter; preview layering by frame: side:0-6,sideswap:7-",
     "partnerDx": 4,
-    "transitionLayering": "side:0-9,sideswap:10-",
+    "transitionLayering": "side:0-6,sideswap:7-",
     "partner": "sideControlReversal",
     "top": "self"
   },
@@ -2035,7 +2035,7 @@
         "pain",
         "pain",
         "pain",
-        "pain",
+        "squint",
         "squint"
       ]
     },
@@ -2055,9 +2055,9 @@
       90,
       90,
       90,
-      0,
-      0,
-      0,
+      180,
+      180,
+      270,
       270,
       270,
       270,
@@ -2072,10 +2072,10 @@
       -10,
       -10,
       -10,
-      -10,
-      0,
-      0,
-      0,
+      -6,
+      -2,
+      2,
+      8,
       10,
       10,
       10,
@@ -2089,11 +2089,11 @@
       1,
       1,
       1,
-      1,
-      1,
-      0,
-      0,
-      0,
+      -3,
+      -8,
+      -12,
+      -10,
+      -4,
       0,
       0,
       0,
@@ -2109,9 +2109,9 @@
       false,
       false,
       false,
-      true,
-      true,
-      true,
+      false,
+      false,
+      false,
       true,
       true,
       true,
