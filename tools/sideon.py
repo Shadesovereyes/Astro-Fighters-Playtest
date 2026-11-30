@@ -12,7 +12,9 @@ F = 64
 JOBS = [
     ('sideControlReversal', 6, 'W', 'guard', 'S', 0, 'cw', 2, 0),      # the roller on its side, front to the camera
     ('sideControlReversalHit', 7, 'E', 'guard', 'N', 0, 'cw', -2, 0),  # the rolled fighter on its side, back to the camera
-    ('mountTakeTheBackHit', 5, 'W', 'guard', 'S', 0, 'cw', 0, 0),      # the mounted fighter turning away onto the side, front to the camera
+    ('mountTakeTheBackHit', 5, 'W', 'guard', 'S', 0, 'cw', 0, 0),
+    ('mountUpa', 5, 'W', 'guard', 'S', 0, 'cw', 2, 0),               # the escapee on its side rolling after him, front to the camera
+    ('mountUpaHit', 6, 'E', 'guard', 'N', 0, 'cw', -2, 0),           # the bucked mounter on its side, back to the camera      # the mounted fighter turning away onto the side, front to the camera
 ]
 SRC_ROWS = ['S', 'E', 'N', 'W']
 def run():

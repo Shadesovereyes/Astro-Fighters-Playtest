@@ -15,6 +15,10 @@ the taker, both look E), partnerDx 14.
   backControlBreakFree   Wrestler, Back Control bottom -> Free, usable anywhere (renamed from Wall Walk Stand-Up and the
                          boundary rule dropped, Christopher 2026-11-30): posts a hand, plants a foot and stands, breaking
                          the grip on the impact, turns to face; the taker stands up behind.
+  mountElbowKnee         Jiu-Jitsu, Mount bottom -> Guard bottom (engine jjElbowKnee): elbow to the knee, shrimps out twice,
+                         closes the guard; the mounter drops into guardTop.
+  mountUpa               Jiu-Jitsu, Mount bottom -> Guard top (engine jjUpa): trap and bridge, the mounter rolls over the head
+                         toward the camera onto his back; the escapee comes up in his guard (pair ends mirrored).
   mountTakeTheBack       Mount top -> Back Control top: slides an arm under the far shoulder, sits back and pulls the
                          mounted fighter up and around onto his own hips on the impact, hooks in (backControlTop).
 Rules: the target holds its plain idle until the impact frame; impact frame held (impactHold 2), no smear.
@@ -216,6 +220,58 @@ def back_escape():
          stand(g[0], bob=(3, 3, 3)), g[0], g[1], g[2], g[0], g[1], g[2], g[0]]
     return T, B, None, flipB, 'back:0-2,sep:3-'
 
+def elbow_knee():
+    """Elbow-Knee Escape (engine jjElbowKnee, Jiu-Jitsu, Mount bottom -> Guard bottom): frames an elbow against the mounter's
+    knee, shrimps the hips out (impact), slides the near knee in, shrimps again and recovers the guard. Arms and hips only:
+    no bob or lean on the lying body (shear rule)."""
+    mt, mb, gt, gb = rng(MT), rng(MB), rng(GT), rng(GB)
+    B = [mb[0],
+         F(mb[0], an=band(-20, -40), af=band(-60, -110), expr='squint'),                                    # 1 elbow down to his knee
+         F(mb[0], ln='hip-near', lf='lying-far', an=band(-15, -30), af=band(-60, -110), expr='squint'),    # 2 near foot planted
+         F(mb[0], ln='hip-near', lf='lying-far', an=band(-10, -20), af=band(-50, -100), root=(-3, 0), expr='squint'),  # 3 IMPACT: shrimps the hips out
+         F(mb[0], ln='hip-near', lf='lying-far', an=band(-10, -20), af=band(-50, -100), expr='squint'),
+         F(gb[0], ln='hip-near', lf='hip-far', an=band(-30, -60), af=band(-50, -100), root=(-3, 0), expr='squint'),  # 5 knee slides in, second shrimp
+         F(gb[0], ln='hip-near', lf='hip-far', an=band(-50, -90), af=band(-50, -96), root=(-2, 0), expr='squint'),   # 6 legs come up round him
+         F(gb[0], an=band(-60, -100), af=band(-50, -96), root=(-2, 0)),                                     # 7 guard closed
+         gb[0], gb[1], gb[2], gb[3], gb[0], gb[1], gb[2], gb[3]]
+    T = [mt[0], mt[1], mt[2],
+         F(mt[0], an=band(-60, -100), af=band(-56, -96), expr='pain'),                                      # 3 IMPACT: the hips slide out from under him
+         F(mt[0], an=band(-60, -100), af=band(-56, -96), expr='pain'),
+         F(mt[0], an=band(-70, -110), af=band(-66, -106), expr='squint'),                                   # 5 posts, the knee is in
+         F(gt[0], bob=(14, 14, 15), an=band(-70, -100), af=band(-66, -96), expr='squint'),                  # 6 drops between the legs
+         F(gt[0], bob=(12, 12, 13), an=band(-60, -90), af=band(-56, -86)),                                  # 7 postures in the guard
+         gt[0], gt[1], gt[2], gt[3], gt[0], gt[1], gt[2], gt[3]]
+    return T, B, None, None, 'mount:0-5,guard:6-'
+
+def upa():
+    """Upa (engine jjUpa, Jiu-Jitsu, Mount bottom -> Guard top): traps an arm, bridges (impact) and bucks the mounter forward over
+    the head; he rolls toward the camera onto his back (side-on frame pasted by tools/sideon.py) and the escapee rolls after him
+    and comes up kneeling in his guard. The pair ends mirrored (faceFlip on both), so the engine's auto-face hands over."""
+    mt, mb, gt, gb = rng(MT), rng(MB), rng(GT), rng(GB)
+    UPR = (0, 0, 0, True)
+    B = [mb[0],
+         F(mb[0], an=band(-120, -160), af=band(-60, -100), expr='squint'),                                  # 1 traps the arm at the elbow
+         F(mb[0], ln='hip-near', lf='hip-far', an=band(-130, -165), af=band(-60, -100), expr='squint'),     # 2 feet planted
+         F(mb[0], rot=(270, 10, -3, False), ln='hip-near', lf='hip-far', an=band(-140, -170), af=band(-50, -90), expr='squint'),  # 3 IMPACT: bridges
+         F(mb[0], rot=(270, 10, -3, False), ln='hip-near', lf='hip-far', an=band(-140, -170), af=band(-50, -90), expr='squint'),
+         F(mb[0], ln='hip-near', lf='hip-far', expr='squint'),                                              # 5 ON THE SIDE rolling after him: replaced after rendering by tools/sideon.py
+         F(fr(MT), rot=UPR, bob=(15, 15, 16), an=band(-80, -120), af=band(-76, -116), root=(-2, 0), expr='squint'),   # 6 comes up on the knees
+         F(gt[0], bob=(14, 14, 15), an=band(-70, -100), af=band(-66, -96), expr='squint'),                  # 7 inside his legs
+         F(gt[0], bob=(12, 12, 13), an=band(-60, -90), af=band(-56, -86)),                                  # 8 postures
+         gt[1], gt[2], gt[3], gt[0], gt[1], gt[2], gt[3]]
+    flipB = [False] * 6 + [True] * 10
+    up = lambda f, **k: F(f, rot=(90, -10, 0, True), **k)
+    T = [mt[0], mt[1], mt[2],
+         F(mt[0], rot=(0, 0, -3, False), an=band(-110, -150), af=band(-100, -140), expr='pain'),           # 3 IMPACT: bucked up, posting forward
+         F(mt[0], rot=(0, 0, -3, False), an=band(-110, -150), af=band(-100, -140), expr='pain'),
+         F(fr(SCT), rot=(90, -10, -3, False), lean=(0, 0), an=band(-130, -170), af=band(-120, -165), root=(5, 0), expr='pain'),  # 5 thrown forward over the head
+         F(gb[0], expr='pain', root=(5, 0)),                                                                # 6 ON THE SIDE, back to the camera: replaced after rendering by tools/sideon.py
+         up(gb[0], an=band(-150, -172), af=band(-140, -168), root=(4, 0), expr='pain'),                     # 7 lands on the back
+         up(gb[0], ln='hip-near', lf='hip-far', an=band(-120, -158), af=band(-110, -154), expr='squint'),   # 8 legs come up round him
+         up(gb[1]), up(gb[2]), up(gb[3]), up(gb[0]), up(gb[1]), up(gb[2]), up(gb[3])]
+    flipT = [False] * 7 + [True] * 9
+    return T, B, flipT, flipB, 'mount:0-4,sep:5-6,guard:7-'
+
 MOVES = [
     ('backControlPeel', peel, 'victim', 'Peel', 'everyone', 'backControlBottom', 'mountBottom', 'backControlTop', 'mountTop',
      'Peel from the bottom of Back Control (one step back = Mount): both hands strip the seat-belt wrist off the chest on the impact frame 3 (held on 4), kicks the hooks loose, turns in to face the taker and falls flat on the back into the mountBottom idle.',
@@ -235,6 +291,12 @@ MOVES = [
     ('backControlBreakFree', break_free, 'victim', 'Break Free', 'Wrestler', 'backControlBottom', 'guard', 'backControlTop', 'guard',
      'Break Free from the bottom of Back Control (Wrestler, straight to Free, usable anywhere): posts a hand and plants a foot, drives up and on the impact frame 3 stands and breaks the grip (held on 4), turns to face and settles in the guard.',
      'The taker, walked off: holds the backControlTop idle until the impact frame 3 (the grip is broken, held), sits up behind a posted hand, does a technical stand-up and settles in the guard.'),
+    ('mountElbowKnee', elbow_knee, 'victim', 'Elbow-Knee Escape', 'Jiu-Jitsu', 'mountBottom', 'guardBottom', 'mountTop', 'guardTop',
+     'Elbow-Knee Escape from the bottom of the Mount (Jiu-Jitsu, engine jjElbowKnee, one step back = Guard bottom): frames an elbow against the mounter\'s knee, plants the near foot and on the impact frame 3 shrimps the hips out (held on 4), slides the knee in, shrimps again and closes the guard (guardBottom idle).',
+     'The mounter, elbow-kneed: holds the mountTop idle until the impact frame 3 (the hips slide out from under him, held), posts, drops between the legs and postures in the guardTop idle.'),
+    ('mountUpa', upa, 'victim', 'Upa', 'Jiu-Jitsu', 'mountBottom', 'guardTop', 'mountTop', 'guardBottom',
+     'Upa from the bottom of the Mount (Jiu-Jitsu, engine jjUpa, to Guard top): traps the arm at the elbow, plants the feet and on the impact frame 3 bridges (held on 4), rolls after the mounter toward the camera and comes up kneeling inside his legs into the guardTop idle (mirrored).',
+     'The mounter, bucked: holds the mountTop idle until the impact frame 3 (bucked up, posting, held), is thrown forward over the head, rolls onto the back toward the camera and wraps the legs round the escapee (guardBottom idle, mirrored).'),
     ('mountTakeTheBack', take_back, 'taker', 'Take the Back', 'everyone', 'mountTop', 'backControlTop', 'mountBottom', 'backControlBottom',
      'Take the Back from the top of the Mount: slides an arm under the far shoulder, shifts the hips back, then on the impact frame 3 hooks the shoulder and pulls (held on 4); the mounted fighter turns away onto the belly, the taker belts the chest, sits down and drags him back onto the hips as the hooks go in, settling in the backControlTop idle (v3).',
      'The mounted fighter, back taken: holds the mountBottom idle until the impact frame 3, turns away onto the side and the belly, is pulled up onto the knees with the back to the taker and dragged back onto the hips over three frames, settling in the backControlBottom idle (v3).'),
@@ -253,7 +315,7 @@ def run():
         pair = {'rule': 'paired transition; preview layering by frame: ' + lay, 'partnerDx': 14 if a0.startswith('back') or h0.startswith('back') else 2,
                 'layering': LAY_B if 'back' in lay.split(':')[0] else LAY_M, 'transitionLayering': lay}
         if lay.startswith('back'): pair['legsOver'] = dict(BCT['pair']['legsOver'], untilFrame=int(lay.split(',')[0].split('-')[1]))
-        else: pair['legsOverFrom'] = 3
+        elif name == 'mountTakeTheBack': pair['legsOverFrom'] = 3
         # the E-row fighter (taker side for back moves, mounter for take the back) is 'T'; actor state gets the base name
         tname, bname = (name + 'Hit', name) if actor == 'victim' else (name, name + 'Hit')
         tb, bb = (h0, a0) if actor == 'victim' else (a0, h0)
