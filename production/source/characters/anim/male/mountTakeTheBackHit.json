@@ -100,7 +100,11 @@
       "brown-eyes",
       "purple-eyes"
     ],
-    "pending": []
+    "pending": [],
+    "noLagFrames": [
+      7,
+      8
+    ]
   },
   "bob": {
     "rule": "no bob: the body lies still (bob rows would move it sideways once laid down)",

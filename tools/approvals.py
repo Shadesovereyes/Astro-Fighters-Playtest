@@ -10,10 +10,14 @@ APPROVED = {  # move base name -> (time ET, version); the partner '<name>Hit' st
     'backClinchTurnIn': ('2026-11-29 18:45 ET', 'v1'), 'clinchTaiSabaki': ('2026-11-29 18:45 ET', 'v1'),
     'backClinchTurnInThrow': ('2026-11-29 18:45 ET', 'v1'), 'backClinchTurningElbow': ('2026-11-29 18:45 ET', 'v1'),
 }
+# frames where long hair falls follow the head with no lag: the first two upright frames after lying (the lag otherwise
+# drags the falls from the lying pose and they fly up above the head; Christopher 2026-11-30 long-hair note)
+NOLAG = {'mountTakeTheBackHit': [7, 8], 'sideControlScrambleOut': [3, 4], 'sideControlScrambleOutHit': [5, 6]}
 def rec(state):
     base = state[:-3] if state.endswith('Hit') and state[:-3] in APPROVED else state
     return APPROVED.get(base)
 def stamp(s):
+    if s['state'] in NOLAG: s.setdefault('overlays', {})['noLagFrames'] = NOLAG[s['state']]
     r = rec(s['state'])
     if not r: return s
     at, v = r

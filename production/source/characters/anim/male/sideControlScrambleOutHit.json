@@ -100,7 +100,11 @@
       "brown-eyes",
       "purple-eyes"
     ],
-    "pending": []
+    "pending": [],
+    "noLagFrames": [
+      5,
+      6
+    ]
   },
   "bob": {
     "rule": "a slow breath",
