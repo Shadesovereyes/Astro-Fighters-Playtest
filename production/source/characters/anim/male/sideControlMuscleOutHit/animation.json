@@ -18,7 +18,7 @@
       "E",
       "W"
     ],
-    "columns": "frames 0\u201315"
+    "columns": "frames 0–15"
   },
   "layers": {
     "body": "body.png",
@@ -291,11 +291,11 @@
     },
     "cleanup": {
       "cleanupRemoved": [
-        16,
-        16,
         17,
-        16,
-        16,
+        17,
+        18,
+        17,
+        17,
         9,
         8,
         8,

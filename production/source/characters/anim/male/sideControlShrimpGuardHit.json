@@ -154,7 +154,7 @@
     ]
   },
   "lean": {
-    "rule": "leaning in over the mounted fighter",
+    "rule": "leaning in over the mounted fighter; head lean 3 (2026-11-30): the chest bends down onto the bottom fighter so no background shows under the belly",
     "torsoShear": true,
     "dx": {
       "pelvis": [
@@ -174,12 +174,12 @@
         0
       ],
       "head": [
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
         9,
         6,
         3,
