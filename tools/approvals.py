@@ -5,6 +5,8 @@ D = '/home/user/astro-fighters-playtest/production/source/characters/anim/male/'
 APPROVED = {  # move base name -> (time ET, version); the partner '<name>Hit' state shares it
     'clinchDisengage': ('2026-11-29 18:29 ET', 'v1'), 'clinchDuckUnder': ('2026-11-29 18:29 ET', 'v1'), 'feintJab': ('2026-11-29 18:29 ET', 'v1'),
     'backControlPeel': ('2026-11-29 18:29 ET', 'v3'),
+    'backClinchTurnIn': ('2026-11-29 18:45 ET', 'v1'), 'clinchTaiSabaki': ('2026-11-29 18:45 ET', 'v1'),
+    'backClinchTurnInThrow': ('2026-11-29 18:45 ET', 'v1'), 'backClinchTurningElbow': ('2026-11-29 18:45 ET', 'v1'),
 }
 def rec(state):
     base = state[:-3] if state.endswith('Hit') and state[:-3] in APPROVED else state
