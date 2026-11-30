@@ -6,8 +6,9 @@ the taker, both look E), partnerDx 14.
                          hooks loose, turns to face the taker and falls flat; the taker climbs up astride (mountTop).
   backControlShoulderWalk Jiu-Jitsu, Back Control bottom -> Guard top: walks the shoulders down to the mat, turns in on the
                          impact and comes up on the knees inside the taker's legs; the taker falls back into guardBottom.
-  backControlWallWalk    Wrestler, Back Control bottom -> Free: posts, plants the feet and walks up (a wall or the ropes in
-                         the arena), breaking the grip on the impact, turns to face; the taker stands up behind.
+  backControlBreakFree   Wrestler, Back Control bottom -> Free, usable anywhere (renamed from Wall Walk Stand-Up and the
+                         boundary rule dropped, Christopher 2026-11-30): posts a hand, plants a foot and stands, breaking
+                         the grip on the impact, turns to face; the taker stands up behind.
   mountTakeTheBack       Mount top -> Back Control top: slides an arm under the far shoulder, sits back and pulls the
                          mounted fighter up and around onto his own hips on the impact, hooks in (backControlTop).
 Rules: the target holds its plain idle until the impact frame; impact frame held (impactHold 2), no smear.
@@ -86,11 +87,11 @@ def shoulder_walk():
          gb[0], gb[1], gb[2], gb[3], gb[0], gb[1], gb[2], gb[3]]
     return T, B, None, flipB, 'back:0-5,guardswap:6-'
 
-def wall_walk():
+def break_free():
     t, b, g = rng(BCT), rng(BCB), rng(G)
     stand = lambda s, **k: F(s, ln='guard-low-rear', lf='guard-low-lead', **k)
     B = [b[0],
-         F(b[0], ln='kneel-near', lf='sitx-far', an=band(25, 15), af=band(-20, -70), expr='squint'),          # 1 posts the hand, plants a foot (against the wall/ropes)
+         F(b[0], ln='kneel-near', lf='sitx-far', an=band(25, 15), af=band(-20, -70), expr='squint'),          # 1 posts the hand, plants a foot
          stand(g[0], bob=(8, 8, 9), lean=(1, 3), an=band(20, 10), af=band(-16, -60), root=(-3, 0), expr='squint'),  # 2 walks the feet up
          stand(g[0], bob=(4, 4, 5), lean=(0, 1), an=band(-10, -30), af=band(-14, -40), root=(-5, 0), expr='squint'),  # 3 IMPACT: stands, grip breaks
          stand(g[0], bob=(4, 4, 5), lean=(0, 1), an=band(-10, -30), af=band(-14, -40), expr='squint'),
@@ -142,8 +143,8 @@ MOVES = [
     ('backControlShoulderWalk', shoulder_walk, 'victim', 'Shoulder Walk', 'Jiu-Jitsu', 'backControlBottom', 'guardTop', 'backControlTop', 'guardBottom',
      'Shoulder Walk from the bottom of Back Control (Jiu-Jitsu, defence to offence): slides down and walks the shoulders across the mat, then on the impact frame 4 turns in and comes up on the knees inside the taker\'s legs (held on 5), posturing in the guardTop idle.',
      'The taker, shoulder-walked: holds the backControlTop idle until the impact frame 4, is driven back (held) and falls onto his back, wraps the legs round the waist and settles in the guardBottom idle.'),
-    ('backControlWallWalk', wall_walk, 'victim', 'Wall Walk Stand-Up', 'Wrestler', 'backControlBottom', 'guard', 'backControlTop', 'guard',
-     'Wall Walk Stand-Up from the bottom of Back Control (Wrestler, straight to Free): posts a hand and plants a foot against the wall or the ropes, walks the feet up and on the impact frame 3 stands and breaks the grip (held on 4), turns to face and settles in the guard.',
+    ('backControlBreakFree', break_free, 'victim', 'Break Free', 'Wrestler', 'backControlBottom', 'guard', 'backControlTop', 'guard',
+     'Break Free from the bottom of Back Control (Wrestler, straight to Free, usable anywhere): posts a hand and plants a foot, drives up and on the impact frame 3 stands and breaks the grip (held on 4), turns to face and settles in the guard.',
      'The taker, walked off: holds the backControlTop idle until the impact frame 3 (the grip is broken, held), sits up behind a posted hand, does a technical stand-up and settles in the guard.'),
     ('mountTakeTheBack', take_back, 'taker', 'Take the Back', 'everyone', 'mountTop', 'backControlTop', 'mountBottom', 'backControlBottom',
      'Take the Back from the top of the Mount: slides an arm under the far shoulder, shifts the hips back, then on the impact frame 3 hooks the shoulder and pulls (held on 4); the mounted fighter turns away onto the belly, the taker belts the chest, sits down and drags him back onto the hips as the hooks go in, settling in the backControlTop idle (v3).',

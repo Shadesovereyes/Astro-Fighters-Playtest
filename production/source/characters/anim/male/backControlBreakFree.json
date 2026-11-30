@@ -1,8 +1,8 @@
 {
   "schema": "astro-fighters-character-posed-animation/v1",
   "body": "male",
-  "state": "backControlWallWalkHit",
-  "status": "E/W candidate v1 2026-11-29 (Wall Walk Stand-Up, partner side: backControlTop -> guard), awaiting user approval; S/N to author",
+  "state": "backControlBreakFree",
+  "status": "E/W candidate v1 2026-11-29 (Break Free: backControlBottom -> guard), awaiting user approval; S/N to author",
   "frames": 14,
   "fps": 6,
   "sourceDirection": "E",
@@ -17,7 +17,7 @@
       "frameShift": 0
     }
   },
-  "intent": "The taker, walked off: holds the backControlTop idle until the impact frame 3 (the grip is broken, held), sits up behind a posted hand, does a technical stand-up and settles in the guard.",
+  "intent": "Break Free from the bottom of Back Control (Wrestler, straight to Free, usable anywhere): posts a hand and plants a foot, drives up and on the impact frame 3 stands and breaks the grip (held on 4), turns to face and settles in the guard.",
   "units": "Pixels in the 64x64 frame of the source direction. x grows toward the facing (E). Rows grow downward.",
   "palette": {
     "L": "#f6a35b",
@@ -105,52 +105,52 @@
   "bob": {
     "rule": "a slow breath",
     "dy": [
-      9,
-      9,
-      9,
-      9,
-      9,
-      9,
-      10,
-      5,
+      13,
+      13,
+      8,
+      4,
+      4,
       3,
+      1,
+      2,
       1,
       1,
       2,
       1,
-      1
+      1,
+      2
     ],
     "head": [
-      7,
-      7,
+      14,
+      14,
       8,
-      7,
-      7,
-      7,
-      10,
-      5,
+      4,
+      4,
+      3,
+      1,
       3,
       1,
       1,
       3,
       1,
-      1
+      1,
+      3
     ],
     "arms": [
+      13,
+      13,
       9,
-      10,
-      10,
-      9,
-      9,
-      9,
-      10,
+      5,
       5,
       3,
+      1,
+      2,
       2,
       1,
       2,
       2,
-      1
+      1,
+      2
     ]
   },
   "lean": {
@@ -158,14 +158,14 @@
     "torsoShear": true,
     "dx": {
       "pelvis": [
-        0,
-        0,
-        0,
         -1,
         -1,
+        1,
         0,
         0,
-        -1,
+        0,
+        0,
+        0,
         0,
         0,
         0,
@@ -174,14 +174,14 @@
         0
       ],
       "head": [
-        3,
-        3,
-        3,
         -3,
         -3,
         3,
-        -4,
-        0,
+        1,
+        1,
+        2,
+        2,
+        2,
         2,
         2,
         2,
@@ -203,7 +203,11 @@
         0
       ],
       [
-        0,
+        -3,
+        0
+      ],
+      [
+        -5,
         0
       ],
       [
@@ -211,7 +215,7 @@
         0
       ],
       [
-        0,
+        -6,
         0
       ],
       [
@@ -219,11 +223,7 @@
         0
       ],
       [
-        -1,
-        0
-      ],
-      [
-        -2,
+        0,
         0
       ],
       [
@@ -261,7 +261,11 @@
         0
       ],
       [
-        0,
+        3,
+        0
+      ],
+      [
+        5,
         0
       ],
       [
@@ -269,7 +273,7 @@
         0
       ],
       [
-        0,
+        6,
         0
       ],
       [
@@ -277,11 +281,7 @@
         0
       ],
       [
-        1,
-        0
-      ],
-      [
-        2,
+        0,
         0
       ],
       [
@@ -672,30 +672,30 @@
         "foot": "levelL"
       },
       {
-        "name": "hook-near",
+        "name": "sitx-near",
         "construction": "band",
         "hipX": 33,
         "hipRow": 52,
-        "kneeX": 45,
-        "kneeRow": 43,
+        "kneeX": 43,
+        "kneeRow": 53,
         "ankle": [
-          52,
-          51
+          53,
+          53
         ],
-        "foot": "pointDR"
+        "foot": "levelR"
       },
       {
-        "name": "hook-far",
+        "name": "sitx-far",
         "construction": "band",
         "hipX": 31,
         "hipRow": 52,
-        "kneeX": 44,
-        "kneeRow": 44,
+        "kneeX": 42,
+        "kneeRow": 53,
         "ankle": [
-          51,
-          51
+          52,
+          53
         ],
-        "foot": "pointDR"
+        "foot": "levelR"
       },
       {
         "name": "sc-near",
@@ -724,30 +724,30 @@
         "foot": "pointDR"
       },
       {
-        "name": "sitx-near",
+        "name": "hook-near",
         "construction": "band",
         "hipX": 33,
         "hipRow": 52,
-        "kneeX": 43,
-        "kneeRow": 53,
+        "kneeX": 45,
+        "kneeRow": 43,
         "ankle": [
-          53,
-          53
+          52,
+          51
         ],
-        "foot": "levelR"
+        "foot": "pointDR"
       },
       {
-        "name": "sitx-far",
+        "name": "hook-far",
         "construction": "band",
         "hipX": 31,
         "hipRow": 52,
-        "kneeX": 42,
-        "kneeRow": 53,
+        "kneeX": 44,
+        "kneeRow": 44,
         "ankle": [
-          52,
-          53
+          51,
+          51
         ],
-        "foot": "levelR"
+        "foot": "pointDR"
       },
       {
         "name": "lying-near",
@@ -852,35 +852,35 @@
     ],
     "near": [
       6,
-      6,
-      6,
-      6,
-      6,
-      16,
       4,
       3,
       3,
+      3,
+      3,
+      1,
+      3,
       1,
       1,
       3,
       1,
-      1
+      1,
+      3
     ],
     "far": [
       7,
       7,
-      7,
-      7,
-      7,
-      17,
-      17,
+      2,
+      2,
       2,
       2,
       0,
+      2,
+      0,
       0,
       2,
       0,
-      0
+      0,
+      2
     ]
   },
   "arms": {
@@ -901,42 +901,10 @@
     "near": [
       {
         "construction": "band",
-        "angle": -66,
+        "angle": -40,
         "elbow": {
           "at": 8,
-          "angle": -112
-        }
-      },
-      {
-        "construction": "band",
-        "angle": -66,
-        "elbow": {
-          "at": 8,
-          "angle": -112
-        }
-      },
-      {
-        "construction": "band",
-        "angle": -66,
-        "elbow": {
-          "at": 8,
-          "angle": -112
-        }
-      },
-      {
-        "construction": "band",
-        "angle": -90,
-        "elbow": {
-          "at": 8,
-          "angle": -130
-        }
-      },
-      {
-        "construction": "band",
-        "angle": -90,
-        "elbow": {
-          "at": 8,
-          "angle": -130
+          "angle": -170
         }
       },
       {
@@ -949,18 +917,50 @@
       },
       {
         "construction": "band",
-        "angle": 25,
+        "angle": 20,
         "elbow": {
           "at": 8,
-          "angle": 15
+          "angle": 10
         }
       },
       {
         "construction": "band",
-        "angle": -60,
+        "angle": -10,
         "elbow": {
           "at": 8,
-          "angle": -100
+          "angle": -30
+        }
+      },
+      {
+        "construction": "band",
+        "angle": -10,
+        "elbow": {
+          "at": 8,
+          "angle": -30
+        }
+      },
+      {
+        "construction": "band",
+        "angle": -20,
+        "elbow": {
+          "at": 8,
+          "angle": 212
+        }
+      },
+      {
+        "construction": "band",
+        "angle": -20,
+        "elbow": {
+          "at": 8,
+          "angle": 212
+        }
+      },
+      {
+        "construction": "band",
+        "angle": -20,
+        "elbow": {
+          "at": 8,
+          "angle": 212
         }
       },
       {
@@ -1015,66 +1015,66 @@
     "far": [
       {
         "construction": "band",
-        "angle": -62,
+        "angle": -46,
         "elbow": {
           "at": 8,
-          "angle": -100
+          "angle": -160
         }
       },
       {
         "construction": "band",
-        "angle": -62,
+        "angle": -20,
         "elbow": {
           "at": 8,
-          "angle": -100
+          "angle": -70
         }
       },
       {
         "construction": "band",
-        "angle": -62,
+        "angle": -16,
         "elbow": {
           "at": 8,
-          "angle": -100
+          "angle": -60
         }
       },
       {
         "construction": "band",
-        "angle": -100,
+        "angle": -14,
         "elbow": {
           "at": 8,
-          "angle": -140
+          "angle": -40
         }
       },
       {
         "construction": "band",
-        "angle": -100,
+        "angle": -14,
         "elbow": {
           "at": 8,
-          "angle": -140
+          "angle": -40
         }
       },
       {
         "construction": "band",
-        "angle": -60,
+        "angle": -45,
         "elbow": {
           "at": 8,
-          "angle": -90
+          "angle": 222
         }
       },
       {
         "construction": "band",
-        "angle": -50,
+        "angle": -45,
         "elbow": {
           "at": 8,
-          "angle": -90
+          "angle": 222
         }
       },
       {
         "construction": "band",
-        "angle": -70,
+        "angle": -45,
         "elbow": {
           "at": 8,
-          "angle": -110
+          "angle": 222
         }
       },
       {
@@ -1879,8 +1879,8 @@
     }
   },
   "clips": {
-    "rule": "plays from backControlTop; ends guard",
-    "backControlWallWalkHit": {
+    "rule": "plays from backControlBottom; ends guard",
+    "backControlBreakFree": {
       "frames": [
         0,
         1,
@@ -1918,8 +1918,8 @@
       "rule": "after the partner's body and before the arms, draw self body + look layers again, clipped to frame rows >= fromRow (the hooks in front of the partner's waist)",
       "untilFrame": 4
     },
-    "partner": "backControlWallWalk",
-    "top": "self"
+    "partner": "backControlBreakFreeHit",
+    "top": "partner"
   },
   "expressions": {
     "rule": "facial expression per frame, drawn in the eye layers (eye, lid, brow and mouth lines only, no skin): coordinates from the top-left of the frame's eye block, x toward the facing; '@dx,dy' keeps the layer's own pixel (the iris colour)",
@@ -1997,9 +1997,9 @@
         "squint",
         "squint",
         "squint",
-        "pain",
-        "pain",
         "squint",
+        "squint",
+        null,
         null,
         null,
         null,
@@ -2069,11 +2069,11 @@
     "groundSnap": [
       true,
       true,
-      true,
-      true,
-      true,
-      true,
-      true,
+      false,
+      false,
+      false,
+      false,
+      false,
       false,
       false,
       false,
@@ -2083,12 +2083,155 @@
       false
     ]
   },
+  "faceFlip": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+  ],
   "approved": {
     "by": "Christopher",
     "at": "2026-11-28 20:51 ET (v4)",
     "directions": [
       "E",
       "W"
+    ]
+  },
+  "events": {
+    "rule": "per-frame gameplay data per facing; frame 3 is the impact, held on frame 4",
+    "E": [
+      {
+        "frame": 0,
+        "type": "startup"
+      },
+      {
+        "frame": 1,
+        "type": "startup"
+      },
+      {
+        "frame": 2,
+        "type": "startup"
+      },
+      {
+        "frame": 3,
+        "type": "active",
+        "move": "Break Free",
+        "damage": "none",
+        "effect": "backControlBottom -> guard (Wrestler)",
+        "impactHold": 2
+      },
+      {
+        "frame": 4,
+        "type": "recovery"
+      },
+      {
+        "frame": 5,
+        "type": "recovery"
+      },
+      {
+        "frame": 6,
+        "type": "recovery"
+      },
+      {
+        "frame": 7,
+        "type": "recovery"
+      },
+      {
+        "frame": 8,
+        "type": "recovery"
+      },
+      {
+        "frame": 9,
+        "type": "recovery"
+      },
+      {
+        "frame": 10,
+        "type": "recovery"
+      },
+      {
+        "frame": 11,
+        "type": "recovery"
+      },
+      {
+        "frame": 12,
+        "type": "recovery"
+      },
+      {
+        "frame": 13,
+        "type": "recovery"
+      }
+    ],
+    "W": [
+      {
+        "frame": 0,
+        "type": "startup"
+      },
+      {
+        "frame": 1,
+        "type": "startup"
+      },
+      {
+        "frame": 2,
+        "type": "startup"
+      },
+      {
+        "frame": 3,
+        "type": "active",
+        "move": "Break Free",
+        "damage": "none",
+        "effect": "backControlBottom -> guard (Wrestler)",
+        "impactHold": 2
+      },
+      {
+        "frame": 4,
+        "type": "recovery"
+      },
+      {
+        "frame": 5,
+        "type": "recovery"
+      },
+      {
+        "frame": 6,
+        "type": "recovery"
+      },
+      {
+        "frame": 7,
+        "type": "recovery"
+      },
+      {
+        "frame": 8,
+        "type": "recovery"
+      },
+      {
+        "frame": 9,
+        "type": "recovery"
+      },
+      {
+        "frame": 10,
+        "type": "recovery"
+      },
+      {
+        "frame": 11,
+        "type": "recovery"
+      },
+      {
+        "frame": 12,
+        "type": "recovery"
+      },
+      {
+        "frame": 13,
+        "type": "recovery"
+      }
     ]
   }
 }
