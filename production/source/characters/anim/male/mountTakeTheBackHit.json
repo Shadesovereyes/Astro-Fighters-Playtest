@@ -2,7 +2,7 @@
   "schema": "astro-fighters-character-posed-animation/v1",
   "body": "male",
   "state": "mountTakeTheBackHit",
-  "status": "E/W candidate v1 2026-11-29 (Take the Back, partner side: mountBottom -> backControlBottom), awaiting user approval; S/N to author",
+  "status": "E/W APPROVED by user 2026-11-30 12:14 ET (v3.1) (Take the Back, partner side: mountBottom -> backControlBottom); S/N to author",
   "frames": 16,
   "fps": 6,
   "sourceDirection": "E",
@@ -2173,5 +2173,13 @@
     true,
     true,
     true
-  ]
+  ],
+  "approved": {
+    "by": "Christopher",
+    "at": "2026-11-30 12:14 ET (v3.1)",
+    "directions": [
+      "E",
+      "W"
+    ]
+  }
 }
