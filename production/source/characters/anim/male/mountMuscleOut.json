@@ -2,7 +2,7 @@
   "schema": "astro-fighters-character-posed-animation/v1",
   "body": "male",
   "state": "mountMuscleOut",
-  "status": "E/W candidate v1 2026-11-29 (Muscle Out: Mount bottom -> Side Control bottom), awaiting user approval; S/N to author",
+  "status": "E/W APPROVED by user 2026-11-30 12:14 ET (v2.5) (Muscle Out: Mount bottom -> Side Control bottom); S/N to author",
   "frames": 16,
   "fps": 6,
   "sourceDirection": "E",
@@ -2256,6 +2256,14 @@
         "frame": 15,
         "type": "recovery"
       }
+    ]
+  },
+  "approved": {
+    "by": "Christopher",
+    "at": "2026-11-30 12:14 ET (v2.5)",
+    "directions": [
+      "E",
+      "W"
     ]
   }
 }
