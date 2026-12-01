@@ -35,6 +35,7 @@ BCT, BCB, G = load(D + 'backControlTop.json'), load(D + 'backControlBottom.json'
 GSS, GMO = load(D + 'guardScissorSweep.json'), load(D + 'guardMuscleOut.json')
 SCT = load(D + 'sideControlTop.json')
 BKH, BKD = load(D + 'backClinchHold.json'), load(D + 'backClinchHeld.json')
+CLH, CLD = load(D + 'clinchHold.json'), load(D + 'clinchHeld.json')
 IMPACT = 3
 LAY_B, LAY_G, LAY_M = BCT['pair']['layering'], ['guardBottom far-arm', 'guardTop far-arm, body, clothing, hair, eyes', 'guardBottom body, clothing, hair, eyes', 'guardTop arms', 'guardBottom arms'], MT['pair']['layering']
 ALLP = (poses(SCT, 'sc-near', 'sc-far') + poses(BCT, 'hook-near', 'hook-far') + poses(BCB, 'sitx-near', 'sitx-far') + poses(MT, 'kneel-near', 'kneel-far') + poses(MB, 'lying-near', 'lying-far')
@@ -272,6 +273,81 @@ def upa():
     flipT = [False] * 7 + [True] * 9
     return T, B, flipT, flipB, 'mount:0-4,sep:5-6,guard:7-'
 
+def stack_pass():
+    """Stack Pass (engine jjStackPass, Jiu-Jitsu, Guard top -> Mount top): scoops both arms under the legs, lifts and drives
+    forward, stacking the guard player onto the shoulders (impact), pushes the folded legs aside and slides a knee across into
+    the mount. Kneeling body: head lean only (shear rule). Root +10 carries guard pdx 12 to mount pdx 2."""
+    gt, gb, mt, mb = rng(GT), rng(GB), rng(MT), rng(MB)
+    T = [gt[0],
+         F(gt[0], an=band(-50, -30), af=band(-54, -34), expr='squint'),                                      # 1 scoops both arms under the legs
+         F(gt[0], lean=(0, 3), an=band(-70, -40), af=band(-74, -44), root=(2, 0), expr='squint'),            # 2 lifts the legs, drives forward
+         F(gt[0], lean=(0, 5), an=band(-55, -85), af=band(-60, -90), root=(3, 0), expr='squint'),          # 3 IMPACT: stacks him onto the shoulders
+         F(gt[0], lean=(0, 5), an=band(-55, -85), af=band(-60, -90), expr='squint'),
+         F(gt[0], lean=(0, 4), an=band(-40, -60), af=band(-36, -56), root=(2, 0), expr='squint'),          # 5 pushes the folded legs aside
+         F(mt[0], root=(2, 0), expr='squint'),                                                               # 6 slides the knee across
+         F(mt[0], root=(1, 0)),                                                                              # 7 settles astride
+         mt[1], mt[2], mt[3], mt[0], mt[1], mt[2], mt[3], mt[0]]
+    B = [gb[0], gb[1], gb[2],
+         F(gb[0], rot=(270, 10, 0, True), ln='hip-near', lf='hip-far', an=band(-90, -140), af=band(-80, -130), expr='pain'),  # 3 IMPACT: stacked, knees to the face
+         F(gb[0], rot=(270, 10, 0, True), ln='hip-near', lf='hip-far', an=band(-90, -140), af=band(-80, -130), expr='pain'),
+         F(gb[0], ln='lying-near', lf='hip-far', an=band(-80, -130), af=band(-76, -126), expr='pain'),       # 5 legs pushed aside, one down
+         F(mb[0], an=band(-90, -150), af=band(-80, -140), expr='pain'),                                      # 6 flattened under him
+         mb[0], mb[1], mb[2], mb[3], mb[0], mb[1], mb[2], mb[3], mb[0]]
+    return T, B, None, None, 'guard:0-4,mount:5-'
+
+def sit_up_single():
+    """Sit-Up to Single Leg (engine wrSitUpSingle, Wrestler, Guard bottom -> Clinch holder): posts an elbow, sits up on the
+    posted hand, reaches round the near leg and comes up on a knee holding it (impact), drives up to the feet; the top fighter
+    hops back up onto the feet and both settle in the clinch (pdx 12 -> 27: the sitter backs off 9 px as it sits up, the top is driven back 6 px)."""
+    gt, gb, g, ch, cd = rng(GT), rng(GB), rng(G), rng(CLH), rng(CLD)
+    stand = lambda s, **k: F(s, ln='guard-low-rear', lf='guard-low-lead', **k)
+    UPR = (0, 0, 0, True)
+    seat = lambda **k: F(fr(BCB), ln='sit-near', lf='sit-far', **k)
+    B = [gb[0],
+         F(gb[0], an=band(25, 15), af=band(-60, -100), expr='squint'),                                       # 1 opens the legs, posts an elbow
+         seat(lean=(0, -2), an=band(25, 15), af=band(-50, -80), root=(-9, 0), expr='squint'),               # 2 sits up on the posted hand (seated pivot is the hip: back off the lying offset)
+         seat(lean=(0, 2), an=band(25, 15), af=band(-70, -60), expr='squint'),                               # 3 reaches round the near leg
+         F(fr(MT), rot=UPR, bob=(11, 11, 11), lean=(0, 3), ln='kneel-near', lf='sit-far', an=band(-60, -50), af=band(-64, -54), expr='squint'),  # 4 IMPACT: up on a knee, the leg locked
+         F(fr(MT), rot=UPR, bob=(11, 11, 11), lean=(0, 3), ln='kneel-near', lf='sit-far', an=band(-60, -50), af=band(-64, -54), expr='squint'),
+         stand(g[0], bob=(7, 7, 8), lean=(0, 4), an=band(-62, -56), af=band(-66, -60), expr='squint'),       # 6 drives up off the knee
+         stand(g[0], bob=(4, 4, 5), lean=(0, 4), an=band(-70, -80), af=band(-76, -90), expr='squint'),       # 7 up, hands climbing to the body
+         ch[0], ch[1], ch[2], ch[3], ch[0], ch[1], ch[2], ch[3]]
+    T = [gt[0], gt[1], gt[2], gt[3],
+         F(gt[0], lean=(0, -2), an=band(-20, -60), af=band(-30, -70), expr='pain'),                         # 4 IMPACT: the leg is grabbed, tipped back
+         F(gt[0], lean=(0, -2), an=band(-20, -60), af=band(-30, -70), expr='pain'),
+         F(fr(MT), rot=UPR, bob=(10, 10, 10), lean=(0, -2), ln='kneel-near', lf='sit-far', an=band(-60, -90), af=band(-56, -86), root=(-2, 0), expr='squint'),  # 6 up on a foot
+         stand(g[0], bob=(5, 5, 6), lean=(0, -1), an=band(-60, -90), af=band(-56, -86), root=(-2, 0), expr='squint'),  # 7 hops back up, hands on the head
+         F(cd[0], root=(-2, 0)), cd[1], cd[2], cd[3], cd[0], cd[1], cd[2], cd[3]]
+    return T, B, None, None, 'guard:0-3,sep:4-7,clinchr:8-'
+
+def seated_arm_drag():
+    """Seated Arm Drag (engine jjSeatedArmDrag, Jiu-Jitsu, Guard bottom -> Back Control top): grabs the wrist, sits up and drags
+    the arm across (impact); the top fighter falls forward onto the hands and is pulled past while the dragger climbs up the
+    side behind him (drawn behind), turns (faceFlip) and sits in behind with the hooks in. The top crawls 14 px forward and
+    the dragger 21 px the other way (9 of them backing off the lying offset as it sits up), so the pair ends in Back Control (pdx 14) with the dragger behind, both looking E-ward of
+    the dragger's row."""
+    gt, gb, bt, bb = rng(GT), rng(GB), rng(BCT), rng(BCB)
+    UPR = (0, 0, 0, True)
+    seat = lambda **k: F(fr(BCB), ln='sit-near', lf='sit-far', **k)
+    B = [gb[0],
+         F(gb[0], an=band(-70, -60), af=band(-40, -70), expr='squint'),                                      # 1 grabs the wrist
+         seat(lean=(0, -2), an=band(-60, -40), af=band(25, 15), root=(-9, 0), expr='squint'),                              # 2 sits up on a posted hand
+         seat(lean=(0, 3), an=band(10, -40), af=band(-90, -120), root=(6, 0), expr='squint'),               # 3 IMPACT: drags the arm across, reaches over the back
+         seat(lean=(0, 3), an=band(10, -40), af=band(-90, -120), expr='squint'),
+         F(fr(MT), rot=UPR, bob=(12, 12, 12), lean=(0, 2), an=band(-70, -100), af=band(-60, -90), root=(8, 0), expr='squint'),  # 5 up on the knees, climbing up the side (behind him)
+         F(fr(MT), rot=UPR, bob=(12, 12, 12), lean=(0, 2), an=band(-70, -110), af=band(-64, -100), root=(5, 0), expr='squint'), # 6 turned behind him, arms round the chest
+         F(bt[0], root=(2, 0)),                                                                              # 7 sits in behind, hooks in
+         bt[1], bt[2], bt[3], bt[0], bt[1], bt[2], bt[3], bt[0]]
+    flipB = [False] * 6 + [True] * 10
+    T = [gt[0], gt[1], gt[2],
+         F(gt[0], lean=(0, 5), an=band(-60, -60), af=band(-30, -40), root=(3, 0), expr='pain'),            # 3 IMPACT: the arm is dragged across, he pitches forward
+         F(gt[0], lean=(0, 5), an=band(-60, -60), af=band(-30, -40), expr='pain'),
+         F(fr(MT), rot=UPR, bob=(14, 14, 15), lean=(0, 5), an=band(-45, -45), af=band(-40, -40), root=(5, 0), expr='pain'),  # 5 falls forward onto the hands
+         F(fr(MT), rot=UPR, bob=(14, 14, 15), lean=(0, 4), an=band(-42, -42), af=band(-38, -38), root=(4, 0), expr='pain'),   # 6 pulled on past
+         F(bb[0], bob=(14, 15, 14), root=(2, 0), expr='pain'),                                               # 7 sits back onto the dragger's hips
+         bb[1], bb[2], bb[3], bb[0], bb[1], bb[2], bb[3], bb[0]]
+    return T, B, None, flipB, 'guard:0-2,sepb:3-6,backr:7-'
+
 MOVES = [
     ('backControlPeel', peel, 'victim', 'Peel', 'everyone', 'backControlBottom', 'mountBottom', 'backControlTop', 'mountTop',
      'Peel from the bottom of Back Control (one step back = Mount): both hands strip the seat-belt wrist off the chest on the impact frame 3 (held on 4), kicks the hooks loose, turns in to face the taker and falls flat on the back into the mountBottom idle.',
@@ -300,9 +376,19 @@ MOVES = [
     ('mountTakeTheBack', take_back, 'taker', 'Take the Back', 'everyone', 'mountTop', 'backControlTop', 'mountBottom', 'backControlBottom',
      'Take the Back from the top of the Mount: slides an arm under the far shoulder, shifts the hips back, then on the impact frame 3 hooks the shoulder and pulls (held on 4); the mounted fighter turns away onto the belly, the taker belts the chest, sits down and drags him back onto the hips as the hooks go in, settling in the backControlTop idle (v3).',
      'The mounted fighter, back taken: holds the mountBottom idle until the impact frame 3, turns away onto the side and the belly, is pulled up onto the knees with the back to the taker and dragged back onto the hips over three frames, settling in the backControlBottom idle (v3).'),
+    ('guardStackPass', stack_pass, 'taker', 'Stack Pass', 'Jiu-Jitsu', 'guardTop', 'mountTop', 'guardBottom', 'mountBottom',
+     'Stack Pass from the top of the Guard (Jiu-Jitsu, engine jjStackPass, to Mount top): scoops both arms under the legs, lifts and drives forward, and on the impact frame 3 stacks the guard player onto the shoulders (held on 4), pushes the folded legs aside and slides a knee across into the mountTop idle.',
+     'The guard player, stacked: holds the guardBottom idle until the impact frame 3, is rolled up onto the shoulders with the knees to the face (held on 4), the legs are pushed aside and he is flattened into the mountBottom idle.'),
+    ('guardSitUpSingle', sit_up_single, 'victim', 'Sit-Up to Single Leg', 'Wrestler', 'guardBottom', 'clinchHold', 'guardTop', 'clinchHeld',
+     'Sit-Up to Single Leg from the bottom of the Guard (Wrestler, engine wrSitUpSingle, to the clinch): opens the legs, posts an elbow, sits up on the posted hand and reaches round the near leg, then on the impact frame 4 comes up on a knee with the leg locked (held on 5), drives up to the feet and settles in the clinchHold idle.',
+     'The top fighter, single-legged: holds the guardTop idle until the impact frame 4 (the leg is grabbed and he tips back, held), comes up on a foot, hops back up onto the feet with the hands on the head and settles in the clinchHeld idle.'),
+    ('guardSeatedArmDrag', seated_arm_drag, 'victim', 'Seated Arm Drag', 'Jiu-Jitsu', 'guardBottom', 'backControlTop', 'guardTop', 'backControlBottom',
+     'Seated Arm Drag from the bottom of the Guard (Jiu-Jitsu, engine jjSeatedArmDrag, to Back Control top): grabs the wrist, sits up on a posted hand and on the impact frame 3 drags the arm across and reaches over the back (held on 4), climbs up the side behind the top fighter, turns and sits in behind with the hooks in (backControlTop idle).',
+     'The top fighter, arm-dragged: holds the guardTop idle until the impact frame 3 (the arm is dragged across and he pitches forward, held), falls onto the hands, is pulled on past and sits back onto the dragger\'s hips into the backControlBottom idle.'),
 ]
 
-IMP = {'backControlEscapeToTop': 4, 'backControlShoulderWalk': 4}
+IMP = {'backControlEscapeToTop': 4, 'backControlShoulderWalk': 4, 'guardSitUpSingle': 4}
+LOF = {'mountTakeTheBack': 3, 'guardSeatedArmDrag': 7}
 
 def run():
     out = []
@@ -312,10 +398,10 @@ def run():
         e = [{'frame': i, 'type': 'startup' if i < I else 'active' if i == I else 'recovery'} for i in range(n)]
         e[I].update({'move': move, 'damage': 'none', 'effect': '%s -> %s (%s)' % (a0, a1, who), 'impactHold': 2})
         ev = {'rule': 'per-frame gameplay data per facing; frame %d is the impact, held on frame %d' % (I, I + 1), 'E': e, 'W': copy.deepcopy(e)}
-        pair = {'rule': 'paired transition; preview layering by frame: ' + lay, 'partnerDx': 14 if a0.startswith('back') or h0.startswith('back') else 2,
-                'layering': LAY_B if 'back' in lay.split(':')[0] else LAY_M, 'transitionLayering': lay}
+        pair = {'rule': 'paired transition; preview layering by frame: ' + lay, 'partnerDx': 14 if a0.startswith('back') or h0.startswith('back') else 12 if a0.startswith('guard') else 2,
+                'layering': LAY_B if 'back' in lay.split(':')[0] else LAY_G if lay.startswith('guard') else LAY_M, 'transitionLayering': lay}
         if lay.startswith('back'): pair['legsOver'] = dict(BCT['pair']['legsOver'], untilFrame=int(lay.split(',')[0].split('-')[1]))
-        elif name == 'mountTakeTheBack': pair['legsOverFrom'] = 3
+        elif name in LOF: pair['legsOverFrom'] = LOF[name]
         # the E-row fighter (taker side for back moves, mounter for take the back) is 'T'; actor state gets the base name
         tname, bname = (name + 'Hit', name) if actor == 'victim' else (name, name + 'Hit')
         tb, bb = (h0, a0) if actor == 'victim' else (a0, h0)

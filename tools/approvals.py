@@ -15,7 +15,7 @@ APPROVED = {  # move base name -> (time ET, version); the partner '<name>Hit' st
 }
 # frames where long hair falls follow the head with no lag: the first two upright frames after lying (the lag otherwise
 # drags the falls from the lying pose and they fly up above the head; Christopher 2026-11-30 long-hair note)
-NOLAG = {'mountTakeTheBackHit': [7, 8], 'sideControlScrambleOut': [3, 4], 'sideControlScrambleOutHit': [5, 6]}
+NOLAG = {'guardSitUpSingle': [2, 3, 4, 5], 'guardSeatedArmDrag': [2, 3, 4, 5], 'mountTakeTheBackHit': [7, 8], 'sideControlScrambleOut': [3, 4], 'sideControlScrambleOutHit': [5, 6]}
 def rec(state):
     base = state[:-3] if state.endswith('Hit') and state[:-3] in APPROVED else state
     return APPROVED.get(base)
