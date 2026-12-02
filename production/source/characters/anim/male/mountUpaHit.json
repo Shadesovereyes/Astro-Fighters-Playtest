@@ -2,7 +2,7 @@
   "schema": "astro-fighters-character-posed-animation/v1",
   "body": "male",
   "state": "mountUpaHit",
-  "status": "E/W candidate v1 2026-11-29 (Upa, partner side: mountTop -> guardBottom), awaiting user approval; S/N to author",
+  "status": "E/W APPROVED by user 2026-12-02 10:40 ET (v1) (Upa, partner side: mountTop -> guardBottom); S/N to author",
   "frames": 16,
   "fps": 6,
   "sourceDirection": "E",
@@ -2169,5 +2169,13 @@
     true,
     true,
     true
-  ]
+  ],
+  "approved": {
+    "by": "Christopher",
+    "at": "2026-12-02 10:40 ET (v1)",
+    "directions": [
+      "E",
+      "W"
+    ]
+  }
 }

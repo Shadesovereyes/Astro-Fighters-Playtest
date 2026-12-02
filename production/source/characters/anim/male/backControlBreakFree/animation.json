@@ -2,7 +2,7 @@
   "schema": "astro-fighters-character-animation-output/v1",
   "body": "male",
   "state": "backControlBreakFree",
-  "status": "E/W candidate v1 2026-11-29 (Break Free: backControlBottom -> guard), awaiting user approval; S/N to author",
+  "status": "E/W APPROVED by user 2026-12-02 10:40 ET (v1) (Break Free: backControlBottom -> guard); S/N to author",
   "frames": 14,
   "fps": 6,
   "frameSize": [
@@ -18,7 +18,7 @@
       "E",
       "W"
     ],
-    "columns": "frames 0–13"
+    "columns": "frames 0\u201313"
   },
   "layers": {
     "body": "body.png",

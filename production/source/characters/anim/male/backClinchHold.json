@@ -2,7 +2,7 @@
   "schema": "astro-fighters-character-posed-animation/v1",
   "body": "male",
   "state": "backClinchHold",
-  "status": "E/W candidate v1 2026-11-26 (Back Clinch, holder), awaiting user approval; S/N to author",
+  "status": "E/W APPROVED by user 2026-12-02 10:40 ET (v1) (Back Clinch, holder); S/N to author",
   "frames": 4,
   "fps": 6,
   "sourceDirection": "E",
@@ -1460,5 +1460,13 @@
       ]
     },
     "intent": "strained: eyes squeezed under the weight"
+  },
+  "approved": {
+    "by": "Christopher",
+    "at": "2026-12-02 10:40 ET (v1)",
+    "directions": [
+      "E",
+      "W"
+    ]
   }
 }
