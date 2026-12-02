@@ -95,7 +95,7 @@ def specs():
         rot='upright')
     return out
 
-APPROVED = {'guard': '2026-11-26 19:02 ET (v4)', 'side': '2026-11-28 20:51 ET (v4)', 'backctl': '2026-11-28 20:51 ET (v4)'}
+APPROVED = {'guard': '2026-11-26 19:02 ET (v4)', 'side': '2026-11-28 20:51 ET (v4)', 'backctl': '2026-11-28 20:51 ET (v4)', 'backclinch': '2026-12-02 10:40 ET (v2)'}
 
 def run():
     done = []
