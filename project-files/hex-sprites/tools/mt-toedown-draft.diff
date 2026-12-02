@@ -1,0 +1,17 @@
+diff --git a/tools/stances.py b/tools/stances.py
+index 7eb8d34..80c10bc 100644
+--- a/tools/stances.py
++++ b/tools/stances.py
+@@ -216,8 +216,11 @@ def frontal(st, spec):
+             for k in range(F):
+                 if far[k] in lifted:
+                     b = dy[k]; n = '%s-%s-lift%s%d' % (d, st, sd, b); x = mx(HIPS[1])
+-                    add(n, (x, 40 + b), (x - (1 if d == 'S' else -1), 42 + b), (x - (1 if d == 'S' else -1), 50 + b))   # knee up toward the viewer, shin hanging
++                    add(n, (x, 40 + b), (x - (1 if d == 'S' else -1), 42 + b), (x - (1 if d == 'S' else -1), 50 + b), 'sToeDown')   # knee up toward the viewer, shin hanging
+                     sides[sd][k] = True; pose[sd][k] = n
++        if any(sides['R']) or any(sides['L']):   # the raised foot points slightly down like E's toe30k (Christopher 2026-10-20): toes below the instep
++            spec['legs']['feet']['sToeDown'] = {'use': 'front/back view foot of a lifted leg, pointing slightly down: instep, then the toes hanging a row below (Muay Thai lead-knee lift, matches E toe30k)', 'anchor': [3, -1],
++                                                'rows': ['#mLLm#', '#mLLLm#', '.#mLm#', '..##.']}
+         if any(sides['R']) or any(sides['L']):
+             v['legBand'] = {'sides': sides, 'pose': pose, 'z': {'R': [2] * F, 'L': [2] * F}, 'offset': {'R': 0, 'L': 0}}
+     fr['legLift'] = {'R': [0] * F, 'L': [0] * F}
