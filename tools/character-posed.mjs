@@ -195,7 +195,7 @@ function kickLeg(p, out) {
   }));
   closeLeg(out, true);
   pinchFill(out);
-  out.limb = { th, sh, kx, ky, wrapLen, seg, section: p.section };
+  out.limb = { th, sh, kx, ky, wrapLen, seg, section: p.section, crease: !!p.crease, hip: [p.hipX + 0.5, p.hipRow + 0.5], ankle: [ax, ay] };
   return out;
 }
 const legPoses = L.poses.map(buildLeg);
@@ -296,13 +296,20 @@ function bandArm(p) {
     const fwdTo = B.fistForwardUpTo ?? -135;   // forward fist from straight ahead up to this angle (toward up)
     const mir = { anchor: [B.fist.rows[0].length - 1 - B.fist.anchor[0], B.fist.anchor[1]], rows: B.fist.rows.map((r) => [...r].reverse().join('')) };
     if (p.fistKind === 'front' && B.fistFront) F = B.fistFront;   // knuckles toward the viewer (a punch at the camera)
+    else if (p.fistKind === 'palm' && B.palmUp) F = (a > -60 && a < 60 && B.palmDown) ? B.palmDown : B.palmUp;   // open hand: heel of the palm leads (palm strikes)
+    else if (p.fistKind === 'heel' && B.palmHeel) F = B.palmHeel;   // open hand, heel of the palm leading a straight thrust, fingers up (standing Sumo Palm)
+    else if (p.fistKind === 'gun' && B.fingerGun) F = B.fingerGun;   // finger gun: index finger pointing along the arm, thumb up (Chakra Bullet)
+    else if (p.fistKind === 'point' && B.fingerPoint) F = B.fingerPoint;   // pointing hand: index finger along the arm, thumb tucked (Shadow Possession)
     else if (p.fistKind === 'up' && B.fistUp) F = B.fistUp;
     else if (p.fistKind === 'forward') F = mir;
     else if (p.fistKind === 'back') F = B.fist;
     else if (a < -45 && a >= fwdTo) F = { anchor: [B.fist.rows[0].length - 1 - B.fist.anchor[0], B.fist.anchor[1]], rows: B.fist.rows.map((r) => [...r].reverse().join('')) };
     else if ((a > 135 || a < -135) && B.fistUp) F = B.fistUp;
-    // fistDy: a bent arm's fist may sit higher or lower on the wrist (whole pixels)
-    const x0 = Math.floor(ax) - F.anchor[0], y0 = Math.floor(ay) - F.anchor[1] + (E ? (E.fistDy ?? B.bentFistDy ?? 0) : 0);
+    // fistDy: a bent arm's fist may sit higher or lower on the wrist (whole pixels). A straight arm (elbow angle within
+    // 15 degrees of the upper arm) held near horizontal is not bent: its fist stays centred on the forearm band, so a
+    // straight punch's knuckles do not rise above the forearm (Christopher 2026-11-17: the cross fist looked rotated upward).
+    const straight = E && Math.abs(((E.angle - p.angle) % 360 + 540) % 360 - 180) <= 15 && Math.abs(Math.abs(a) - 90) <= 30;
+    const x0 = Math.floor(ax) - F.anchor[0], y0 = Math.floor(ay) - F.anchor[1] + (E ? (E.fistDy ?? (straight ? 0 : B.bentFistDy ?? 0)) : 0);
     F.rows.forEach((row, r) => [...row].forEach((c, j) => {
       if (c === '.') return;
       const q = key(x0 + j, y0 + r);
@@ -391,6 +398,16 @@ const torsoDropped = Array.from({ length: DROP }, (_, i) => AR.shoulder + Math.f
 const HEAD_DY = spec.lean?.headDy || 0;
 const leanY = (group, y) => (group === 'head' ? y + DROP + HEAD_DY : group === 'arm' ? y + DROP
   : group === 'torso' ? (torsoDropped.includes(y) ? null : y + torsoDropped.filter((r) => r > y).length) : y);
+// a front/back view may shorten the torso on its own (view torsoDrop, in place of lean.torsoDrop): a forward lean seen
+// from the front or behind reads as a shorter trunk with the head sunk between the shoulders
+const viewDrop = (d) => d?.torsoDrop ?? DROP;
+const viewLeanY = (d, group, y) => {
+  const n = viewDrop(d);
+  if (n === DROP) return leanY(group, y);
+  const dropped = Array.from({ length: n }, (_, i) => AR.shoulder + Math.floor((i + 0.5) * (R.torsoMaxRow - AR.shoulder + 1) / n));
+  return group === 'head' ? y + n + HEAD_DY : group === 'arm' ? y + n
+    : group === 'torso' ? (dropped.includes(y) ? null : y + dropped.filter((r) => r > y).length) : y;
+};
 const restGroup = new Map();
 for (const p of bodyRest.keys()) { const [x, y] = unkey(p); restGroup.set(p, leanGroup(bodyPart(x, y), y)); }
 
@@ -437,9 +454,13 @@ function frame(k) {
   // thickness of its pivot), so overlapping parts keep reading (outlineRule, user 2026-10-14)
   const joint = (p) => (x, y) => {
     if (y >= AR.shoulder + DROP) return false;
-    if (!(OUTLINE_RAISED && p.construction === 'band')) return true;
+    if (p.construction !== 'band') return true;
     const B = { ...A.band, ...(p.band || {}) };
-    return Math.hypot(x + 0.5 - T - B.pivot[0], y + 0.5 - DROP - B.pivot[1]) <= B.thickness / 2 + 1.5;
+    const atJoint = Math.hypot(x + 0.5 - T - B.pivot[0], y + 0.5 - DROP - B.pivot[1]) <= B.thickness / 2 + 1.5;
+    if (OUTLINE_RAISED) return atJoint;
+    // against empty space a band arm is always outlined, also above the shoulder row: an extended arm's top edge
+    // there was left open (Christopher 2026-11-17: top outline missing on extended arms and the bare fist)
+    return atJoint || rest.has(key(x, y));
   };
   const nj = joint(A.near[k]), fj = joint(A.far[k]);
   const na = closeArm(shifted(buildArm(A.near[k])), (x, y, q) => nj(x, y) || (A.near[k].construction !== 'band' && rest.has(q)));
@@ -616,9 +637,18 @@ function twistOf(d, k, g, y) {
 //   turn    hips turned: the shorts lose one column on that side (the column at 'col' is dropped, the outer ones move in)
 //   knee    the bent standing leg's knee moves dx sideways (rows: hip, knee, ankle; full at the knee)
 //   plant   the standing leg (side) moves dx as a whole, toward the centre line
+//   tiptoe  the heel raised: hem and sock risen 'up' rows over the shortened shin, the shoe drawn as an authored foot (rows, at, sample)
+//   kneeFront  a knee driven at (S) or away from (N) the viewer: that side's leg is left out from reference row 'from' down
+//           (every layer), and authored blocks (rows of sample chars, at) are drawn in front of the body and every outfit
+//           layer; each char takes the layer's own reference pixel at sample[char] (skin in body, cloth in the trousers or
+//           shorts that cover that spot, boot on the foot) and where a layer has nothing there the block cuts a hole in it,
+//           so a knee shows bare under shorts and clothed under long trousers
 //   rotate  torso and hips turned into the kick: on the far side of 'center' the listed columns are dropped per part
 //           (the outer columns close in, so that side narrows); the near side moves nearDx toward the centre; the
 //           head moves headDx and each band arm's shoulder armDx[side]
+//   shade   the body turned away on one side: torso, pelvis and the waist band drawn one ramp step darker (the far-side
+//           shade, as on the far arm) on the far side of output column 'from' (far: right = from and beyond, left = up to
+//           from), so the trunk reads as a turned volume instead of a flat front
 const variantsOf = (d, k) => (d.variants?.[k] || []).map((n) => { const v = FR.partVariants?.[n]; if (!v) throw new Error(`part variant ${n} not defined`); return v; });
 const bobOf = (d, k) => { const v = variantsOf(d, k).find((x) => x.bob !== undefined); return v ? v.bob : bob[k]; };
 function variantShear(d, k, x, y, group) {
@@ -658,12 +688,20 @@ function variantRotate(d, k, x, part) {
   }
   return dx;
 }
+const SHADE_PARTS = new Set(['torso', 'pelvis', 'sash']);
+function shadeOf(d, k, part, x) {   // true when the output pixel (x) of this part lies on a shade variant's far side
+  if (!SHADE_PARTS.has(part)) return false;
+  return variantsOf(d, k).some((v) => v.shade && (v.shade.far === 'right' ? x >= v.shade.from : x <= v.shade.from));
+}
+const shadeHex = (h) => { const s = symOf[h]; return s && s !== '#' ? pal[farShade[s]] : h; };
+// the wrist and hand of a band arm (from the wrap on; the authored fist has no reference row)
+const bandHand = (d, sd, fb) => (q) => { const a = fb.across.get(q); return !a || a[0] - d.armBand[sd].pivot[1] >= A.band.wrapFrom - 1; };
 const rotateArmDx = (d, k, sd) => variantsOf(d, k).reduce((a, v) => a + (v.rotate?.armDx?.[sd] || 0), 0);
 function frontalMove(d, k, part, y, x) {
   // crouch: a view's whole figure sits lower by d.crouch rows (every leg drops that many more bob rows)
   const b = bobOf(d, k) + (d.crouch || 0), lift = d.legLift || FR.legLift, far = d.far, limb = LIMB[part];
   const c0 = d.crouch || 0, cap = b, up = Math.min(bobOf(d, (k - 1 + F) % F) + c0, cap), lo = Math.min(bobOf(d, (k - 2 + F) % F) + c0, up), dyOf = [cap, up, lo];
-  let rows, dx = 0, z = 3;
+  let rows, dx = 0, z = 3, legDrop = [], zOver;
   if (limb?.[0] === 'leg') {
     const s = limb[1], n = lift[s][k] + b;
     if (bandSide(d, s, k)) rows = [];   // drawn as band legs instead (frontalLegs)
@@ -672,8 +710,8 @@ function frontalMove(d, k, part, y, x) {
       // shin rows a lower leg folding back); every leg also drops the frame's bob rows so the planted foot stays down
       // pose rows and bob rows may be given per side ({R, L}) where the two legs are drawn differently (diagonals)
       const side = (v) => (Array.isArray(v) ? v : v[s]);
-      const drop = [...new Set([...side(d.legPoseRows[d.legPose[s][k]]), ...side(d.bobRows).slice(0, b)])];
-      rows = rowMap(y, b, drop, []);
+      const drop = [...new Set([...side(d.legPoseRows[d.legPose[s][k]]), ...side(d.bobRowsAt?.[k] ?? d.bobRows).slice(0, b)])];   // bobRowsAt: per-frame bob rows where a clip changes stance (Horse Stance ability)
+      rows = rowMap(y, b, drop, []); legDrop = drop;
       // a swinging leg comes in under the body: it shears toward the centre line from the hip row to the foot
       const pdx = (d.legPoseDx?.[d.legPose[s][k]] || 0) * (d.inward?.[s] || 0);
       if (pdx) dx = shear(y, d.legPivot ?? 39, d.legPoseDxFrom ?? 56, pdx);
@@ -685,17 +723,30 @@ function frontalMove(d, k, part, y, x) {
     // back to nothing at the ankle (whole pixels)
     // plant variant: the standing leg moves dx toward the centre line as a whole (weight over the support foot)
     for (const v of variantsOf(d, k)) if (v.plant?.side === s) dx += v.plant.dx;
+    // tiptoe: the heel raised (Muay Thai lead foot seen from the front/back): the reference shoe rows (from shoe down)
+    // are left out and drawn as the authored foot (frontalFrame); the hem and sock (from hem down) rise up rows, and the
+    // trouser rows that would land in the up rows just above the risen hem are left out, so the shin shortens there
+    // keep: that many trouser rows just above the hem rise with it (a knee chambered toward the viewer shows as the
+    // knee block with the shin hanging below it); z: the leg's depth (in front of the torso when it comes at the viewer)
+    for (const v of variantsOf(d, k)) if (v.tiptoe?.side === s) {
+      const t = v.tiptoe, pH = rowMap(t.hem, b, legDrop, [])[0], top = t.hem - (t.keep || 0);
+      if (y >= t.shoe) rows = [];
+      else if (y >= top) rows = rows.map((r) => r - t.up);
+      else rows = rows.filter((r) => r < pH - t.up - (t.keep || 0));
+      if (t.z !== undefined) zOver = t.z;
+    }
+    for (const v of variantsOf(d, k)) if (v.kneeFront?.side === s && y >= (v.kneeFront.from ?? 0)) rows = [];
     for (const v of variantsOf(d, k)) if (v.knee?.side === s) {
       const [h0, kn, a0] = v.knee.rows, t = y <= h0 || y >= a0 ? 0 : y <= kn ? (y - h0) / (kn - h0) : (a0 - y) / (a0 - kn);
       dx += roundHalfEven(v.knee.dx * t);
     }
-    z = s === far ? 0 : 2;
+    z = zOver ?? (s === far ? 0 : 2);
   } else if (limb?.[0] === 'arm') {
     const s = limb[1], h = d.handDy[s][k];
     rows = rowMap(y, b, h < 0 ? d.armRows[s].slice(0, -h) : [], h > 0 ? d.armRepeatRows[s].slice(0, h) : []);
     if (d.handDx) dx = shear(y, d.armPivot, d.handFrom[s], d.handDx[s][k]);
     z = s === far ? -1 : 4;
-    rows = rows.map((r) => r + DROP + armDelta(k));   // the lean's shortened torso lowers the shoulders
+    rows = rows.map((r) => r + viewDrop(d) + armDelta(k));   // the lean's shortened torso lowers the shoulders
     // armVisibleTo: arms swept behind the body show only down to this reference row (shoulder and upper arm)
     if (d.armBand?.[s]) rows = [];   // drawn as an authored band arm instead (frontalFrame)
     const vis = typeof d.armVisibleTo === 'object' ? d.armVisibleTo?.[s] : d.armVisibleTo;
@@ -704,10 +755,10 @@ function frontalMove(d, k, part, y, x) {
     // a view may lower the head further (headDy, one value or per frame) and draw it in front of the torso (headZ above
     // 3) or behind it
     const g = leanGroup(part);
-    rows = [leanY(g, y) + dyOf[lagOf(part)] + (g === 'head' ? (Array.isArray(d.headDy) ? d.headDy[k] : d.headDy || 0) + headDelta(k) : 0)];
+    rows = [viewLeanY(d, g, y) + dyOf[lagOf(part)] + (g === 'head' ? (Array.isArray(d.headDy) ? d.headDy[k] : d.headDy || 0) + headDelta(k) : 0)];
     if (g === 'head' && d.headZ !== undefined) z = d.headZ;
   }
-  else if (part === 'torso') { const ny = leanY('torso', y); rows = ny === null ? [] : [ny + b]; }
+  else if (part === 'torso') { const ny = viewLeanY(d, 'torso', y); rows = ny === null ? [] : [ny + b]; }
   else { rows = [y + b]; if (part === 'pelvis') z = 2.5; }
   // twist: a frontal view's body rotation as sideways whole-pixel offsets: pelvis and head as blocks, the torso
   // sheared from the pelvis value (trunk top) to the shoulders value (shoulder row); arms follow the shoulders
@@ -761,7 +812,8 @@ function frontalBand(d, k, sd, dir) {
   const sc = at(ab.scale) ?? 1, r = (v) => Math.round(v * sc), B0 = A.band, el = at(ab.elbow);
   const lx = (d.leanScale ? roundHalfEven(d.leanScale * leanOf('torso', k, AR.shoulder)) * (d.leanSign || 1) : 0)
     + twistOf(d, k, 'torso', AR.shoulder) + (at(ab.pivotDx) || 0) + rotateArmDx(d, k, sd);
-  const dy = bobOf(d, k) + armDelta(k) + (d.crouch || 0) + DROP + (d.variants?.[k] ? variantShear(d, k, ab.pivot[0], AR.shoulder, 'torso') : 0);
+  // pivotDy: the shoulder joint sits that many rows lower on this frame (keeps a wide arm's shoulder under the gi)
+  const dy = bobOf(d, k) + armDelta(k) + (at(ab.pivotDy) || 0) + (d.crouch || 0) + viewDrop(d) + (d.variants?.[k] ? variantShear(d, k, ab.pivot[0], AR.shoulder, 'torso') : 0);
   const pb = { angle: at(ab.angle), band: { pivot: ab.pivot, start: B0.start, length: r(B0.length + B0.start) - B0.start,
     wrapFrom: r(B0.wrapFrom), handFrom: r(B0.handFrom) }, ...(el ? { elbow: { ...el, at: r(el.at) } } : {}), fistKind: at(ab.fist) };
   const { uv } = bandGeom(pb), pixels = new Map(), ref = new Map(), across = new Map(), zs = new Map(), span = dir ? refArmSpan(dir, sd) : {}, T = B0.thickness;
@@ -808,19 +860,52 @@ function widenXs(d, dir, part, x, y) {
   if (x === o) return [x, x - inward];
   return (inward > 0 ? x < o : x > o) ? [x - inward] : [x];
 }
+// tiptoe feet: rows of '#' (outline) and 's' (shoe or bare foot), coloured per layer from that layer's own reference
+// pixels named in sample (the bare foot in body, the shoe in the outfit overlays; a layer with no foot there skips it)
+function tiptoeFeet(d, k, img, fx, items) {
+  for (const v of variantsOf(d, k)) if (v.tiptoe?.foot) {
+    const t = v.tiptoe, f = t.foot;
+    if (!Object.values(f.sample).every(([sx, sy]) => opaque(img, fx + sx, sy))) continue;
+    const cs = Object.fromEntries(Object.entries(f.sample).map(([c, [sx, sy]]) => [c, hexAt(img, fx + sx, sy)]));
+    f.rows.forEach((row, r) => [...row].forEach((c, j) => { if (c !== '.') items.push([t.z ?? (t.side === d.far ? 0 : 2), f.at[0] + j, f.at[1] + r, cs[c], 'tiptoe']); }));
+  }
+}
+const KNEE_Z = 9;
+function kneeFrontBlocks(d, k, img, fx, items) {
+  let any = false;
+  for (const v of variantsOf(d, k)) if (v.kneeFront) for (const bl of v.kneeFront.blocks) {
+    any = true;
+    bl.rows.forEach((row, r) => [...row].forEach((c, j) => {
+      if (c === '.') return;
+      const smp = bl.sample[c];
+      if (!smp) throw new Error(`kneeFront: no sample for '${c}'`);
+      // a literal colour (the outline) is drawn in every layer; a sample takes that layer's own reference pixel
+      if (typeof smp === 'string') { items.push([KNEE_Z, bl.at[0] + j, bl.at[1] + r, smp, 'kneeFront']); return; }
+      const [sx, sy] = smp;
+      items.push([KNEE_Z, bl.at[0] + j, bl.at[1] + r, opaque(img, fx + sx, sy) ? hexAt(img, fx + sx, sy) : null, 'kneeFront']);
+    }));
+  }
+  if (!any) return items;
+  const cut = new Set(items.filter((it) => it[4] === 'kneeFront').map((it) => key(it[1], it[2])));
+  return items.filter((it) => (it[4] === 'kneeFront' ? it[3] !== null : !cut.has(key(it[1], it[2]))));
+}
 function frontalFrame(dir, k) {
   const d = FR.views[dir], fx = order.indexOf(dir) * FRAME;
   const srcLayers = [['body', body, partMap], ['arms', arms, partMap], ...overlayLayers.map((l) => [l.name, l.img, l.map])];
   const out = {}, src = {};
   for (const [name, img, map] of srcLayers) {
-    const items = [];
+    let items = [];
     for (let y = 0; y < FRAME; y++) for (let x = 0; x < FRAME; x++) {
       if (!opaque(img, fx + x, y)) continue;
       const part = partNear(map, fx, x, y);
       if (!part) throw new Error(`${name} ${dir}: pixel ${x},${y} has no rig part`);
       const { rows, dx, z } = frontalMove(d, k, part, y, x);
-      for (const ny of rows) for (const wx of widenXs(d, dir, part, x, y)) items.push([z, wx + dx, ny, hexAt(img, fx + x, y), key(x, y)]);
+      for (const ny of rows) for (const wx of widenXs(d, dir, part, x, y)) {
+        const h = hexAt(img, fx + x, y);
+        items.push([z, wx + dx, ny, shadeOf(d, k, part, wx + dx) ? shadeHex(h) : h, key(x, y)]);
+      }
     }
+    tiptoeFeet(d, k, img, fx, items);
     // armBand: a raised arm seen at an angle is drawn as the authored band arm (constant thickness, authored fist)
     // from the view's shoulder pivot, its segment lengths scaled for foreshortening
     if (name === 'body' && d.legBand) for (const lg of frontalLegs(d, k)) for (const [q, c] of lg.legMap) {
@@ -844,20 +929,40 @@ function frontalFrame(dir, k) {
       const olv = d.armBand[sd]?.outline, ol = (Array.isArray(olv) ? olv[k] : olv) ?? true;
       if (ol) {
         const pv = d.armBand[sd].pivot, px0 = pv[0] + twistOf(d, k, 'torso', AR.shoulder) + (Array.isArray(d.armBand[sd].pivotDx) ? d.armBand[sd].pivotDx[k] : 0) + rotateArmDx(d, k, sd);
-        const py0 = pv[1] + bobOf(d, k) + armDelta(k) + (d.crouch || 0) + DROP + (d.variants?.[k] ? variantShear(d, k, pv[0], AR.shoulder, 'torso') : 0);
+        const py0 = pv[1] + bobOf(d, k) + armDelta(k) + (d.crouch || 0) + viewDrop(d) + (d.variants?.[k] ? variantShear(d, k, pv[0], AR.shoulder, 'torso') : 0);
+        // the wrist and hand are always outlined, even when a folded arm brings them back within the shoulder join's
+        // radius, so a hand or wrist in front of the body reads separate from it (Christopher 2026-10-20)
+        const isHand = bandHand(d, sd, fb);
         for (const q of fb.pixels.keys()) {
           if (!mine(q)) continue;
-          const [x, y] = unkey(q);
+          const [x, y] = unkey(q), hand = isHand(q);
           for (const [dx2, dy2] of N4) {
             const n = key(x + dx2, y + dy2);
-            if (!fb.pixels.has(n) && Math.hypot(x + dx2 + 0.5 - px0, y + dy2 + 0.5 - py0) > 3) items.push([fb.zs.get(q) - 0.5, x + dx2, y + dy2, BLACK, `bandol:${sd}`]);
+            if (!fb.pixels.has(n) && (hand || Math.hypot(x + dx2 + 0.5 - px0, y + dy2 + 0.5 - py0) > 3)) items.push([fb.zs.get(q) - 0.5, x + dx2, y + dy2, BLACK, `bandol:${sd}`]);
           }
         }
       }
     }
     const m = new Map(), sm = new Map(), hz = new Set();
+    if (name !== 'arms') items = kneeFrontBlocks(d, k, img, fx, items);
     for (const [z, x, y, c, s0] of items.sort((a, c) => a[0] - c[0])) { m.set(key(x, y), c); sm.set(key(x, y), s0); if (d.headZ > 3 && z === d.headZ) hz.add(key(x, y)); else hz.delete(key(x, y)); }
     if (name === 'arms') for (const q of LEG_FRONT[`${dir}:${k}`] || []) { m.delete(q); sm.delete(q); }
+    // a hand or wrist shown in front of the body keeps a 1px outline wherever it meets the body (a leg kicking in front
+    // or cloth over a far arm's outline would otherwise leave it touching): the outline goes on the arms layer
+    if (name === 'arms') for (const sd of Object.keys(d.armBand || {})) {
+      const fb = frontalBand(d, k, sd);
+      if (!fb) continue;
+      const isHand = bandHand(d, sd, fb), legFront = LEG_FRONT[`${dir}:${k}`] || new Set();
+      for (const q of fb.pixels.keys()) {
+        if (!isHand(q) || !m.has(q) || m.get(q) === BLACK) continue;
+        const [x, y] = unkey(q);
+        for (const [dx2, dy2] of N4) {
+          const n = key(x + dx2, y + dy2);
+          if (m.has(n) || (fb.pixels.has(n) && !legFront.has(n)) || !out.body.has(n)) continue;   // (a body outline there may be under cloth)
+          m.set(n, BLACK); sm.set(n, `bandol:${sd}`);
+        }
+      }
+    }
     out[name] = m; src[name] = sm;
     if (name === 'body') HEAD_FRONT[`${dir}:${k}`] = hz;
     // band-arm pixels still showing after the layer is drawn (a far arm behind the torso is mostly covered)
@@ -973,6 +1078,25 @@ const refLegBack = (() => {
 const resample = (t, t0, t1, s0, s1) => (t1 === t0 ? s0 : s0 + roundHalfEven((t - t0) * (s1 - s0) / (t1 - t0)));
 // One posed leg's garment (trouser rows authored on the leg, wrap or boot shaft, shoe): byRow holds the profile
 // garment's leg pixels by row (used for the reference ankle block and the flat shoe).
+const BODY_KNEE = 46, BODY_HIP = 38;   // reference body rows (male: kneeOverride E/W, pelvis end)
+// The garment of the far leg is drawn on the clothing layer, which sits above body.png, so where the near leg
+// (on body.png, in front of the far leg) crosses it, the far leg's cloth would cover the near leg's bare skin
+// (shorts on a raised knee, a near foot in front of the far trouser). Those far-garment pixels are dropped; where the
+// near leg is clothed its own garment is drawn there anyway. (2026-11-16, fight-gear layering review)
+function hideFarGarmentUnderNearLeg(items, from, to, nearLegMap) {
+  if (!nearLegMap) return;
+  for (let i = to - 1; i >= from; i--) if (nearLegMap.has(key(items[i][1], items[i][2]))) items.splice(i, 1);
+}
+// A raised near thigh carries its trouser along the limb, which takes the seat (the cloth over the glutes, behind the
+// hip) with it and leaves a flat or notched seat. When the knee rises above the reference knee by 8 rows or more, the
+// reference trouser's top leg rows behind the hip stay on the hip (moved with the posed hip), under the near leg's
+// own cloth. (2026-11-16, Christopher: knee and roundhouse look strange at the glutes)
+const REF_HIP_X = 32, REF_HIP_ROW = 41, REF_KNEE_ROW = 48;
+function seatPatch(l, items, byRow, pose) {
+  if (!pose || pose.kneeRow > REF_KNEE_ROW - 8) return;
+  const rows = Object.keys(byRow).map(Number).sort((a, b) => a - b), dx = pose.hipX - REF_HIP_X, dy = pose.hipRow - REF_HIP_ROW;
+  for (const y of rows.slice(0, 4)) for (const p of byRow[y]) if (p.x <= REF_HIP_X) items.push([1, p.x + dx, y + dy, p.c, null]);
+}
 function legGarment(l, items, byRow, isFar, z, pose, legMap) {
   const LR = l.legRows, BODY_WRAP = 56;
     const col = (c) => (isFar ? (l.shade[c] ?? c) : c);
@@ -982,17 +1106,22 @@ function legGarment(l, items, byRow, isFar, z, pose, legMap) {
     // trouser margins, shaded with the trouser row pattern; the row above the wrap is the hem (outline).
     const T = l.trouser, extent = {};
     for (const p of legMap.keys()) { const [x, y] = unkey(p); const e = (extent[y] ??= [99, -1]); e[0] = Math.min(e[0], x); e[1] = Math.max(e[1], x); }
-    const shift = pose.wrapRow - BODY_WRAP, hemRow = LR.wrap + shift - 1;
+    // shorts (trouser.hem = last cloth row on the reference body, knee at BODY_KNEE): the hem sits the same number of
+    // rows above the posed knee, and the leg below is the body's own (no wrap or shoe)
+    const shift = pose.wrapRow - BODY_WRAP, hemRow = T.hem !== undefined ? pose.kneeRow - (BODY_KNEE - T.hem - 1) : LR.wrap + shift - 1;
     // a raised band thigh can rise above the hip row; its trouser starts at the leg's top row
     const legTop = pose.construction === 'band' ? Math.min(...[...legMap.keys()].map((q) => unkey(q)[1])) + 1 : pose.hipRow;
-    for (let t = Math.min(pose.hipRow, legTop) - 1; t <= hemRow; t++) {
+    // trouser.none (boots): no cloth on the leg, only the shaft (wrap rows) and the shoe
+    for (let t = Math.min(pose.hipRow, legTop) - 1; !T.none && t <= hemRow; t++) {
       const e = extent[t] ?? extent[t + 1] ?? extent[t - 1];
       const x0 = e[0] - T.back, x1 = e[1] + T.front, n = x1 - x0 - 1;
       const hem = t === hemRow, thighRow = t <= pose.kneeRow;
-      const half = Math.ceil((n - 2) / 2), pat = hem ? 'a'.repeat(n) : 'd' + 'c'.repeat(half) + 'b'.repeat(n - 2 - half) + (thighRow ? T.thighFront : T.shinFront);
+      // (a nearly level thigh can leave a row only 1-2 px wide: it is drawn as outline, never a negative repeat)
+      const half = Math.max(0, Math.ceil((n - 2) / 2)), pat = hem || n < 3 ? 'a'.repeat(Math.max(1, n)) : 'd' + 'c'.repeat(half) + 'b'.repeat(n - 2 - half) + (thighRow ? T.thighFront : T.shinFront);
       const row = 'a' + (t === pose.kneeRow + 1 && !hem ? pat.slice(0, 1) + 'd' + pat.slice(2) : pat) + 'a';
       [...row].forEach((c, j) => items.push([z, x0 + j, t, col(T.colours[c]), null]));
     }
+    if (T.hem !== undefined) return;
     if (pose.construction === 'reference-ankle') {
       for (let sr = LR.wrap; sr < FRAME; sr++) put(sr, sr + shift, pose.ankleX - ankleX);
     } else {
@@ -1025,10 +1154,25 @@ function kickGarment(l, items, isFar, z, legMap, col) {
     const m = n - 2, j = i - 1, h = Math.ceil((m - 2) / 2);
     return j === 0 ? 'd' : j === m - 1 ? 'F' : j <= h ? 'c' : 'b';
   };
+  // shorts: cloth only on the upper part of the thigh band, ending in a hem line; shin, wrap and foot stay bare
+  const shortTo = T.hem !== undefined ? th.len * (T.hem + 1 - BODY_HIP) / (BODY_KNEE - BODY_HIP) : null;
+  if (shortTo !== null) {
+    for (let y = 0; y < FRAME; y++) for (let x = 0; x < FRAME; x++) {
+      const [tu, tv] = th.uv(x, y);
+      if (tu < -1 || tu > shortTo) continue;
+      const taper = section ? 1 : Math.max(1, roundHalfEven(T.back - (T.back - 1) * Math.max(0, Math.min(1, tu / th.len))));
+      let c = across(tv, 2.5, 1.5 + T.front, taper);
+      if (!c) continue;
+      if (tu > shortTo - 1) c = 'a';
+      items.push([z, x, y, col(T.colours[c === 'F' ? T.thighFront : c]), null]);
+    }
+    return;
+  }
   for (let y = 0; y < FRAME; y++) for (let x = 0; x < FRAME; x++) {
     const q = key(x, y), sg = seg.get(q);
     if (sg === 'wrap') { const [, sv] = sh.uv(x, y); items.push([z, x, y, col(Wp.colours[sv < -0.5 ? Wp.pattern : Wp.fill] ?? Wp.colours[Wp.fill]), null]); continue; }
     if (sg === 'foot') { const c = legMap.get(q); items.push([z, x, y, col(c === '#' || c === 'o' ? l.outline : l.shoe), null]); continue; }
+    if (T.none) continue;   // boots: shaft and shoe only
     const [tu, tv] = th.uv(x, y), [su, sv] = sh.uv(x, y);
     let c = null;
     // front/back-view legs (section) keep a 1 px margin all along, so a lifted thigh meets the shorts without a step
@@ -1036,9 +1180,18 @@ function kickGarment(l, items, isFar, z, legMap, col) {
     if (tu >= -1 && tu <= th.len) c = across(tv, 2.5, 1.5 + T.front, taper);
     if (!c && su >= 0 && su <= hemU) c = su > hemU - 1 ? (across(sv, 2, 1 + T.front) && 'a') : across(sv, 2, 1 + T.front);
     if (!c && Math.hypot(x + 0.5 - kx, y + 0.5 - ky) <= 3.5) c = 'c';
+    // (crease legs) a slanted shin leaves bits of leg between the hem and the wrap; they take the wrap colour
+    if (!c && legMap.limb.crease && sg && legMap.get(q) !== 'o' && legMap.get(q) !== '#') { items.push([z, x, y, col(Wp.colours[Wp.fill]), null]); continue; }
     if (!c) continue;
     const front = (tu >= -2 && tu <= th.len) ? T.thighFront : T.shinFront;
     items.push([z, x, y, col(T.colours[c === 'F' ? front : c]), null]);
+  }
+  // front/back-view stance legs (pose.crease): a bent knee gets a short crease on the inside of the bend (along the bisector of the angle
+  // between thigh and shin, toward the hip-ankle line)
+  if (legMap.limb.crease) {
+    const { hip, ankle } = legMap.limb, n = (v) => { const l = Math.hypot(v[0], v[1]); return [v[0] / l, v[1] / l]; };
+    const a = n([hip[0] - kx, hip[1] - ky]), b = n([ankle[0] - kx, ankle[1] - ky]), m = [a[0] + b[0], a[1] + b[1]], ml = Math.hypot(m[0], m[1]);
+    if (ml > 0.3) for (const t of [1.5, 2.5]) items.push([z + 0.05, Math.floor(kx + m[0] / ml * t), Math.floor(ky + m[1] / ml * t), col(T.colours.d), null]);
   }
 }
 function posedClothing(l, px, k) {
@@ -1051,7 +1204,14 @@ function posedClothing(l, px, k) {
   const byRow = {}; for (const p of legPx) (byRow[p.y] ??= []).push(p);
   const legRows = Object.keys(byRow).map(Number), top = Math.min(...legRows);
   const LR = l.legRows, BODY_WRAP = 56;   // LR.wrap: first rigid row of the garment's ankle (wrap / boot); LR.foot: first shoe row
-  for (const [which, z] of legPx.length ? [['far', 0], ['near', 2]] : []) legGarment(l, items, byRow, which === 'far', z, L.poses[L[which][k]], legPoses[L[which][k]]);
+  if (legPx.length) {
+    const farFrom = items.length;
+    legGarment(l, items, byRow, true, 0, L.poses[L.far[k]], legPoses[L.far[k]]);
+    const farTo = items.length;
+    legGarment(l, items, byRow, false, 2, L.poses[L.near[k]], legPoses[L.near[k]]);
+    hideFarGarmentUnderNearLeg(items, farFrom, farTo, legPoses[L.near[k]]);
+    seatPatch(l, items, byRow, L.poses[L.near[k]]);
+  }
   // Jacket under the reference near arm: the arm swings away from it, so its under-arm shading becomes jacket
   // base colour (the pixel against the jacket's own outline keeps the edge shade).
   const sway = sashSway(spec.sourceDirection, px, k, l);
@@ -1119,18 +1279,26 @@ function frontalClothing(l, geom, px, k) {
     // garments on band legs are authored on each leg as in E, from the profile garment's leg rows
     const byRow = {};
     for (const p of clothingPixels(l, spec.sourceDirection, false)) if (LIMB[p.part]?.[0] === 'leg') (byRow[p.y] ??= []).push(p);
-    if (Object.keys(byRow).length) for (const lg of frontalLegs(d, k)) legGarment(l, items, byRow, lg.isFar, lg.z, lg.pose, lg.legMap);
+    if (Object.keys(byRow).length) {
+      const legs = frontalLegs(d, k), near = legs.find((lg) => !lg.isFar), spans = [];
+      for (const lg of legs) { const a = items.length; legGarment(l, items, byRow, lg.isFar, lg.z, lg.pose, lg.legMap); if (lg.isFar) spans.push([a, items.length, lg.z]); }
+      if (near) for (const [a, b, z] of spans) if (z < near.z) hideFarGarmentUnderNearLeg(items, a, b, near.legMap);
+    }
   }
   for (const p of px) {
     const part = p.part === 'sash' && isBand(p, l) ? 'pelvis' : p.part;
     const { rows, dx, z } = frontalMove(d, k, part, p.y, p.x);
     for (const ny of rows) {
-      for (const wx of widenXs(d, geom, part, p.x, p.y)) items.push([p.part === 'sash' ? 3 : z, wx + dx + sway(p), ny, p.c, p.src]);
+      for (const wx of widenXs(d, geom, part, p.x, p.y)) {
+        const ox2 = wx + dx + sway(p);
+        items.push([p.part === 'sash' ? 3 : z, ox2, ny, shadeOf(d, k, part, ox2) ? (l.shade[p.c] ?? p.c) : p.c, p.src]);
+      }
       // cloth behind a swinging flap: shows only where the flap swings off the body
       if (p.part === 'sash' && !isBand(p, l) && l.gapFill) items.push([-2, p.x + dx, ny, l.gapFill, null, 'backing']);
     }
   }
-  return items;
+  tiptoeFeet(d, k, l.img, order.indexOf(geom) * FRAME, items);
+  return kneeFrontBlocks(d, k, l.img, order.indexOf(geom) * FRAME, items);
 }
 // The sash's hanging flaps swing from the knot: rows below the knot row shift sideways, growing to sashSway[k] at the
 // flaps' lowest row (a pendulum, phased with the step). The band and knot stay with the waist.
@@ -1316,6 +1484,7 @@ spec.directions.forEach((dir, r) => {
     if (EX || FX) applyFace(dir, k, fr);
     for (const n of layerNames) for (const [p, c] of fr[n]) {
       const [x, y] = unkey(p);
+      if (!(x >= 0 && y >= 0 && x < FRAME && y < FRAME) && spec.clothing?.[n]?.clipToFrame) continue;   // a stowed weapon past a downed fighter's frame
       if (!(x >= 0 && y >= 0 && x < FRAME && y < FRAME)) throw new Error(`${n} ${dir}:${k} leaves the 64x64 frame at ${p}`);
       const i = ((r * FRAME + y) * W + k * FRAME + x) * 4;
       Buffer.from(c + 'ff', 'hex').copy(sheets[n], i);

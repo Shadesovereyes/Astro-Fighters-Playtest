@@ -3,7 +3,7 @@
   "body": "male",
   "state": "clinchChop",
   "status": "E/W candidate 2026-10-16 (Judo Chop / Hammer Fist in the clinch, paired with clinchChopHit), awaiting user approval; S/N to author",
-  "frames": 9,
+  "frames": 10,
   "fps": 12,
   "frameSize": [
     64,
@@ -18,7 +18,7 @@
       "E",
       "W"
     ],
-    "columns": "frames 0–8"
+    "columns": "frames 0\u00e2\u0080\u00939"
   },
   "layers": {
     "body": "body.png",
@@ -33,7 +33,52 @@
     "male-red-armor": "male-red-armor.png",
     "blue-armor-shoulders": "blue-armor-shoulders.png",
     "red-armor-shoulders": "red-armor-shoulders.png",
-    "far-arm": "far-arm.png"
+    "far-arm": "far-arm.png",
+    "male-scale-coat": "male-scale-coat.png",
+    "male-lamellar": "male-lamellar.png",
+    "male-studded-leather": "male-studded-leather.png",
+    "male-plate-harness": "male-plate-harness.png",
+    "scale-coat-shoulders": "scale-coat-shoulders.png",
+    "lamellar-shoulders": "lamellar-shoulders.png",
+    "studded-leather-shoulders": "studded-leather-shoulders.png",
+    "plate-harness-shoulders": "plate-harness-shoulders.png",
+    "scale-coat-helmet": "scale-coat-helmet.png",
+    "lamellar-kabuto": "lamellar-kabuto.png",
+    "molded-leather-cap": "molded-leather-cap.png",
+    "plate-bascinet": "plate-bascinet.png",
+    "katana-stowed-front": "katana-stowed-front.png",
+    "katana-stowed-back": "katana-stowed-back.png",
+    "yumi-stowed-front": "yumi-stowed-front.png",
+    "yumi-stowed-back": "yumi-stowed-back.png",
+    "kyoketsu-shoge-stowed-front": "kyoketsu-shoge-stowed-front.png",
+    "kyoketsu-shoge-stowed-back": "kyoketsu-shoge-stowed-back.png",
+    "locs-tied": "locs-tied.png",
+    "locs-loose": "locs-loose.png",
+    "wrapped-headscarf": "wrapped-headscarf.png",
+    "modern-topknot": "modern-topknot.png",
+    "braided-side": "braided-side.png",
+    "afro-puff": "afro-puff.png",
+    "bantu-knots": "bantu-knots.png",
+    "ronin-ponytail": "ronin-ponytail.png",
+    "flat-top": "flat-top.png",
+    "headband-white": "headband-white.png",
+    "headband-red": "headband-red.png",
+    "headband-blue": "headband-blue.png",
+    "tanto-stowed-front": "tanto-stowed-front.png",
+    "tanto-stowed-back": "tanto-stowed-back.png",
+    "male-muay-thai-shorts": "male-muay-thai-shorts.png",
+    "male-boxing-trunks": "male-boxing-trunks.png",
+    "prajioud": "prajioud.png",
+    "mongkol": "mongkol.png",
+    "boxing-headgear": "boxing-headgear.png",
+    "boxing-gloves": "boxing-gloves.png",
+    "thai-gloves": "thai-gloves.png",
+    "male-boxing-boots": "male-boxing-boots.png",
+    "boxing-gloves-far": "boxing-gloves-far.png",
+    "thai-gloves-far": "thai-gloves-far.png",
+    "trail": "trail.png",
+    "boxing-gloves-trail": "boxing-gloves-trail.png",
+    "thai-gloves-trail": "thai-gloves-trail.png"
   },
   "pendingLayers": [],
   "drawOrder": [
@@ -82,9 +127,17 @@
       [
         0,
         0
+      ],
+      [
+        0,
+        0
       ]
     ],
     "W": [
+      [
+        0,
+        0
+      ],
       [
         0,
         0
@@ -135,7 +188,8 @@
         5,
         6,
         7,
-        8
+        8,
+        9
       ],
       "fps": 12,
       "next": "clinchHold"
@@ -178,7 +232,8 @@
       },
       {
         "frame": 6,
-        "type": "recovery"
+        "clip": null,
+        "type": "impactHold"
       },
       {
         "frame": 7,
@@ -186,6 +241,10 @@
       },
       {
         "frame": 8,
+        "type": "recovery"
+      },
+      {
+        "frame": 9,
         "type": "recovery"
       }
     ],
@@ -224,7 +283,8 @@
       },
       {
         "frame": 6,
-        "type": "recovery"
+        "clip": null,
+        "type": "impactHold"
       },
       {
         "frame": 7,
@@ -232,6 +292,10 @@
       },
       {
         "frame": 8,
+        "type": "recovery"
+      },
+      {
+        "frame": 9,
         "type": "recovery"
       }
     ]
@@ -571,5 +635,34 @@
       }
     },
     "pass": true
-  }
+  },
+  "impactFx": [
+    {
+      "dir": "E",
+      "frame": 5,
+      "held": 6,
+      "x": 52,
+      "y": 29.5,
+      "facing": 1,
+      "style": "halfPop",
+      "angle": -45
+    },
+    {
+      "dir": "W",
+      "frame": 5,
+      "held": 6,
+      "x": 11,
+      "y": 29.5,
+      "facing": -1,
+      "style": "halfPop",
+      "angle": -45
+    }
+  ],
+  "impactHolds": [
+    {
+      "frame": 5,
+      "held": 6,
+      "rule": "impact frame held one extra tick with impact fx (tools/smear.py --impact)"
+    }
+  ]
 }

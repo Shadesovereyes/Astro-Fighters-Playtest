@@ -2094,6 +2094,55 @@
                 "front"
               ]
             }
+          },
+          {
+            "slot": "main",
+            "item": "kama",
+            "default": false,
+            "hand": "arms",
+            "layers": {
+              "behind": "assets/characters/male/oneHandGuard/main-kama-behind.png",
+              "front": "assets/characters/male/oneHandGuard/main-kama-front.png",
+              "top": "assets/characters/male/oneHandGuard/main-kama-top.png"
+            },
+            "z": {
+              "S": [
+                {
+                  "hilt": "front",
+                  "blade": "top"
+                },
+                {
+                  "hilt": "front",
+                  "blade": "top"
+                },
+                {
+                  "hilt": "front",
+                  "blade": "top"
+                },
+                {
+                  "hilt": "front",
+                  "blade": "top"
+                }
+              ],
+              "E": [
+                "front",
+                "front",
+                "front",
+                "front"
+              ],
+              "N": [
+                "behind",
+                "behind",
+                "behind",
+                "behind"
+              ],
+              "W": [
+                "front",
+                "front",
+                "front",
+                "front"
+              ]
+            }
           }
         ]
       },
@@ -5065,6 +5114,209 @@
                 "front"
               ]
             }
+          },
+          {
+            "slot": "main",
+            "item": "kama",
+            "default": false,
+            "hand": "arms",
+            "layers": {
+              "behind": "assets/characters/male/oneHandHeavy/main-kama-behind.png",
+              "front": "assets/characters/male/oneHandHeavy/main-kama-front.png",
+              "top": "assets/characters/male/oneHandHeavy/main-kama-top.png",
+              "trail": "assets/characters/male/oneHandHeavy/main-kama-trail.png",
+              "trailBehind": "assets/characters/male/oneHandHeavy/main-kama-trail-behind.png"
+            },
+            "z": {
+              "S": [
+                {
+                  "hilt": "front",
+                  "blade": "aboveArm"
+                },
+                {
+                  "hilt": "front",
+                  "blade": "aboveArm"
+                },
+                {
+                  "hilt": "front",
+                  "blade": "top"
+                },
+                {
+                  "hilt": "front",
+                  "blade": "top"
+                },
+                {
+                  "hilt": "front",
+                  "blade": "top"
+                },
+                {
+                  "hilt": "front",
+                  "blade": "top"
+                },
+                {
+                  "hilt": "front",
+                  "blade": "aboveArm"
+                },
+                {
+                  "hilt": "front",
+                  "blade": "aboveArm"
+                },
+                {
+                  "hilt": "front",
+                  "blade": "top"
+                },
+                {
+                  "hilt": "front",
+                  "blade": "top"
+                },
+                {
+                  "hilt": "front",
+                  "blade": "top"
+                },
+                {
+                  "hilt": "front",
+                  "blade": "top"
+                }
+              ],
+              "E": [
+                {
+                  "hilt": "front",
+                  "blade": "top"
+                },
+                {
+                  "hilt": "front",
+                  "blade": "top"
+                },
+                {
+                  "hilt": "front",
+                  "blade": "aboveArm"
+                },
+                {
+                  "hilt": "front",
+                  "blade": "aboveArm"
+                },
+                {
+                  "hilt": "front",
+                  "blade": "aboveArm"
+                },
+                "front",
+                {
+                  "hilt": "front",
+                  "blade": "aboveArm"
+                },
+                {
+                  "hilt": "front",
+                  "blade": "aboveArm"
+                },
+                {
+                  "hilt": "front",
+                  "blade": "top"
+                },
+                {
+                  "hilt": "front",
+                  "blade": "top"
+                },
+                {
+                  "hilt": "front",
+                  "blade": "top"
+                },
+                "front"
+              ],
+              "N": [
+                {
+                  "hilt": "aboveArm",
+                  "blade": "top"
+                },
+                {
+                  "hilt": "aboveArm",
+                  "blade": "top"
+                },
+                {
+                  "hilt": "aboveArm",
+                  "blade": "aboveArm"
+                },
+                {
+                  "hilt": "aboveArm",
+                  "blade": "aboveArm"
+                },
+                {
+                  "hilt": "aboveArm",
+                  "blade": "aboveArm"
+                },
+                {
+                  "hilt": "aboveArm",
+                  "blade": "aboveArm"
+                },
+                {
+                  "hilt": "aboveArm",
+                  "blade": "top"
+                },
+                {
+                  "hilt": "aboveArm",
+                  "blade": "top"
+                },
+                {
+                  "hilt": "aboveArm",
+                  "blade": "aboveArm"
+                },
+                {
+                  "hilt": "aboveArm",
+                  "blade": "aboveArm"
+                },
+                {
+                  "hilt": "aboveArm",
+                  "blade": "aboveArm"
+                },
+                {
+                  "hilt": "aboveArm",
+                  "blade": "aboveArm"
+                }
+              ],
+              "W": [
+                {
+                  "hilt": "front",
+                  "blade": "top"
+                },
+                {
+                  "hilt": "front",
+                  "blade": "top"
+                },
+                {
+                  "hilt": "front",
+                  "blade": "aboveArm"
+                },
+                {
+                  "hilt": "front",
+                  "blade": "aboveArm"
+                },
+                {
+                  "hilt": "front",
+                  "blade": "aboveArm"
+                },
+                "front",
+                {
+                  "hilt": "front",
+                  "blade": "aboveArm"
+                },
+                {
+                  "hilt": "front",
+                  "blade": "aboveArm"
+                },
+                {
+                  "hilt": "front",
+                  "blade": "top"
+                },
+                {
+                  "hilt": "front",
+                  "blade": "top"
+                },
+                {
+                  "hilt": "front",
+                  "blade": "top"
+                },
+                "front"
+              ]
+            }
           }
         ]
       },
@@ -6112,11 +6364,43 @@
       "frames": 7,
       "fps": 12,
       "rows": [
+        "S",
         "E",
+        "N",
         "W"
       ],
-      "status": "E/W approved by user 2026-10-14 (S/N to author)",
+      "status": "approved by user (E/W 2026-10-14; S/N frontal hit recoil 2026-10-19, N arms flung outward like S)",
       "rootMotion": {
+        "S": [
+          [
+            0,
+            -2
+          ],
+          [
+            0,
+            -1
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
         "E": [
           [
             -2,
@@ -6125,6 +6409,36 @@
           [
             -1,
             0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "N": [
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            1
           ],
           [
             0,
@@ -10285,6 +10599,1994 @@
         }
       }
     },
+    "knockout": {
+      "frames": 10,
+      "fps": 12,
+      "rows": [
+        "E",
+        "W"
+      ],
+      "status": "E/W approved by user 2026-10-16 (knockout: the defeating hit drops the fighter into downed); S/N to author",
+      "rootMotion": {
+        "E": [
+          [
+            -2,
+            0
+          ],
+          [
+            -1,
+            0
+          ],
+          [
+            -1,
+            0
+          ],
+          [
+            -1,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            -2
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "W": [
+          [
+            2,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            -2
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      "layers": {
+        "body": "assets/characters/male/knockout/body.png",
+        "arms": "assets/characters/male/knockout/arms.png",
+        "long-hair": "assets/characters/male/knockout/long-hair.png",
+        "fade-hair": "assets/characters/male/knockout/fade-hair.png",
+        "afro-hair": "assets/characters/male/knockout/afro-hair.png",
+        "brown-eyes": "assets/characters/male/knockout/brown-eyes.png",
+        "purple-eyes": "assets/characters/male/knockout/purple-eyes.png",
+        "male-gi": "assets/characters/male/knockout/male-gi.png",
+        "male-blue-armor": "assets/characters/male/knockout/male-blue-armor.png",
+        "male-red-armor": "assets/characters/male/knockout/male-red-armor.png",
+        "blue-armor-shoulders": "assets/characters/male/knockout/blue-armor-shoulders.png",
+        "red-armor-shoulders": "assets/characters/male/knockout/red-armor-shoulders.png",
+        "far-arm": "assets/characters/male/knockout/far-arm.png",
+        "fx": "assets/characters/male/knockout/fx.png"
+      },
+      "clips": {
+        "rule": "played on the defeating hit in place of hitReact; ends in the downed loop",
+        "knockout": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ],
+          "fps": 12,
+          "next": "downed"
+        }
+      }
+    },
+    "cast": {
+      "frames": 9,
+      "fps": 12,
+      "rows": [
+        "E",
+        "W"
+      ],
+      "status": "E/W approved by user 2026-10-16 (generic spell cast: seal, charge, palm release); S/N to author",
+      "rootMotion": {
+        "E": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            -1,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "W": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            -1,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      "layers": {
+        "body": "assets/characters/male/cast/body.png",
+        "arms": "assets/characters/male/cast/arms.png",
+        "long-hair": "assets/characters/male/cast/long-hair.png",
+        "fade-hair": "assets/characters/male/cast/fade-hair.png",
+        "afro-hair": "assets/characters/male/cast/afro-hair.png",
+        "brown-eyes": "assets/characters/male/cast/brown-eyes.png",
+        "purple-eyes": "assets/characters/male/cast/purple-eyes.png",
+        "male-gi": "assets/characters/male/cast/male-gi.png",
+        "male-blue-armor": "assets/characters/male/cast/male-blue-armor.png",
+        "male-red-armor": "assets/characters/male/cast/male-red-armor.png",
+        "blue-armor-shoulders": "assets/characters/male/cast/blue-armor-shoulders.png",
+        "red-armor-shoulders": "assets/characters/male/cast/red-armor-shoulders.png",
+        "fx": "assets/characters/male/cast/fx.png"
+      },
+      "clips": {
+        "rule": "played for any ability tagged as a spell or chakra technique that has no clip of its own; returns to guard",
+        "cast": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "fps": 12,
+          "next": "guard"
+        }
+      },
+      "events": {
+        "rule": "per-frame gameplay data per facing; the projectile or effect starts on the release frame from the palm",
+        "E": [
+          {
+            "frame": 0,
+            "type": "startup"
+          },
+          {
+            "frame": 1,
+            "type": "startup"
+          },
+          {
+            "frame": 2,
+            "type": "startup"
+          },
+          {
+            "frame": 3,
+            "type": "startup"
+          },
+          {
+            "frame": 4,
+            "type": "startup"
+          },
+          {
+            "frame": 5,
+            "type": "active",
+            "move": "cast",
+            "release": [
+              52,
+              22
+            ]
+          },
+          {
+            "frame": 6,
+            "type": "recovery"
+          },
+          {
+            "frame": 7,
+            "type": "recovery"
+          },
+          {
+            "frame": 8,
+            "type": "recovery"
+          }
+        ],
+        "W": [
+          {
+            "frame": 0,
+            "type": "startup"
+          },
+          {
+            "frame": 1,
+            "type": "startup"
+          },
+          {
+            "frame": 2,
+            "type": "startup"
+          },
+          {
+            "frame": 3,
+            "type": "startup"
+          },
+          {
+            "frame": 4,
+            "type": "startup"
+          },
+          {
+            "frame": 5,
+            "type": "active",
+            "move": "cast",
+            "release": [
+              12,
+              22
+            ]
+          },
+          {
+            "frame": 6,
+            "type": "recovery"
+          },
+          {
+            "frame": 7,
+            "type": "recovery"
+          },
+          {
+            "frame": 8,
+            "type": "recovery"
+          }
+        ]
+      }
+    },
+    "chainSnare": {
+      "frames": 8,
+      "fps": 12,
+      "rows": [
+        "E",
+        "W"
+      ],
+      "status": "E/W approved by user 2026-10-19 (Kusari Chain Snare throw); S/N to author",
+      "rootMotion": {
+        "E": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            -1,
+            0
+          ],
+          [
+            -1,
+            0
+          ]
+        ],
+        "W": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            -1,
+            0
+          ],
+          [
+            -1,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            0
+          ]
+        ]
+      },
+      "layers": {
+        "body": "assets/characters/male/chainSnare/body.png",
+        "arms": "assets/characters/male/chainSnare/arms.png",
+        "long-hair": "assets/characters/male/chainSnare/long-hair.png",
+        "fade-hair": "assets/characters/male/chainSnare/fade-hair.png",
+        "afro-hair": "assets/characters/male/chainSnare/afro-hair.png",
+        "brown-eyes": "assets/characters/male/chainSnare/brown-eyes.png",
+        "purple-eyes": "assets/characters/male/chainSnare/purple-eyes.png",
+        "male-gi": "assets/characters/male/chainSnare/male-gi.png",
+        "male-blue-armor": "assets/characters/male/chainSnare/male-blue-armor.png",
+        "male-red-armor": "assets/characters/male/chainSnare/male-red-armor.png",
+        "blue-armor-shoulders": "assets/characters/male/chainSnare/blue-armor-shoulders.png",
+        "red-armor-shoulders": "assets/characters/male/chainSnare/red-armor-shoulders.png"
+      },
+      "weapons": {
+        "frameSize": [
+          128,
+          128
+        ],
+        "origin": [
+          32,
+          32
+        ],
+        "pivot": [
+          64,
+          95
+        ],
+        "depthRule": "each weapon is split into depth slots, one sheet each: behind = under the body; front = over body and clothing, under the arms (the fists close over the hilt); top = over every character layer (a blade pointing at the viewer, a hand in front of the head). z per frame is one slot or { hilt, blade } split at the grip",
+        "items": [
+          {
+            "slot": "main",
+            "item": "kama",
+            "default": true,
+            "hand": "arms",
+            "layers": {
+              "front": "assets/characters/male/chainSnare/main-kama-front.png"
+            },
+            "z": {
+              "E": [
+                "front",
+                "front",
+                "front",
+                "front",
+                "front",
+                "front",
+                "front",
+                "front"
+              ],
+              "W": [
+                "front",
+                "front",
+                "front",
+                "front",
+                "front",
+                "front",
+                "front",
+                "front"
+              ]
+            }
+          }
+        ]
+      },
+      "clips": {
+        "rule": "Kyoketsu-Shoge grapple (Kusari Chain Snare / Chain Yank)",
+        "chainSnare": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "fps": 12,
+          "next": "chainHold"
+        }
+      },
+      "events": {
+        "rule": "per-frame gameplay data per facing; chainHand = the off fist, where the testbed starts the chain line to the target",
+        "E": [
+          {
+            "frame": 0,
+            "type": "startup",
+            "chainHand": [
+              45,
+              26
+            ]
+          },
+          {
+            "frame": 1,
+            "type": "startup",
+            "chainHand": [
+              47,
+              25
+            ]
+          },
+          {
+            "frame": 2,
+            "type": "startup",
+            "chainHand": [
+              44,
+              21
+            ]
+          },
+          {
+            "frame": 3,
+            "type": "startup",
+            "chainHand": [
+              50,
+              22
+            ]
+          },
+          {
+            "frame": 4,
+            "type": "active",
+            "chainHand": [
+              51,
+              24
+            ],
+            "move": "kusariChainSnare",
+            "release": [
+              51,
+              24
+            ]
+          },
+          {
+            "frame": 5,
+            "type": "recovery",
+            "chainHand": [
+              51,
+              24
+            ]
+          },
+          {
+            "frame": 6,
+            "type": "recovery",
+            "chainHand": [
+              50,
+              25
+            ]
+          },
+          {
+            "frame": 7,
+            "type": "recovery",
+            "chainHand": [
+              50,
+              26
+            ]
+          }
+        ],
+        "W": [
+          {
+            "frame": 0,
+            "type": "startup",
+            "chainHand": [
+              18,
+              26
+            ]
+          },
+          {
+            "frame": 1,
+            "type": "startup",
+            "chainHand": [
+              16,
+              25
+            ]
+          },
+          {
+            "frame": 2,
+            "type": "startup",
+            "chainHand": [
+              19,
+              21
+            ]
+          },
+          {
+            "frame": 3,
+            "type": "startup",
+            "chainHand": [
+              13,
+              22
+            ]
+          },
+          {
+            "frame": 4,
+            "type": "active",
+            "chainHand": [
+              12,
+              24
+            ],
+            "move": "kusariChainSnare",
+            "release": [
+              12,
+              24
+            ]
+          },
+          {
+            "frame": 5,
+            "type": "recovery",
+            "chainHand": [
+              12,
+              24
+            ]
+          },
+          {
+            "frame": 6,
+            "type": "recovery",
+            "chainHand": [
+              13,
+              25
+            ]
+          },
+          {
+            "frame": 7,
+            "type": "recovery",
+            "chainHand": [
+              13,
+              26
+            ]
+          }
+        ]
+      }
+    },
+    "chainHold": {
+      "frames": 4,
+      "fps": 12,
+      "rows": [
+        "E",
+        "W"
+      ],
+      "status": "E/W approved by user 2026-10-19 (Kusari Chain Snare hold); S/N to author",
+      "rootMotion": {
+        "E": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "W": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      "layers": {
+        "body": "assets/characters/male/chainHold/body.png",
+        "arms": "assets/characters/male/chainHold/arms.png",
+        "long-hair": "assets/characters/male/chainHold/long-hair.png",
+        "fade-hair": "assets/characters/male/chainHold/fade-hair.png",
+        "afro-hair": "assets/characters/male/chainHold/afro-hair.png",
+        "brown-eyes": "assets/characters/male/chainHold/brown-eyes.png",
+        "purple-eyes": "assets/characters/male/chainHold/purple-eyes.png",
+        "male-gi": "assets/characters/male/chainHold/male-gi.png",
+        "male-blue-armor": "assets/characters/male/chainHold/male-blue-armor.png",
+        "male-red-armor": "assets/characters/male/chainHold/male-red-armor.png",
+        "blue-armor-shoulders": "assets/characters/male/chainHold/blue-armor-shoulders.png",
+        "red-armor-shoulders": "assets/characters/male/chainHold/red-armor-shoulders.png"
+      },
+      "weapons": {
+        "frameSize": [
+          128,
+          128
+        ],
+        "origin": [
+          32,
+          32
+        ],
+        "pivot": [
+          64,
+          95
+        ],
+        "depthRule": "each weapon is split into depth slots, one sheet each: behind = under the body; front = over body and clothing, under the arms (the fists close over the hilt); top = over every character layer (a blade pointing at the viewer, a hand in front of the head). z per frame is one slot or { hilt, blade } split at the grip",
+        "items": [
+          {
+            "slot": "main",
+            "item": "kama",
+            "default": true,
+            "hand": "arms",
+            "layers": {
+              "front": "assets/characters/male/chainHold/main-kama-front.png"
+            },
+            "z": {
+              "E": [
+                "front",
+                "front",
+                "front",
+                "front"
+              ],
+              "W": [
+                "front",
+                "front",
+                "front",
+                "front"
+              ]
+            }
+          }
+        ]
+      },
+      "clips": {
+        "rule": "Kyoketsu-Shoge grapple (Kusari Chain Snare / Chain Yank)",
+        "chainHold": {
+          "frames": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "fps": 6,
+          "loop": true
+        }
+      },
+      "events": {
+        "rule": "per-frame gameplay data per facing; chainHand = the off fist, where the testbed starts the chain line to the target",
+        "E": [
+          {
+            "frame": 0,
+            "type": "startup",
+            "chainHand": [
+              50,
+              26
+            ]
+          },
+          {
+            "frame": 1,
+            "type": "startup",
+            "chainHand": [
+              49,
+              26
+            ]
+          },
+          {
+            "frame": 2,
+            "type": "startup",
+            "chainHand": [
+              50,
+              27
+            ]
+          },
+          {
+            "frame": 3,
+            "type": "recovery",
+            "chainHand": [
+              50,
+              26
+            ]
+          }
+        ],
+        "W": [
+          {
+            "frame": 0,
+            "type": "startup",
+            "chainHand": [
+              13,
+              26
+            ]
+          },
+          {
+            "frame": 1,
+            "type": "startup",
+            "chainHand": [
+              14,
+              26
+            ]
+          },
+          {
+            "frame": 2,
+            "type": "startup",
+            "chainHand": [
+              13,
+              27
+            ]
+          },
+          {
+            "frame": 3,
+            "type": "recovery",
+            "chainHand": [
+              13,
+              26
+            ]
+          }
+        ]
+      }
+    },
+    "chainYank": {
+      "frames": 7,
+      "fps": 12,
+      "rows": [
+        "E",
+        "W"
+      ],
+      "status": "E/W approved by user 2026-10-19 (Chain Yank); S/N to author",
+      "rootMotion": {
+        "E": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            -1,
+            0
+          ],
+          [
+            -1,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            0
+          ]
+        ],
+        "W": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            -1,
+            0
+          ],
+          [
+            -1,
+            0
+          ]
+        ]
+      },
+      "layers": {
+        "body": "assets/characters/male/chainYank/body.png",
+        "arms": "assets/characters/male/chainYank/arms.png",
+        "long-hair": "assets/characters/male/chainYank/long-hair.png",
+        "fade-hair": "assets/characters/male/chainYank/fade-hair.png",
+        "afro-hair": "assets/characters/male/chainYank/afro-hair.png",
+        "brown-eyes": "assets/characters/male/chainYank/brown-eyes.png",
+        "purple-eyes": "assets/characters/male/chainYank/purple-eyes.png",
+        "male-gi": "assets/characters/male/chainYank/male-gi.png",
+        "male-blue-armor": "assets/characters/male/chainYank/male-blue-armor.png",
+        "male-red-armor": "assets/characters/male/chainYank/male-red-armor.png",
+        "blue-armor-shoulders": "assets/characters/male/chainYank/blue-armor-shoulders.png",
+        "red-armor-shoulders": "assets/characters/male/chainYank/red-armor-shoulders.png"
+      },
+      "weapons": {
+        "frameSize": [
+          128,
+          128
+        ],
+        "origin": [
+          32,
+          32
+        ],
+        "pivot": [
+          64,
+          95
+        ],
+        "depthRule": "each weapon is split into depth slots, one sheet each: behind = under the body; front = over body and clothing, under the arms (the fists close over the hilt); top = over every character layer (a blade pointing at the viewer, a hand in front of the head). z per frame is one slot or { hilt, blade } split at the grip",
+        "items": [
+          {
+            "slot": "main",
+            "item": "kama",
+            "default": true,
+            "hand": "arms",
+            "layers": {
+              "front": "assets/characters/male/chainYank/main-kama-front.png"
+            },
+            "z": {
+              "E": [
+                "front",
+                "front",
+                "front",
+                "front",
+                "front",
+                "front",
+                "front"
+              ],
+              "W": [
+                "front",
+                "front",
+                "front",
+                "front",
+                "front",
+                "front",
+                "front"
+              ]
+            }
+          }
+        ]
+      },
+      "clips": {
+        "rule": "Kyoketsu-Shoge grapple (Kusari Chain Snare / Chain Yank)",
+        "chainYank": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "fps": 12,
+          "next": "chainHold"
+        }
+      },
+      "events": {
+        "rule": "per-frame gameplay data per facing; chainHand = the off fist, where the testbed starts the chain line to the target",
+        "E": [
+          {
+            "frame": 0,
+            "type": "startup",
+            "chainHand": [
+              50,
+              26
+            ]
+          },
+          {
+            "frame": 1,
+            "type": "startup",
+            "chainHand": [
+              50,
+              24
+            ]
+          },
+          {
+            "frame": 2,
+            "type": "active",
+            "chainHand": [
+              40,
+              36
+            ],
+            "move": "chainYank",
+            "pull": true
+          },
+          {
+            "frame": 3,
+            "type": "recovery",
+            "chainHand": [
+              30,
+              39
+            ]
+          },
+          {
+            "frame": 4,
+            "type": "recovery",
+            "chainHand": [
+              30,
+              39
+            ]
+          },
+          {
+            "frame": 5,
+            "type": "recovery",
+            "chainHand": [
+              46,
+              32
+            ]
+          },
+          {
+            "frame": 6,
+            "type": "recovery",
+            "chainHand": [
+              50,
+              26
+            ]
+          }
+        ],
+        "W": [
+          {
+            "frame": 0,
+            "type": "startup",
+            "chainHand": [
+              13,
+              26
+            ]
+          },
+          {
+            "frame": 1,
+            "type": "startup",
+            "chainHand": [
+              13,
+              24
+            ]
+          },
+          {
+            "frame": 2,
+            "type": "active",
+            "chainHand": [
+              23,
+              36
+            ],
+            "move": "chainYank",
+            "pull": true
+          },
+          {
+            "frame": 3,
+            "type": "recovery",
+            "chainHand": [
+              33,
+              39
+            ]
+          },
+          {
+            "frame": 4,
+            "type": "recovery",
+            "chainHand": [
+              33,
+              39
+            ]
+          },
+          {
+            "frame": 5,
+            "type": "recovery",
+            "chainHand": [
+              17,
+              32
+            ]
+          },
+          {
+            "frame": 6,
+            "type": "recovery",
+            "chainHand": [
+              13,
+              26
+            ]
+          }
+        ]
+      }
+    },
+    "snared": {
+      "frames": 4,
+      "fps": 12,
+      "rows": [
+        "E",
+        "W"
+      ],
+      "status": "E/W approved by user 2026-10-19 (snared by the chain); S/N to author",
+      "rootMotion": {
+        "E": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "W": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      "layers": {
+        "body": "assets/characters/male/snared/body.png",
+        "arms": "assets/characters/male/snared/arms.png",
+        "long-hair": "assets/characters/male/snared/long-hair.png",
+        "fade-hair": "assets/characters/male/snared/fade-hair.png",
+        "afro-hair": "assets/characters/male/snared/afro-hair.png",
+        "brown-eyes": "assets/characters/male/snared/brown-eyes.png",
+        "purple-eyes": "assets/characters/male/snared/purple-eyes.png",
+        "male-gi": "assets/characters/male/snared/male-gi.png",
+        "male-blue-armor": "assets/characters/male/snared/male-blue-armor.png",
+        "male-red-armor": "assets/characters/male/snared/male-red-armor.png",
+        "blue-armor-shoulders": "assets/characters/male/snared/blue-armor-shoulders.png",
+        "red-armor-shoulders": "assets/characters/male/snared/red-armor-shoulders.png",
+        "fx": "assets/characters/male/snared/fx.png"
+      },
+      "clips": {
+        "rule": "Kyoketsu-Shoge grapple (Kusari Chain Snare / Chain Yank)",
+        "snared": {
+          "frames": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "fps": 6,
+          "loop": true
+        }
+      },
+      "events": {
+        "rule": "per-frame gameplay data per facing; coil = where the chain from the thrower attaches",
+        "E": [
+          {
+            "frame": 0,
+            "type": "active",
+            "move": "snared",
+            "coil": [
+              39,
+              28
+            ]
+          },
+          {
+            "frame": 1,
+            "type": "recovery",
+            "coil": [
+              39,
+              28
+            ]
+          },
+          {
+            "frame": 2,
+            "type": "recovery",
+            "coil": [
+              39,
+              28
+            ]
+          },
+          {
+            "frame": 3,
+            "type": "recovery",
+            "coil": [
+              38,
+              29
+            ]
+          }
+        ],
+        "W": [
+          {
+            "frame": 0,
+            "type": "active",
+            "move": "snared",
+            "coil": [
+              24,
+              28
+            ]
+          },
+          {
+            "frame": 1,
+            "type": "recovery",
+            "coil": [
+              24,
+              28
+            ]
+          },
+          {
+            "frame": 2,
+            "type": "recovery",
+            "coil": [
+              24,
+              28
+            ]
+          },
+          {
+            "frame": 3,
+            "type": "recovery",
+            "coil": [
+              25,
+              29
+            ]
+          }
+        ]
+      }
+    },
+    "chainYanked": {
+      "frames": 6,
+      "fps": 12,
+      "rows": [
+        "E",
+        "W"
+      ],
+      "status": "E/W approved by user 2026-10-19 (pulled by Chain Yank); S/N to author",
+      "rootMotion": {
+        "E": [
+          [
+            0,
+            0
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            3,
+            0
+          ],
+          [
+            3,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "W": [
+          [
+            0,
+            0
+          ],
+          [
+            -2,
+            0
+          ],
+          [
+            -3,
+            0
+          ],
+          [
+            -3,
+            0
+          ],
+          [
+            -1,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      "layers": {
+        "body": "assets/characters/male/chainYanked/body.png",
+        "arms": "assets/characters/male/chainYanked/arms.png",
+        "long-hair": "assets/characters/male/chainYanked/long-hair.png",
+        "fade-hair": "assets/characters/male/chainYanked/fade-hair.png",
+        "afro-hair": "assets/characters/male/chainYanked/afro-hair.png",
+        "brown-eyes": "assets/characters/male/chainYanked/brown-eyes.png",
+        "purple-eyes": "assets/characters/male/chainYanked/purple-eyes.png",
+        "male-gi": "assets/characters/male/chainYanked/male-gi.png",
+        "male-blue-armor": "assets/characters/male/chainYanked/male-blue-armor.png",
+        "male-red-armor": "assets/characters/male/chainYanked/male-red-armor.png",
+        "blue-armor-shoulders": "assets/characters/male/chainYanked/blue-armor-shoulders.png",
+        "red-armor-shoulders": "assets/characters/male/chainYanked/red-armor-shoulders.png",
+        "fx": "assets/characters/male/chainYanked/fx.png"
+      },
+      "clips": {
+        "rule": "Kyoketsu-Shoge grapple (Kusari Chain Snare / Chain Yank)",
+        "chainYanked": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "fps": 12,
+          "next": "snared"
+        }
+      },
+      "events": {
+        "rule": "per-frame gameplay data per facing; coil = where the chain from the thrower attaches",
+        "E": [
+          {
+            "frame": 0,
+            "type": "startup",
+            "coil": [
+              39,
+              28
+            ]
+          },
+          {
+            "frame": 1,
+            "type": "active",
+            "move": "chainYanked",
+            "coil": [
+              41,
+              29
+            ]
+          },
+          {
+            "frame": 2,
+            "type": "recovery",
+            "coil": [
+              41,
+              30
+            ]
+          },
+          {
+            "frame": 3,
+            "type": "recovery",
+            "coil": [
+              41,
+              29
+            ]
+          },
+          {
+            "frame": 4,
+            "type": "recovery",
+            "coil": [
+              39,
+              28
+            ]
+          },
+          {
+            "frame": 5,
+            "type": "recovery",
+            "coil": [
+              39,
+              28
+            ]
+          }
+        ],
+        "W": [
+          {
+            "frame": 0,
+            "type": "startup",
+            "coil": [
+              24,
+              28
+            ]
+          },
+          {
+            "frame": 1,
+            "type": "active",
+            "move": "chainYanked",
+            "coil": [
+              22,
+              29
+            ]
+          },
+          {
+            "frame": 2,
+            "type": "recovery",
+            "coil": [
+              22,
+              30
+            ]
+          },
+          {
+            "frame": 3,
+            "type": "recovery",
+            "coil": [
+              22,
+              29
+            ]
+          },
+          {
+            "frame": 4,
+            "type": "recovery",
+            "coil": [
+              24,
+              28
+            ]
+          },
+          {
+            "frame": 5,
+            "type": "recovery",
+            "coil": [
+              24,
+              28
+            ]
+          }
+        ]
+      }
+    },
+    "snaredStruggle": {
+      "frames": 7,
+      "fps": 12,
+      "rows": [
+        "E",
+        "W"
+      ],
+      "status": "E/W approved by user 2026-10-19 (Struggle, failed); S/N to author",
+      "rootMotion": {
+        "E": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "W": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      "layers": {
+        "body": "assets/characters/male/snaredStruggle/body.png",
+        "arms": "assets/characters/male/snaredStruggle/arms.png",
+        "long-hair": "assets/characters/male/snaredStruggle/long-hair.png",
+        "fade-hair": "assets/characters/male/snaredStruggle/fade-hair.png",
+        "afro-hair": "assets/characters/male/snaredStruggle/afro-hair.png",
+        "brown-eyes": "assets/characters/male/snaredStruggle/brown-eyes.png",
+        "purple-eyes": "assets/characters/male/snaredStruggle/purple-eyes.png",
+        "male-gi": "assets/characters/male/snaredStruggle/male-gi.png",
+        "male-blue-armor": "assets/characters/male/snaredStruggle/male-blue-armor.png",
+        "male-red-armor": "assets/characters/male/snaredStruggle/male-red-armor.png",
+        "blue-armor-shoulders": "assets/characters/male/snaredStruggle/blue-armor-shoulders.png",
+        "red-armor-shoulders": "assets/characters/male/snaredStruggle/red-armor-shoulders.png",
+        "fx": "assets/characters/male/snaredStruggle/fx.png"
+      },
+      "clips": {
+        "rule": "Kyoketsu-Shoge grapple: Struggle (escape from Kusari Chain Snare)",
+        "snaredStruggle": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "fps": 12,
+          "next": "snared"
+        }
+      },
+      "events": {
+        "rule": "per-frame gameplay data per facing; coil = where the chain from the thrower attaches",
+        "E": [
+          {
+            "frame": 0,
+            "type": "startup",
+            "coil": [
+              39,
+              28
+            ]
+          },
+          {
+            "frame": 1,
+            "type": "startup",
+            "coil": [
+              40,
+              29
+            ]
+          },
+          {
+            "frame": 2,
+            "type": "active",
+            "move": "struggle",
+            "coil": [
+              41,
+              30
+            ]
+          },
+          {
+            "frame": 3,
+            "type": "recovery",
+            "coil": [
+              37,
+              29
+            ]
+          },
+          {
+            "frame": 4,
+            "type": "recovery",
+            "coil": [
+              37,
+              29
+            ]
+          },
+          {
+            "frame": 5,
+            "type": "recovery",
+            "coil": [
+              39,
+              28
+            ]
+          },
+          {
+            "frame": 6,
+            "type": "recovery",
+            "coil": [
+              39,
+              28
+            ]
+          }
+        ],
+        "W": [
+          {
+            "frame": 0,
+            "type": "startup",
+            "coil": [
+              24,
+              28
+            ]
+          },
+          {
+            "frame": 1,
+            "type": "startup",
+            "coil": [
+              23,
+              29
+            ]
+          },
+          {
+            "frame": 2,
+            "type": "active",
+            "move": "struggle",
+            "coil": [
+              22,
+              30
+            ]
+          },
+          {
+            "frame": 3,
+            "type": "recovery",
+            "coil": [
+              26,
+              29
+            ]
+          },
+          {
+            "frame": 4,
+            "type": "recovery",
+            "coil": [
+              26,
+              29
+            ]
+          },
+          {
+            "frame": 5,
+            "type": "recovery",
+            "coil": [
+              24,
+              28
+            ]
+          },
+          {
+            "frame": 6,
+            "type": "recovery",
+            "coil": [
+              24,
+              28
+            ]
+          }
+        ]
+      }
+    },
+    "snareBreak": {
+      "frames": 8,
+      "fps": 12,
+      "rows": [
+        "E",
+        "W"
+      ],
+      "status": "E/W approved by user 2026-10-19 (Struggle, breaks the snare); S/N to author",
+      "rootMotion": {
+        "E": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "W": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      "layers": {
+        "body": "assets/characters/male/snareBreak/body.png",
+        "arms": "assets/characters/male/snareBreak/arms.png",
+        "long-hair": "assets/characters/male/snareBreak/long-hair.png",
+        "fade-hair": "assets/characters/male/snareBreak/fade-hair.png",
+        "afro-hair": "assets/characters/male/snareBreak/afro-hair.png",
+        "brown-eyes": "assets/characters/male/snareBreak/brown-eyes.png",
+        "purple-eyes": "assets/characters/male/snareBreak/purple-eyes.png",
+        "male-gi": "assets/characters/male/snareBreak/male-gi.png",
+        "male-blue-armor": "assets/characters/male/snareBreak/male-blue-armor.png",
+        "male-red-armor": "assets/characters/male/snareBreak/male-red-armor.png",
+        "blue-armor-shoulders": "assets/characters/male/snareBreak/blue-armor-shoulders.png",
+        "red-armor-shoulders": "assets/characters/male/snareBreak/red-armor-shoulders.png",
+        "fx": "assets/characters/male/snareBreak/fx.png"
+      },
+      "clips": {
+        "rule": "Kyoketsu-Shoge grapple: Struggle (escape from Kusari Chain Snare)",
+        "snareBreak": {
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "fps": 12,
+          "next": "guard"
+        }
+      },
+      "events": {
+        "rule": "per-frame gameplay data per facing; coil = where the chain from the thrower attaches until it breaks (frame 3, event snareBroken)",
+        "E": [
+          {
+            "frame": 0,
+            "type": "startup",
+            "coil": [
+              39,
+              28
+            ]
+          },
+          {
+            "frame": 1,
+            "type": "startup",
+            "coil": [
+              40,
+              29
+            ]
+          },
+          {
+            "frame": 2,
+            "type": "startup",
+            "coil": [
+              41,
+              30
+            ]
+          },
+          {
+            "frame": 3,
+            "type": "active",
+            "move": "snareBroken"
+          },
+          {
+            "frame": 4,
+            "type": "recovery"
+          },
+          {
+            "frame": 5,
+            "type": "recovery"
+          },
+          {
+            "frame": 6,
+            "type": "recovery"
+          },
+          {
+            "frame": 7,
+            "type": "recovery"
+          }
+        ],
+        "W": [
+          {
+            "frame": 0,
+            "type": "startup",
+            "coil": [
+              24,
+              28
+            ]
+          },
+          {
+            "frame": 1,
+            "type": "startup",
+            "coil": [
+              23,
+              29
+            ]
+          },
+          {
+            "frame": 2,
+            "type": "startup",
+            "coil": [
+              22,
+              30
+            ]
+          },
+          {
+            "frame": 3,
+            "type": "active",
+            "move": "snareBroken"
+          },
+          {
+            "frame": 4,
+            "type": "recovery"
+          },
+          {
+            "frame": 5,
+            "type": "recovery"
+          },
+          {
+            "frame": 6,
+            "type": "recovery"
+          },
+          {
+            "frame": 7,
+            "type": "recovery"
+          }
+        ]
+      }
+    },
+    "chainRecall": {
+      "frames": 4,
+      "fps": 12,
+      "rows": [
+        "E",
+        "W"
+      ],
+      "status": "E/W approved by user 2026-10-19 (chain recalled after the snare breaks); S/N to author",
+      "rootMotion": {
+        "E": [
+          [
+            0,
+            0
+          ],
+          [
+            -1,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "W": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      "layers": {
+        "body": "assets/characters/male/chainRecall/body.png",
+        "arms": "assets/characters/male/chainRecall/arms.png",
+        "long-hair": "assets/characters/male/chainRecall/long-hair.png",
+        "fade-hair": "assets/characters/male/chainRecall/fade-hair.png",
+        "afro-hair": "assets/characters/male/chainRecall/afro-hair.png",
+        "brown-eyes": "assets/characters/male/chainRecall/brown-eyes.png",
+        "purple-eyes": "assets/characters/male/chainRecall/purple-eyes.png",
+        "male-gi": "assets/characters/male/chainRecall/male-gi.png",
+        "male-blue-armor": "assets/characters/male/chainRecall/male-blue-armor.png",
+        "male-red-armor": "assets/characters/male/chainRecall/male-red-armor.png",
+        "blue-armor-shoulders": "assets/characters/male/chainRecall/blue-armor-shoulders.png",
+        "red-armor-shoulders": "assets/characters/male/chainRecall/red-armor-shoulders.png"
+      },
+      "weapons": {
+        "frameSize": [
+          128,
+          128
+        ],
+        "origin": [
+          32,
+          32
+        ],
+        "pivot": [
+          64,
+          95
+        ],
+        "depthRule": "each weapon is split into depth slots, one sheet each: behind = under the body; front = over body and clothing, under the arms (the fists close over the hilt); top = over every character layer (a blade pointing at the viewer, a hand in front of the head). z per frame is one slot or { hilt, blade } split at the grip",
+        "items": [
+          {
+            "slot": "main",
+            "item": "kama",
+            "default": true,
+            "hand": "arms",
+            "layers": {
+              "front": "assets/characters/male/chainRecall/main-kama-front.png"
+            },
+            "z": {
+              "E": [
+                "front",
+                "front",
+                "front",
+                "front"
+              ],
+              "W": [
+                "front",
+                "front",
+                "front",
+                "front"
+              ]
+            }
+          }
+        ]
+      },
+      "clips": {
+        "rule": "Kyoketsu-Shoge grapple: Struggle (escape from Kusari Chain Snare)",
+        "chainRecall": {
+          "frames": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "fps": 10,
+          "next": "oneHandGuard"
+        }
+      }
+    },
     "clinchSweepingShoulder": {
       "frames": 12,
       "fps": 12,
@@ -11710,13 +14012,13 @@
       }
     },
     "clinchFlyingTriangle": {
-      "frames": 12,
+      "frames": 16,
       "fps": 12,
       "rows": [
         "E",
         "W"
       ],
-      "status": "E/W approved by user 2026-10-15 (paired with clinchFlyingTriangleHit; ends in Mount with the user Mounted holding the choke); S/N to author",
+      "status": "E/W CANDIDATE: extended 2026-10-19, previous approved version in git 652b7e8 (12 frames: E/W approved by user 2026-10-15 (paired with clinchFlyingTriangleHit; ends in Mount with the user Mounted holding the choke); S/N to author); Flying Triangle from the clinch, entry 8->10 frames, hold loop 4->6 frames (squeeze peak, receiver tap); awaiting user approval; S/N to author",
       "rootMotion": {
         "E": [
           [
@@ -11732,7 +14034,23 @@
             0
           ],
           [
-            2,
+            1,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
             0
           ],
           [
@@ -11782,7 +14100,23 @@
             0
           ],
           [
-            -2,
+            -1,
+            0
+          ],
+          [
+            -1,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
             0
           ],
           [
@@ -11846,17 +14180,21 @@
             4,
             5,
             6,
-            7
+            7,
+            8,
+            9
           ],
           "fps": 12,
           "next": "triangleHold"
         },
         "triangleHold": {
           "frames": [
-            8,
-            9,
             10,
-            11
+            11,
+            12,
+            13,
+            14,
+            15
           ],
           "fps": 6,
           "loop": true,
@@ -11888,18 +14226,18 @@
           },
           {
             "frame": 5,
+            "type": "startup"
+          },
+          {
+            "frame": 6,
+            "type": "startup"
+          },
+          {
+            "frame": 7,
             "type": "active",
             "move": "clinchFlyingTriangle",
             "damage": "throw",
             "effect": "Silence 2rd (STR or INT save DC13); Mount with the user Mounted; Maintained Submission"
-          },
-          {
-            "frame": 6,
-            "type": "recovery"
-          },
-          {
-            "frame": 7,
-            "type": "recovery"
           },
           {
             "frame": 8,
@@ -11915,6 +14253,22 @@
           },
           {
             "frame": 11,
+            "type": "recovery"
+          },
+          {
+            "frame": 12,
+            "type": "recovery"
+          },
+          {
+            "frame": 13,
+            "type": "recovery"
+          },
+          {
+            "frame": 14,
+            "type": "recovery"
+          },
+          {
+            "frame": 15,
             "type": "recovery"
           }
         ],
@@ -11944,18 +14298,18 @@
           },
           {
             "frame": 5,
+            "type": "startup"
+          },
+          {
+            "frame": 6,
+            "type": "startup"
+          },
+          {
+            "frame": 7,
             "type": "active",
             "move": "clinchFlyingTriangle",
             "damage": "throw",
             "effect": "Silence 2rd (STR or INT save DC13); Mount with the user Mounted; Maintained Submission"
-          },
-          {
-            "frame": 6,
-            "type": "recovery"
-          },
-          {
-            "frame": 7,
-            "type": "recovery"
           },
           {
             "frame": 8,
@@ -11972,18 +14326,34 @@
           {
             "frame": 11,
             "type": "recovery"
+          },
+          {
+            "frame": 12,
+            "type": "recovery"
+          },
+          {
+            "frame": 13,
+            "type": "recovery"
+          },
+          {
+            "frame": 14,
+            "type": "recovery"
+          },
+          {
+            "frame": 15,
+            "type": "recovery"
           }
         ]
       }
     },
     "clinchFlyingTriangleHit": {
-      "frames": 12,
+      "frames": 16,
       "fps": 12,
       "rows": [
         "E",
         "W"
       ],
-      "status": "E/W approved by user 2026-10-15 (paired with clinchFlyingTriangle; ends kneeling in Mount on top, head trapped in the choke); S/N to author",
+      "status": "E/W CANDIDATE: extended 2026-10-19, previous approved version in git 652b7e8 (12 frames: E/W approved by user 2026-10-15 (paired with clinchFlyingTriangle; ends kneeling in Mount on top, head trapped in the choke); S/N to author); opponent side of Flying Triangle, extended with clinchFlyingTriangle; awaiting user approval; S/N to author",
       "rootMotion": {
         "E": [
           [
@@ -11999,7 +14369,15 @@
             0
           ],
           [
-            3,
+            2,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            0,
             0
           ],
           [
@@ -12008,6 +14386,14 @@
           ],
           [
             -1,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
             0
           ],
           [
@@ -12049,7 +14435,15 @@
             0
           ],
           [
-            -3,
+            -2,
+            0
+          ],
+          [
+            -1,
+            0
+          ],
+          [
+            0,
             0
           ],
           [
@@ -12058,6 +14452,14 @@
           ],
           [
             1,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
             0
           ],
           [
@@ -12112,17 +14514,21 @@
             4,
             5,
             6,
-            7
+            7,
+            8,
+            9
           ],
           "fps": 12,
           "next": "triangleTrapped"
         },
         "triangleTrapped": {
           "frames": [
-            8,
-            9,
             10,
-            11
+            11,
+            12,
+            13,
+            14,
+            15
           ],
           "fps": 6,
           "loop": true,
@@ -13405,7 +15811,7 @@
         "E",
         "W"
       ],
-      "status": "E/W candidate 2026-10-15 (Ground and Pound from Mount, paired with mountGroundPoundHit), awaiting user approval; S/N to author",
+      "status": "E/W approved by user 2026-10-16 (Ground and Pound from Mount, paired with mountGroundPoundHit); S/N to author",
       "rootMotion": {
         "E": [
           [
@@ -13632,7 +16038,7 @@
         "E",
         "W"
       ],
-      "status": "E/W candidate 2026-10-15 (mounted side of Ground and Pound, paired with mountGroundPound), awaiting user approval; S/N to author",
+      "status": "E/W approved by user 2026-10-16 (mounted side of Ground and Pound, paired with mountGroundPound); S/N to author",
       "rootMotion": {
         "E": [
           [
@@ -13755,15 +16161,47 @@
       }
     },
     "mountCrossChoke": {
-      "frames": 8,
+      "frames": 16,
       "fps": 6,
       "rows": [
         "E",
         "W"
       ],
-      "status": "E/W approved by user 2026-10-15 (Cross Choke from Mount, paired with mountCrossChokeHit); S/N to author",
+      "status": "E/W CANDIDATE: extended 2026-10-19, previous approved version in git 652b7e8 (8 frames: E/W approved by user 2026-10-15 (Cross Choke from Mount, paired with mountCrossChokeHit); S/N to author); Cross Choke from Mount, entry 4->8 frames (in-betweens), hold loop 4->8 frames (squeeze peak, receiver tap); awaiting user approval; S/N to author",
       "rootMotion": {
         "E": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
           [
             0,
             0
@@ -13798,6 +16236,38 @@
           ]
         ],
         "W": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
           [
             0,
             0
@@ -13854,17 +16324,25 @@
             0,
             1,
             2,
-            3
+            3,
+            4,
+            5,
+            6,
+            7
           ],
           "fps": 12,
           "next": "crossChokeHold"
         },
         "crossChokeHold": {
           "frames": [
-            4,
-            5,
-            6,
-            7
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15
           ],
           "fps": 6,
           "loop": true,
@@ -13888,24 +16366,56 @@
           },
           {
             "frame": 3,
+            "type": "startup"
+          },
+          {
+            "frame": 4,
+            "type": "startup"
+          },
+          {
+            "frame": 5,
+            "type": "startup"
+          },
+          {
+            "frame": 6,
+            "type": "startup"
+          },
+          {
+            "frame": 7,
             "type": "active",
             "move": "Cross Choke",
             "effect": "Silence 2rd (STR or INT save DC13); no Focus 1rd; Maintained Submission"
           },
           {
-            "frame": 4,
+            "frame": 8,
             "type": "recovery"
           },
           {
-            "frame": 5,
+            "frame": 9,
             "type": "recovery"
           },
           {
-            "frame": 6,
+            "frame": 10,
             "type": "recovery"
           },
           {
-            "frame": 7,
+            "frame": 11,
+            "type": "recovery"
+          },
+          {
+            "frame": 12,
+            "type": "recovery"
+          },
+          {
+            "frame": 13,
+            "type": "recovery"
+          },
+          {
+            "frame": 14,
+            "type": "recovery"
+          },
+          {
+            "frame": 15,
             "type": "recovery"
           }
         ],
@@ -13924,24 +16434,56 @@
           },
           {
             "frame": 3,
+            "type": "startup"
+          },
+          {
+            "frame": 4,
+            "type": "startup"
+          },
+          {
+            "frame": 5,
+            "type": "startup"
+          },
+          {
+            "frame": 6,
+            "type": "startup"
+          },
+          {
+            "frame": 7,
             "type": "active",
             "move": "Cross Choke",
             "effect": "Silence 2rd (STR or INT save DC13); no Focus 1rd; Maintained Submission"
           },
           {
-            "frame": 4,
+            "frame": 8,
             "type": "recovery"
           },
           {
-            "frame": 5,
+            "frame": 9,
             "type": "recovery"
           },
           {
-            "frame": 6,
+            "frame": 10,
             "type": "recovery"
           },
           {
-            "frame": 7,
+            "frame": 11,
+            "type": "recovery"
+          },
+          {
+            "frame": 12,
+            "type": "recovery"
+          },
+          {
+            "frame": 13,
+            "type": "recovery"
+          },
+          {
+            "frame": 14,
+            "type": "recovery"
+          },
+          {
+            "frame": 15,
             "type": "recovery"
           }
         ],
@@ -13951,15 +16493,47 @@
       }
     },
     "mountCrossChokeHit": {
-      "frames": 8,
+      "frames": 16,
       "fps": 6,
       "rows": [
         "E",
         "W"
       ],
-      "status": "E/W approved by user 2026-10-15 (mounted side of Cross Choke, paired with mountCrossChoke); S/N to author",
+      "status": "E/W CANDIDATE: extended 2026-10-19, previous approved version in git 652b7e8 (8 frames: E/W approved by user 2026-10-15 (mounted side of Cross Choke, paired with mountCrossChoke); S/N to author); mounted side of Cross Choke, extended with mountCrossChoke; awaiting user approval; S/N to author",
       "rootMotion": {
         "E": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
           [
             0,
             0
@@ -13994,6 +16568,38 @@
           ]
         ],
         "W": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
           [
             0,
             0
@@ -14050,17 +16656,25 @@
             0,
             1,
             2,
-            3
+            3,
+            4,
+            5,
+            6,
+            7
           ],
           "fps": 12,
           "next": "crossChokedHold"
         },
         "crossChokedHold": {
           "frames": [
-            4,
-            5,
-            6,
-            7
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15
           ],
           "fps": 6,
           "loop": true,
@@ -14075,7 +16689,7 @@
         "E",
         "W"
       ],
-      "status": "E/W candidate 2026-10-15 (Headbutt from the bottom of Mount, paired with mountBottomHeadbuttHit), awaiting user approval; S/N to author",
+      "status": "E/W approved by user 2026-10-16 (Headbutt from the bottom of Mount, paired with mountBottomHeadbuttHit); S/N to author",
       "rootMotion": {
         "E": [
           [
@@ -14263,7 +16877,7 @@
         "E",
         "W"
       ],
-      "status": "E/W candidate 2026-10-15 (top side of the bottom Headbutt, paired with mountBottomHeadbutt), awaiting user approval; S/N to author",
+      "status": "E/W approved by user 2026-10-16 (top side of the bottom Headbutt, paired with mountBottomHeadbutt); S/N to author",
       "rootMotion": {
         "E": [
           [
@@ -14375,7 +16989,7 @@
         "E",
         "W"
       ],
-      "status": "E/W candidate 2026-10-15 (Elbow Strike from the top of Mount, paired with mountElbowHit), awaiting user approval; S/N to author",
+      "status": "E/W approved by user 2026-10-15 (Elbow Strike from the top of Mount, paired with mountElbowHit); S/N to author",
       "rootMotion": {
         "E": [
           [
@@ -14564,7 +17178,7 @@
         "E",
         "W"
       ],
-      "status": "E/W candidate 2026-10-15 (mounted side of Elbow Strike (top), paired with mountElbow), awaiting user approval; S/N to author",
+      "status": "E/W approved by user 2026-10-15 (mounted side of Elbow Strike (top), paired with mountElbow); S/N to author",
       "rootMotion": {
         "E": [
           [
@@ -14969,15 +17583,39 @@
       }
     },
     "mountArmbar": {
-      "frames": 10,
+      "frames": 16,
       "fps": 6,
       "rows": [
         "E",
         "W"
       ],
-      "status": "E/W candidate 2026-10-15 (Arm bar from the top of Mount, paired with mountArmbarHit), awaiting user approval; S/N to author",
+      "status": "E/W CANDIDATE: extended 2026-10-19, previous approved version in git 652b7e8 (10 frames: E/W approved by user 2026-10-16 (Arm bar from the top of Mount, paired with mountArmbarHit; pull-back redesign approved by user 2026-10-16); S/N to author); Arm bar from the top of Mount (pull-back), entry 6->10 frames, hold loop 4->6 frames (crank peak, receiver tap); awaiting user approval; S/N to author",
       "rootMotion": {
         "E": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
           [
             0,
             0
@@ -15020,6 +17658,30 @@
           ]
         ],
         "W": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
           [
             0,
             0
@@ -15086,17 +17748,23 @@
             2,
             3,
             4,
-            5
+            5,
+            6,
+            7,
+            8,
+            9
           ],
           "fps": 12,
           "next": "armbarHold"
         },
         "armbarHold": {
           "frames": [
-            6,
-            7,
-            8,
-            9
+            10,
+            11,
+            12,
+            13,
+            14,
+            15
           ],
           "fps": 6,
           "loop": true,
@@ -15128,24 +17796,48 @@
           },
           {
             "frame": 5,
+            "type": "startup"
+          },
+          {
+            "frame": 6,
+            "type": "startup"
+          },
+          {
+            "frame": 7,
+            "type": "startup"
+          },
+          {
+            "frame": 8,
+            "type": "startup"
+          },
+          {
+            "frame": 9,
             "type": "active",
             "move": "Arm bar",
             "effect": "Cripple 2 rounds (DC13); Maintained Submission"
           },
           {
-            "frame": 6,
+            "frame": 10,
             "type": "recovery"
           },
           {
-            "frame": 7,
+            "frame": 11,
             "type": "recovery"
           },
           {
-            "frame": 8,
+            "frame": 12,
             "type": "recovery"
           },
           {
-            "frame": 9,
+            "frame": 13,
+            "type": "recovery"
+          },
+          {
+            "frame": 14,
+            "type": "recovery"
+          },
+          {
+            "frame": 15,
             "type": "recovery"
           }
         ],
@@ -15172,24 +17864,48 @@
           },
           {
             "frame": 5,
+            "type": "startup"
+          },
+          {
+            "frame": 6,
+            "type": "startup"
+          },
+          {
+            "frame": 7,
+            "type": "startup"
+          },
+          {
+            "frame": 8,
+            "type": "startup"
+          },
+          {
+            "frame": 9,
             "type": "active",
             "move": "Arm bar",
             "effect": "Cripple 2 rounds (DC13); Maintained Submission"
           },
           {
-            "frame": 6,
+            "frame": 10,
             "type": "recovery"
           },
           {
-            "frame": 7,
+            "frame": 11,
             "type": "recovery"
           },
           {
-            "frame": 8,
+            "frame": 12,
             "type": "recovery"
           },
           {
-            "frame": 9,
+            "frame": 13,
+            "type": "recovery"
+          },
+          {
+            "frame": 14,
+            "type": "recovery"
+          },
+          {
+            "frame": 15,
             "type": "recovery"
           }
         ],
@@ -15199,15 +17915,39 @@
       }
     },
     "mountArmbarHit": {
-      "frames": 10,
+      "frames": 16,
       "fps": 6,
       "rows": [
         "E",
         "W"
       ],
-      "status": "E/W candidate 2026-10-15 (mounted side of the top Arm bar, paired with mountArmbar), awaiting user approval; S/N to author",
+      "status": "E/W CANDIDATE: extended 2026-10-19, previous approved version in git 652b7e8 (10 frames: E/W approved by user 2026-10-16 (mounted side of the top Arm bar, paired with mountArmbar; pull-back redesign approved by user 2026-10-16); S/N to author); mounted side of the top Arm bar, extended with mountArmbar; awaiting user approval; S/N to author",
       "rootMotion": {
         "E": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
           [
             0,
             0
@@ -15250,6 +17990,30 @@
           ]
         ],
         "W": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
           [
             0,
             0
@@ -15316,17 +18080,23 @@
             2,
             3,
             4,
-            5
+            5,
+            6,
+            7,
+            8,
+            9
           ],
           "fps": 12,
           "next": "armbarTrapped"
         },
         "armbarTrapped": {
           "frames": [
-            6,
-            7,
-            8,
-            9
+            10,
+            11,
+            12,
+            13,
+            14,
+            15
           ],
           "fps": 6,
           "loop": true,
@@ -15335,15 +18105,39 @@
       }
     },
     "mountBottomArmbar": {
-      "frames": 10,
+      "frames": 16,
       "fps": 6,
       "rows": [
         "E",
         "W"
       ],
-      "status": "E/W candidate 2026-10-15 (Arm bar from the bottom of Mount, paired with mountBottomArmbarHit), awaiting user approval; S/N to author",
+      "status": "E/W CANDIDATE: extended 2026-10-19, previous approved version in git 652b7e8 (10 frames: E/W approved by user 2026-10-15 (Arm bar from the bottom of Mount, paired with mountBottomArmbarHit); S/N to author); Arm bar from the bottom of Mount, entry 6->10 frames, hold loop 4->6 frames (extension peak, receiver tap); awaiting user approval; S/N to author",
       "rootMotion": {
         "E": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
           [
             0,
             0
@@ -15386,6 +18180,30 @@
           ]
         ],
         "W": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
           [
             0,
             0
@@ -15451,17 +18269,23 @@
             2,
             3,
             4,
-            5
+            5,
+            6,
+            7,
+            8,
+            9
           ],
           "fps": 12,
           "next": "bottomArmbarHold"
         },
         "bottomArmbarHold": {
           "frames": [
-            6,
-            7,
-            8,
-            9
+            10,
+            11,
+            12,
+            13,
+            14,
+            15
           ],
           "fps": 6,
           "loop": true,
@@ -15493,24 +18317,48 @@
           },
           {
             "frame": 5,
+            "type": "startup"
+          },
+          {
+            "frame": 6,
+            "type": "startup"
+          },
+          {
+            "frame": 7,
+            "type": "startup"
+          },
+          {
+            "frame": 8,
+            "type": "startup"
+          },
+          {
+            "frame": 9,
             "type": "active",
             "move": "Arm bar",
             "effect": "Cripple 2 rounds (DC13); Maintained Submission"
           },
           {
-            "frame": 6,
+            "frame": 10,
             "type": "recovery"
           },
           {
-            "frame": 7,
+            "frame": 11,
             "type": "recovery"
           },
           {
-            "frame": 8,
+            "frame": 12,
             "type": "recovery"
           },
           {
-            "frame": 9,
+            "frame": 13,
+            "type": "recovery"
+          },
+          {
+            "frame": 14,
+            "type": "recovery"
+          },
+          {
+            "frame": 15,
             "type": "recovery"
           }
         ],
@@ -15537,24 +18385,48 @@
           },
           {
             "frame": 5,
+            "type": "startup"
+          },
+          {
+            "frame": 6,
+            "type": "startup"
+          },
+          {
+            "frame": 7,
+            "type": "startup"
+          },
+          {
+            "frame": 8,
+            "type": "startup"
+          },
+          {
+            "frame": 9,
             "type": "active",
             "move": "Arm bar",
             "effect": "Cripple 2 rounds (DC13); Maintained Submission"
           },
           {
-            "frame": 6,
+            "frame": 10,
             "type": "recovery"
           },
           {
-            "frame": 7,
+            "frame": 11,
             "type": "recovery"
           },
           {
-            "frame": 8,
+            "frame": 12,
             "type": "recovery"
           },
           {
-            "frame": 9,
+            "frame": 13,
+            "type": "recovery"
+          },
+          {
+            "frame": 14,
+            "type": "recovery"
+          },
+          {
+            "frame": 15,
             "type": "recovery"
           }
         ],
@@ -15564,15 +18436,39 @@
       }
     },
     "mountBottomArmbarHit": {
-      "frames": 10,
+      "frames": 16,
       "fps": 6,
       "rows": [
         "E",
         "W"
       ],
-      "status": "E/W candidate 2026-10-15 (top side of the bottom Arm bar, paired with mountBottomArmbar), awaiting user approval; S/N to author",
+      "status": "E/W CANDIDATE: extended 2026-10-19, previous approved version in git 652b7e8 (10 frames: E/W approved by user 2026-10-15 (top side of the bottom Arm bar, paired with mountBottomArmbar); S/N to author); top side of the bottom Arm bar, extended with mountBottomArmbar; awaiting user approval; S/N to author",
       "rootMotion": {
         "E": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
           [
             0,
             0
@@ -15615,6 +18511,30 @@
           ]
         ],
         "W": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
           [
             0,
             0
@@ -15681,17 +18601,23 @@
             2,
             3,
             4,
-            5
+            5,
+            6,
+            7,
+            8,
+            9
           ],
           "fps": 12,
           "next": "bottomArmbarTrapped"
         },
         "bottomArmbarTrapped": {
           "frames": [
-            6,
-            7,
-            8,
-            9
+            10,
+            11,
+            12,
+            13,
+            14,
+            15
           ],
           "fps": 6,
           "loop": true,
@@ -15700,15 +18626,47 @@
       }
     },
     "mountStrangle": {
-      "frames": 8,
+      "frames": 16,
       "fps": 6,
       "rows": [
         "E",
         "W"
       ],
-      "status": "E/W approved by user 2026-10-15 (Strangle from Mount, paired with mountStrangleHit); S/N to author",
+      "status": "E/W CANDIDATE: extended 2026-10-19, previous approved version in git 652b7e8 (8 frames: E/W approved by user 2026-10-15 (Strangle from Mount, paired with mountStrangleHit); S/N to author); Strangle from Mount (the extended Cross Choke art, copied as approved); awaiting user approval; S/N to author",
       "rootMotion": {
         "E": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
           [
             0,
             0
@@ -15743,6 +18701,38 @@
           ]
         ],
         "W": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
           [
             0,
             0
@@ -15799,17 +18789,25 @@
             0,
             1,
             2,
-            3
+            3,
+            4,
+            5,
+            6,
+            7
           ],
           "fps": 12,
           "next": "strangleHold"
         },
         "strangleHold": {
           "frames": [
-            4,
-            5,
-            6,
-            7
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15
           ],
           "fps": 6,
           "loop": true,
@@ -15833,24 +18831,56 @@
           },
           {
             "frame": 3,
+            "type": "startup"
+          },
+          {
+            "frame": 4,
+            "type": "startup"
+          },
+          {
+            "frame": 5,
+            "type": "startup"
+          },
+          {
+            "frame": 6,
+            "type": "startup"
+          },
+          {
+            "frame": 7,
             "type": "active",
             "move": "Strangle",
             "effect": "Silence 2rd (STR or INT save DC13); no Focus 1rd; Maintained Submission"
           },
           {
-            "frame": 4,
+            "frame": 8,
             "type": "recovery"
           },
           {
-            "frame": 5,
+            "frame": 9,
             "type": "recovery"
           },
           {
-            "frame": 6,
+            "frame": 10,
             "type": "recovery"
           },
           {
-            "frame": 7,
+            "frame": 11,
+            "type": "recovery"
+          },
+          {
+            "frame": 12,
+            "type": "recovery"
+          },
+          {
+            "frame": 13,
+            "type": "recovery"
+          },
+          {
+            "frame": 14,
+            "type": "recovery"
+          },
+          {
+            "frame": 15,
             "type": "recovery"
           }
         ],
@@ -15869,24 +18899,56 @@
           },
           {
             "frame": 3,
+            "type": "startup"
+          },
+          {
+            "frame": 4,
+            "type": "startup"
+          },
+          {
+            "frame": 5,
+            "type": "startup"
+          },
+          {
+            "frame": 6,
+            "type": "startup"
+          },
+          {
+            "frame": 7,
             "type": "active",
             "move": "Strangle",
             "effect": "Silence 2rd (STR or INT save DC13); no Focus 1rd; Maintained Submission"
           },
           {
-            "frame": 4,
+            "frame": 8,
             "type": "recovery"
           },
           {
-            "frame": 5,
+            "frame": 9,
             "type": "recovery"
           },
           {
-            "frame": 6,
+            "frame": 10,
             "type": "recovery"
           },
           {
-            "frame": 7,
+            "frame": 11,
+            "type": "recovery"
+          },
+          {
+            "frame": 12,
+            "type": "recovery"
+          },
+          {
+            "frame": 13,
+            "type": "recovery"
+          },
+          {
+            "frame": 14,
+            "type": "recovery"
+          },
+          {
+            "frame": 15,
             "type": "recovery"
           }
         ],
@@ -15896,15 +18958,47 @@
       }
     },
     "mountStrangleHit": {
-      "frames": 8,
+      "frames": 16,
       "fps": 6,
       "rows": [
         "E",
         "W"
       ],
-      "status": "E/W approved by user 2026-10-15 (mounted side of Strangle, paired with mountStrangle); S/N to author",
+      "status": "E/W CANDIDATE: extended 2026-10-19, previous approved version in git 652b7e8 (8 frames: E/W approved by user 2026-10-15 (mounted side of Strangle, paired with mountStrangle); S/N to author); mounted side of Strangle (the extended Cross Choke art); awaiting user approval; S/N to author",
       "rootMotion": {
         "E": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
           [
             0,
             0
@@ -15939,6 +19033,38 @@
           ]
         ],
         "W": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
           [
             0,
             0
@@ -15995,17 +19121,25 @@
             0,
             1,
             2,
-            3
+            3,
+            4,
+            5,
+            6,
+            7
           ],
           "fps": 12,
           "next": "strangledHold"
         },
         "strangledHold": {
           "frames": [
-            4,
-            5,
-            6,
-            7
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15
           ],
           "fps": 6,
           "loop": true,
@@ -16020,7 +19154,7 @@
         "E",
         "W"
       ],
-      "status": "E/W candidate 2026-10-15 (Hip Escape from under Mount, paired with mountHipEscapeHit), awaiting user approval; S/N to author",
+      "status": "E/W approved by user 2026-10-16 (Hip Escape from under Mount, paired with mountHipEscapeHit); S/N to author",
       "rootMotion": {
         "E": [
           [
@@ -16242,7 +19376,7 @@
         "E",
         "W"
       ],
-      "status": "E/W candidate 2026-10-15 (top side of Hip Escape, paired with mountHipEscape), awaiting user approval; S/N to author",
+      "status": "E/W approved by user 2026-10-16 (top side of Hip Escape, paired with mountHipEscape); S/N to author",
       "rootMotion": {
         "E": [
           [

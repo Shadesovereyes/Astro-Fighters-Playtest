@@ -1,0 +1,395 @@
+10
+=====PAGE 1
+A S T R O  F I G H T E R S    |    D E F E N C E  L AY E R
+The Reaction Band:
+The In-Between Beats
+For: Chris Taylor  ·  From: Matthew  ·  Date: November 26, 2026
+Companion to Beyond Hit or Miss and the Guard Posture Build Plan. This note covers the full band of strike
+outcomes on one roll, with the reaction band at its centre.
+Today a strike does one of two things. It hits in full, or it misses and nothing happens. The
+reaction band gives the close misses a name, a result, and an animation. A punch that
+misses by a little is slipped. A low kick that only just fails is checked. A body kick that
+grazes is caught. Nothing about the roll changes. The game simply stops throwing away
+how close the roll was.
+The whole idea in one line. On the miss side of the roll you already make, a miss by 1 up to half the
+defender's Read is not empty space. It is a band, and inside that band the defender answers the
+weapon in front of him. That answer is the extra interaction: a short beat between the attack and the
+next planned action, where the defence visibly does something.
+One roll, every margin named
+True critical
+Hit by 50+.
+Biggest beat.
+Solid hit
+Hit by 30 to
+49. Heavy
+beat.
+Clean hit
+Full damage,
+as today.
+Glance
+Hit by 0 to 5.
+Half health,
+full poise.
+Check
+Near edge
+of the
+reaction
+band.
+Parry /
+Slip
+Deeper in.
+The strike
+misses.
+Catch
+Deepest in.
+Clean
+control.
+Clean miss
+Past the band.
+Distance did the
+work.
+Roll lands far under the hit chance Hit chance Roll lands far over it
+This document is about the whole strip. On the miss side sits the reaction band: check, parry or slip, and
+catch (Build Plan PR 3 for striking, PR 4 for grappling). On the hit side, a small-margin hit glances in the
+block band (PR 2), a clear hit lands clean as today, and a deep hit escalates into two new tiers, solid and
+true critical, defined in section 3. The tier thresholds and effects are placeholders for tuning, marked as such
+wherever they appear.
+What you get for it: fights stop reading as a string of identical hits and empty misses. Between the big
+moments there are small ones, checks, slips, catches, stuffs, and the big moments themselves gain weight:
+a hit that barely beat the defence and a hit that crushed it no longer look, or land, the same. Every number in
+this note is a placeholder for tuning.
+Reaction Band Explainer Page 1 of 10
+=====PAGE 2
+1   Today there is nothing in between
+The current code, as audited on main, resolves a strike in one step. It works out a hit chance, rolls once, and
+reads the roll as a yes or a no. How far the roll landed from the chance is never looked at.
+Hit chance = clamp(75 + ACC - EVA + situational, 0, 100) x rangeBand
+Roll = rand() 100. Roll under the chance: full hit. Anything else: full evade.
+In the slice this lives in resolveStrike  in 2D Strategy Combat Slice/web/af-core.js . In the older MMO
+copy the same roll is inlined inside resolveSingleEnemy  in web/af-core.js . Both copies do the same
+thing with the margin: nothing.
+So a miss by 1 and a miss by 40 produce the identical beat. No damage, no poise cost, no defensive action
+recorded, and no animation between the attack and whatever happens next. The defender's art, posture and
+reading play no part, because there is no result for them to shape. System 3 is the one exception already in
+the code, and it only opens a grapple entry: a missed kick can feed a Single Leg, a missed punch can feed a
+Clinch. A striker who makes a man miss gets nothing, and the miss itself is never shown as a slip, a check or
+a catch.
+2   The band reads the margin the roll already makes
+The band adds no second roll and no new attack. After the existing roll, it reads one number the engine
+already produced:
+Miss by = roll - hitChance
+Striking Read = 0.6 x base AGI + 0.4 x base INT
+Reaction band = Read / 2  (a Read of 12 gives a band of 6: a miss by 1 to 6)
+If the strike missed and the miss falls inside that band, the defender reacts. If it missed past the band, it
+stays a clean miss, exactly as today. The same weights feed Chris's A28 Read, on purpose. A28 spends
+Read before the roll, as bonus evasion against seen moves, which changes the chance. The band spends it
+after the roll, naming the close result. One Read, two jobs, no second Read model.
+Base stats only. Buffs do not widen the band. Bob and Weave still raises evasion only, exactly as today.
+One cheap buff must not make a fighter untouchable twice over.
+A reaction is never planned. It costs no slot and no stamina to set up. The body answers the attack it
+read. Venue allowlists therefore do not gate it, unless you want a flag for that.
+Naming note. bandMod  already means the range band (Short, Medium, Long) in the code. The new
+values need their own names: reactionBand , blockBand , strikeMargin .
+Reaction Band Explainer Page 2 of 10
+=====PAGE 3
+3   The full spectrum: one roll, every margin named
+Read the margin both ways and the whole fight gets a vocabulary. Hit by means hitChance minus roll. Miss by
+means roll minus hitChance. The zones below are the centrepiece of this note. The reaction band and the glance
+come from Beyond Hit or Miss and the Build Plan. The two deep tiers are new here, and every threshold and
+effect in them is a placeholder for tuning.
+Zone Margin What happens The beat between actions
+True critical Hit by 50 or more * Damage x 1.5 *. Poise damage at the
+existing 1.5 poise multiplier cap. If it
+empties the poise bar, the guard break
+that follows is the existing one, arrived
+at in one blow.
+The biggest impact beat in the
+set: defender knocked off his
+line, guard thrown wide, a
+clear half-beat before the next
+action.
+Solid hit Hit by 30 to 49 * Damage x 1.25 *. Poise damage x 1.25
+*, inside the same 1.5 cap. Real guard-
+break pressure: two or three solids do
+the poise work of a longer exchange.
+A heavy impact beat: defender
+driven back a step, guard
+splays on contact, then he
+resets.
+Clean hit Hit by 6 to 29 Full health and full poise damage,
+exactly as today. In Low Guard, these
+cost 25 percent more poise. Whether
+that surcharge also applies inside the
+deep tiers is a tuning question.
+The standard hit animation the
+game already has.
+Glancing hit
+(block band)
+Hit by 0 to 5 Degraded: half health damage, full
+poise. Posture decides the window.
+Neutral holds 0 to 5. High Guard
+doubles it on the high line (0 to 10) with
+soak inside the 60 percent total
+mitigation cap. Low Guard holds only 0
+to 2.
+A clipped, deflected contact
+beat: the strike lands on guard
+or grazes past, visibly less
+than a clean hit.
+Reaction band Miss by 1 up to half
+the Read
+The gradient of section 5: check near
+the edge, parry or slip deeper, catch
+deepest, by weapon and line. Sections
+4 to 7 give the rules.
+Check, slip, parry and catch
+beats, plus stuff, grip fight and
+base out in grappling.
+Clean miss Miss by more than
+the band
+Nothing happens. No damage, no
+poise, no reaction. Distance did the
+work, as today.
+No beat. The attack passes
+through empty air.
+The symmetry is the point. Depth escalates on both sides of the hit chance the same way. Deep in the
+reaction band, the defender controls the strike and earns a catch. Deep under the chance, the attacker
+controls the exchange and earns a critical. A roll that only just made it, either way, produces a small result: a
+glance, or a check. Read in full, the margin is a scale of how decisively each exchange was won.
+One distinction. A true critical here comes from the margin alone. It is not the counter critical in the strike-counter
+design (5 percent plus 1 percent per move level, at 1.6 times damage, on a counter strike). Whether a counter
+strike can also land in a deep tier, and whether the two would stack, is left open for tuning.
+Reaction Band Explainer Page 3 of 10
+=====PAGE 4
+4   Posture, line, sighting and fatigue set the working band
+The band of 6 in the example is the starting width, not the width in play. Four things adjust it before the result is
+read. That is why the same attacker gets different answers from different defenders, and different answers from
+the same defender late in a fight.
+Posture tilts the band by line
+Every strike sits on a line. The high line is head and body strikes, clinch entries and throws. The low line is low
+kicks, shots and takedowns. A move with no line tag gets no reaction, the safe default. Posture, chosen free once
+per turn and hidden from the opponent, stretches the band toward the line it covers and shrinks it on the other.
+Posture High line Low line What it feels like
+High Guard Band x 1.5 Band x 0.5 Parries and grip answers up high. Weak
+underneath, against low kicks and shots.
+Neutral Guard Band x 1 Band x 1 The standard band both ways. The
+balanced answer.
+Low Guard Band x 0.5 Band x 1.5 Checks, catches low, and the sprawl
+game. Open up high.
+Worked through: a band of 6 becomes 9 on High Guard's strong line and 3 on its weak line. A miss by 4 is therefore a reaction
+against High Guard up high, and a clean miss against the same fighter down low.
+Sighting: you only read at full strength what you have seen
+The full band applies only against a move the defender has already seen in this fight, under A28's sighting model.
+Against a move he has never seen, the band is halved. Scouting an opponent's moves, and hiding your own,
+become part of the fight from the first turn.
+Fatigue: the band closes as the fighter empties
+Effective band = (Read / 2) x posture line multiplier x max(stamina fraction,
+poise fraction)
+Rounded down, minimum 0. A fighter low in only one resource keeps the higher fraction. A fighter low in both
+loses his reactions.
+That formula makes late fights look different with no new rule. Early, slips and catches fire. Late, for a fighter
+drained on both tracks, the same rolls fall past a shrunken band and land as plain misses, or land at all. Slips
+become shells, and shells become clean hits.
+Why this matters for animation. The band is a dial that decides how often the in-between beats appear,
+whose beats they are, and when they stop. A fresh counterpuncher is busy between attacks. A gassed one
+is quiet, and the quiet itself tells the story.
+Reaction Band Explainer Page 4 of 10
+=====PAGE 5
+5   Inside the band, the answer slides
+A reaction is not one fixed result. Where the margin falls inside the band decides how good the answer is. Near
+the edge the defender only just copes. Deep inside it, he controls the strike outright.
+Depth in the band Result What happens
+Near the edge Check The strike is blunted to glancing health damage. Poise
+damage pays in full. Over a fight, that cost adds up.
+Deeper in Parry or slip The strike misses because the defender moved it or moved
+himself. A parry pushes a teep aside and cancels its push. A
+slip takes the head off the line against a straight punch,
+staying in range to answer. Hooks punish slips, so slips apply
+to straight punches only.
+Deepest in Catch Clean control. A body kick is held and its owner left on one leg
+for a beat. The strongest result, and where posture allows
+counters, the widest counter opening.
+The answer fits the weapon. Nobody checks a punch.
+Incoming weapon Reaction beat What the viewer sees between the attacks
+Straight punch (jab, cross) Slip Head moves inches off the line. The punch passes.
+The defender is still right there.
+Teep or front kick Parry A hand pushes the kick sideways. The kicker steps
+in too close as his push goes past.
+Low kick Check The shin comes up and meets it. Contact, a wince
+of poise, no clean leg damage.
+Body kick Catch The kick is taken and held. One-legged pause. The
+exchange is suddenly the defender's.
+Looping punch (hook) No slip The deliberate hole. Hooks answer a slipper, so the
+band gives a check or guard result instead, never a
+slip.
+Each row is one short animation state: a named beat played at the moment the margin lands in the band,
+between the attacker's action and the next planned action. The log names it the same way: slips the jab, checks
+the low kick, catches the body kick. The opponent sees the outcome. He never sees the posture choice behind it.
+Reaction Band Explainer Page 5 of 10
+=====PAGE 6
+6   Grappling uses the same close window
+Grappling has no hit roll. It has a contest: each side totals its roll and bonuses, the higher total wins, and
+today the margin between the totals is thrown away in exactly the same way. The band reads that margin
+instead. No new roll, and no Read stat sizes this window. Posture tilts it.
+When the attacker wins a grappling contest by only 0 to 5, the defender reacts and the technique is stopped
+or degraded, by family:
+Incoming entry Reaction beat Result
+Shot or takedown (low line) Stuff / sprawl Hips back, weight down, hands meet the shot. The entry
+is stopped or degraded and no clean takedown follows.
+The defender pays stamina of 25 percent of the shot's
+own cost, rounded.
+Clinch entry (high line) Grip fight / whizzer The hands are fought before the clinch sets. The clinch
+still forms, but the attacker's GrappleSetup bonus is
+cancelled and the defender starts with inside position.
+Throw (high line) Base out A post, a wide step, weight settled against the lift. The
+throw still lands, but its resulting position is one step
+worse for the thrower.
+Posture Shots and takedowns Clinch entries and throws
+Low Guard Full window, win by 0 to 5 Half window, win by 0 to 2
+High Guard Half window, win by 0 to 2 Full window, win by 0 to 5
+Neutral Guard Standard window, 0 to 5, at reduced effect Standard window, 0 to 5, at reduced effect
+Neutral's reduced effect means the technique is degraded, but the strong line's final step does not happen:
+no stopped entry, no cancelled bonus, no stepped-down position. The seen-move rule applies here too: the
+full window holds only against a grappling move seen before in this fight, and an unseen move gets half the
+window. A successful stuff does not move anyone into a sprawl position in the first build. That stays a hook,
+only if the sprawl position work is adopted later.
+Reaction Band Explainer Page 6 of 10
+=====PAGE 7
+7   The limits that keep it honest
+One reaction per attacker, per turn, shared. A defender who slips a punch has spent his reaction
+against that attacker. He cannot also stuff the same man's shot that turn. In a 2 against 2, he still gets
+one against each attacker.
+Poise always moves. A check and a glancing hit pay full poise damage. Reactions mostly convert
+damage, they do not erase it, so nobody hides behind the band for a whole fight.
+Chris's caps are the floor. Gear mitigation capped at 40 percent, total mitigation at 60 percent, stat
+mitigation at 75 percent, and mitigation only while poise is above zero. Nothing in the band pushes health
+damage below what those caps already allow.
+One degradation only. A hit that qualifies both by margin and by landing on a much better reader (Read
+ahead by 6 or more) takes the better result once. It never halves twice.
+Habits can be feinted. If the same reaction fires twice against the same attacker (once, if the defender
+is in Low Guard), that attacker can learn it and feint it. The feint cancels the reaction and the strike
+resolves as a glance. A defence that never changes can be solved, which is the point.
+Counters, stated plainly. In the full design, a slip or a catch opens a counter window: the defender's
+next already-planned strike against that attacker, paid at full slot and stamina cost, gains accuracy of
+half his Read, with a counter crit of 5 percent plus 1 percent per move level at 1.6 times damage. Not a
+free attack. In the first build the reaction ships as the named result and the beat, and one hook,
+grantReactionCounter(...) , sits empty until the strike-counter work (PR 264) is rebased onto A28.
+High Guard grants no counters in either version.
+Reaction Band Explainer Page 7 of 10
+=====PAGE 8
+8   Three examples, followed step by step
+Example 1: the same Jab-Cross, two defenders (the test fixture)
+Jab-Cross, a straight punch. Clean, it deals 12 health and 8 poise. Hit chance 70. Both defenders have base AGI
+12 and INT 12, so Read is 12 and the standard band is a miss by 1 to 6. Both have seen the move before.
+The same attack, the rest of the strip. Roll 84: a miss by 14, past the band of 6, a clean miss and nothing
+happens. Roll 55: a hit by 15, a clean hit for the full 12 health and 8 poise. Roll 30: a hit by 40, a solid hit at the
+placeholder x 1.25, for 15 health and 10 poise, with the heavy impact beat. Roll 10: a hit by 60, a true critical at
+the placeholder x 1.5, for 18 health and 12 poise at the cap, with the biggest beat in the set. One Jab-Cross, two
+defenders, and the roll alone decides which of six exchanges happens.
+Example 2: a body kick that grazes (illustrative, same rules)
+A body kick misses by 5 against a defender with a band of 6 who has seen it. Deep in the band, the result is a
+catch: no damage, the kicker held on one leg for a beat, and the widest counter opening the posture allows. The
+same kick thrown cold gets only half the band (3), so a miss by 5 is a clean miss. Seeing it first is what earns the
+catch.
+Example 3: a shot that only just wins (illustrative, same rules)
+A Single Leg wins its contest by 3 against a defender in Low Guard, whose low-line window is the full 0 to 5. The
+entry is stuffed: no clean takedown, the defender pays 25 percent of the shot's stamina cost, and his one reaction
+against that attacker is spent. The same win by 3 against High Guard, whose low-line window is only 0 to 2, lands
+clean. Posture, not a new roll, made the difference.
+The game rolls 74. That is a miss by 4, inside the band of 6.1
+On main today: a miss is a miss. No damage, no slip recorded, System 3 gives nothing because the
+defender's next action is a strike. The turn moves on.
+2
+Against Neutral Guard: a straight punch, this deep in the band, is a slip. No damage, and the defender
+stays in range. That slip is the animation beat that does not exist today.
+3
+Against High Guard: the punch is high line, so the band widens to 9. The same miss by 4 is a parry on the
+guard. No damage, and no counter window, because High Guard grants none.
+4
+A second roll of 68 (a hit by 2, on the block-band side) shows the neighbour: absorbed on High Guard inside
+the existing caps, or a glance for 6 of 12 health in Neutral. Poise is the full 8 either way. On main, that hit
+deals full damage.
+5
+Reaction Band Explainer Page 8 of 10
+=====PAGE 9
+9   What this asks for, in code and in animation
+Code (Build Plan PR 3, then PR 4). Behind a flag, BAL.useGuardReactions , default off, so seeded fights with
+the flag off stay identical to main. Read the margin in both engine copies, size the band from Chris's A28 Read
+and sightings (band stats from base stats), track the spent reaction in a per-defender set cleared at turn start and
+shared with grappling, apply the gradient by weapon and line, and log the named result. Grappling follows behind
+BAL.useGuardGrappleWindows . The deep tiers read the same margin in the same step, hit by 30 and hit by 50
+as dials, with no extra roll and no extra flag.
+Animation beats to author, one per named result: check, slip, parry, catch, stuff or sprawl, grip fight or whizzer,
+and base out cover the band, striking and grappling together. Two more beats cover the deep tiers: the solid
+impact and the critical impact. Nine named beats in all. Each one plays in between, at the moment of the close
+result, and each one doubles as the public signal of what happened, in place of any announcement of posture.
+The numbers, in one place (all placeholders for tuning)
+Dial Value in this note
+Striking Read 0.6 x base AGI + 0.4 x base INT
+Reaction band Half the Read (Read 12 gives 6)
+Solid hit (placeholder) Hit by 30 to 49: damage and poise damage x 1.25
+True critical (placeholder) Hit by 50 or more: damage x 1.5, poise damage at the 1.5 cap
+Posture line multipliers x 1.5 strong line, x 1 Neutral, x 0.5 weak line
+Unseen move Half band (striking and grappling)
+Fatigue fade Band x max(stamina fraction, poise fraction)
+Grappling window Attacker wins by 0 to 5 (full) or 0 to 2 (half)
+Stuff cost Defender pays 25 percent of the shot's stamina cost, rounded
+Counter (full design, via the 264 hook) Next planned strike: + half Read accuracy; crit 5 percent + 1 percent
+per move level, at 1.6 times damage
+Reaction cap One per attacker per turn, shared across striking and grappling
+Not in this piece: no new moves, no change to any buff, no posture draining stamina, no free counter attacks.
+The ship test stays the agreed one: median and 90th percentile fight length in turns, flag on against flag off, within
+10 percent either way, with both sides adapting, feints included. If it runs long, the dials are band width, glancing
+fraction and counter bonus.
+The ask, in short. Keep the roll. Read its margin. Let a close miss be answered, by the weapon, by the art,
+and by a defender who is fresh enough and has seen the move before. That is the whole band, and it is
+where the missing life of a fight currently sits: not in the hits, and not in the clean misses, but in between.
+Reaction Band Explainer Page 9 of 10
+=====PAGE 10
+10   Chris's reading, for Matthew's ruling
+This section is Chris's, not Matthew's. Chris offered it on November 26, 2026, explicit that it is his reading of
+the band, not a restatement of Matthew's design. It is recorded fairly, in his own terms, for Matthew to rule on.
+Nothing here changes the definition in sections 1 to 9, and no ruling is made in this document.
+His reading, in his terms
+The reaction band is the evasion check itself, the range the evasion roll is made from. Balanced is today's
+normal evasion. Loose widens that range (his +20 percent evasion), and the widening feeds counters. Guard
+narrows it: evasion is mostly given up, and the hit is taken on poise.
+The block band (0 to 5) is a flat poise soak on every landed hit. Guard raises the soak, Loose lowers it to
+about 0, Balanced sits in the middle. A cost per hit, not a window.
+Every strike therefore runs two checks. The reaction band decides avoidance: did the strike get through at
+all? The block band decides poise cost: what does a landed strike do to the defender's poise?
+Fatigue shrinks both bands toward Balanced. A tired Guard fighter drifts back toward normal evasion and
+soak, and a tired Loose fighter loses his widening, until both defend close to the middle.
+His note on the sources. The diagram never defines the reaction band beyond calling it "full" in Balanced.
+The Guard and Loose values appear only on Matthew's interactive page, and Chris offers to have that page
+checked for the real values.
+Where it differs from the definition in this document
+Question Matthew's definition (sections 1 to 9) Chris's reading (this section)
+What is the reaction band? The margin after the roll. The hit roll
+happens first and is unchanged. A miss
+by 1 up to half the defender's Read is the
+window a reaction fires in.
+The evasion roll itself. Posture changes
+the range evasion is rolled from, so it
+changes whether strikes connect at all.
+What is the block band? A hit-by window (a hit by 0 to 5, tilted by
+posture and line) inside which posture
+decides the result: glance in Neutral,
+absorb on High Guard's high line.
+A flat poise soak per landed hit, raised in
+Guard, lowered to about 0 in Loose, with
+no window to land inside.
+What does posture move? Band widths, by line (x 1.5 / x 1 / x 0.5). It
+never moves the hit chance.
+Evasion in Loose and Guard, and the
+soak value in all three postures.
+What this reading retires, and what both readings share. On Chris's reading, the flat percentages from his
+earlier posture proposal no longer stand as separate modifiers: the evasion percentage becomes the widening of
+the band itself, and the poise figures become the block-band soak. Both readings still agree that posture is picked
+per turn and hidden, Loose is the counter posture, Guard the shell, and defence weakens as the fighter tires. The
+disagreement is narrow: whether the band sits inside the evasion roll, or reads the margin the roll leaves behind.
+For Matthew to rule. (1) Which definition governs: band as the evasion roll, or band as the margin after an
+unchanged roll? (2) Block band as flat poise soak per hit, or as a hit-by window? (3) Should Chris's offer be
+taken up, and the interactive page checked for the real Guard and Loose values before the ruling is
+finalised?
+Reaction Band Explainer Page 10 of 10

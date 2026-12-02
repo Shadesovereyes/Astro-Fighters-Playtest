@@ -32,25 +32,87 @@ const F = spec.frames, dirs = spec.directions;
 function draw(item, pose) {
   const t = pose.angle * Math.PI / 180, d = [Math.cos(t), -Math.sin(t)], n = [Math.sin(t), Math.cos(t)];
   const gx = pose.grip[0] + 0.5, gy = pose.grip[1] + 0.5, out = new Map();
-  const lo = Math.min(...item.segments.map((s) => s.from)), hi = Math.max(...item.segments.map((s) => s.to));
-  for (let y = -ORIGIN[1]; y < WF - ORIGIN[1]; y++) for (let x = -ORIGIN[0]; x < WF - ORIGIN[0]; x++) {
-    // scale foreshortens the weapon's length (a blade pointing toward or away from the viewer), never its thickness
-    const cx = x + 0.5 - gx, cy = y + 0.5 - gy, u = (cx * d[0] + cy * d[1]) / (pose.scale ?? 1), v = cx * n[0] + cy * n[1];
-    if (u < lo || u >= hi) continue;
-    // a gap between segments (a hilt hidden inside the fist) draws nothing
-    const s = item.segments.find((g) => u >= g.from && u < g.to);
-    if (!s) continue;
-    const h = s.thickness / 2;
-    if (v < -h || v >= h) continue;
+  // branch segments (a sickle's blade, a hook): each lies on its own axis that starts at branch.at = [u, v] in the
+  // weapon's axis coordinates and turns branch.angle degrees from the weapon axis (positive toward +v, i.e. below the
+  // axis in E); from/to run along that branch axis. Main segments have no branch.
+  // pose.branchScale foreshortens the branches across the axis (a sickle blade turned toward the viewer shows only its edge)
+  // pose.branches overrides branch segments by name ({ <name>: { branch: { at, angle }, to, thickness, pattern } }), so a pose
+  // can show a blade turned toward the viewer as its edge folded along the shaft
+  const main = item.segments.filter((s) => !s.branch), branches = item.segments.filter((s) => s.branch)
+    .map((s) => (pose.branches?.[s.name] ? { ...s, ...pose.branches[s.name], branch: { ...s.branch, ...pose.branches[s.name].branch } } : s));
+  const lo = Math.min(...main.map((s) => s.from)), hi = Math.max(...main.map((s) => s.to)), sc = pose.scale ?? 1;
+  // pose.widthScale widens the band across its axis (a shield turned face-on to the viewer in S shows its full width)
+  const ws = pose.widthScale ?? 1;
+  const paint = (s, u, v) => {
+    const th = s.thickness * ws, h = th / 2;
+    if (v < -h || v >= h) return null;
     const row = s.pattern[Math.floor(u - s.from) % s.pattern.length];
-    out.set(key(x, y), row[Math.min(row.length - 1, Math.floor((v + h) * row.length / s.thickness))]);
+    // '.' in a cross-section is empty (a spiked club's profile: spikes stand out of the band only on some rows)
+    const ch = row[Math.min(row.length - 1, Math.floor((v + h) * row.length / th))];
+    return ch === '.' ? null : ch;
+  };
+  // chainOnly: the weapon is hidden (its hand is out of sight) but the chain hanging from it shows
+  if (!pose.chainOnly) for (let y = -ORIGIN[1]; y < WF - ORIGIN[1]; y++) for (let x = -ORIGIN[0]; x < WF - ORIGIN[0]; x++) {
+    // scale foreshortens the weapon's length (a blade pointing toward or away from the viewer), never its thickness
+    const cx = x + 0.5 - gx, cy = y + 0.5 - gy, u = (cx * d[0] + cy * d[1]) / sc, v = cx * n[0] + cy * n[1];
+    let c = null;
+    // a gap between segments (a hilt hidden inside the fist) draws nothing
+    // branchesOver: the branches are drawn over the main segments (a blade pointing at the viewer, in front of the shaft)
+    if (u >= lo && u < hi && !pose.branchesOver) { const s = main.find((g) => u >= g.from && u < g.to); if (s) c = paint(s, u, v); }
+    for (const s of branches) {
+      if (c) break;
+      const b = s.branch, ba = b.angle * Math.PI / 180, du = u - b.at[0], dv = v / (pose.branchScale ?? 1) - b.at[1];
+      const bu = du * Math.cos(ba) + dv * Math.sin(ba), bv = -du * Math.sin(ba) + dv * Math.cos(ba);
+      if (bu >= s.from && bu < s.to) c = paint(s, bu, bv);
+    }
+    if (!c && pose.branchesOver && u >= lo && u < hi) { const s = main.find((g) => u >= g.from && u < g.to); if (s) c = paint(s, u, v); }
+    if (c) out.set(key(x, y), c);
+  }
+  // chain (a kusarigama's chain and weight): hangs from the point chain.at on the weapon axis in screen space, not along the
+  // axis, so it falls with gravity at any blade angle; pose.chain = { to: [dx, dy] weight offset from that point, sag: px
+  // the middle bows sideways, z: depth } (default: straight down chain.length px). Links alternate chain.links colours;
+  // the weight is the item's weight pattern centred under the chain's end. Both get the same outline as the weapon.
+  const chainPx = new Set();
+  if (item.chain && !pose.chain?.off) {
+    // via (kusarigama held in two hands): the chain droops in a U from the butt (lowest droop px below the lower end),
+    // rises into the off hand at via ([x, y] in the frame, the off fist's centre) and hangs from it to the weight; the
+    // links inside the off fist (within 1 px of via) are left out so the fist closes over the chain
+    const C = item.chain, pc = pose.chain || {};
+    const ax = gx + d[0] * C.at * sc, ay = gy + d[1] * C.at * sc;
+    const curves = [];
+    let sx = ax, sy = ay;
+    if (pc.via) {
+      const vx = pc.via[0] + 0.5, vy = pc.via[1] + 0.5;
+      curves.push([sx, sy, (sx + vx) / 2, Math.max(sy, vy) + 2 * (pc.droop ?? 4), vx, vy]);
+      sx = vx; sy = vy;
+    }
+    const [tx, ty] = pc.to || [0, C.length], bx = sx + tx, by = sy + ty, sag = pc.sag ?? 0;
+    curves.push([sx, sy, (sx + bx) / 2 + sag, (sy + by) / 2, bx, by]);
+    let n = 0, last = null;
+    for (const [x0, y0, x1, y1, x2, y2] of curves) {
+      const steps = 4 * Math.ceil(Math.hypot(x2 - x0, y2 - y0) + Math.hypot(x1 - x0, y1 - y0) + 1);
+      for (let i = 0; i <= steps; i++) {
+        const t = i / steps, x = Math.floor((1 - t) ** 2 * x0 + 2 * (1 - t) * t * x1 + t * t * x2), y = Math.floor((1 - t) ** 2 * y0 + 2 * (1 - t) * t * y1 + t * t * y2);
+        const q = key(x, y);
+        if (q === last) continue;
+        last = q;
+        n++;
+        if (pc.via && Math.abs(x - pc.via[0]) <= 1 && Math.abs(y - pc.via[1]) <= 1) continue;
+        if (!out.has(q)) { out.set(q, C.links[n % C.links.length]); chainPx.add(q); }
+      }
+    }
+    const wx = Math.floor(bx), wy = Math.floor(by), W = pc.noWeight ? [] : C.weight, h = Math.floor((W[0] || '').length / 2);
+    // noWeight: the weight is out of the frame (thrown at a target; the runtime draws the rest of the chain)
+    W.forEach((row, j) => [...row].forEach((ch, i) => { if (ch === '.') return; const q = key(wx - h + i, wy + 1 + j); out.set(q, ch); chainPx.add(q); }));
   }
   // outline: coloured pixels touching empty space
   for (const [q, c] of [...out]) {
     if (c === '#') continue;
     const [x, y] = unkey(q);
-    for (const [dx, dy] of N4) if (!out.has(key(x + dx, y + dy))) out.set(key(x + dx, y + dy), '#');
+    for (const [dx, dy] of N4) if (!out.has(key(x + dx, y + dy))) { out.set(key(x + dx, y + dy), '#'); if (chainPx.has(q)) chainPx.add(key(x + dx, y + dy)); }
   }
+  if (pose.chain?.via) for (const q of [...chainPx]) { const [x, y] = unkey(q); if (Math.abs(x - pose.chain.via[0]) <= 1 && Math.abs(y - pose.chain.via[1]) <= 1) out.delete(q); }
+  out.chain = chainPx;
   // u of every pixel (outline included), so a pose can split the weapon at the grip into two depths
   out.u = (q) => { const [x, y] = unkey(q), cx = x + 0.5 - gx, cy = y + 0.5 - gy; return (cx * d[0] + cy * d[1]) / (pose.scale ?? 1); };
   return out;
@@ -186,7 +248,7 @@ for (const W of weapons.flatMap((w) => (w.items || [w.item]).map((it, i) => ({ .
       // omit: the weapon is not drawn (N: a hand hidden in front of the body on the far side of the torso, so the blade
       // would show detached from the visible arm); its smear, if any, is still drawn
       const raw = p.omit ? Object.assign(new Map(), { u: () => 0 }) : draw(item, p.mirrored ? { ...p, grip: [FRAME - 1 - p.grip[0], p.grip[1]] } : p);
-      let m = new Map([...raw].map(([q, c]) => [q, [c, depthOf(p.z, raw.u(q))]]));
+      let m = new Map([...raw].map(([q, c]) => [q, [c, raw.chain?.has(q) ? (p.chain?.z ?? depthOf(p.z, -1)) : depthOf(p.z, raw.u(q))]]));
       // a mirrored facing draws the source facing's trail and mirrors its pixels, like the weapon
       let tr = p.trail ? trailOf(item, p.mirrored ? { ...p, grip: [FRAME - 1 - p.grip[0], p.grip[1]] } : p, raw) : new Map();
       if (p.mirrored) {

@@ -1,0 +1,55 @@
+{
+  "schema": "astro-fighters-character-item/v1",
+  "kind": "rigid weapon (AGENTS.md: rigid items are placed by anchor with integer offsets)",
+  "construction": "band: a straight band along the weapon axis from the grip point (the centre of the near fist); every pixel takes its colour from the cross-section pattern (back/spine to front/edge) of the segment it falls in, so the weapon keeps its thickness at any angle; pixels are rasterised from the authored data, never rotated or resampled from an image",
+  "outline": "every coloured pixel touching empty space gets an outline pixel (#) if it is not already one",
+  "trail": {
+    "rule": "none",
+    "bands": []
+  },
+  "units": "pixels along the axis from the grip point (u, positive toward the tip) and across it (v)",
+  "item": "shield-tower",
+  "status": "APPROVED by user 2026-11-09 16:51 (spear and shield kit approved); was 2026-11-09 v2.2 plain tate in the heater/buckler colours, no emblem (shield family: every shield clip works with tower, heater and buckler)",
+  "palette": {
+    "#": "#000000",
+    "a": "#adadad",
+    "W": "#ffffff",
+    "t": "#3b2014",
+    "s": "#a9977d",
+    "h": "#ddcdb4",
+    "r": "#8a6236"
+  },
+  "paletteSource": "v2.1 (Christopher 2026-11-09 16:32: colour-match the heater and buckler): the shield family palette, #adadad steel face with a #ffffff sheen column, #8a6236 wood side edges, #3b2014 dark rims and mon",
+  "segments": [
+    {
+      "name": "rimLow",
+      "from": -14,
+      "to": -13,
+      "thickness": 8,
+      "pattern": [
+        "#tttttt#"
+      ]
+    },
+    {
+      "name": "panel",
+      "from": -13,
+      "to": 13,
+      "thickness": 8,
+      "pattern": [
+        "#raaaWr#"
+      ]
+    },
+    {
+      "name": "rimHigh",
+      "from": 13,
+      "to": 14,
+      "thickness": 8,
+      "pattern": [
+        "#tttttt#"
+      ]
+    }
+  ],
+  "grip": "strapped to the far forearm, gripped at its centre; axis top to bottom (angle 90 = upright), seen three-quarter from the side so the face shows; the face toward the facing",
+  "note": "tower shield v2.2 (Christopher 2026-11-09 16:35: no emblem; the shield will be recoloured per faction, e.g. city guard, royal guard, town guard): a tall flat tate, 28 px, plain steel face with a white sheen, wood side edges and dark rims in the shield family colours",
+  "recolor": "planned: per-faction colour schemes (city/royal/town guard); the face (a, W) and edges (r, t) are the recolour slots"
+}

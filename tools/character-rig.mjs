@@ -36,12 +36,70 @@ const CONFIG = {
       // Armour belt: the outlined body-colour region between the torso's lower outline and the legs (band + hanging flap).
       { file: 'Paperdolls/Male/Layer 2 - Clothing/Male Blue Armor.png', class: 'under-arms', belt: { colours: ['434da0', '332b6f'], outline: '000000', topRows: [30, 46], part: 'sash' } },
       { file: 'Paperdolls/Male/Layer 2 - Clothing/Male Red Armor.png', class: 'under-arms', belt: { colours: ['af071a', '770202'], outline: '000000', topRows: [30, 46], part: 'sash' } },
+      // Armor weight classes (candidates 2026-10-26, generator tools/armor-classes/build_armor.py): Medium = Scale Coat, Heavy = Lamellar.
+      { file: 'Paperdolls/Male/Layer 2 - Clothing/Male Scale Coat.png', class: 'under-arms', belt: { colours: ['7a4a26', '4a2a14'], outline: '000000', topRows: [30, 46], part: 'sash' },
+        // the coat skirt is drawn in its own colours so it hangs and swings from the hip like the belt flap
+        colourParts: { '6e4619': 'sash', 'b0802f': 'sash', 'e2b65b': 'sash' }, outline: '000000' },
+      // Medium option B from Christopher's studded-leather reference (2026-10-26).
+      { file: 'Paperdolls/Male/Layer 2 - Clothing/Male Studded Leather.png', class: 'under-arms', belt: { colours: ['7b4b30', '4f2f1d'], outline: '000000', topRows: [30, 46], part: 'sash' },
+        colourParts: { '2f1b13': 'sash', '4e3023': 'sash', '6e4631': 'sash', 'c48a59': 'sash' }, outline: '000000' },
+      // Heavy option B from Christopher's plate reference (2026-10-26).
+      { file: 'Paperdolls/Male/Layer 2 - Clothing/Male Plate Harness.png', class: 'under-arms', belt: { colours: ['7b4b31', '4f2f1e'], outline: '000000', topRows: [30, 46], part: 'sash' },
+        colourParts: { '3e2a1f': 'sash', '444853': 'sash', '5a4031': 'sash', '6a6f7b': 'sash', 'a2a7b3': 'sash' }, outline: '000000' },
+      { file: 'Paperdolls/Male/Layer 2 - Clothing/Male Lamellar.png', class: 'under-arms', belt: { colours: ['c43a30', '7e1c18'], outline: '000000', topRows: [30, 46], part: 'sash' },
+        colourParts: { '3d4051': 'sash', '6c7283': 'sash', '6e1415': 'sash', 'a7adba': 'sash', 'b02a2b': 'sash' }, outline: '000000' },
+      // Fight gear (candidates 2026-11-15, generator tools/fight-gear/): cosmetic, arena-legal shorts cut from the Gi silhouette.
+      { file: 'Paperdolls/Male/Layer 2 - Clothing/Male Muay Thai Shorts.png', class: 'under-arms' },
+      { file: 'Paperdolls/Male/Layer 2 - Clothing/Male Boxing Trunks.png', class: 'under-arms' },
+      { file: 'Paperdolls/Male/Layer 2 - Clothing/Male Boxing Boots.png', class: 'under-arms' },   // 2026-11-16, tools/fight-gear/build_boots.py
+      // Stowed weapons (approved by Christopher 2026-10-26, generator tools/stowed-weapons/build_stowed.py): each piece is
+      // rigid and rides one part (part), the katana and the cord on the pelvis, the yumi on the torso. The back sheet is
+      // drawn behind the body, the front sheet over the clothing and under the arms (runtime slots stowedBack/stowedFront).
+      { file: 'Paperdolls/Male/Layer 2b - Stowed Weapons/Katana Stowed Front.png', class: 'component', part: 'pelvis' },
+      { file: 'Paperdolls/Male/Layer 2b - Stowed Weapons/Katana Stowed Back.png', class: 'component', part: 'pelvis' },
+      { file: 'Paperdolls/Male/Layer 2b - Stowed Weapons/Yumi Stowed Front.png', class: 'component', part: 'torso' },
+      { file: 'Paperdolls/Male/Layer 2b - Stowed Weapons/Yumi Stowed Back.png', class: 'component', part: 'torso' },
+      { file: 'Paperdolls/Male/Layer 2b - Stowed Weapons/Kyoketsu-Shoge Stowed Front.png', class: 'component', part: 'pelvis' },
+      { file: 'Paperdolls/Male/Layer 2b - Stowed Weapons/Kyoketsu-Shoge Stowed Back.png', class: 'component', part: 'pelvis' },
+      { file: 'Paperdolls/Male/Layer 2b - Stowed Weapons/Tanto Stowed Front.png', class: 'component', part: 'pelvis' },
+      { file: 'Paperdolls/Male/Layer 2b - Stowed Weapons/Tanto Stowed Back.png', class: 'component', part: 'pelvis' },
       { file: 'Paperdolls/Male/Layer 4 - Shoulders and Arms accessories/Blue Armor Shoulders.png', class: 'component' },
       { file: 'Paperdolls/Male/Layer 4 - Shoulders and Arms accessories/Red Armor Shoulders.png', class: 'component' },
+      { file: 'Paperdolls/Male/Layer 4 - Shoulders and Arms accessories/Scale Coat Shoulders.png', class: 'component' },
+      { file: 'Paperdolls/Male/Layer 4 - Shoulders and Arms accessories/Lamellar Shoulders.png', class: 'component' },
+      { file: 'Paperdolls/Male/Layer 4 - Shoulders and Arms accessories/Studded Leather Shoulders.png', class: 'component' },
+      { file: 'Paperdolls/Male/Layer 4 - Shoulders and Arms accessories/Plate Harness Shoulders.png', class: 'component' },
+      // Fight gear gloves (candidates 2026-11-15, tools/fight-gear/build_gloves.py): ride the forearm-hand part like a vambrace.
+      { file: 'Paperdolls/Male/Layer 4 - Shoulders and Arms accessories/Thai Gloves.png', class: 'component' },
+      { file: 'Paperdolls/Male/Layer 4 - Shoulders and Arms accessories/Boxing Gloves.png', class: 'component' },
+      { file: 'Paperdolls/Male/Layer 4 - Shoulders and Arms accessories/Prajioud.png', class: 'component' },
       { file: 'Paperdolls/Male/Layer 5 - Hair/Afro Hair.png', class: 'head' },
       { file: 'Paperdolls/Male/Layer 5 - Hair/Fade Hair.png', class: 'head' },
       // Long hair sways: cap stays on the head (rows <= 15), upper fall rows 16-19, lower fall rows 20+.
       { file: 'Paperdolls/Male/Layer 5 - Hair/Long Hair.png', class: 'head', rowBands: [[15, 'head'], [19, 'hair-fall-upper'], [63, 'hair-fall-lower']] },
+      // New hair styles (tools/hair-styles/build_hair.py, 2026-10-27): falls, tails and braids sway like Long Hair.
+      { file: 'Paperdolls/Male/Layer 5 - Hair/Locs Tied.png', class: 'head', rowBands: [[15, 'head'], [19, 'hair-fall-upper'], [63, 'hair-fall-lower']] },
+      { file: 'Paperdolls/Male/Layer 5 - Hair/Locs Loose.png', class: 'head', rowBands: [[15, 'head'], [19, 'hair-fall-upper'], [63, 'hair-fall-lower']] },
+      { file: 'Paperdolls/Male/Layer 5 - Hair/Wrapped Headscarf.png', class: 'head', rowBands: [[15, 'head'], [19, 'hair-fall-upper'], [63, 'hair-fall-lower']] },
+      { file: 'Paperdolls/Male/Layer 5 - Hair/Modern Topknot.png', class: 'head' },
+      { file: 'Paperdolls/Male/Layer 5 - Hair/Braided Side.png', class: 'head', rowBands: [[15, 'head'], [19, 'hair-fall-upper'], [63, 'hair-fall-lower']] },
+      { file: 'Paperdolls/Male/Layer 5 - Hair/Afro Puff.png', class: 'head' },
+      { file: 'Paperdolls/Male/Layer 5 - Hair/Bantu Knots.png', class: 'head' },
+      { file: 'Paperdolls/Male/Layer 5 - Hair/Ronin Ponytail.png', class: 'head', rowBands: [[15, 'head'], [19, 'hair-fall-upper'], [63, 'hair-fall-lower']] },
+      { file: 'Paperdolls/Male/Layer 5 - Hair/Flat Top.png', class: 'head' },
+      // Headbands (Head items drawn over the hair, 2026-10-28): the knot tails sway like Long Hair.
+      { file: 'Paperdolls/Male/Layer 5 - Hair/Headband White.png', class: 'head', rowBands: [[15, 'head'], [19, 'hair-fall-upper'], [63, 'hair-fall-lower']] },
+      { file: 'Paperdolls/Male/Layer 5 - Hair/Headband Red.png', class: 'head', rowBands: [[15, 'head'], [19, 'hair-fall-upper'], [63, 'hair-fall-lower']] },
+      { file: 'Paperdolls/Male/Layer 5 - Hair/Headband Blue.png', class: 'head', rowBands: [[15, 'head'], [19, 'hair-fall-upper'], [63, 'hair-fall-lower']] },
+      // Armor helmets (tools/armor-classes/build_helmets.py): worn in the hair slot, the whole layer follows the head.
+      { file: 'Paperdolls/Male/Layer 5 - Hair/Scale Coat Helmet.png', class: 'head' },
+      { file: 'Paperdolls/Male/Layer 5 - Hair/Lamellar Kabuto.png', class: 'head' },
+      { file: 'Paperdolls/Male/Layer 5 - Hair/Molded Leather Cap.png', class: 'head' },
+      { file: 'Paperdolls/Male/Layer 5 - Hair/Plate Bascinet.png', class: 'head' },
+      // Fight-gear head items (candidates 2026-11-15, tools/fight-gear/build_head.py): mongkol over the hair (short tail sways),
+      // boxing headgear in the helmet slot.
+      { file: 'Paperdolls/Male/Layer 5 - Hair/Mongkol.png', class: 'head', rowBands: [[15, 'head'], [19, 'hair-fall-upper'], [63, 'hair-fall-lower']] },
+      { file: 'Paperdolls/Male/Layer 5 - Hair/Boxing Headgear.png', class: 'head' },
       { file: 'Paperdolls/Male/Layer 6 - Eyes/Brown Eyes.png', class: 'head' },
       { file: 'Paperdolls/Male/Layer 6 - Eyes/Purple Eyes.png', class: 'head' }
     ],
@@ -302,6 +360,8 @@ function splitOverlay(entry, body, partMap, waistline) {
         }
       }
     }
+    // a rigid piece (a stowed weapon) rides one part whole
+    if (entry.part) for (const [x, y] of pts) label.set(key(x, y), entry.part);
     const counts = {};
     for (const [k, p] of label) {
       const [x, y] = k.split(',').map(Number);
