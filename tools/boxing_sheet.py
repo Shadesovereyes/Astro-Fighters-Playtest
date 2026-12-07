@@ -199,9 +199,22 @@ INTENT = {
  'boxCorkscrewHook': {1: [('iSpiral', 'farhand', -3, 0)]},
  'boxGazellePunch': {1: [('iDust', 'feet', 0, -1)], 2: [('iRise', 'feet', -2, -4), ('iUp', 'farhand', -4, 3)]},
 }
+# v3 (Christopher 2026-12-07 16:12 ET: no basic glyph/arrow cues; subtle motion lines that grow along the movement or motion blur):
+# the glyph cues are withdrawn; tools/smear.py --insert adds a smear in-between frame before each impact (see SMEAR)
+INTENT = {}
 for _s, _i in INTENT.items(): intent(_s, {k: v for k, v in _i.items() if isinstance(k, int)})
-STAT = 'CANDIDATE 2026-12-07 v2 (balance sheet Boxing; intent fx added before impact; E/W; W mirrors E; S/N to author after approval)'
+STAT = 'CANDIDATE 2026-12-07 v3 (balance sheet Boxing; smear in-between frame before impact: fist streak (straights) or swept arc + fist trail (curves); E/W; W mirrors E; S/N to author after approval)'
 
+SMEAR = {   # state: (limb, swing?)  far = lead arm, near = rear arm
+ 'boxJab': ('far', 0), 'boxDoubleJab': ('far', 0), 'boxStepInJab': ('far', 0), 'boxUpJab': ('far', 0), 'boxLongJab': ('far', 0), 'boxBodyJab': ('far', 0),
+ 'boxCross': ('near', 0), 'boxPullCounter': ('near', 0), 'boxCrossCounter': ('near', 0),
+ 'boxLeadHook': ('far', 1), 'boxShovelHook': ('far', 1), 'boxCheckHook': ('far', 1), 'boxPivotHook': ('far', 1), 'boxCorkscrewHook': ('far', 1), 'boxGazellePunch': ('far', 1),
+ 'boxRearHook': ('near', 1), 'boxBodyRip': ('near', 1), 'boxOverhand': ('near', 1), 'boxLoopingHook': ('near', 1)}
+CURVE = {   # motion_lines.py --arc S C (start and control point relative to the impact fist, E facing, px); kept in the open
+            # air above / below the arm and in front of the face, where the fighter's own body does not hide them
+ 'boxLeadHook': (-10, -9, -1, -11), 'boxRearHook': (-14, -11, -3, -14), 'boxCheckHook': (-8, -8, 0, -10), 'boxPivotHook': (-14, -10, -2, -14),
+ 'boxCorkscrewHook': (-6, -12, 2, -10), 'boxShovelHook': (-6, 13, 3, 8), 'boxBodyRip': (-8, 12, 2, 9), 'boxGazellePunch': (-4, 20, 3, 10),
+ 'boxOverhand': (-14, -6, -4, -16), 'boxLoopingHook': (-18, -14, -4, -18)}
 APPROVED = {}
 astro.CLIPS.update(CLIPS)
 astro.APPROVED.update({k: APPROVED.get(k, STAT) for k in CLIPS})

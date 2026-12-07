@@ -2,8 +2,8 @@
   "schema": "astro-fighters-character-animation-output/v1",
   "body": "male",
   "state": "boxCheckHook",
-  "status": "CANDIDATE 2026-12-07 v1 (balance sheet Boxing; E/W; W mirrors E; S/N to author after approval)",
-  "frames": 6,
+  "status": "CANDIDATE 2026-12-07 v3 (balance sheet Boxing; smear in-between frame before impact: fist streak (straights) or swept arc + fist trail (curves); E/W; W mirrors E; S/N to author after approval)",
+  "frames": 7,
   "fps": 12,
   "frameSize": [
     64,
@@ -18,7 +18,7 @@
       "E",
       "W"
     ],
-    "columns": "frames 0–5"
+    "columns": "frames 0\u00e2\u0080\u00936"
   },
   "layers": {
     "body": "body.png",
@@ -93,6 +93,10 @@
         0
       ],
       [
+        0,
+        0
+      ],
+      [
         -1,
         0
       ],
@@ -110,6 +114,10 @@
       ]
     ],
     "W": [
+      [
+        0,
+        0
+      ],
       [
         0,
         0
@@ -145,7 +153,8 @@
         2,
         3,
         4,
-        5
+        5,
+        6
       ],
       "fps": 12,
       "next": "guard",
@@ -168,6 +177,12 @@
       {
         "frame": 2,
         "clip": "boxCheckHook",
+        "type": "startup",
+        "smear": true
+      },
+      {
+        "frame": 3,
+        "clip": "boxCheckHook",
         "type": "active",
         "move": "Check Hook",
         "hitbox": [
@@ -179,17 +194,17 @@
         "damage": "medium"
       },
       {
-        "frame": 3,
-        "clip": "boxCheckHook",
-        "type": "recovery"
-      },
-      {
         "frame": 4,
         "clip": "boxCheckHook",
         "type": "recovery"
       },
       {
         "frame": 5,
+        "clip": "boxCheckHook",
+        "type": "recovery"
+      },
+      {
+        "frame": 6,
         "clip": "boxCheckHook",
         "type": "recovery"
       }
@@ -208,6 +223,12 @@
       {
         "frame": 2,
         "clip": "boxCheckHook",
+        "type": "startup",
+        "smear": true
+      },
+      {
+        "frame": 3,
+        "clip": "boxCheckHook",
         "type": "active",
         "move": "Check Hook",
         "hitbox": [
@@ -219,17 +240,17 @@
         "damage": "medium"
       },
       {
-        "frame": 3,
-        "clip": "boxCheckHook",
-        "type": "recovery"
-      },
-      {
         "frame": 4,
         "clip": "boxCheckHook",
         "type": "recovery"
       },
       {
         "frame": 5,
+        "clip": "boxCheckHook",
+        "type": "recovery"
+      },
+      {
+        "frame": 6,
         "clip": "boxCheckHook",
         "type": "recovery"
       }
@@ -1193,5 +1214,35 @@
       }
     },
     "pass": false
-  }
+  },
+  "smearFrames": [
+    {
+      "before": 2,
+      "frame": 2,
+      "limbs": [
+        "arm-far"
+      ],
+      "rule": "smear in-between inserted before the impact frame (tools/smear.py --insert)"
+    }
+  ],
+  "motionLines": [
+    {
+      "rule": "Christopher 2026-12-07: subtle motion lines grow along the strike curve before impact, none on the impact frame",
+      "arm": "far",
+      "frames": [
+        1,
+        2
+      ],
+      "curve": {
+        "S": [
+          -8.0,
+          -8.0
+        ],
+        "C": [
+          0.0,
+          -10.0
+        ]
+      }
+    }
+  ]
 }

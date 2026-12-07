@@ -4,7 +4,7 @@ from PIL import Image, ImageDraw, ImageSequence
 out, states = sys.argv[1], sys.argv[2:]
 rows = []
 for s in states:
-    subprocess.run(['python3', 'tools/boxing_sheet.py', '--scene', 'production/source/characters/anim/male', s, '/tmp/bx/' + s, '--gap', '34', '--target', 'hitReact', __import__('boxing_sheet').CLIPS[s][1].__str__()], check=True, capture_output=True)
+    subprocess.run(['python3', 'tools/boxing_sheet.py', '--scene', 'production/source/characters/anim/male', s, '/tmp/bx/' + s, '--gap', '36', '--target', 'hitReact', str(__import__('boxing_sheet').CLIPS[s][1] + (1 if s in __import__('boxing_sheet').SMEAR else 0))], check=True, capture_output=True)
     g = Image.open('/tmp/bx/%s-candidate.gif' % s)
     fr = [f.convert('RGB').resize((g.width//2, g.height//2), Image.NEAREST) for f in ImageSequence.Iterator(g)]
     rows.append((s, fr, g.info.get('duration', 83)))

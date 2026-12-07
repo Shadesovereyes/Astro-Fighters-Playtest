@@ -2,8 +2,8 @@
   "schema": "astro-fighters-character-animation-output/v1",
   "body": "male",
   "state": "boxDoubleJab",
-  "status": "CANDIDATE 2026-12-07 v1 (balance sheet Boxing; E/W; W mirrors E; S/N to author after approval)",
-  "frames": 8,
+  "status": "CANDIDATE 2026-12-07 v3 (balance sheet Boxing; smear in-between frame before impact: fist streak (straights) or swept arc + fist trail (curves); E/W; W mirrors E; S/N to author after approval)",
+  "frames": 9,
   "fps": 12,
   "frameSize": [
     64,
@@ -18,7 +18,7 @@
       "E",
       "W"
     ],
-    "columns": "frames 0–7"
+    "columns": "frames 0\u00e2\u0080\u00938"
   },
   "layers": {
     "body": "body.png",
@@ -101,6 +101,10 @@
         0
       ],
       [
+        0,
+        0
+      ],
+      [
         2,
         0
       ],
@@ -118,6 +122,10 @@
       ]
     ],
     "W": [
+      [
+        0,
+        0
+      ],
       [
         0,
         0
@@ -163,7 +171,8 @@
         4,
         5,
         6,
-        7
+        7,
+        8
       ],
       "fps": 12,
       "next": "guard",
@@ -196,6 +205,12 @@
       {
         "frame": 4,
         "clip": "boxDoubleJab",
+        "type": "startup",
+        "smear": true
+      },
+      {
+        "frame": 5,
+        "clip": "boxDoubleJab",
         "type": "active",
         "move": "Double Jab",
         "hitbox": [
@@ -207,17 +222,17 @@
         "damage": "light"
       },
       {
-        "frame": 5,
-        "clip": "boxDoubleJab",
-        "type": "recovery"
-      },
-      {
         "frame": 6,
         "clip": "boxDoubleJab",
         "type": "recovery"
       },
       {
         "frame": 7,
+        "clip": "boxDoubleJab",
+        "type": "recovery"
+      },
+      {
+        "frame": 8,
         "clip": "boxDoubleJab",
         "type": "recovery"
       }
@@ -246,6 +261,12 @@
       {
         "frame": 4,
         "clip": "boxDoubleJab",
+        "type": "startup",
+        "smear": true
+      },
+      {
+        "frame": 5,
+        "clip": "boxDoubleJab",
         "type": "active",
         "move": "Double Jab",
         "hitbox": [
@@ -257,17 +278,17 @@
         "damage": "light"
       },
       {
-        "frame": 5,
-        "clip": "boxDoubleJab",
-        "type": "recovery"
-      },
-      {
         "frame": 6,
         "clip": "boxDoubleJab",
         "type": "recovery"
       },
       {
         "frame": 7,
+        "clip": "boxDoubleJab",
+        "type": "recovery"
+      },
+      {
+        "frame": 8,
         "clip": "boxDoubleJab",
         "type": "recovery"
       }
@@ -1534,5 +1555,15 @@
       }
     },
     "pass": true
-  }
+  },
+  "smearFrames": [
+    {
+      "before": 4,
+      "frame": 4,
+      "limbs": [
+        "arm-far"
+      ],
+      "rule": "smear in-between inserted before the impact frame (tools/smear.py --insert)"
+    }
+  ]
 }

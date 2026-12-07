@@ -2,8 +2,8 @@
   "schema": "astro-fighters-character-animation-output/v1",
   "body": "male",
   "state": "boxStepInJab",
-  "status": "CANDIDATE 2026-12-07 v1 (balance sheet Boxing; E/W; W mirrors E; S/N to author after approval)",
-  "frames": 7,
+  "status": "CANDIDATE 2026-12-07 v3 (balance sheet Boxing; smear in-between frame before impact: fist streak (straights) or swept arc + fist trail (curves); E/W; W mirrors E; S/N to author after approval)",
+  "frames": 8,
   "fps": 12,
   "frameSize": [
     64,
@@ -18,7 +18,7 @@
       "E",
       "W"
     ],
-    "columns": "frames 0–6"
+    "columns": "frames 0\u00e2\u0080\u00937"
   },
   "layers": {
     "body": "body.png",
@@ -97,6 +97,10 @@
         0
       ],
       [
+        0,
+        0
+      ],
+      [
         2,
         0
       ],
@@ -124,6 +128,10 @@
       ],
       [
         -3,
+        0
+      ],
+      [
+        0,
         0
       ],
       [
@@ -154,7 +162,8 @@
         3,
         4,
         5,
-        6
+        6,
+        7
       ],
       "fps": 12,
       "next": "guard",
@@ -182,6 +191,12 @@
       {
         "frame": 3,
         "clip": "boxStepInJab",
+        "type": "startup",
+        "smear": true
+      },
+      {
+        "frame": 4,
+        "clip": "boxStepInJab",
         "type": "active",
         "move": "Step-In Jab",
         "hitbox": [
@@ -193,17 +208,17 @@
         "damage": "light"
       },
       {
-        "frame": 4,
-        "clip": "boxStepInJab",
-        "type": "recovery"
-      },
-      {
         "frame": 5,
         "clip": "boxStepInJab",
         "type": "recovery"
       },
       {
         "frame": 6,
+        "clip": "boxStepInJab",
+        "type": "recovery"
+      },
+      {
+        "frame": 7,
         "clip": "boxStepInJab",
         "type": "recovery"
       }
@@ -227,6 +242,12 @@
       {
         "frame": 3,
         "clip": "boxStepInJab",
+        "type": "startup",
+        "smear": true
+      },
+      {
+        "frame": 4,
+        "clip": "boxStepInJab",
         "type": "active",
         "move": "Step-In Jab",
         "hitbox": [
@@ -238,17 +259,17 @@
         "damage": "light"
       },
       {
-        "frame": 4,
-        "clip": "boxStepInJab",
-        "type": "recovery"
-      },
-      {
         "frame": 5,
         "clip": "boxStepInJab",
         "type": "recovery"
       },
       {
         "frame": 6,
+        "clip": "boxStepInJab",
+        "type": "recovery"
+      },
+      {
+        "frame": 7,
         "clip": "boxStepInJab",
         "type": "recovery"
       }
@@ -1364,5 +1385,15 @@
       }
     },
     "pass": false
-  }
+  },
+  "smearFrames": [
+    {
+      "before": 3,
+      "frame": 3,
+      "limbs": [
+        "arm-far"
+      ],
+      "rule": "smear in-between inserted before the impact frame (tools/smear.py --insert)"
+    }
+  ]
 }
