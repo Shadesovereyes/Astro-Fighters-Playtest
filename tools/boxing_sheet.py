@@ -148,6 +148,60 @@ CLIPS = {
   [None, 'strain', 'strain', 'strain', 'strain', None, None], [42, 14, 12, 10], 'heavy', S(3, 'farhand', 4, -1, 'star9'), 'E: +2 +2 the spring, -2 -2 back (net 0)'),
 }
 
+# ---- intent fx v2 (Christopher 2026-12-07 15:45 ET: similar clips need subtle extra fx that show the intention of the
+# attack, not a change to the impact fx). Drawn on the caster before the impact frame, 'behind' the figure, white/grey.
+B = {'behind': True}
+astro.NPAT.update({
+ 'iJab':    ['..FWWW', '......', '......', '......', '......', '......', 'FFWWW.'],                       # two short straight speed lines: a quick snap
+ 'iCross':  ['FFFWWWWW', '........', '........', '........', '........', '........', '..FFWWWW'],                 # longer, heavier lines: the full-weight straight
+ 'iTwist':  ['.FWWF.', 'W....W', '.F..F.'],                       # heel pivot under the hips
+ 'iDbl':    ['W..W.', '.W..W', 'W..W.'],                          # >> : two shots
+ 'iDust':   ['..w...', '.wFw.w', 'wFFFwF'],
+ 'iUp':     ['....W', '...W.', '..W..', '.F...', 'F....'],        # rising line under the guard
+ 'iReach':  ['W.W.W.W'],                                          # dashed reach line out ahead of the fist
+ 'iDip':    ['F.F', 'W.W', '.W.'],                                # level drop: down chevron over the head
+ 'iSway':   ['..WF', '.W..', 'W...', '.W..', '..WF'],             # sway back arc behind the head
+ 'iOver':   ['.FWWWF.', 'W.....W', '.......'],                    # arc over the top of the lead arm
+ 'iHook':   ['.FWW', 'W...', 'W...', '.FWW'],                     # C arc: the fist comes round
+ 'iHookL':  ['..FWWW', '.W....', 'W.....', 'W.....', '.W....', '..FWWW'],   # wide C arc
+ 'iShovel': ['...WW', '..W..', '.W...', 'W....', 'F....'],        # 45-degree rising scoop
+ 'iPivot':  ['.FWWWF.', 'W.....W', '.FWWWF.'],                    # pivot ellipse round the lead foot
+ 'iFall':   ['.FWWF..', 'W....W.', '......W', '......F'],         # falling arc over the top
+ 'iLoop':   ['..FWWWWF..', '.W......W.', 'W........F'],           # long flat looping arc
+ 'iSpiral': ['.WW.', 'W..W', 'W.W.', '.W..'],                     # corkscrew turn at the fist
+ 'iRise':   ['W.W.W', 'W.W.W', 'F.F.F'],                          # spring lines under the body
+})
+def _x2(pat):   # v2.1: drawn at twice the size so the cue reads at game zoom (v2 at 1x was too faint)
+    return [r for row in pat for r in (''.join(c * 2 for c in row),) * 2]
+for _k in [k for k in astro.NPAT if k.startswith('i') and k[1:2].isupper()]: astro.NPAT[_k] = _x2(astro.NPAT[_k])
+def intent(st, items):
+    c = CLIPS[st]; o = dict(c[6]); an = {k: list(v) for k, v in o['anchored'].items()}
+    for k, lst in items.items(): an.setdefault(k, []).extend(lst)
+    o['anchored'] = an; CLIPS[st] = c[:6] + (o,)
+INTENT = {
+ 'boxJab':         {1: [('iJab', 'farhand', -6, 0)]},
+ 'boxCross':       {1: [('iTwist', 'feet', -6, -2), ('iCross', 'hand', -8, 0)]},
+ 'boxDoubleJab':   {1: [('iJab', 'farhand', -6, 0)], 3: [('iDbl', 'farhand', -8, 0)]},
+ 'boxStepInJab':   {1: [('iDust', 'feet', 6, -1)], 2: [('iDust', 'feet', 8, -1), ('iJab', 'farhand', -7, 0)]},
+ 'boxUpJab':       {1: [('iDip', 'head', 0, -16)], 2: [('iUp', 'farhand', -4, 3)]},
+ 'boxLongJab':     {1: [('iReach', 'farhand', 6, 0)]},
+ 'boxBodyJab':     {1: [('iDip', 'head', 0, -16)]},
+ 'boxPullCounter': {1: [('iSway', 'head', -11, 0)], 2: [('iSway', 'head', -12, 0)]},
+ 'boxCrossCounter':{1: [('iOver', 'farhand', -2, -5)]},
+ 'boxLeadHook':    {1: [('iHook', 'farhand', -2, 0)]},
+ 'boxRearHook':    {2: [('iHookL', 'hand', -3, 0)]},
+ 'boxShovelHook':  {1: [('iShovel', 'farhand', -3, 2), ('iDip', 'head', 0, -16)]},
+ 'boxCheckHook':   {1: [('iPivot', 'feet', 4, -1)], 2: [('iPivot', 'feet', 4, -1)]},
+ 'boxPivotHook':   {1: [('iPivot', 'feet', 3, -1)], 2: [('iPivot', 'feet', 5, -1), ('iHook', 'farhand', -2, 0)]},
+ 'boxBodyRip':     {1: [('iDip', 'head', 0, -16)], 2: [('iHook', 'hand', -2, 0)]},
+ 'boxOverhand':    {2: [('iFall', 'hand', -4, -3)]},
+ 'boxLoopingHook': {1: [('iLoop', 'hand', 2, 0)], 2: [('iLoop', 'hand', 0, 0)]},
+ 'boxCorkscrewHook': {1: [('iSpiral', 'farhand', -3, 0)]},
+ 'boxGazellePunch': {1: [('iDust', 'feet', 0, -1)], 2: [('iRise', 'feet', -2, -4), ('iUp', 'farhand', -4, 3)]},
+}
+for _s, _i in INTENT.items(): intent(_s, {k: v for k, v in _i.items() if isinstance(k, int)})
+STAT = 'CANDIDATE 2026-12-07 v2 (balance sheet Boxing; intent fx added before impact; E/W; W mirrors E; S/N to author after approval)'
+
 APPROVED = {}
 astro.CLIPS.update(CLIPS)
 astro.APPROVED.update({k: APPROVED.get(k, STAT) for k in CLIPS})
