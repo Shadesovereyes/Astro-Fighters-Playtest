@@ -2,7 +2,7 @@
   "schema": "astro-fighters-character-animation-output/v1",
   "body": "male",
   "state": "boxLoopingHook",
-  "status": "CANDIDATE 2026-12-07 v4 (balance sheet Boxing; smear in-between before impact synced to the striking arm; whole-body onion trail on travel frames; E/W; W mirrors E; S/N after approval)",
+  "status": "E/W approved by user 2026-12-07 16:38 ET (v4: limb-synced smear in-between before impact, whole-body onion on travel frames; W mirrors E); S/N to author",
   "frames": 8,
   "fps": 12,
   "frameSize": [
@@ -70,7 +70,11 @@
     "male-muay-thai-shorts": "male-muay-thai-shorts.png",
     "male-boxing-trunks": "male-boxing-trunks.png",
     "prajioud": "prajioud.png",
-    "male-boxing-boots": "male-boxing-boots.png"
+    "male-boxing-boots": "male-boxing-boots.png",
+    "boxing-gloves": "boxing-gloves.png",
+    "boxing-gloves-far": "boxing-gloves-far.png",
+    "thai-gloves": "thai-gloves.png",
+    "thai-gloves-far": "thai-gloves-far.png"
   },
   "pendingLayers": [],
   "drawOrder": [

@@ -222,7 +222,7 @@ CURVE = {   # motion_lines.py --arc S C (start and control point relative to the
 CURVE = {}
 ONION = {'boxStepInJab': [2], 'boxGazellePunch': [2], 'boxPivotHook': [2], 'boxPullCounter': [1], 'boxLongJab': [1], 'boxDoubleJab': [3]}
 STAT = 'CANDIDATE 2026-12-07 v4 (balance sheet Boxing; smear in-between before impact synced to the striking arm; whole-body onion trail on travel frames; E/W; W mirrors E; S/N after approval)'
-APPROVED = {}
+APPROVED = {k: 'E/W approved by user 2026-12-07 16:38 ET (v4: limb-synced smear in-between before impact, whole-body onion on travel frames; W mirrors E); S/N to author' for k in SMEAR}
 astro.CLIPS.update(CLIPS)
 astro.APPROVED.update({k: APPROVED.get(k, STAT) for k in CLIPS})
 
