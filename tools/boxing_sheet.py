@@ -206,7 +206,7 @@ for _s, _i in INTENT.items(): intent(_s, {k: v for k, v in _i.items() if isinsta
 STAT = 'CANDIDATE 2026-12-07 v3 (balance sheet Boxing; smear in-between frame before impact: fist streak (straights) or swept arc + fist trail (curves); E/W; W mirrors E; S/N to author after approval)'
 
 SMEAR = {   # state: (limb, swing?)  far = lead arm, near = rear arm
- 'boxJab': ('far', 0), 'boxDoubleJab': ('far', 0), 'boxStepInJab': ('far', 0), 'boxUpJab': ('far', 0), 'boxLongJab': ('far', 0), 'boxBodyJab': ('far', 0),
+ 'boxJab': ('far', 0), 'boxDoubleJab': ('far', 0), 'boxStepInJab': ('far', 0), 'boxUpJab': ('far', 1), 'boxLongJab': ('far', 0), 'boxBodyJab': ('far', 0),
  'boxCross': ('near', 0), 'boxPullCounter': ('near', 0), 'boxCrossCounter': ('near', 0),
  'boxLeadHook': ('far', 1), 'boxShovelHook': ('far', 1), 'boxCheckHook': ('far', 1), 'boxPivotHook': ('far', 1), 'boxCorkscrewHook': ('far', 1), 'boxGazellePunch': ('far', 1),
  'boxRearHook': ('near', 1), 'boxBodyRip': ('near', 1), 'boxOverhand': ('near', 1), 'boxLoopingHook': ('near', 1)}
@@ -215,6 +215,13 @@ CURVE = {   # motion_lines.py --arc S C (start and control point relative to the
  'boxLeadHook': (-10, -9, -1, -11), 'boxRearHook': (-14, -11, -3, -14), 'boxCheckHook': (-8, -8, 0, -10), 'boxPivotHook': (-14, -10, -2, -14),
  'boxCorkscrewHook': (-6, -12, 2, -10), 'boxShovelHook': (-6, 13, 3, 8), 'boxBodyRip': (-8, 12, 2, 9), 'boxGazellePunch': (-4, 20, 3, 10),
  'boxOverhand': (-14, -6, -4, -16), 'boxLoopingHook': (-18, -14, -4, -18)}
+# v4 (Christopher 2026-12-07 16:23 ET): limb fx stay synced to the limb (the rig-rendered smear of the arm itself; the v3
+# CURVE lines floated off the arm and are withdrawn); moves that carry the whole body get a whole-body onion trail
+# (tools/onion.py) on their travel frames before impact. Up Jab: its rising arm takes the swept smear (the horizontal
+# fist streak ran back across the face).
+CURVE = {}
+ONION = {'boxStepInJab': [2], 'boxGazellePunch': [2], 'boxPivotHook': [2], 'boxPullCounter': [1], 'boxLongJab': [1], 'boxDoubleJab': [3]}
+STAT = 'CANDIDATE 2026-12-07 v4 (balance sheet Boxing; smear in-between before impact synced to the striking arm; whole-body onion trail on travel frames; E/W; W mirrors E; S/N after approval)'
 APPROVED = {}
 astro.CLIPS.update(CLIPS)
 astro.APPROVED.update({k: APPROVED.get(k, STAT) for k in CLIPS})

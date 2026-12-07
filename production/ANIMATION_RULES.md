@@ -63,3 +63,12 @@ Christopher 2026-11-24 15:56 ET: "everything should be scaled based on the playe
 - **The fighter is the unit.** Every asset (props, buildings, animals, vehicles, effects, terrain dressing) is sized in fighter heights. The standing rig figure measures about 50 viewBox px from feet to the top of the hair, whatever the hex step.
 - **Reference proportions** (person 1.8 m = 1 fighter): door opening 1.2-1.3, single-storey wall to the eave 1.8, two storeys about 3, hung lantern 1.4-1.5 up, drum or barrel 0.5, crate 0.4-0.5, lamp post 1.75, fence 0.4-0.7, trees 3.5-4 (2026-10-16 ruling), ox withers about 0.8, wagon bed at the waist.
 - **Check before posting.** Every candidate gets a scale check: a fighter composited next to the asset (in a doorway, beside the cart, under the lantern) at the same zoom. If the space a scaled asset needs does not fit, let it run off the frame edge (like tree crowns) or add headroom. Never shrink the asset below fighter scale.
+
+## Motion fx: limb vs whole body (2026-12-07, standing)
+
+Christopher 2026-12-07 15:45-16:23 ET, on the balance sheet Boxing clips.
+
+- **Similar clips get intent fx, not new impact fx.** Where clips look alike, extra fx before the impact show what the attack intends. Impact fx stay as they are.
+- **No basic glyphs.** Arrows, chevrons and icon-like marks pointing the way the fighter moves are not used. Use subtle motion lines that grow in the direction of movement, or motion blur.
+- **Whole-body movement:** when the fx expresses the whole body moving (a step-in, a spring, a pivot, a sway), motion trails, onion skins (`tools/onion.py`, a dithered ghost of the previous frame on every layer) or blur may cover the whole body.
+- **One limb:** when the fx belongs to one limb, it stays synced to that limb (the rig-rendered smear of the limb itself, `tools/smear.py --insert`, `--swing` for curved paths). It never floats off into space away from the limb.
