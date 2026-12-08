@@ -30,7 +30,13 @@ NEW_A = [
     P('run-rear', 31, 42, 27, 50, 22, 56, 'toe30k'),        # Tackle run: pushing off
 ]
 NEW_B = GB_POSES + [
-    P('ankle-caught', 32, 42, 37, 49, 41, 56, 'toe30k'),     # Low Single: the near ankle pulled forward along the floor
+    # Christopher 2026-12-08 15:15 ET: the lifted leg's ankle read backwards (toe30k under a horizontal shin). A caught leg
+    # is held at the knee: thigh up on the shooter's hip, shin hanging down, foot under the ankle.
+    P('reaped-near', 32, 42, 38, 47, 39, 55, 'toe30k'),
+    P('caught-high', 32, 42, 40, 40, 42, 49, 'toe30k'),
+    # shear rule: with one leg lifted, the support leg stands straight under the buttock (gen-plant), never angled forward
+    {'name': 'sup-far', 'construction': 'band', 'hipX': 31, 'hipRow': 42, 'kneeX': 31, 'kneeRow': 50, 'footX': 32, 'wrapRow': 56, 'foot': 'flat'},
+    P('ankle-caught', 32, 42, 37, 49, 39, 56, 'levelR'),     # Low Single: the near ankle pulled forward along the floor
     P('fold-near', 31, 42, 36, 51, 32, 58, 'levelR'),          # Double Leg: knees fold forward over the planted feet
     P('fold-far', 30, 42, 35, 51, 31, 58, 'levelR'),
 ]
@@ -107,7 +113,7 @@ def opening(row):
              A(0, bob=(1, 1, 1), lean=(1, 8), ln='run-lead', lf='run-rear', an=band(-75, -15), af=band(-95, -25), root=(9, 0)),
              A(0, bob=(3, 3, 3), lean=(1, 8), ln='run-rear', lf='run-lead', an=band(-65, -95), af=band(-70, -100), root=(3, 0)),   # 3 contact: wrap the waist
              A(0, bob=(4, 4, 4), lean=(1, 9), ln='drive-rear', lf='run-lead', an=band(-65, -95), af=band(-70, -100), root=(3, 0))]  # 4 push
-        b = [T_IDLE, T_IDLE, T_IDLE, B(3, lean=(-1, -2)), B(4, ln='guard-low-rear', lean=(-2, -5), expr='pain', bob=(1, 0, 0))]
+        b = [T_IDLE, T_IDLE, T_IDLE, B(3, lean=(-1, -2)), B(4, ln='guard-low-rear', lf='guard-low-lead', lean=(0, -5), expr='pain', bob=(1, 0, 0))]
         return a, b, 3, {1: [('speck', (30, 61))], 2: [('speck', (36, 61))]}, [1, 2]
     if row == 'DoubleLeg':    # level drop, knee between the feet, both arms behind both knees, head on the hip, drive through
         a = [G0, A(1), A(2), A(3, dust=True),
@@ -126,8 +132,8 @@ def opening(row):
              A(2, **lunge, an=band(-25, 45), af=band(-35, 35), root=(6, 0)),                                   # 3 contact: through the hips
              A(2, **lunge, an=band(-25, 45), af=band(-35, 35), root=(2, 0))]                                   # 4 held, still driving
         b = [T_IDLE, T_IDLE, T_IDLE,
-             B(3, lean=(-3, 6), bob=(3, 5, 4), an=band(-10, -40), af=band(-20, -30), expr='pain'),            # 3 folded over the back
-             B(4, ln='fold-near', lf='fold-far', lean=(-4, 7), bob=(5, 7, 6), an=band(-5, -30), af=band(-15, -25), expr='pain')]
+             B(3, lean=(-1, 6), bob=(3, 5, 4), an=band(-10, -40), af=band(-20, -30), expr='pain'),            # 3 folded over the back
+             B(4, ln='fold-near', lf='fold-far', lean=(-1, 7), bob=(5, 7, 6), an=band(-5, -30), af=band(-15, -25), expr='pain')]
         return a, b, 3, {2: [('speck', (30, 61))], 4: [('puff', (40, 61))]}, [2, 3]
     raise KeyError(row)
 
@@ -186,6 +192,12 @@ def emit(row):
         ta, tb = mount_tail(r); fall = len(a); layer_from = len(a) + 2; order = MOUNT_ORDER
     dy = sum(f['root'][1] for f in b)
     if dy: tb[0] = F(tb[0], root=(0, -dy))
+    LIFTED = ('reaped-near', 'caught-high', 'ankle-caught')
+    def sup(fs):
+        for f in fs:
+            if f.get('ln') in LIFTED and f.get('lf') in ('guard-low-lead', 'tip-far'): f['lf'] = 'sup-far'
+            if f.get('ln') in LIFTED: f['lean'] = (0, f['lean'][1])
+    sup(b); sup(tb)
     A_, B_ = a + ta, b + tb
     n = len(A_); assert len(B_) == n, (row, len(A_), len(B_))
     ml = {'fromFrame': layer_from, 'order': order}
@@ -210,6 +222,7 @@ def emit(row):
     da, db = defended_tail(sum(f['root'][0] for f in a2))
     dy = sum(f['root'][1] for f in b2)
     if dy: db[0] = F(db[0], root=(0, -dy))
+    sup(b2); sup(db)
     A2, B2 = a2 + da, b2 + db; n2 = len(A2)
     dname = name + 'Defended'
     dpair = lambda other: {'rule': 'paired shot from standing, defended (target passed the DC): ends in the clinch with the shooter holding (clinchHold / clinchHeld, partnerDx 27)',

@@ -833,10 +833,10 @@
         "hipX": 33,
         "hipRow": 42,
         "kneeX": 39,
-        "kneeRow": 47,
+        "kneeRow": 49,
         "ankle": [
           37,
-          55
+          57
         ],
         "foot": "levelR"
       },
@@ -846,10 +846,10 @@
         "hipX": 31,
         "hipRow": 42,
         "kneeX": 27,
-        "kneeRow": 49,
+        "kneeRow": 50,
         "ankle": [
           22,
-          54
+          56
         ],
         "foot": "toe30k"
       }

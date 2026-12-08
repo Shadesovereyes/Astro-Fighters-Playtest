@@ -622,11 +622,11 @@
         "construction": "band",
         "hipX": 32,
         "hipRow": 42,
-        "kneeX": 37,
+        "kneeX": 38,
         "kneeRow": 47,
         "ankle": [
-          43,
-          51
+          39,
+          55
         ],
         "foot": "toe30k"
       },
@@ -661,11 +661,11 @@
         "construction": "band",
         "hipX": 32,
         "hipRow": 42,
-        "kneeX": 39,
+        "kneeX": 40,
         "kneeRow": 40,
         "ankle": [
-          46,
-          39
+          42,
+          49
         ],
         "foot": "toe30k"
       },
@@ -696,6 +696,17 @@
         "foot": "pointDL"
       },
       {
+        "name": "sup-far",
+        "construction": "band",
+        "hipX": 31,
+        "hipRow": 42,
+        "kneeX": 31,
+        "kneeRow": 50,
+        "footX": 32,
+        "wrapRow": 56,
+        "foot": "flat"
+      },
+      {
         "name": "ankle-caught",
         "construction": "band",
         "hipX": 32,
@@ -703,10 +714,10 @@
         "kneeX": 37,
         "kneeRow": 49,
         "ankle": [
-          41,
+          39,
           56
         ],
-        "foot": "toe30k"
+        "foot": "levelR"
       },
       {
         "name": "fold-near",
@@ -714,10 +725,10 @@
         "hipX": 31,
         "hipRow": 42,
         "kneeX": 36,
-        "kneeRow": 49,
+        "kneeRow": 51,
         "ankle": [
-          31,
-          56
+          32,
+          58
         ],
         "foot": "levelR"
       },
@@ -727,10 +738,10 @@
         "hipX": 30,
         "hipRow": 42,
         "kneeX": 35,
-        "kneeRow": 49,
+        "kneeRow": 51,
         "ankle": [
-          30,
-          56
+          31,
+          58
         ],
         "foot": "levelR"
       }
@@ -752,11 +763,11 @@
       2,
       2,
       2,
-      8,
-      8,
-      8,
-      2,
-      8,
+      12,
+      12,
+      12,
+      12,
+      12,
       2
     ]
   },
