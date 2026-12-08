@@ -2539,12 +2539,12 @@
       {
         "name": "gen-soccer",
         "construction": "band",
-        "hipX": 34,
+        "hipX": 32,
         "hipRow": 41,
-        "kneeX": 40,
+        "kneeX": 39,
         "kneeRow": 46,
         "ankle": [
-          47,
+          46,
           52
         ],
         "foot": "pointDR"
@@ -2558,6 +2558,17 @@
         "kneeRow": 46,
         "footX": 42,
         "wrapRow": 52,
+        "foot": "flat"
+      },
+      {
+        "name": "gen-plant",
+        "construction": "band",
+        "hipX": 31,
+        "hipRow": 42,
+        "kneeX": 31,
+        "kneeRow": 50,
+        "footX": 32,
+        "wrapRow": 56,
         "foot": "flat"
       },
       {
@@ -2576,8 +2587,8 @@
     ],
     "near": [
       1,
-      170,
-      170,
+      171,
+      171,
       169,
       169,
       139,
@@ -2585,10 +2596,10 @@
     ],
     "far": [
       0,
-      6,
-      6,
-      6,
-      6,
+      170,
+      170,
+      170,
+      170,
       0,
       0
     ]

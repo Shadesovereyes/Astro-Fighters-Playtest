@@ -6,7 +6,7 @@ Run: python3 tools/shear_check.py <state> [...]   (exit 1 when any frame is flag
 import sys, json, os
 from PIL import Image
 A = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'production/source/characters/anim/male')
-Y0, Y1, MAXSTEP = 37, 46, 2   # belt to crotch: hands and flung arms rarely reach here
+Y0, Y1, MAXSTEP = 37, 46, 1   # belt to crotch: hands and flung arms rarely reach here
 def steps(state, k, row):
     c = Image.new('RGBA', (64, 64))
     for l in ('body.png', 'male-gi.png'):

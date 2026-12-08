@@ -11,8 +11,9 @@ import mt_sheet   # registers the shared kick poses (lift, chamber, cross-*)
 import astro, universal as U
 from universal import band, g, kleg, leg
 
-for p_ in [kleg('gen-soccer', (34, 41), (40, 46), (47, 52), 'pointDR'),      # soccer kick: shin swung down-forward, instep at ground level
-           leg('gen-stomp', (34, 42), (40, 46), 42, 52, 'flat'),            # stomp: heel planted on the downed body
+for p_ in [kleg('gen-soccer', (32, 41), (39, 46), (46, 52), 'pointDR'),      # soccer kick: shin swung down-forward, instep at ground level
+           leg('gen-stomp', (34, 42), (40, 46), 42, 52, 'flat'),
+           leg('gen-plant', (31, 42), (31, 50), 32),                       # soccer kick support leg: straight under the buttock so the hip stays filled            # stomp: heel planted on the downed body
            kleg('gen-stomp-chamber', (34, 40), (41, 35), (40, 45), 'toe30k')]:   # stomp chamber: knee high, foot hanging under it
     if not any(q['name'] == p_['name'] for q in U.POSES): U.POSES.append(p_)
 
@@ -27,7 +28,7 @@ def DUST(k, dx, dy): return {k: [('star3', 'head', dx, dy)]}
 CLIPS = {
  'genWildSwing': clip('Wild Swing', 4,
   'Wild Swing (General, untrained haymaker): the hands drop out of the guard and the rear arm is hauled far back, fist behind the head, torso twisted back (held 2); a stumbling lurch in with the chin up (whole-body ghost); the rear fist arrives in a wide flat arc at head height, arm nearly straight, torso pitched past the lead foot, lead arm flung out behind (held 2); the weight carries on into a stumble and the fighter stands back up into the guard.',
-  [g(), g(an=band(80, 160), af=LOWF, lean=(-2, -5), bob=(1, 1, 1)), g(an=band(80, 160), af=LOWF, lean=(-2, -5), bob=(1, 1, 1)),
+  [g(), g(an=band(80, 160), af=LOWF, lean=(0, -4), bob=(1, 1, 1)), g(an=band(80, 160), af=LOWF, lean=(0, -4), bob=(1, 1, 1)),
    g(an=band(-65, -150), af=band(10, 40), lean=(2, 5), bob=(2, 2, 2), root=(1, 0), **STEP),
    g(an=band(-95, -80), af=FLAIL, lean=(3, 9), bob=(2, 2, 2), root=(2, 0), **STEP), g(an=band(-95, -80), af=FLAIL, lean=(3, 9), bob=(2, 2, 2), **STEP),
    g(an=band(-40, -20), af=band(20, 60), lean=(2, 6), bob=(3, 3, 3), root=(1, 0), **STEP), g(an=RN, af=RF, lean=(0, 3), root=(-2, 0)), g(root=(-2, 0))],
@@ -54,17 +55,17 @@ CLIPS = {
   [None, None, 'strain', 'strain', None, None], B.BODY, 'light', {2: [('star3', 'hand', 2, 0)], 3: [('star3', 'hand', 3, 0)]}, 'E: +2 the step, -2 back (net 0)'),
  'genSoccerKick': clip('Soccer Kick', 3,
   'Soccer Kick (General, on a downed opponent): a step in plants the lead foot beside the target; the rear leg swings back from the hip, knee bent, foot high behind, arms spread one forward one back, torso leaning forward (held 2); the leg whips forward and down and the instep lands at ground level in the body, torso leaning back as a counterweight, arms out (held 2, dust puff); the leg drops and the fighter steps back into the guard.',
-  [g(), g(ln='sr-kick-back', lf='hk-plant', an=band(-70, -100), af=band(45, 70), lean=(1, 4), root=(6, 0)),
-   g(ln='sr-kick-back', lf='hk-plant', an=band(-70, -100), af=band(45, 70), lean=(1, 4)),
-   g(ln='gen-soccer', lf='hk-plant', an=band(30, 60), af=band(-60, -90), lean=(-1, -3)), g(ln='gen-soccer', lf='hk-plant', an=band(30, 60), af=band(-60, -90), lean=(-1, -3)),
+  [g(), g(ln='sr-kick-back', lf='gen-plant', an=band(-70, -100), af=band(45, 70), lean=(1, 4), root=(6, 0)),
+   g(ln='sr-kick-back', lf='gen-plant', an=band(-70, -100), af=band(45, 70), lean=(1, 4)),
+   g(ln='gen-soccer', lf='gen-plant', an=band(30, 60), af=band(-60, -90), lean=(0, -2)), g(ln='gen-soccer', lf='gen-plant', an=band(30, 60), af=band(-60, -90), lean=(0, -2)),
    g(ln='lift', lean=(0, 2), root=(-3, 0)), g(root=(-3, 0))],
   [None, 'squint', 'squint', 'strain', 'strain', None, None], [46, 48, 12, 10], 'medium', {**ST(3, 15, 40), 4: [('star3', 'head', 16, 41)]}, 'E: +6 the step in beside the hips, -3 -3 back (net 0)'),
  'genStomp': clip('Stomp', 3,
   'Stomp (General, on a downed opponent): a short step in; the rear knee lifts high, the foot hanging under it, arms rising for balance, body upright (held 2); the heel drives straight down onto the body, the support knee bends and the body sinks as the arms come down (held 2, dust burst under the heel); the foot comes off and the fighter steps back into the guard.',
-  [g(), g(ln='gen-stomp-chamber', lf='im-step-lead', an=band(-110, -150), af=band(-100, -140), lean=(0, 0), root=(8, 0)),
-   g(ln='gen-stomp-chamber', lf='im-step-lead', an=band(-110, -150), af=band(-100, -140), lean=(0, 0)),
-   g(ln='gen-stomp', lf='im-step-lead', an=band(-30, -70), af=band(-25, -65), lean=(1, 4), bob=(3, 3, 3)),
-   g(ln='gen-stomp', lf='im-step-lead', an=band(-30, -70), af=band(-25, -65), lean=(1, 4), bob=(3, 3, 3)),
+  [g(), g(ln='gen-stomp-chamber', lf='gen-plant', an=band(-110, -150), af=band(-100, -140), lean=(0, 0), root=(8, 0)),
+   g(ln='gen-stomp-chamber', lf='gen-plant', an=band(-110, -150), af=band(-100, -140), lean=(0, 0)),
+   g(ln='gen-stomp', lf='gen-plant', an=band(-30, -70), af=band(-25, -65), lean=(1, 4), bob=(3, 3, 3)),
+   g(ln='gen-stomp', lf='gen-plant', an=band(-30, -70), af=band(-25, -65), lean=(1, 4), bob=(3, 3, 3)),
    g(ln='lift', lean=(0, 2), root=(-4, 0)), g(root=(-4, 0))],
   [None, 'squint', 'squint', 'strain', 'strain', None, None], [44, 50, 10, 8], 'medium', {**ST(3, 9, 42), 4: [('star3', 'head', 10, 43)]}, 'E: +8 the step in over the torso, -4 -4 back (net 0)'),
 }
