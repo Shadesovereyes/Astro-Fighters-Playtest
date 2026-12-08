@@ -47,7 +47,8 @@ def runtime_aura(state, k, d, lay, x, img):   # the testbed's runtime aura (Chri
                 if gp[xx, yy] and not pp[xx, yy] and (ring < wd - 1 or (xx + yy + k) % 2 == 0): op[xx, yy] = tuple(int(c[i:i + 2], 16) for i in (1, 3, 5)) + (255,)
         prev = g_
     img.alpha_composite(out, (x, 0))
-def cell(state, k, d, x, img, lay=None, who=None):
+CY = 0   # headroom above the fighters for clips whose root motion lifts the caster (jumps)
+def cell(state, k, d, x, img, lay=None, who=None, y=0):
     row = spec(state)['directions'].index(d); lay = lay or LAY
     if who == 'caster': lay = outfit(lay)
     if 'fx' in lay: runtime_aura(state, k, d, lay, x, img)
@@ -61,7 +62,7 @@ def cell(state, k, d, x, img, lay=None, who=None):
             if op_ and l != 'fx' and k < len(op_): im_.putalpha(im_.getchannel('A').point(lambda v, m=op_[k]: round(v * m)))
             if sh and l == 'fx': ice_shell(sh, k, fig)
             fig.alpha_composite(im_)
-    img.alpha_composite(fig, (x, 0))
+    img.alpha_composite(fig, (x, CY + y))
 def ice_shell(sh, k, fig):   # v2 rule text lives in the spec (extra.iceShell)
     wd = sh['widths'][min(k, len(sh['widths']) - 1)]; wa = sh['wash'][min(k, len(sh['wash']) - 1)]
     if not wd and not wa: return
@@ -136,11 +137,16 @@ def stamp(img, name, cx, cy, alpha=255):
                 px[X, Y] = tuple(round(c[i] * t + b[i] * (1 - t)) for i in range(3)) + (max(b[3], alpha),)
 GUARD = os.environ.get('SCENE_GUARD', 'guard')   # 2026-11-04: the plain boxing guard (hitReact frame 0 is the recoil pose, which read as the target reacting before the impact)
 sa = spec(A); na = sa['frames']; rm = sa['rootMotion']['E']
+_aj = os.path.join(anim, A, 'animation.json')   # smear-inserted frames live in the exported animation.json (the .json spec predates them)
+if os.path.exists(_aj):
+    _a = json.load(open(_aj)); _rm = _a.get('rootMotion', {}); _rm = _rm.get('E') if isinstance(_rm, dict) else _rm
+    if _rm and len(_rm) > na: na, rm = len(_rm), _rm
+_cy = [sum(rm[q][1] for q in range(k + 1)) for k in range(na)]; CY = max(0, -min(_cy))   # 2026-12-08 Christopher: on jumps the whole body (head too) rises; the preview now applies root dy
 n = na + 4
 if tg: B, hit = tg[0], int(tg[1]); nb = spec(B)['frames']; n = max(n, hit + nb + 2)
 frames = []
 for t in range(n):
-    c = Image.new('RGBA', (CW, 64), (0xc8, 0xcd, 0xd7, 255)); ka = min(t, na - 1)
+    c = Image.new('RGBA', (CW, 64 + CY), (0xc8, 0xcd, 0xd7, 255)); ka = min(t, na - 1)
     xa = X0 + sum(rm[q][0] for q in range(ka + 1))
     if sa.get('clones') and t < na:   # runtime copies of the caster (Mirage Clone, Phantom Legion v2): its own outfit, as the testbed draws them
         me = Image.new('RGBA', (64, 64)); cell(A, ka, 'E', 0, me, [l for l in LAY if l not in ('fx', 'skin-fx', 'arms-fx')], who='caster'); mp_ = me.load()
@@ -154,7 +160,7 @@ for t in range(n):
                     edge = rim and any(not (0 <= xx + ex < 64 and 0 <= yy + ey < 64) or not mp_[xx + ex, yy + ey][3] for ex, ey in ((1, 0), (-1, 0), (0, 1), (0, -1)))
                     lp[X, yy] = (rim if edge else tuple(round(q[i] * (1 - wash) + (233, 238, 244)[i] * wash) for i in range(3))) + (al,)
             c.alpha_composite(lay_, (xa, 0))
-    cell(A, ka, 'E', xa, c, who='caster')
+    cell(A, ka, 'E', xa, c, who='caster', y=_cy[ka])
     if tg and not solo:
         kb = t - hit
         if 0 <= kb < nb and '--legion' in opt and spec(B).get('legion'):   # Phantom Beset: copies of the caster (its own outfit) drawn behind the target, as the testbed does
@@ -189,7 +195,7 @@ for t in range(n):
                     if q[3] and q[:3] in rc: mp[xx, yy] = rc[q[:3]] + (q[3],)
             c.alpha_composite(m, (4 + GAP, 0))
     tf = (sa.get('targetFx') or {}).get('frames', {}).get(str(t)) if tg and t < na + 4 else None   # Ice Shard / Blizzard v1: fx the testbed draws round the target (dx away from the caster, dy up from the floor)
-    for it in tf or []: stamp(c, it[0], 4 + GAP + 32 + it[1], 63 + it[2], it[3] if len(it) > 3 else 255)
+    for it in tf or []: stamp(c, it[0], 4 + GAP + 32 + it[1], CY + 63 + it[2], it[3] if len(it) > 3 else 255)
     sp_ = sa.get('serpent') if tg else None   # Water Dragon v1: the testbed's serpent between the fighters (astro.serpent_draw)
     TOP = int((arg('--top', 1) or [0])[0])   # Water Dragon v2: headroom above the fighters so the rearing serpent is not clipped (the testbed has the map above them)
     if TOP:

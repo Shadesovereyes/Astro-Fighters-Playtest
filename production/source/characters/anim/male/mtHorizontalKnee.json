@@ -2450,11 +2450,11 @@
         "construction": "band",
         "hipX": 34,
         "hipRow": 40,
-        "kneeX": 46,
-        "kneeRow": 30,
+        "kneeX": 43,
+        "kneeRow": 24,
         "ankle": [
-          45,
-          21
+          53,
+          19
         ],
         "foot": "blade"
       },
@@ -2480,7 +2480,7 @@
         "kneeRow": 38,
         "ankle": [
           37,
-          38
+          40
         ],
         "foot": "toe30k"
       },

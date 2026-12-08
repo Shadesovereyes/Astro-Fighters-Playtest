@@ -20,9 +20,9 @@ for p_ in MT.POSES + [MT.pose(MT.BASE, n) for n in ('mt-lead', 'mt-rear', 'mt-le
         kleg('axe-down', (34, 40), (41, 33), (49, 27), 'blade'),         # heel chopping down onto the collarbone
         kleg('qm-high', (34, 40), (42, 31), (51, 24), 'pointFwd'),      # question mark: the low chamber turned over to the head
         kleg('hk-heel', (34, 40), (43, 30), (51, 27), 'blade'),
-        kleg('hk-hook', (34, 40), (48, 30), (47, 19), 'toe30k'),         # spinning hook kick v2: knee snapped bent, heel hooked back through the head          # spinning hook kick: heel raked across at head height
+        kleg('hk-hook', (34, 40), (43, 24), (53, 19), 'blade'),       # spinning hook kick v3.2: thigh high toward the head, knee softly bent toward the hamstring, heel leading into the jaw
         kleg('knee-diag', (35, 40), (45, 35), (39, 45), 'toe30k'),      # knee driven up and in on the diagonal
-        kleg('knee-hz', (35, 40), (45, 38), (37, 38), 'toe30k'),     # knee swung round level, shin flat behind
+        kleg('knee-hz', (35, 40), (45, 38), (37, 40), 'toe30k'),     # knee swung round level, shin flat behind
         kleg('knee-curve', (35, 40), (44, 34), (42, 43), 'toe30k'),     # knee arcing in from outside
         kleg('knee-side', (35, 40), (42, 37), (36, 44), 'toe30k'),      # short clinch knee to the side
         kleg('knee-high', (35, 40), (46, 31), (40, 41), 'toe30k'),      # straight knee driven to the sternum
@@ -123,10 +123,10 @@ CLIPS.update({
   F7, [44, 28, 10, 10], 'heavy', ST(3, 14, 20), 'E: +1 the hip drive, -1 back'),
 })
 CLIPS['mtFlyingKnee'] = clip('Flying Knee (Khao Loi)', 3, 'Flying Knee (Khao Loi): a step and a jump off the lead foot, the rear knee driven up to the chin in the air, trailing leg tucked, lands and resets (whole-body onion ghost on the rise).',
-  [m(), p(bob=(2, 2, 2), lean=(1, 3), ln='lift', **KN), p(bob=(0, 0, 0), lean=(2, 1), root=(1, -4), ln='chamber', lf='fk-tuck', **KN),
-   p(bob=(0, 0, 0), lean=(3, -2), root=(1, -2), ln='knee-high', lf='fk-tuck', **PL), p(bob=(0, 0, 0), lean=(3, -2), ln='knee-high', lf='fk-tuck', **PL),
-   p(bob=(2, 2, 2), lean=(1, 2), ln='lift', root=(-1, 6)), m(root=(-1, 0))],
-  [None, 'strain', 'strain', 'strain', 'strain', None, None], [44, 22, 10, 10], 'heavy', ST(3, 13, 10), 'E: +1 +1 the jump, -1 -1 back; dy -4 -2 up (knee) / -4 -1 (elbow), back down on landing')
+  [m(), p(bob=(2, 2, 2), lean=(1, 3), ln='lift', **KN), p(bob=(0, 0, 0), lean=(2, 1), root=(1, -7), ln='chamber', lf='fk-tuck', **KN),
+   p(bob=(0, 0, 0), lean=(3, -2), root=(1, -4), ln='knee-high', lf='fk-tuck', **PL), p(bob=(0, 0, 0), lean=(3, -2), ln='knee-high', lf='fk-tuck', **PL),
+   p(bob=(2, 2, 2), lean=(1, 2), ln='lift', root=(-1, 11)), m(root=(-1, 0))],
+  [None, 'strain', 'strain', 'strain', 'strain', None, None], [44, 22, 10, 10], 'heavy', ST(3, 13, 10), 'E: +1 +1 the jump, -1 -1 back; dy -7 -4 up (knee) / -7 -3 (elbow): the whole body, head included, rises about 0.4 m (Christopher 2026-12-08), back down on landing')
 def elbow(ab, wind, hit, intent, near=True, lean=(1, 3), legs=None, spin=False, hb=HEAD, dmg='heavy'):
     k = 'an' if near else 'af'; lg = legs or dict(ln='cross-rear', lf='cross-lead')
     fr = [m(), p(**{k: wind}, lean=(1, 2)), p(**{k: wind}, lean=(0, 0), **lg) if spin else p(**{k: wind}, lean=(1, 2), **lg),
@@ -142,10 +142,10 @@ CLIPS.update({
  'mtSokGlabFan': elbow('Reverse Elbow (Sok Glab Fan)', band(-30, 210), band(-150, 40), 'Reverse Elbow (Sok Glab Fan): the hips turn back the other way and the lead elbow swings up and back into the chin.', near=False, lean=(0, -2), legs=dict(ln='mt-rear', lf='mt-pivot')),
 })
 CLIPS['mtJumpingElbow'] = clip('Jumping Elbow', 3, 'Jumping Elbow: a step and a jump, the rear elbow raised over the head, then chopped down onto the crown at the top of the jump; lands and resets (whole-body onion ghost on the rise).',
-  [m(), p(bob=(2, 2, 2), lean=(1, 3), an=band(-60, 200)), p(bob=(0, 0, 0), lean=(1, 1), root=(1, -4), an=band(-170, 60), ln='chamber', lf='fk-tuck'),
-   p(bob=(0, 0, 0), lean=(2, 7), root=(1, -1), an=band(-85, 140), ln='chamber', lf='fk-tuck'), p(bob=(0, 0, 0), lean=(2, 7), an=band(-85, 140), ln='chamber', lf='fk-tuck'),
-   p(bob=(2, 2, 2), lean=(1, 3), an=RN, root=(-1, 5)), m(root=(-1, 0))],
-  [None, 'strain', 'strain', 'strain', 'strain', None, None], [42, 18, 12, 8], 'heavy', SH(3, 'hand', 1, -1), 'E: +1 +1 the jump, -1 -1 back; dy -4 -2 up (knee) / -4 -1 (elbow), back down on landing')
+  [m(), p(bob=(2, 2, 2), lean=(1, 3), an=band(-60, 200)), p(bob=(0, 0, 0), lean=(1, 1), root=(1, -7), an=band(-170, 60), ln='chamber', lf='fk-tuck'),
+   p(bob=(0, 0, 0), lean=(2, 7), root=(1, -3), an=band(-85, 140), ln='chamber', lf='fk-tuck'), p(bob=(0, 0, 0), lean=(2, 7), an=band(-85, 140), ln='chamber', lf='fk-tuck'),
+   p(bob=(2, 2, 2), lean=(1, 3), an=RN, root=(-1, 10)), m(root=(-1, 0))],
+  [None, 'strain', 'strain', 'strain', 'strain', None, None], [42, 18, 12, 8], 'heavy', SH(3, 'hand', 1, -1), 'E: +1 +1 the jump, -1 -1 back; dy -7 -4 up (knee) / -7 -3 (elbow): the whole body, head included, rises about 0.4 m (Christopher 2026-12-08), back down on landing')
 # v3 (Christopher 2026-12-08 9:32-9:35 ET rule set: what does it look like, how to animate it side-on, timing, which fx
 # complement it without losing fidelity; breakdowns in /mnt/project-files/balance-sheet/muay-thai-breakdowns-v3.md)
 def _set(st, ks, **kw):

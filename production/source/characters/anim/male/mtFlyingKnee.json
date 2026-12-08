@@ -159,7 +159,7 @@
     }
   },
   "rootMotion": {
-    "rule": "E: +1 +1 the jump, -1 -1 back; dy -4 -2 up (knee) / -4 -1 (elbow), back down on landing",
+    "rule": "E: +1 +1 the jump, -1 -1 back; dy -7 -4 up (knee) / -7 -3 (elbow): the whole body, head included, rises about 0.4 m (Christopher 2026-12-08), back down on landing",
     "E": [
       [
         0,
@@ -171,11 +171,11 @@
       ],
       [
         1,
-        -4
+        -7
       ],
       [
         1,
-        -2
+        -4
       ],
       [
         0,
@@ -183,7 +183,7 @@
       ],
       [
         -1,
-        6
+        11
       ],
       [
         -1,
@@ -201,11 +201,11 @@
       ],
       [
         -1,
-        -4
+        -7
       ],
       [
         -1,
-        -2
+        -4
       ],
       [
         0,
@@ -213,7 +213,7 @@
       ],
       [
         1,
-        6
+        11
       ],
       [
         1,
@@ -2450,11 +2450,11 @@
         "construction": "band",
         "hipX": 34,
         "hipRow": 40,
-        "kneeX": 46,
-        "kneeRow": 30,
+        "kneeX": 43,
+        "kneeRow": 24,
         "ankle": [
-          45,
-          21
+          53,
+          19
         ],
         "foot": "blade"
       },
@@ -2480,7 +2480,7 @@
         "kneeRow": 38,
         "ankle": [
           37,
-          38
+          40
         ],
         "foot": "toe30k"
       },
