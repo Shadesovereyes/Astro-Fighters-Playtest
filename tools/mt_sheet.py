@@ -20,7 +20,7 @@ for p_ in MT.POSES + [MT.pose(MT.BASE, n) for n in ('mt-lead', 'mt-rear', 'mt-le
         kleg('axe-down', (34, 40), (41, 33), (49, 27), 'blade'),         # heel chopping down onto the collarbone
         kleg('qm-high', (34, 40), (42, 31), (51, 24), 'pointFwd'),      # question mark: the low chamber turned over to the head
         kleg('hk-heel', (34, 40), (43, 30), (51, 27), 'blade'),
-        kleg('hk-hook', (34, 40), (46, 30), (45, 21), 'blade'),         # spinning hook kick v2: knee snapped bent, heel hooked back through the head          # spinning hook kick: heel raked across at head height
+        kleg('hk-hook', (34, 40), (48, 30), (47, 19), 'toe30k'),         # spinning hook kick v2: knee snapped bent, heel hooked back through the head          # spinning hook kick: heel raked across at head height
         kleg('knee-diag', (35, 40), (45, 35), (39, 45), 'toe30k'),      # knee driven up and in on the diagonal
         kleg('knee-hz', (35, 40), (45, 38), (37, 38), 'toe30k'),     # knee swung round level, shin flat behind
         kleg('knee-curve', (35, 40), (44, 34), (42, 43), 'toe30k'),     # knee arcing in from outside

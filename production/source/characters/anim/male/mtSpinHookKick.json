@@ -2603,13 +2603,13 @@
     "construction": "band",
     "hipX": 34,
     "hipRow": 40,
-    "kneeX": 46,
+    "kneeX": 48,
     "kneeRow": 30,
     "ankle": [
-     45,
-     21
+     47,
+     19
     ],
-    "foot": "blade"
+    "foot": "toe30k"
    },
    {
     "name": "knee-diag",
@@ -4396,7 +4396,7 @@
   "state": "hitReact"
  },
  "facingOverride": {
-  "rule": "v3 (Christopher 2026-12-08): back turned to the camera on these frames; every row holds the N (back view) frame there (copied after the render)",
+  "rule": "Christopher 2026-10-27: the fighter turns to face S (toward the viewer) for these frames whatever its facing; every row holds the S frame there (the rows are copied after the render), then it turns back",
   "frames": [
    3
   ],
