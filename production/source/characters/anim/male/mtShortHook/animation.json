@@ -2,7 +2,7 @@
   "schema": "astro-fighters-character-animation-output/v1",
   "body": "male",
   "state": "mtShortHook",
-  "status": "CANDIDATE 2026-12-08 v1 (balance sheet Muay Thai; from and back to the MT guard; limb-synced smear before impact, whole-body onion on spins/jumps; E/W; W mirrors E; S/N after approval)",
+  "status": "CANDIDATE 2026-12-08 v3 (breakdown-first rule set)",
   "frames": 7,
   "fps": 12,
   "frameSize": [
@@ -274,14 +274,14 @@
     "outlineNotches": {
       "E:0": 4,
       "E:1": 4,
-      "E:2": 5,
-      "E:3": 5,
+      "E:2": 4,
+      "E:3": 4,
       "E:4": 6,
       "E:5": 4,
       "W:0": 4,
       "W:1": 4,
-      "W:2": 5,
-      "W:3": 5,
+      "W:2": 4,
+      "W:3": 4,
       "W:4": 6,
       "W:5": 4
     },
@@ -293,8 +293,8 @@
       "cleanupRemoved": [
         5,
         8,
-        5,
-        5,
+        8,
+        8,
         6,
         5
       ],

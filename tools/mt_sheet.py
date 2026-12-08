@@ -146,21 +146,63 @@ CLIPS['mtJumpingElbow'] = clip('Jumping Elbow', 3, 'Jumping Elbow: a step and a 
    p(bob=(0, 0, 0), lean=(2, 7), root=(1, -1), an=band(-85, 140), ln='chamber', lf='fk-tuck'), p(bob=(0, 0, 0), lean=(2, 7), an=band(-85, 140), ln='chamber', lf='fk-tuck'),
    p(bob=(2, 2, 2), lean=(1, 3), an=RN, root=(-1, 5)), m(root=(-1, 0))],
   [None, 'strain', 'strain', 'strain', 'strain', None, None], [42, 18, 12, 8], 'heavy', SH(3, 'hand', 1, -1), 'E: +1 +1 the jump, -1 -1 back; dy -4 -2 up (knee) / -4 -1 (elbow), back down on landing')
+# v3 (Christopher 2026-12-08 9:32-9:35 ET rule set: what does it look like, how to animate it side-on, timing, which fx
+# complement it without losing fidelity; breakdowns in /mnt/project-files/balance-sheet/muay-thai-breakdowns-v3.md)
+def _set(st, ks, **kw):
+    c_ = list(CLIPS[st]); fr_ = c_[3]
+    for k_ in ks: fr_[k_] = dict(fr_[k_], **kw)
+def _hold(st, k, faces_k=None):   # repeat frame k (held anticipation); impact index and star frames shift by 1
+    c_ = list(CLIPS[st]); c_[3] = c_[3][:k + 1] + [dict(c_[3][k])] + c_[3][k + 1:]; c_[4] = c_[4][:k + 1] + [c_[4][k]] + c_[4][k + 1:]
+    if c_[1] > k: c_[1] += 1
+    o = dict(c_[6]); o['anchored'] = {(f + 1 if f > k else f): v for f, v in o['anchored'].items()}; o['extra'] = B.tgt(c_[0], c_[1]); c_[6] = o; CLIPS[st] = tuple(c_)
+_a = CLIPS['mtShortHook'][1]; _set('mtShortHook', [_a, _a + 1], lf='mt-pivot')
+_set('mtRearTeep', [2, 3], an=band(30, 40), af=band(-55, 215))          # rear arm swings down and back for balance, lead hand guards the face
+_set('mtLegTeep', [2, 3], af=band(-80, -100))                           # lead hand reaches out to measure the distance
+_hold('mtAxeKick', 2)                                                   # the leg hangs at the top of the pendulum before the drop
+_hold('mtQuestionMark', 2)                                              # the low-kick feint is held so the opponent (and viewer) reads it
+SB = dict(ln='mt-rear', lf='im-step-lead')
+def _spin_elbow(ab, hit, intent):
+    return clip(ab, 4, intent,
+     [m(), p(an=band(-75, 150), lean=(2, 4), root=(1, 0), **SB), p(an=band(-75, 150), lean=(2, 4), **SB),
+      p(an=band(-15, 195), af=band(-20, 205), lean=(0, 1), ln='cross-rear', lf='im-step-lead'),
+      p(an=hit, af=band(-40, 215), bob=(2, 2, 2), lean=(1, 4), root=(1, 0), **B.DRIVE), p(an=hit, af=band(-40, 215), bob=(2, 2, 2), lean=(1, 4), **B.DRIVE),
+      p(an=hit, af=band(-40, 215), bob=(2, 2, 2), lean=(1, 4), **B.DRIVE), p(an=RN, lean=(0, 2), root=(-2, 0)), m()],
+     [None, 'squint', 'squint', 'strain', 'strain', 'strain', 'strain', None, None], HEAD, 'heavy', {4: [('star6', 'hand', 1, -1)], 5: [('star3', 'hand', 2, -2)]}, 'E: +1 the step across, +1 the strike, -2 back')
+CLIPS.update({
+ 'mtSokNgad': clip('Uppercut Elbow (Sok Ngad)', 3, 'Uppercut Elbow (Sok Ngad) v3: the knees dip and the rear hand drops (held 2 frames), then the legs drive the body up and the rear elbow rises vertically up the centre line under the chin, forearm folded against the face; held, then back to the guard.',
+  [m(), p(an=band(-10, 200), bob=(3, 3, 3), lean=(1, 3), ln='cross-rear', lf='cross-lead'), p(an=band(-10, 200), bob=(3, 3, 3), lean=(1, 3), ln='cross-rear', lf='cross-lead'),
+   p(an=band(-160, 35), bob=(0, 0, 0), lean=(1, 1), root=(1, 0), ln='cross-rear', lf='cross-lead'), p(an=band(-160, 35), bob=(0, 0, 0), lean=(1, 1), ln='cross-rear', lf='cross-lead'), p(an=RN, lean=(0, 2)), m()],
+  [None, 'squint', 'squint', 'strain', 'strain', None, None], [42, 18, 12, 10], 'heavy', SH(3, 'hand', 0, -2), 'E: +1 on the rise'),
+ 'mtSokPung': clip('Forward Elbow (Sok Pung)', 2, 'Forward Elbow (Sok Pung) v3: a step in with the lead foot, the rear elbow raised level and driven straight forward point-first like a jab, forearm upright beside the face, body leaning into it; held, step back.',
+  [m(), p(an=band(-60, 200), lean=(1, 3), root=(1, 0), ln='cross-rear', lf='im-step-lead'), p(an=band(-88, 165), lean=(2, 6), root=(2, 0), ln='cross-rear', lf='im-step-lead'),
+   p(an=band(-88, 165), lean=(2, 6), ln='cross-rear', lf='im-step-lead'), p(an=RN, lean=(0, 2), root=(-3, 0)), m()],
+  [None, 'squint', 'strain', 'strain', None, None], HEAD, 'heavy', SH(2, 'hand', 0, -1), 'E: +1 +2 the step in, -3 back'),
+ 'mtSokTong': clip('Downward Elbow (Sok Tong)', 3, 'Downward Elbow (Sok Tong) v3: up on the toes, the rear elbow lifted straight up beside the head, hand behind the neck (held 2 frames), then the knees drop and the elbow chops vertically down onto the brow, body folding over it; held, then up into the guard.',
+  [m(), p(an=band(-170, 60), bob=(0, 0, 0), lean=(0, -1), ln='cross-rear', lf='mt-pivot'), p(an=band(-170, 60), bob=(0, 0, 0), lean=(0, -1), ln='cross-rear', lf='mt-pivot'),
+   p(an=band(-85, 140), bob=(4, 4, 4), lean=(2, 7), root=(1, 0), ln='cross-rear', lf='cross-lead'), p(an=band(-85, 140), bob=(4, 4, 4), lean=(2, 7), ln='cross-rear', lf='cross-lead'), p(an=RN, lean=(0, 3), bob=(2, 2, 2)), m()],
+  [None, 'squint', 'squint', 'strain', 'strain', None, None], [42, 22, 12, 10], 'heavy', SH(3, 'hand', 0, 1), 'E: +1 on the drop'),
+ 'mtSokFan': clip('Slashing Elbow (Sok Fan)', 3, 'Slashing Elbow (Sok Fan) v3: the rear elbow is raised high and outside above the shoulder while the hips load back, then it slashes down on the diagonal across the brow as the rear foot pivots and the torso turns over; held, back to the guard.',
+  [m(), p(an=band(-145, 50), lean=(0, 1), ln='mt-rear'), p(an=band(-145, 50), lean=(0, 1), ln='mt-rear'),
+   p(an=band(-112, 95), bob=(2, 2, 2), lean=(1, 4), root=(1, 0), ln='cross-rear', lf='cross-lead'), p(an=band(-112, 95), bob=(2, 2, 2), lean=(1, 4), ln='cross-rear', lf='cross-lead'), p(an=RN, lean=(0, 3)), m()],
+  [None, 'squint', 'squint', 'strain', 'strain', None, None], HEAD, 'heavy', SH(3, 'hand', 1, 0), 'E: +1 on the slash'),
+ 'mtSpinElbow': _spin_elbow('Spinning Elbow', band(-100, 95), 'Spinning Elbow v3: as the Spinning Backfist: lead step across with the rear arm coiled across the chest (held 2 frames), one frame back to the camera, elbows tucked, the head snaps round, swing smear, and the rear elbow lands level across the jaw (held 3 frames), lead hand tucked at the chin; step back into the guard.'),
+ 'mtStraightSpinElbow': _spin_elbow('Straight Spinning Elbow', band(-92, 150), 'Straight Spinning Elbow v3: the same spin entry (held setup, one back-to-camera frame), but the rear elbow is driven straight back point-first through the face (thrust streak, not a swing), held 3 frames; step back into the guard.'),
+})
 # awayFrames: the figure faces away from the target on these frames (astro.away)
-for s_, fr_ in {'mtSpinElbow': [2], 'mtStraightSpinElbow': [2]}.items():
+for s_, fr_ in {}.items():
     c_ = list(CLIPS[s_]); c_[6] = dict(c_[6], awayFrames=fr_, extra=dict(c_[6]['extra'], awayFrames={'rule': 'spin: on these frames the fighter has its back to the target (E row holds the W-facing figure; fx untouched)', 'frames': fr_})); CLIPS[s_] = tuple(c_)
 
 SMEAR = {'mtShortHook': ('far', 1), 'mtLongHook': ('near', 1), 'mtOverhand': ('near', 1), 'mtSpinBackfist': ('near', 1),
          'mtRearTeep': ('leg-near', 0), 'mtLegTeep': ('leg-far', 0), 'mtAxeKick': ('leg-near', 1), 'mtQuestionMark': ('leg-near', 1), 'mtCartwheel': ('leg-near', 1), 'mtSpinHookKick': ('leg-near', 1),
          'mtDiagonalKnee': ('leg-near', 0), 'mtHorizontalKnee': ('leg-near', 1), 'mtCurvedKnee': ('leg-near', 1), 'mtClinchSideKnee': ('leg-near', 0), 'mtTiKhaoTrong': ('leg-near', 0), 'mtFlyingKnee': ('leg-near', 0),
          'mtSokNgad': ('near', 1), 'mtSokPung': ('near', 0), 'mtSokTong': ('near', 1), 'mtSokFan': ('near', 1), 'mtSpinElbow': ('near', 1), 'mtStraightSpinElbow': ('near', 0), 'mtSokGlabFan': ('far', 1), 'mtJumpingElbow': ('near', 1)}
-ONION = {'mtSpinBackfist': [3], 'mtSpinHookKick': [3], 'mtSpinElbow': [2], 'mtStraightSpinElbow': [2], 'mtCartwheel': [2], 'mtFlyingKnee': [2], 'mtJumpingElbow': [2], 'mtDiagonalKnee': [1]}
-STAT = 'CANDIDATE 2026-12-08 v1 (balance sheet Muay Thai; from and back to the MT guard; limb-synced smear before impact, whole-body onion on spins/jumps; E/W; W mirrors E; S/N after approval)'
+ONION = {'mtSpinBackfist': [3], 'mtSpinHookKick': [3], 'mtSpinElbow': [3], 'mtStraightSpinElbow': [3], 'mtCartwheel': [2], 'mtFlyingKnee': [2], 'mtJumpingElbow': [2], 'mtDiagonalKnee': [1]}
+STAT = 'CANDIDATE 2026-12-08 v3 (breakdown-first rule set)'; _STAT1 = 'v1 (balance sheet Muay Thai; from and back to the MT guard; limb-synced smear before impact, whole-body onion on spins/jumps; E/W; W mirrors E; S/N after approval)'
 APPROVED = {}
 CLIPS.pop('mtCartwheel')   # v1 render broke the figure on the tip-over (the rig cannot invert the body); stays on whirlwindKick for now
 # back-to-camera turn frames (Spinning Backfist v2): the N figure is rendered through the frontal (S/N) path ('front'
 # record) and astro.face_front copies the N row (not S) onto every row on those frames
-BACK = {'mtSpinBackfist': [3], 'mtSpinHookKick': [3]}
+BACK = {'mtSpinBackfist': [3], 'mtSpinHookKick': [3], 'mtSpinElbow': [3], 'mtStraightSpinElbow': [3]}
 for s_, fr_ in BACK.items():
     c_ = list(CLIPS[s_]); c_[6] = dict(c_[6], front={k: {} for k in fr_}); CLIPS[s_] = tuple(c_)
 _ff = astro.face_front

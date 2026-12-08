@@ -2,7 +2,7 @@
   "schema": "astro-fighters-character-animation-output/v1",
   "body": "male",
   "state": "mtHorizontalKnee",
-  "status": "CANDIDATE 2026-12-08 v1 (balance sheet Muay Thai; from and back to the MT guard; limb-synced smear before impact, whole-body onion on spins/jumps; E/W; W mirrors E; S/N after approval)",
+  "status": "CANDIDATE 2026-12-08 v3 (breakdown-first rule set)",
   "frames": 8,
   "fps": 12,
   "frameSize": [

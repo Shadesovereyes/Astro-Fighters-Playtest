@@ -2,7 +2,7 @@
  "schema": "astro-fighters-character-posed-animation/v1",
  "body": "male",
  "state": "mtSpinHookKick",
- "status": "CANDIDATE 2026-12-08 v1 (balance sheet Muay Thai; from and back to the MT guard; limb-synced smear before impact, whole-body onion on spins/jumps; E/W; W mirrors E; S/N after approval)",
+ "status": "CANDIDATE 2026-12-08 v3 (breakdown-first rule set)",
  "frames": 10,
  "fps": 12,
  "sourceDirection": "E",
@@ -4396,7 +4396,7 @@
   "state": "hitReact"
  },
  "facingOverride": {
-  "rule": "Spinning Hook Kick v2 (Christopher 2026-12-08): back turned to the camera on these frames; every row holds the N (back view) frame there (copied after the render)",
+  "rule": "v3 (Christopher 2026-12-08): back turned to the camera on these frames; every row holds the N (back view) frame there (copied after the render)",
   "frames": [
    3
   ],

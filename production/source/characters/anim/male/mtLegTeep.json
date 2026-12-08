@@ -2,7 +2,7 @@
   "schema": "astro-fighters-character-posed-animation/v1",
   "body": "male",
   "state": "mtLegTeep",
-  "status": "CANDIDATE 2026-12-08 v1 (balance sheet Muay Thai; from and back to the MT guard; limb-synced smear before impact, whole-body onion on spins/jumps; E/W; W mirrors E; S/N after approval)",
+  "status": "CANDIDATE 2026-12-08 v3 (breakdown-first rule set)",
   "frames": 6,
   "fps": 12,
   "sourceDirection": "E",
@@ -2433,6 +2433,19 @@
         "foot": "blade"
       },
       {
+        "name": "hk-hook",
+        "construction": "band",
+        "hipX": 34,
+        "hipRow": 40,
+        "kneeX": 46,
+        "kneeRow": 30,
+        "ankle": [
+          45,
+          21
+        ],
+        "foot": "blade"
+      },
+      {
         "name": "knee-diag",
         "construction": "band",
         "hipX": 35,
@@ -2612,18 +2625,18 @@
       },
       {
         "construction": "band",
-        "angle": -45,
+        "angle": -80,
         "elbow": {
           "at": 8,
-          "angle": 222
+          "angle": -100
         }
       },
       {
         "construction": "band",
-        "angle": -45,
+        "angle": -80,
         "elbow": {
           "at": 8,
-          "angle": 222
+          "angle": -100
         }
       },
       {

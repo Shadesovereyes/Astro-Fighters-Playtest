@@ -2,8 +2,8 @@
   "schema": "astro-fighters-character-posed-animation/v1",
   "body": "male",
   "state": "mtSokPung",
-  "status": "CANDIDATE 2026-12-08 v1 (balance sheet Muay Thai; from and back to the MT guard; limb-synced smear before impact, whole-body onion on spins/jumps; E/W; W mirrors E; S/N after approval)",
-  "frames": 7,
+  "status": "CANDIDATE 2026-12-08 v3 (breakdown-first rule set)",
+  "frames": 6,
   "fps": 12,
   "sourceDirection": "E",
   "directions": [
@@ -17,7 +17,7 @@
       "frameShift": 0
     }
   },
-  "intent": "Forward Elbow (Sok Pung): the rear elbow point spears straight forward at the face, forearm upright.",
+  "intent": "Forward Elbow (Sok Pung) v3: a step in with the lead foot, the rear elbow raised level and driven straight forward point-first like a jab, forearm upright beside the face, body leaning into it; held, step back.",
   "units": "Pixels in the 64x64 frame of the source direction. x grows toward the facing (E). Rows grow downward.",
   "palette": {
     "L": "#f6a35b",
@@ -110,8 +110,7 @@
       1,
       1,
       1,
-      2,
-      2,
+      1,
       1,
       1
     ],
@@ -119,13 +118,11 @@
       1,
       1,
       1,
-      2,
-      2,
+      1,
       1,
       1
     ],
     "arms": [
-      2,
       2,
       2,
       2,
@@ -141,7 +138,6 @@
       "pelvis": [
         0,
         1,
-        1,
         2,
         2,
         0,
@@ -149,26 +145,17 @@
       ],
       "head": [
         2,
-        2,
-        2,
-        5,
-        5,
         3,
+        6,
+        6,
+        2,
         2
       ]
     }
   },
   "rootMotion": {
-    "rule": "E: +1 into the elbow",
+    "rule": "E: +1 +2 the step in, -3 back",
     "E": [
-      [
-        0,
-        0
-      ],
-      [
-        0,
-        0
-      ],
       [
         0,
         0
@@ -178,11 +165,15 @@
         0
       ],
       [
-        0,
+        2,
         0
       ],
       [
         0,
+        0
+      ],
+      [
+        -3,
         0
       ],
       [
@@ -196,23 +187,19 @@
         0
       ],
       [
-        0,
-        0
-      ],
-      [
-        0,
-        0
-      ],
-      [
         -1,
         0
       ],
       [
-        0,
+        -2,
         0
       ],
       [
         0,
+        0
+      ],
+      [
+        3,
         0
       ],
       [
@@ -2446,6 +2433,19 @@
         "foot": "blade"
       },
       {
+        "name": "hk-hook",
+        "construction": "band",
+        "hipX": 34,
+        "hipRow": 40,
+        "kneeX": 46,
+        "kneeRow": 30,
+        "ankle": [
+          45,
+          21
+        ],
+        "foot": "blade"
+      },
+      {
         "name": "knee-diag",
         "construction": "band",
         "hipX": 35,
@@ -2526,7 +2526,6 @@
     ],
     "near": [
       154,
-      154,
       138,
       138,
       138,
@@ -2535,10 +2534,9 @@
     ],
     "far": [
       153,
-      146,
-      137,
-      137,
-      137,
+      6,
+      6,
+      6,
       146,
       153
     ]
@@ -2565,14 +2563,6 @@
         "elbow": {
           "at": 8,
           "angle": 212
-        }
-      },
-      {
-        "construction": "band",
-        "angle": -60,
-        "elbow": {
-          "at": 8,
-          "angle": 200
         }
       },
       {
@@ -2617,14 +2607,6 @@
       }
     ],
     "far": [
-      {
-        "construction": "band",
-        "angle": -45,
-        "elbow": {
-          "at": 8,
-          "angle": 222
-        }
-      },
       {
         "construction": "band",
         "angle": -45,
@@ -2842,7 +2824,6 @@
       "bandFollowsBody": true,
       "sway": {
         "E": [
-          -1,
           -1,
           -1,
           -1,
@@ -3636,8 +3617,7 @@
         2,
         3,
         4,
-        5,
-        6
+        5
       ],
       "fps": 12,
       "next": "guard",
@@ -3660,11 +3640,6 @@
       {
         "frame": 2,
         "clip": "mtSokPung",
-        "type": "startup"
-      },
-      {
-        "frame": 3,
-        "clip": "mtSokPung",
         "type": "active",
         "move": "Forward Elbow (Sok Pung)",
         "hitbox": [
@@ -3676,17 +3651,17 @@
         "damage": "heavy"
       },
       {
+        "frame": 3,
+        "clip": "mtSokPung",
+        "type": "recovery"
+      },
+      {
         "frame": 4,
         "clip": "mtSokPung",
         "type": "recovery"
       },
       {
         "frame": 5,
-        "clip": "mtSokPung",
-        "type": "recovery"
-      },
-      {
-        "frame": 6,
         "clip": "mtSokPung",
         "type": "recovery"
       }
@@ -3705,11 +3680,6 @@
       {
         "frame": 2,
         "clip": "mtSokPung",
-        "type": "startup"
-      },
-      {
-        "frame": 3,
-        "clip": "mtSokPung",
         "type": "active",
         "move": "Forward Elbow (Sok Pung)",
         "hitbox": [
@@ -3721,17 +3691,17 @@
         "damage": "heavy"
       },
       {
+        "frame": 3,
+        "clip": "mtSokPung",
+        "type": "recovery"
+      },
+      {
         "frame": 4,
         "clip": "mtSokPung",
         "type": "recovery"
       },
       {
         "frame": 5,
-        "clip": "mtSokPung",
-        "type": "recovery"
-      },
-      {
-        "frame": 6,
         "clip": "mtSokPung",
         "type": "recovery"
       }
@@ -4021,8 +3991,7 @@
     "frames": {
       "E": [
         null,
-        "strain",
-        "strain",
+        "squint",
         "strain",
         "strain",
         null,
@@ -4032,7 +4001,7 @@
     "intent": "eyes squeezed shut with the brow pulled down on the impact frames 0-2 (no mouth: user 2026-10-14), a squint on frame 3, open again from frame 4 (user 2026-10-14)"
   },
   "targetState": {
-    "rule": "Forward Elbow (Sok Pung): on the impact frame (3) and not before, the target plays hitReact once, then its idle; before it the target holds its plain guard",
+    "rule": "Forward Elbow (Sok Pung): on the impact frame (2) and not before, the target plays hitReact once, then its idle; before it the target holds its plain guard",
     "state": "hitReact"
   }
 }
