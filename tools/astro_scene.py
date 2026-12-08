@@ -160,7 +160,9 @@ for t in range(n):
                     edge = rim and any(not (0 <= xx + ex < 64 and 0 <= yy + ey < 64) or not mp_[xx + ex, yy + ey][3] for ex, ey in ((1, 0), (-1, 0), (0, 1), (0, -1)))
                     lp[X, yy] = (rim if edge else tuple(round(q[i] * (1 - wash) + (233, 238, 244)[i] * wash) for i in range(3))) + (al,)
             c.alpha_composite(lay_, (xa, 0))
-    cell(A, ka, 'E', xa, c, who='caster', y=_cy[ka])
+    TB = os.environ.get('SCENE_TARGET_BEHIND')   # downed targets (Soccer Kick, Stomp): the caster stands beside the body, drawn over it
+    cl = Image.new('RGBA', c.size) if TB else c
+    cell(A, ka, 'E', xa, cl, who='caster', y=_cy[ka])
     if tg and not solo:
         kb = t - hit
         if 0 <= kb < nb and '--legion' in opt and spec(B).get('legion'):   # Phantom Beset: copies of the caster (its own outfit) drawn behind the target, as the testbed does
@@ -181,6 +183,7 @@ for t in range(n):
         if 0 <= kb < nb: cell(B, kb, 'W', 4 + GAP, c)
         elif kb < 0: cell(GUARD, 0, 'W', 4 + GAP, c, LAY[:-1])   # before the hit: the target in a plain guard, no fx (v2: B's frame 0 showed its fx before the cast landed)
         else: cell(B, nb - 1, 'W', 4 + GAP, c) if B != 'hitReact' else cell('hitReact', 6, 'W', 4 + GAP, c)
+    if TB: c.alpha_composite(cl)
     mk = arg('--mark', 1)   # the genjutsu mark over the target from the hit on, recoloured for the element (as the testbed draws it)
     if mk and tg and t >= hit:
         gs = spec('genjutsuAfflicted'); rc = {tuple(int(a[i:i + 2], 16) for i in (1, 3, 5)): tuple(int(b[i:i + 2], 16) for i in (1, 3, 5)) for a, b in gs['genjutsuMark']['recolor'][mk[0]].items() if a.startswith('#')}
