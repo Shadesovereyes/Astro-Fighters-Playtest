@@ -135,11 +135,12 @@ CLIPS = {
    g(an=band(-98, -108), bob=(2, 2, 2), lean=(2, 6), root=(1, 0), **DRIVE), g(an=band(-100, -114), bob=(2, 2, 2), lean=(2, 6), **DRIVE),
    g(an=RN, lean=(0, 3), root=(-1, 0)), g()],
   [None, 'squint', 'strain', 'strain', 'strain', None, None], HEAD, 'heavy', S(3, 'hand', 4, -1, 'star9'), 'E: +1 in, -1 back (net 0)'),
- 'boxCorkscrewHook': clip('Corkscrew Hook', 2,
-  'Corkscrew Hook (Boxing): a lead hook with the elbow raised high and the fist turned thumb-down as it lands, so the punch screws in; it lands (white spiral burst), holds and unwinds into the guard.',
-  [g(), g(af=band(-60, -150), lean=(0, 3), **LOAD), g(af=band(-104, -132), bob=(2, 2, 2), lean=(1, 5), root=(1, 0), **DRIVE),
-   g(af=band(-106, -140), bob=(2, 2, 2), lean=(1, 5), **DRIVE), g(af=RF, lean=(0, 3), root=(-1, 0)), g()],
-  [None, 'squint', 'strain', 'strain', None, None], HEAD, 'heavy', S(2, 'farhand', 4, -1, 'star9'), 'E: +1 in, -1 back (net 0)'),
+ 'boxCorkscrewHook': clip('Corkscrew Hook', 3,
+  'Corkscrew Hook v5 (Christopher 2026-12-07 16:41 ET brief: a hook path with an inward forearm twist; in profile it reads by hip and torso rotation, elbow elevation and the wrist turn): from the guard the fighter coils, lead shoulder rolling in and hips loading back; the lead elbow flares up and out to shoulder height, arm bent in a sharp L; the hips and chest then whip round toward the camera (the torso turned to the viewer on the impact frames, tools/shoulder_twist.py) as the lead fist snaps in across the fighter\'s own centreline in front of the chin, forearm turned over thumb-down; it lands (white burst), holds and unwinds back into the guard side-on.',
+  [g(), g(af=band(-40, -140), bob=(1, 1, 1), lean=(-1, 1), **LOAD), g(af=band(-100, -160), bob=(2, 2, 2), lean=(0, 3), **LOAD),
+   g(af=band(-100, 110), bob=(2, 2, 2), lean=(1, 5), root=(1, 0), **DRIVE), g(af=band(-100, 110), bob=(2, 2, 2), lean=(1, 5), **DRIVE),
+   g(af=RF, lean=(0, 3), root=(-1, 0)), g()],
+  [None, 'squint', 'strain', 'strain', 'strain', None, None], HEAD, 'heavy', S(3, 'farhand', 2, -1, 'star9'), 'E: +1 in, -1 back (net 0); then tools/glove_flip.py boxCorkscrewHook 4 5 (thumb-down turn)'),
  'boxGazellePunch': clip('Gazelle Punch', 3,
   'Gazelle Punch (Boxing): the fighter sinks deep into its knees, then springs up and forward off both feet behind a rising lead hook that travels from the hip up to the chin; it lands (white burst) at the top of the spring, holds, and drops back into the guard.',
   [g(), g(af=band(-20, -80), bob=(6, 6, 6), lean=(2, 7), **DIP), g(af=band(-60, -150), bob=(1, 1, 1), lean=(2, 6), root=(2, 0), **STEP),
@@ -221,8 +222,9 @@ CURVE = {   # motion_lines.py --arc S C (start and control point relative to the
 # fist streak ran back across the face).
 CURVE = {}
 ONION = {'boxStepInJab': [2], 'boxGazellePunch': [2], 'boxPivotHook': [2], 'boxPullCounter': [1], 'boxLongJab': [1], 'boxDoubleJab': [3]}
-STAT = 'CANDIDATE 2026-12-07 v4 (balance sheet Boxing; smear in-between before impact synced to the striking arm; whole-body onion trail on travel frames; E/W; W mirrors E; S/N after approval)'
-APPROVED = {k: 'E/W approved by user 2026-12-07 16:38 ET (v4: limb-synced smear in-between before impact, whole-body onion on travel frames; W mirrors E); S/N to author' for k in SMEAR}
+STAT = 'CANDIDATE 2026-12-07 v5 (Corkscrew Hook rework) / v4 (balance sheet Boxing; smear in-between before impact synced to the striking arm; whole-body onion trail on travel frames; E/W; W mirrors E; S/N after approval)'
+APPROVED_V5 = {'boxCorkscrewHook'}   # reworked after approval (v5 candidate)
+APPROVED = {k: 'E/W approved by user 2026-12-07 16:38 ET (v4: limb-synced smear in-between before impact, whole-body onion on travel frames; W mirrors E); S/N to author' for k in SMEAR if k not in APPROVED_V5}
 astro.CLIPS.update(CLIPS)
 astro.APPROVED.update({k: APPROVED.get(k, STAT) for k in CLIPS})
 

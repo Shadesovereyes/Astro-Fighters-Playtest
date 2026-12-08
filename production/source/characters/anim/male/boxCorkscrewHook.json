@@ -2,8 +2,8 @@
   "schema": "astro-fighters-character-posed-animation/v1",
   "body": "male",
   "state": "boxCorkscrewHook",
-  "status": "E/W approved by user 2026-12-07 16:38 ET (v4: limb-synced smear in-between before impact, whole-body onion on travel frames; W mirrors E); S/N to author",
-  "frames": 6,
+  "status": "CANDIDATE 2026-12-07 v5 (Corkscrew Hook rework) / v4 (balance sheet Boxing; smear in-between before impact synced to the striking arm; whole-body onion trail on travel frames; E/W; W mirrors E; S/N after approval)",
+  "frames": 7,
   "fps": 12,
   "sourceDirection": "E",
   "directions": [
@@ -17,7 +17,7 @@
       "frameShift": 0
     }
   },
-  "intent": "Corkscrew Hook (Boxing): a lead hook with the elbow raised high and the fist turned thumb-down as it lands, so the punch screws in; it lands (white spiral burst), holds and unwinds into the guard.",
+  "intent": "Corkscrew Hook v5 (Christopher 2026-12-07 16:41 ET brief: a hook path with an inward forearm twist; in profile it reads by hip and torso rotation, elbow elevation and the wrist turn): from the guard the fighter coils, lead shoulder rolling in and hips loading back; the lead elbow flares up and out to shoulder height, arm bent in a sharp L; the hips and chest then whip round toward the camera (the torso turned to the viewer on the impact frames, tools/shoulder_twist.py) as the lead fist snaps in across the fighter's own centreline in front of the chin, forearm turned over thumb-down; it lands (white burst), holds and unwinds back into the guard side-on.",
   "units": "Pixels in the 64x64 frame of the source direction. x grows toward the facing (E). Rows grow downward.",
   "palette": {
     "L": "#f6a35b",
@@ -111,6 +111,7 @@
       1,
       2,
       2,
+      2,
       1,
       1
     ],
@@ -119,11 +120,13 @@
       1,
       2,
       2,
+      2,
       1,
       1
     ],
     "arms": [
       2,
+      1,
       2,
       2,
       2,
@@ -137,6 +140,7 @@
     "dx": {
       "pelvis": [
         0,
+        -1,
         0,
         1,
         1,
@@ -145,6 +149,7 @@
       ],
       "head": [
         2,
+        1,
         3,
         5,
         5,
@@ -156,6 +161,10 @@
   "rootMotion": {
     "rule": "E: +1 in, -1 back (net 0)",
     "E": [
+      [
+        0,
+        0
+      ],
       [
         0,
         0
@@ -182,6 +191,10 @@
       ]
     ],
     "W": [
+      [
+        0,
+        0
+      ],
       [
         0,
         0
@@ -2138,6 +2151,7 @@
     "near": [
       1,
       21,
+      21,
       23,
       23,
       1,
@@ -2145,6 +2159,7 @@
     ],
     "far": [
       0,
+      20,
       20,
       22,
       22,
@@ -2215,6 +2230,14 @@
           "at": 8,
           "angle": 212
         }
+      },
+      {
+        "construction": "band",
+        "angle": -20,
+        "elbow": {
+          "at": 8,
+          "angle": 212
+        }
       }
     ],
     "far": [
@@ -2228,26 +2251,34 @@
       },
       {
         "construction": "band",
-        "angle": -60,
-        "elbow": {
-          "at": 8,
-          "angle": -150
-        }
-      },
-      {
-        "construction": "band",
-        "angle": -104,
-        "elbow": {
-          "at": 8,
-          "angle": -132
-        }
-      },
-      {
-        "construction": "band",
-        "angle": -106,
+        "angle": -40,
         "elbow": {
           "at": 8,
           "angle": -140
+        }
+      },
+      {
+        "construction": "band",
+        "angle": -100,
+        "elbow": {
+          "at": 8,
+          "angle": -160
+        }
+      },
+      {
+        "construction": "band",
+        "angle": -100,
+        "elbow": {
+          "at": 8,
+          "angle": 110
+        }
+      },
+      {
+        "construction": "band",
+        "angle": -100,
+        "elbow": {
+          "at": 8,
+          "angle": 110
         }
       },
       {
@@ -2435,6 +2466,7 @@
       "bandFollowsBody": true,
       "sway": {
         "E": [
+          -1,
           -1,
           -1,
           -1,
@@ -3228,7 +3260,8 @@
         2,
         3,
         4,
-        5
+        5,
+        6
       ],
       "fps": 12,
       "next": "guard",
@@ -3251,6 +3284,11 @@
       {
         "frame": 2,
         "clip": "boxCorkscrewHook",
+        "type": "startup"
+      },
+      {
+        "frame": 3,
+        "clip": "boxCorkscrewHook",
         "type": "active",
         "move": "Corkscrew Hook",
         "hitbox": [
@@ -3262,17 +3300,17 @@
         "damage": "heavy"
       },
       {
-        "frame": 3,
-        "clip": "boxCorkscrewHook",
-        "type": "recovery"
-      },
-      {
         "frame": 4,
         "clip": "boxCorkscrewHook",
         "type": "recovery"
       },
       {
         "frame": 5,
+        "clip": "boxCorkscrewHook",
+        "type": "recovery"
+      },
+      {
+        "frame": 6,
         "clip": "boxCorkscrewHook",
         "type": "recovery"
       }
@@ -3291,6 +3329,11 @@
       {
         "frame": 2,
         "clip": "boxCorkscrewHook",
+        "type": "startup"
+      },
+      {
+        "frame": 3,
+        "clip": "boxCorkscrewHook",
         "type": "active",
         "move": "Corkscrew Hook",
         "hitbox": [
@@ -3302,17 +3345,17 @@
         "damage": "heavy"
       },
       {
-        "frame": 3,
-        "clip": "boxCorkscrewHook",
-        "type": "recovery"
-      },
-      {
         "frame": 4,
         "clip": "boxCorkscrewHook",
         "type": "recovery"
       },
       {
         "frame": 5,
+        "clip": "boxCorkscrewHook",
+        "type": "recovery"
+      },
+      {
+        "frame": 6,
         "clip": "boxCorkscrewHook",
         "type": "recovery"
       }
@@ -3605,6 +3648,7 @@
         "squint",
         "strain",
         "strain",
+        "strain",
         null,
         null
       ]
@@ -3612,7 +3656,7 @@
     "intent": "eyes squeezed shut with the brow pulled down on the impact frames 0-2 (no mouth: user 2026-10-14), a squint on frame 3, open again from frame 4 (user 2026-10-14)"
   },
   "targetState": {
-    "rule": "Corkscrew Hook: on the impact frame (2) and not before, the target plays hitReact once, then its idle; before it the target holds its plain guard",
+    "rule": "Corkscrew Hook: on the impact frame (3) and not before, the target plays hitReact once, then its idle; before it the target holds its plain guard",
     "state": "hitReact"
   }
 }

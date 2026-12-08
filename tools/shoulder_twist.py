@@ -12,10 +12,10 @@ Run: python3 tools/shoulder_twist.py   (needs the committed E/W sheets; renders 
 import os, sys, json, shutil, subprocess, glob
 from PIL import Image
 R = '/home/user/astro-fighters-playtest/'; D = R + 'production/source/characters/anim/male/'
-ST = 'shoulderCharge'; TWIST = (8, 9, 10, 11); NECK = 26; DROP = 0
-TUCK = dict(R=(10, 195, 0.85, 'up'), L=(-30, 175, 0.85, 'up'))   # both fists tucked tight in front of the chest (S view)
+ST = os.environ.get('TWIST_STATE', 'shoulderCharge'); TWIST = tuple(json.loads(os.environ.get('TWIST_FRAMES', '[8, 9, 10, 11]'))); NECK = 26; DROP = 0
+TUCK = {k: tuple(v) for k, v in json.loads(os.environ['TWIST_TUCK']).items()} if os.environ.get('TWIST_TUCK') else dict(R=(10, 195, 0.85, 'up'), L=(-30, 175, 0.85, 'up'))   # env: reused by other clips (Corkscrew Hook v5)   # both fists tucked tight in front of the chest (S view)
 HEADL = ('hair', 'afro', 'locs', 'headband', 'headscarf', 'topknot', 'braided', 'bantu', 'ponytail', 'flat-top', 'helmet', 'kabuto', 'cap', 'bascinet', 'eyes')
-WHOLE_S = ('arms.png', 'far-arm.png')
+WHOLE_S = ('arms.png', 'far-arm.png', 'boxing-gloves.png', 'boxing-gloves-far.png', 'thai-gloves.png', 'thai-gloves-far.png')
 SCR = '/tmp/shoulder_twist_sn/'
 
 def render_s():
@@ -24,7 +24,7 @@ def render_s():
     for p in (D + ST, D + ST + '.json'):
         (shutil.copytree if os.path.isdir(p) else shutil.copy)(p, SCR + 'ew' + ('' if os.path.isdir(p) else '.json'))
     subprocess.check_call([sys.executable, '-c', 'import sys; sys.path.insert(0, %r); import standins_sn as S, universal_sn as U; '
-                           'U.SN[%r] = {k: %r for k in range(1, 15)}; U.BEHIND_N |= {%r}; U.sn(%r)' % (R + 'tools', ST, TUCK, ST, ST)], cwd=R)
+                           'U.SN[%r] = {k: %r for k in range(1, %d)}; U.BEHIND_N |= {%r}; U.sn(%r)' % (R + 'tools', ST, TUCK, min(15, json.load(open(D + ST + '.json'))['frames']), ST, ST)], cwd=R)
     subprocess.check_call(['node', 'tools/character-posed.mjs', 'male', ST], cwd=R, stdout=subprocess.DEVNULL)
     subprocess.check_call([sys.executable, 'tools/stances.py', '--outline', ST], cwd=R, stdout=subprocess.DEVNULL)
     shutil.copytree(D + ST, SCR + 'sn')
