@@ -20,10 +20,11 @@ band = lambda a, e: {'construction': 'band', 'angle': a, 'elbow': {'at': 8, 'ang
 SA0, SB0 = load(D + 'singleLegShot.json'), load(D + 'singleLegShotHit.json')
 SA, SB = withx(SA0), withx(SB0)
 GT, GB = load(D + 'guardTop.json'), load(D + 'guardBottom.json')
+PRONE = load(D + 'prone.json')
 DA, DB = load(D + 'singleLegShotDefended.json'), load(D + 'singleLegShotDefendedHit.json')
 GB_POSES = [copy.deepcopy(p) for p in GB['legs']['poses'] if p['name'] in ('cg-near', 'cg-far')]
 P = lambda name, hx, hr, kx, kr, ax, ar, foot: {'name': name, 'construction': 'band', 'hipX': hx, 'hipRow': hr, 'kneeX': kx, 'kneeRow': kr, 'ankle': [ax, ar], 'foot': foot}
-NEW_A = [
+NEW_A = [copy.deepcopy(p) for p in SB0['legs']['poses'] if p['name'] in ('lying-near', 'lying-far')] + [
     P('kb-knee', 32, 44, 40, 40, 42, 48, 'toe30k'),         # Kani Basami take-off: near knee up in front of the stomach
     P('kb-top', 33, 42, 39, 49, 46, 55, 'toe30k'),          # flight (before the quarter turn): forward leg = top leg
     P('kb-bot', 31, 42, 24, 49, 16, 55, 'toe30k'),          # rear leg = bottom leg, behind the knees
@@ -162,9 +163,12 @@ def opening(row):
               F(GTOP[0], root=(4, 0)), GTOP[1], GTOP[2]]                                                               # 11 settles in the guard
         tb = [B(7), B(8), B(9), B(9), F(GBOT[0], an=band(-30, -110), af=band(-26, -100), expr='squint'), GBOT[0], GBOT[1], GBOT[2]]
         # defended: the target sprawls the hips back, the shooter drops short onto the mat, scrambles up and takes the clinch
-        da = [F(LL, root=(-2, 0)), A(4, root=(0, 0)), A(5, root=(0, 0)), A(6, root=(0, 0))]
+        # defended (RULING Christopher 2026-12-08 16:48 ET): the target sprawls the hips back, the shooter crashes face down,
+        # rolls onto its back and is LEFT on the mat (the prone pose); no get-up: standing up costs it an action slot
+        PR = dict(fr(PRONE, 0), root=(0, 0))
+        da = [F(LL, root=(-2, 0)), F(LL, root=(0, 0)), F(PR, root=(-3, 0)), PR, PR]
         db = [B(4, ln='guard-low-rear', lf='guard-low-lead', lean=(-1, 4), bob=(2, 3, 2), expr='squint'),
-              B(4, ln='guard-low-rear', lf='guard-low-lead', lean=(-1, 4), bob=(2, 3, 2), expr='squint'), B(0), B(0)]
+              B(4, ln='guard-low-rear', lf='guard-low-lead', lean=(-1, 4), bob=(2, 3, 2), expr='squint'), B(3, lean=(0, 2), root=(-4, 0)), B(0, root=(-3, 0)), B(0)]   # steps back out of the tangle
         KT[row] = (ta, tb, da, db); KTFX[row] = {2: [('puff', (46, 61))], 4: [('dustBig', (30, 63))]}
         return a, b, 3, {2: [('puff', (46, 61))], 6: [('dustBig', (30, 63))]}, [2, 3]
     raise KeyError(row)
@@ -269,8 +273,7 @@ def emit(row):
     if row in KT:   # its own drop and scramble, then the stand-up into the collar tie
         a2, b2 = a[:contact + 1] + KT[row][2], b[:contact + 1] + KT[row][3]
         a2, b2 = [copy.deepcopy(f) for f in a2], [copy.deepcopy(f) for f in b2]
-        da, db = defended_tail(sum(f['root'][0] for f in a2)); da, db = da[2:], db[2:]
-        da[0]['root'] = (20 - sum(f['root'][0] for f in a2), 0)
+        da, db = [], []
     else: da, db = defended_tail(sum(f['root'][0] for f in a2))
     dy = sum(f['root'][1] for f in b2)
     if dy: db[0] = F(db[0], root=(0, -dy))
@@ -279,13 +282,13 @@ def emit(row):
     dname = name + 'Defended'
     dpair = lambda other: {'rule': 'paired shot from standing, defended (target passed the DC): ends in the clinch with the shooter holding (clinchHold / clinchHeld, partnerDx 27)',
                            'partner': other, 'partnerDx': 47, 'layering': LAY, 'layeringRule': 'the shooter takes the holder layers throughout'}
-    s = build(SA, dname, A2, newPoses=NEW_A, status=CAND.format(ROWNAME[row] + ' defended, shooter'), intent=INTENT[row].split(':')[0] + ' defended: the same entry; the target keeps its balance, the shooter stands with the leg and takes the collar tie; ends Grappling (clinchHold).',
-              pair=dpair(dname + 'Hit'), clips={'rule': 'plays from guard; ends in the clinch', dname: {'frames': list(range(n2)), 'fps': 12, 'next': 'clinchHold'}},
+    s = build(SA, dname, A2, newPoses=NEW_A, status=CAND.format(ROWNAME[row] + ' defended, shooter'), intent=INTENT[row].split(':')[0] + ' defended: the same entry; the target keeps its balance, the shooter stands with the leg and takes the collar tie; ends Grappling (clinchHold).' if row not in KT else 'Kani Basami defended: the target steps out of the scissor and stays standing; the shooter crashes face down, rolls to the back and stays prone (mat-down: next action morphs to Stand Up / Up Kick / Heel Hook).',
+              pair=dpair(dname + 'Hit'), clips={'rule': 'plays from guard; ends in the clinch' if row not in KT else 'plays from guard; the shooter ends down on the mat (prone), the pair apart', dname: {'frames': list(range(n2)), 'fps': 12, 'next': 'clinchHold' if row not in KT else 'prone'}},
               events=events(n2, contact, dname, 'grapple entry (Grappling / Grappled)'), fx=fxrec(KTFX.get(row) or {k: v for k, v in sfx.items() if k < len(a2)}, 'dust where the knee or feet hit the mat') if sfx else None,
               rmRule='per-frame step (screen px)', bobRule='per frame (see intent)')
     s.pop('approved', None); s['sheetRow'] = ROWNAME[row]; flips(s, A2); save(s, D + dname + '.json')
     t = build(SB, dname + 'Hit', B2, newPoses=NEW_B, status=CAND.format(ROWNAME[row] + ' defended, target'), intent=TARGET_INTENT.format('is caught but keeps its balance and is bent into the collar tie') + '; ends clinchHeld.',
-              pair=dpair(dname), clips={'rule': 'plays from guard; ends in the clinch', dname + 'Hit': {'frames': list(range(n2)), 'fps': 12, 'next': 'clinchHeld'}},
+              pair=dpair(dname), clips={'rule': 'plays from guard; ends in the clinch' if row not in KT else 'plays from guard; ends standing apart', dname + 'Hit': {'frames': list(range(n2)), 'fps': 12, 'next': 'clinchHeld' if row not in KT else 'guard'}},
               fx=None, rmRule='per-frame step (screen px)', bobRule='per frame (see intent)')
     t.pop('approved', None); save(t, D + dname + 'Hit.json')
     ONION[dname] = [k for k in onion if k < len(a2)]

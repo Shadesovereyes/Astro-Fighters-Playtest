@@ -3,7 +3,7 @@
   "body": "male",
   "state": "shotKaniBasamiDefended",
   "status": "E/W candidate v1 2026-12-08 (Kani Basami defended, shooter), awaiting user approval; S/N to author",
-  "frames": 11,
+  "frames": 9,
   "fps": 12,
   "sourceDirection": "E",
   "directions": [
@@ -17,7 +17,7 @@
       "frameShift": 0
     }
   },
-  "intent": "Kani Basami (scissor takedown) defended: the same entry; the target keeps its balance, the shooter stands with the leg and takes the collar tie; ends Grappling (clinchHold).",
+  "intent": "Kani Basami defended: the target steps out of the scissor and stays standing; the shooter crashes face down, rolls to the back and stays prone (mat-down: next action morphs to Stand Up / Up Kick / Heel Hook).",
   "units": "Pixels in the 64x64 frame of the source direction. x grows toward the facing (E). Rows grow downward.",
   "palette": {
     "L": "#f6a35b",
@@ -112,12 +112,10 @@
       9,
       0,
       0,
-      9,
-      6,
-      3,
-      2,
-      2,
-      1
+      0,
+      0,
+      0,
+      0
     ],
     "head": [
       1,
@@ -125,12 +123,10 @@
       10,
       0,
       0,
-      10,
-      7,
-      4,
-      3,
-      2,
-      1
+      0,
+      0,
+      0,
+      0
     ],
     "arms": [
       2,
@@ -138,12 +134,10 @@
       9,
       0,
       0,
-      8,
-      5,
-      3,
-      2,
-      2,
-      2
+      0,
+      0,
+      0,
+      0
     ]
   },
   "lean": {
@@ -156,12 +150,10 @@
         1,
         0,
         0,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1
+        0,
+        0,
+        0,
+        0
       ],
       "head": [
         2,
@@ -169,12 +161,10 @@
         8,
         0,
         0,
-        10,
-        8,
-        6,
-        6,
-        5,
-        4
+        0,
+        0,
+        0,
+        0
       ]
     }
   },
@@ -206,15 +196,7 @@
         0
       ],
       [
-        0,
-        0
-      ],
-      [
-        0,
-        0
-      ],
-      [
-        6,
+        -3,
         0
       ],
       [
@@ -252,15 +234,7 @@
         0
       ],
       [
-        0,
-        0
-      ],
-      [
-        0,
-        0
-      ],
-      [
-        -6,
+        3,
         0
       ],
       [
@@ -750,6 +724,28 @@
         "foot": "levelL"
       },
       {
+        "name": "lying-near",
+        "construction": "band",
+        "hipX": 32,
+        "kneeX": 34,
+        "footX": 34,
+        "hipRow": 42,
+        "kneeRow": 50,
+        "wrapRow": 56,
+        "foot": "flat"
+      },
+      {
+        "name": "lying-far",
+        "construction": "band",
+        "hipX": 31,
+        "kneeX": 32,
+        "footX": 31,
+        "hipRow": 42,
+        "kneeRow": 50,
+        "wrapRow": 56,
+        "foot": "flat"
+      },
+      {
         "name": "kb-knee",
         "construction": "band",
         "hipX": 32,
@@ -896,28 +892,24 @@
     "near": [
       3,
       3,
-      15,
       17,
-      20,
-      4,
-      11,
-      3,
-      3,
-      1,
-      1
+      19,
+      22,
+      22,
+      15,
+      15,
+      15
     ],
     "far": [
       2,
       2,
       10,
+      18,
+      23,
+      23,
       16,
-      21,
-      6,
-      6,
-      2,
-      2,
-      0,
-      0
+      16,
+      16
     ]
   },
   "arms": {
@@ -978,50 +970,34 @@
       },
       {
         "construction": "band",
-        "angle": -30,
+        "angle": -90,
         "elbow": {
           "at": 8,
-          "angle": 40
+          "angle": 0
         }
       },
       {
         "construction": "band",
-        "angle": -20,
+        "angle": 4,
         "elbow": {
           "at": 8,
-          "angle": 10
+          "angle": 4
         }
       },
       {
         "construction": "band",
-        "angle": -30,
+        "angle": 4,
         "elbow": {
           "at": 8,
-          "angle": -10
+          "angle": 4
         }
       },
       {
         "construction": "band",
-        "angle": -30,
+        "angle": 4,
         "elbow": {
           "at": 8,
-          "angle": -10
-        }
-      },
-      {
-        "construction": "band",
-        "angle": -60,
-        "elbow": {
-          "at": 8,
-          "angle": -90
-        }
-      },
-      {
-        "construction": "band",
-        "angle": -82,
-        "elbow": {
-          "at": 8,
-          "angle": -118
+          "angle": 4
         }
       }
     ],
@@ -1068,50 +1044,34 @@
       },
       {
         "construction": "band",
-        "angle": -40,
+        "angle": 15,
         "elbow": {
           "at": 8,
-          "angle": 30
+          "angle": -20
         }
       },
       {
         "construction": "band",
-        "angle": -30,
+        "angle": -4,
         "elbow": {
           "at": 8,
-          "angle": 0
+          "angle": -4
         }
       },
       {
         "construction": "band",
-        "angle": -35,
+        "angle": -4,
         "elbow": {
           "at": 8,
-          "angle": -15
+          "angle": -4
         }
       },
       {
         "construction": "band",
-        "angle": -35,
+        "angle": -4,
         "elbow": {
           "at": 8,
-          "angle": -15
-        }
-      },
-      {
-        "construction": "band",
-        "angle": -70,
-        "elbow": {
-          "at": 8,
-          "angle": -100
-        }
-      },
-      {
-        "construction": "band",
-        "angle": -90,
-        "elbow": {
-          "at": 8,
-          "angle": -126
+          "angle": -4
         }
       }
     ],
@@ -1215,8 +1175,6 @@
       "bandFollowsBody": true,
       "sway": {
         "E": [
-          -1,
-          -1,
           -1,
           -1,
           -1,
@@ -1987,7 +1945,7 @@
     }
   },
   "clips": {
-    "rule": "plays from guard; ends in the clinch",
+    "rule": "plays from guard; the shooter ends down on the mat (prone), the pair apart",
     "shotKaniBasamiDefended": {
       "frames": [
         0,
@@ -1998,12 +1956,10 @@
         5,
         6,
         7,
-        8,
-        9,
-        10
+        8
       ],
       "fps": 12,
-      "next": "clinchHold"
+      "next": "prone"
     }
   },
   "pair": {
@@ -2061,14 +2017,6 @@
       {
         "frame": 8,
         "type": "recovery"
-      },
-      {
-        "frame": 9,
-        "type": "recovery"
-      },
-      {
-        "frame": 10,
-        "type": "recovery"
       }
     ],
     "W": [
@@ -2109,14 +2057,6 @@
       },
       {
         "frame": 8,
-        "type": "recovery"
-      },
-      {
-        "frame": 9,
-        "type": "recovery"
-      },
-      {
-        "frame": 10,
         "type": "recovery"
       }
     ]
@@ -2199,12 +2139,10 @@
         null,
         "squint",
         "squint",
-        null,
-        null,
-        null,
-        null,
-        null,
-        null
+        "squint",
+        "squint",
+        "squint",
+        "squint"
       ]
     },
     "intent": "strained: eyes squeezed under the weight"
@@ -2221,12 +2159,10 @@
       0,
       270,
       270,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0
+      270,
+      270,
+      270,
+      270
     ],
     "dx": [
       0,
@@ -2234,16 +2170,12 @@
       0,
       10,
       10,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0
+      10,
+      10,
+      10,
+      10
     ],
     "dy": [
-      0,
-      0,
       0,
       0,
       0,
@@ -2260,12 +2192,10 @@
       false,
       false,
       true,
-      false,
-      false,
-      false,
-      false,
-      false,
-      false
+      true,
+      true,
+      true,
+      true
     ]
   },
   "fx": {
@@ -2340,9 +2270,7 @@
     false,
     true,
     true,
-    false,
-    false,
-    false,
+    true,
     false,
     false,
     false

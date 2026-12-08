@@ -3,7 +3,7 @@
   "body": "male",
   "state": "shotKaniBasamiDefendedHit",
   "status": "E/W candidate v1 2026-12-08 (Kani Basami defended, target), awaiting user approval; S/N to author",
-  "frames": 11,
+  "frames": 9,
   "fps": 12,
   "sourceDirection": "E",
   "directions": [
@@ -115,8 +115,6 @@
       2,
       1,
       1,
-      0,
-      -1,
       1
     ],
     "head": [
@@ -128,9 +126,7 @@
       3,
       1,
       1,
-      0,
-      -1,
-      2
+      1
     ],
     "arms": [
       2,
@@ -141,9 +137,7 @@
       2,
       2,
       2,
-      0,
-      -1,
-      1
+      2
     ]
   },
   "lean": {
@@ -159,8 +153,6 @@
         -1,
         0,
         0,
-        0,
-        0,
         0
       ],
       "head": [
@@ -172,9 +164,7 @@
         4,
         2,
         2,
-        2,
-        2,
-        4
+        2
       ]
     }
   },
@@ -206,19 +196,11 @@
         0
       ],
       [
-        0,
+        -4,
         0
       ],
       [
-        0,
-        0
-      ],
-      [
-        0,
-        0
-      ],
-      [
-        0,
+        -3,
         0
       ],
       [
@@ -252,19 +234,11 @@
         0
       ],
       [
-        0,
+        4,
         0
       ],
       [
-        0,
-        0
-      ],
-      [
-        0,
-        0
-      ],
-      [
-        0,
+        3,
         0
       ],
       [
@@ -768,8 +742,6 @@
       3,
       3,
       3,
-      9,
-      9,
       3
     ],
     "far": [
@@ -781,8 +753,6 @@
       2,
       2,
       2,
-      12,
-      12,
       2
     ]
   },
@@ -852,10 +822,10 @@
       },
       {
         "construction": "band",
-        "angle": -30,
+        "angle": -50,
         "elbow": {
           "at": 8,
-          "angle": 200
+          "angle": -80
         }
       },
       {
@@ -868,26 +838,10 @@
       },
       {
         "construction": "band",
-        "angle": -40,
+        "angle": -30,
         "elbow": {
           "at": 8,
-          "angle": -120
-        }
-      },
-      {
-        "construction": "band",
-        "angle": -40,
-        "elbow": {
-          "at": 8,
-          "angle": -120
-        }
-      },
-      {
-        "construction": "band",
-        "angle": -55,
-        "elbow": {
-          "at": 8,
-          "angle": -95
+          "angle": 200
         }
       }
     ],
@@ -942,42 +896,26 @@
       },
       {
         "construction": "band",
-        "angle": -50,
-        "elbow": {
-          "at": 8,
-          "angle": 215
-        }
-      },
-      {
-        "construction": "band",
-        "angle": -50,
-        "elbow": {
-          "at": 8,
-          "angle": 215
-        }
-      },
-      {
-        "construction": "band",
-        "angle": 10,
-        "elbow": {
-          "at": 8,
-          "angle": -160
-        }
-      },
-      {
-        "construction": "band",
-        "angle": 10,
-        "elbow": {
-          "at": 8,
-          "angle": -160
-        }
-      },
-      {
-        "construction": "band",
         "angle": -55,
         "elbow": {
           "at": 8,
-          "angle": -95
+          "angle": -85
+        }
+      },
+      {
+        "construction": "band",
+        "angle": -50,
+        "elbow": {
+          "at": 8,
+          "angle": 215
+        }
+      },
+      {
+        "construction": "band",
+        "angle": -50,
+        "elbow": {
+          "at": 8,
+          "angle": 215
         }
       }
     ],
@@ -1081,8 +1019,6 @@
       "bandFollowsBody": true,
       "sway": {
         "E": [
-          -1,
-          -1,
           -1,
           -1,
           -1,
@@ -1945,17 +1881,15 @@
         "squint",
         "squint",
         "squint",
-        null,
-        null,
         "squint",
-        "squint",
-        "squint"
+        null,
+        null
       ]
     },
     "intent": "eyes squeeze as the leg is reaped, shut on the landing, strained under the Mount"
   },
   "clips": {
-    "rule": "plays from guard; ends in the clinch",
+    "rule": "plays from guard; ends standing apart",
     "shotKaniBasamiDefendedHit": {
       "frames": [
         0,
@@ -1966,12 +1900,10 @@
         5,
         6,
         7,
-        8,
-        9,
-        10
+        8
       ],
       "fps": 12,
-      "next": "clinchHeld"
+      "next": "guard"
     }
   }
 }
