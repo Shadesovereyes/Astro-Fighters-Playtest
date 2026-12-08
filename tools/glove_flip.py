@@ -3,7 +3,7 @@ usage: python3 tools/glove_flip.py <state> <frame> [<frame> ...]   (run after sm
 import sys
 from PIL import Image
 s, fr = sys.argv[1], [int(x) for x in sys.argv[2:]]
-p = f'production/source/characters/anim/male/{s}/boxing-gloves-far.png'
+import os; p = f'production/source/characters/anim/male/{s}/' + os.environ.get('GLOVE', 'boxing-gloves-far.png')   # GLOVE=boxing-gloves.png: the near (rear) glove
 im = Image.open(p).convert('RGBA')
 for f in fr:
     c = im.crop((f*64, 0, f*64+64, 64)); b = c.getbbox()

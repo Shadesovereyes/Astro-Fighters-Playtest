@@ -17,7 +17,7 @@
       "frameShift": 0
     }
   },
-  "intent": "Ti Khao Trong (straight knee): hips thrust straight through, the knee driven up the middle to the sternum while the hands pull the head down.",
+  "intent": "Ti Khao Trong v2 (straight knee): the hands drag the head down, the torso leans far back and the hips drive straight through, the knee going up the middle to the sternum on tiptoe.",
   "units": "Pixels in the 64x64 frame of the source direction. x grows toward the facing (E). Rows grow downward.",
   "palette": {
     "L": "#f6a35b",
@@ -108,29 +108,29 @@
     "rule": "the knees give under the blow (body 2 px low) and come back up to the guard height; the head drops with the body a frame late",
     "dy": [
       1,
-      0,
-      0,
-      0,
-      0,
-      0,
+      1,
+      1,
+      1,
+      1,
+      1,
       1
     ],
     "head": [
       1,
-      0,
-      0,
-      0,
-      0,
-      0,
+      1,
+      1,
+      1,
+      1,
+      1,
       1
     ],
     "arms": [
       2,
-      1,
-      1,
-      0,
-      0,
-      1,
+      2,
+      2,
+      2,
+      2,
+      2,
       2
     ]
   },
@@ -141,7 +141,7 @@
       "pelvis": [
         0,
         1,
-        2,
+        1,
         3,
         3,
         1,
@@ -150,16 +150,16 @@
       "head": [
         2,
         3,
-        1,
-        -2,
-        -2,
+        0,
+        -6,
+        -6,
         1,
         2
       ]
     }
   },
   "rootMotion": {
-    "rule": "E: +1 into the knee",
+    "rule": "E: +1 the hip drive, -1 back",
     "E": [
       [
         0,
@@ -170,7 +170,7 @@
         0
       ],
       [
-        1,
+        0,
         0
       ],
       [
@@ -182,7 +182,7 @@
         0
       ],
       [
-        0,
+        -1,
         0
       ],
       [
@@ -200,7 +200,7 @@
         0
       ],
       [
-        -1,
+        0,
         0
       ],
       [
@@ -212,7 +212,7 @@
         0
       ],
       [
-        0,
+        1,
         0
       ],
       [
@@ -2446,6 +2446,19 @@
         "foot": "blade"
       },
       {
+        "name": "hk-hook",
+        "construction": "band",
+        "hipX": 34,
+        "hipRow": 40,
+        "kneeX": 46,
+        "kneeRow": 30,
+        "ankle": [
+          45,
+          21
+        ],
+        "foot": "blade"
+      },
+      {
         "name": "knee-diag",
         "construction": "band",
         "hipX": 35,
@@ -2526,19 +2539,19 @@
     ],
     "near": [
       154,
-      139,
+      154,
       140,
-      165,
-      165,
+      166,
+      166,
       139,
       154
     ],
     "far": [
       153,
       146,
-      146,
-      146,
-      146,
+      145,
+      145,
+      145,
       146,
       153
     ]
@@ -2601,10 +2614,10 @@
       },
       {
         "construction": "band",
-        "angle": -40,
+        "angle": -20,
         "elbow": {
           "at": 8,
-          "angle": 230
+          "angle": 212
         }
       },
       {
@@ -3669,7 +3682,7 @@
         "move": "Ti Khao Trong",
         "hitbox": [
           44,
-          32,
+          28,
           10,
           10
         ],
@@ -3714,7 +3727,7 @@
         "move": "Ti Khao Trong",
         "hitbox": [
           10,
-          32,
+          28,
           10,
           10
         ],

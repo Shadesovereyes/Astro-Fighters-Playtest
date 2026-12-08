@@ -17,7 +17,7 @@
       "frameShift": 0
     }
   },
-  "intent": "Horizontal Knee: the hip turns over and the knee swings round level, shin flat behind, into the side of the body.",
+  "intent": "Horizontal Knee v2: the lead hand pins the opponent's shoulder, the torso tips well back and away, the rear arm swings back for balance and the hip turns over so the knee sweeps round level into the side of the body.",
   "units": "Pixels in the 64x64 frame of the source direction. x grows toward the facing (E). Rows grow downward.",
   "palette": {
     "L": "#f6a35b",
@@ -108,29 +108,29 @@
     "rule": "the knees give under the blow (body 2 px low) and come back up to the guard height; the head drops with the body a frame late",
     "dy": [
       1,
-      0,
-      0,
-      0,
-      0,
-      0,
+      1,
+      1,
+      1,
+      1,
+      1,
       1
     ],
     "head": [
       1,
-      0,
-      0,
-      0,
-      0,
-      0,
+      1,
+      1,
+      1,
+      1,
+      1,
       1
     ],
     "arms": [
       2,
-      1,
-      1,
-      0,
-      0,
-      1,
+      2,
+      2,
+      2,
+      2,
+      2,
       2
     ]
   },
@@ -140,26 +140,26 @@
     "dx": {
       "pelvis": [
         0,
-        1,
-        2,
-        2,
-        2,
-        1,
+        0,
+        -1,
+        -1,
+        -1,
+        0,
         0
       ],
       "head": [
         2,
-        3,
-        1,
+        0,
         -3,
-        -3,
-        1,
+        -6,
+        -6,
+        0,
         2
       ]
     }
   },
   "rootMotion": {
-    "rule": "E: +1 into the knee",
+    "rule": "in place",
     "E": [
       [
         0,
@@ -170,7 +170,7 @@
         0
       ],
       [
-        1,
+        0,
         0
       ],
       [
@@ -200,7 +200,7 @@
         0
       ],
       [
-        -1,
+        0,
         0
       ],
       [
@@ -2446,6 +2446,19 @@
         "foot": "blade"
       },
       {
+        "name": "hk-hook",
+        "construction": "band",
+        "hipX": 34,
+        "hipRow": 40,
+        "kneeX": 46,
+        "kneeRow": 30,
+        "ankle": [
+          45,
+          21
+        ],
+        "foot": "blade"
+      },
+      {
         "name": "knee-diag",
         "construction": "band",
         "hipX": 35,
@@ -2527,16 +2540,16 @@
     "near": [
       154,
       139,
-      140,
-      162,
-      162,
+      141,
+      163,
+      163,
       139,
       154
     ],
     "far": [
       153,
-      146,
-      146,
+      144,
+      145,
       145,
       145,
       146,
@@ -2569,42 +2582,42 @@
       },
       {
         "construction": "band",
-        "angle": -75,
+        "angle": -20,
         "elbow": {
           "at": 8,
-          "angle": -120
+          "angle": 212
         }
       },
       {
         "construction": "band",
-        "angle": -75,
+        "angle": 20,
         "elbow": {
           "at": 8,
-          "angle": -120
+          "angle": 60
         }
       },
       {
         "construction": "band",
-        "angle": -55,
+        "angle": 40,
         "elbow": {
           "at": 8,
-          "angle": -70
+          "angle": 40
         }
       },
       {
         "construction": "band",
-        "angle": -55,
+        "angle": 40,
         "elbow": {
           "at": 8,
-          "angle": -70
+          "angle": 40
         }
       },
       {
         "construction": "band",
-        "angle": -40,
+        "angle": -20,
         "elbow": {
           "at": 8,
-          "angle": 230
+          "angle": 212
         }
       },
       {
@@ -2627,34 +2640,34 @@
       },
       {
         "construction": "band",
-        "angle": -85,
+        "angle": -80,
         "elbow": {
           "at": 8,
-          "angle": -125
+          "angle": -100
         }
       },
       {
         "construction": "band",
-        "angle": -85,
+        "angle": -80,
         "elbow": {
           "at": 8,
-          "angle": -125
+          "angle": -100
         }
       },
       {
         "construction": "band",
-        "angle": -65,
+        "angle": -82,
         "elbow": {
           "at": 8,
-          "angle": -85
+          "angle": -96
         }
       },
       {
         "construction": "band",
-        "angle": -65,
+        "angle": -82,
         "elbow": {
           "at": 8,
-          "angle": -85
+          "angle": -96
         }
       },
       {
@@ -3669,7 +3682,7 @@
         "move": "Horizontal Knee",
         "hitbox": [
           44,
-          32,
+          34,
           10,
           10
         ],
@@ -3714,7 +3727,7 @@
         "move": "Horizontal Knee",
         "hitbox": [
           10,
-          32,
+          34,
           10,
           10
         ],
