@@ -24,6 +24,13 @@ DA, DB = load(D + 'singleLegShotDefended.json'), load(D + 'singleLegShotDefended
 GB_POSES = [copy.deepcopy(p) for p in GB['legs']['poses'] if p['name'] in ('cg-near', 'cg-far')]
 P = lambda name, hx, hr, kx, kr, ax, ar, foot: {'name': name, 'construction': 'band', 'hipX': hx, 'hipRow': hr, 'kneeX': kx, 'kneeRow': kr, 'ankle': [ax, ar], 'foot': foot}
 NEW_A = [
+    P('kb-knee', 32, 44, 40, 40, 42, 48, 'toe30k'),         # Kani Basami take-off: near knee up in front of the stomach
+    P('kb-top', 33, 42, 39, 49, 46, 55, 'toe30k'),          # flight (before the quarter turn): forward leg = top leg
+    P('kb-bot', 31, 42, 24, 49, 16, 55, 'toe30k'),          # rear leg = bottom leg, behind the knees
+    P('kb-top2', 33, 42, 41, 49, 49, 54, 'toe30k'),         # scissor: top leg bends, drives back
+    P('kb-bot2', 31, 42, 24, 48, 27, 55, 'toe30k'),
+    P('kb-bot3', 31, 42, 29, 50, 27, 56, 'toe30k'),         # landed: top leg laid along the target's legs
+    P('kb-top3', 33, 42, 35, 50, 37, 56, 'toe30k'),         # bottom leg sweeps through
     P('lunge-lead', 33, 44, 41, 49, 40, 57, 'levelR'),        # Blast Double: long front stride, shin vertical under the knee
     P('lunge-rear', 31, 44, 24, 50, 15, 55, 'toe30k'),      # rear leg trailing long, heel up
     P('run-lead', 33, 42, 39, 49, 37, 57, 'levelR'),          # Tackle run: front foot reaching
@@ -135,13 +142,41 @@ def opening(row):
              B(3, lean=(-1, 6), bob=(3, 5, 4), an=band(-10, -40), af=band(-20, -30), expr='pain'),            # 3 folded over the back
              B(4, ln='fold-near', lf='fold-far', lean=(-1, 7), bob=(5, 7, 6), an=band(-5, -30), af=band(-15, -25), expr='pain')]
         return a, b, 3, {2: [('speck', (30, 61))], 4: [('puff', (40, 61))]}, [2, 3]
+    if row == 'KaniBasami':  # breakdown /mnt/project-files/balance-sheet/kani-basami-breakdown-v1.md
+        # flight: a wide split stance (top leg = forward leg, bottom leg = rear leg, both hanging down) turned a quarter
+        # (270: head back toward the shooter's side, feet at the target), lifted to the target's belt line
+        FL = dict(ln='kb-bot', lf='kb-top', bob=(0, 0, 0), lean=(0, 0), an=band(KB['post'], 0), af=band(KB['collar'], -20), rot=(270, KB['rdx'], KB['rdy'], False), flip=True)
+        a = [G0,
+             A(1, bob=(2, 2, 2), lean=(1, 3), an=band(-115, -60), af=band(-20, 10), root=(KB['r1'], 0)),                 # 1 set up: collar grip, side-on
+             A(1, bob=(9, 10, 9), lean=(1, 8), ln='kb-knee', lf='drop-far', an=band(-100, -50), af=band(-5, 5), root=(KB['r2'], 0)),   # 2 load: post hand down, near knee up
+             F(FL, root=(KB['r3'], 0)), F(FL, root=(0, 0)),                                                               # 3 flight (contact), 4 held
+             F(FL, ln='kb-bot2', lf='kb-top2', root=(KB['r5'], 0))]                                                        # 5 scissor
+        b = [T_IDLE, T_IDLE, T_IDLE,
+             B(3, an=band(-50, -80), af=band(-55, -85), expr='squint'), B(3, an=band(-40, -110), af=band(-30, -130), expr='pain'),
+             B(3, ln='fold-near', lf='fold-far', lean=(1, -5), bob=(3, 3, 3), an=band(-10, -160), af=band(40, -170), expr='pain')]
+        LY = dict(FL, rot=(270, KB['rdx'], 0, True))
+        LL = dict(LY, ln='kb-bot3', lf='kb-top3')                                                                     # legs laid over the target's legs
+        ta = [F(LY, root=(0, 0)), F(LL, root=(0, 0)), F(LL, root=(0, 0)),                                                # 6 fall, 7-8 landed, legs tangled
+              A(9, bob=(12, 12, 12), lean=(0, 2), an=band(-40, -20), af=band(-46, -26), root=(KB['r9'], 0)),           # 9 sits up where its hips lay
+              A(8, bob=(8, 8, 8), lean=(1, 7), an=band(-50, -40), af=band(-55, -45), root=(4, 0)),                      # 10 scoots up the legs
+              F(GTOP[0], root=(4, 0)), GTOP[1], GTOP[2]]                                                               # 11 settles in the guard
+        tb = [B(7), B(8), B(9), B(9), F(GBOT[0], an=band(-30, -110), af=band(-26, -100), expr='squint'), GBOT[0], GBOT[1], GBOT[2]]
+        # defended: the target sprawls the hips back, the shooter drops short onto the mat, scrambles up and takes the clinch
+        da = [F(LL, root=(-2, 0)), A(4, root=(0, 0)), A(5, root=(0, 0)), A(6, root=(0, 0))]
+        db = [B(4, ln='guard-low-rear', lf='guard-low-lead', lean=(-1, 4), bob=(2, 3, 2), expr='squint'),
+              B(4, ln='guard-low-rear', lf='guard-low-lead', lean=(-1, 4), bob=(2, 3, 2), expr='squint'), B(0), B(0)]
+        KT[row] = (ta, tb, da, db); KTFX[row] = {2: [('puff', (46, 61))], 4: [('dustBig', (30, 63))]}
+        return a, b, 3, {2: [('puff', (46, 61))], 6: [('dustBig', (30, 63))]}, [2, 3]
     raise KeyError(row)
 
-LAND = {'SingleLeg': 'Guard', 'HighCrotch': 'Guard', 'LowSingle': 'Guard', 'ChainShot': 'Guard', 'Tackle': 'Guard',
+KT = {}; KTFX = {}
+KB = dict(post=-90, collar=15, rdx=10, rdy=0, r1=6, r2=4, r3=6, r5=0, r9=-8)
+LAND = {'KaniBasami': 'Guard', 'SingleLeg': 'Guard', 'HighCrotch': 'Guard', 'LowSingle': 'Guard', 'ChainShot': 'Guard', 'Tackle': 'Guard',
         'DoubleLeg': 'Mount', 'BlastDouble': 'Mount'}
-ROWNAME = {'SingleLeg': 'Single Leg Shot', 'HighCrotch': 'High Crotch', 'LowSingle': 'Low Single', 'ChainShot': 'Chain Shot',
+ROWNAME = {'KaniBasami': 'Kani Basami', 'SingleLeg': 'Single Leg Shot', 'HighCrotch': 'High Crotch', 'LowSingle': 'Low Single', 'ChainShot': 'Chain Shot',
            'Tackle': 'Tackle', 'DoubleLeg': 'Double Leg', 'BlastDouble': 'Blast Double'}
 INTENT = {
+    'KaniBasami': 'Kani Basami (scissor takedown): side-on with a collar grip, sinks onto the post hand with the near knee up, jumps horizontal with the top leg across the stomach and the bottom leg behind the knees (held), scissors so the target falls straight back, lands on the side with the legs tangled, then sits up into the guard',
     'SingleLeg': 'Single Leg: level drop, penetration step onto the near knee, both arms round one leg, lift it to the hip and stand with it, then drive through it so the target falls on the back',
     'HighCrotch': 'High Crotch: single-leg entry with the head inside and the near arm deep between the legs; stands with the leg pinned high on the hip (held), lifts so the target\'s head goes back, then drives it down',
     'LowSingle': 'Low Single: dives under the punches, chest near the mat and head by the knee, catches the ankle with both hands (held), pulls it in, comes up and drives the target over',
@@ -152,6 +187,7 @@ INTENT = {
 }
 TARGET_INTENT = 'Target side: holds its guard until contact, then {}'
 TGT = {
+    'KaniBasami': 'is scissored at the stomach and behind the knees, the knees buckle and it falls straight back, then closes the guard',
     'SingleLeg': 'the near leg is caught and lifted, it hops, and is driven onto the back',
     'HighCrotch': 'the near leg is pinned high on the shooter\'s hip, it hops, is lifted with the head going back, and is driven onto the back',
     'LowSingle': 'the near ankle is caught on the floor and pulled, it hops and is driven over onto the back',
@@ -178,11 +214,22 @@ def events(Fn, act, move, effect):
     return {'rule': 'per-frame gameplay data per facing; the active frame is the ' + ('landing' if 'takedown' in effect else 'catch'), 'E': e, 'W': copy.deepcopy(e)}
 
 ONION = {}
+def flips(spec, frames):
+    """faceFlip per frame (character-posed.mjs): the Kani Basami flight turns the shooter's chest to the mat: the frame is
+    mirrored (facing back) before the quarter turn, so head back toward its own side, face down, feet at the target"""
+    ff = [bool(f.get('flip')) for f in frames]
+    if any(ff): spec['faceFlip'] = ff
+    else: spec.pop('faceFlip', None)
+
 def emit(row):
     a, b, contact, sfx, onion = opening(row)
     for f in a: f.pop('dust', None)
     land = LAND[row]; name = 'shot' + row
-    if land == 'Guard':
+    if row in KT:
+        ta, tb = [copy.deepcopy(f) for f in KT[row][0]], [copy.deepcopy(f) for f in KT[row][1]]
+        rest = 35 - sum(f['root'][0] for f in a + ta); ta[5]['root'] = (ta[5]['root'][0] + rest, 0)
+        fall = len(a); layer_from = len(a) + 2; order = GUARD_ORDER
+    elif land == 'Guard':
         ta, tb = guard_tail(); rest = 35 - sum(f['root'][0] for f in a)
         r = [round(rest * w) for w in (0.4, 0.33, 0.2)]; r.append(rest - sum(r))
         for f, x in zip(ta, r): f['root'] = (x, 0)
@@ -211,7 +258,7 @@ def emit(row):
     s = build(SA, name, A_, newPoses=NEW_A, status=CAND.format(ROWNAME[row] + ' success, shooter'), intent=INTENT[row] + f'; lands in {land} on top.',
               pair=pair(name + 'Hit'), clips={'rule': f'plays from guard; the partner plays {name}Hit; ends in {land} (next: {nxt[0]})', name: {'frames': list(range(n)), 'fps': 12, 'next': nxt[0]}},
               events=evs, fx=fxrec(sfx, 'dust where the knee or feet hit the mat') if sfx else None, rmRule='per-frame step (screen px)', bobRule='per frame (see intent)')
-    s.pop('approved', None); s['sheetRow'] = ROWNAME[row]; save(s, D + name + '.json')
+    s.pop('approved', None); s['sheetRow'] = ROWNAME[row]; flips(s, A_); save(s, D + name + '.json')
     t = build(SB, name + 'Hit', B_, newPoses=NEW_B, status=CAND.format(ROWNAME[row] + ' success, target'), intent=TARGET_INTENT.format(TGT[row]) + f'; ends {nxt[1]}.',
               pair=pair(name), clips={'rule': f'plays from guard; the partner plays {name}; ends in {land} (next: {nxt[1]})', name + 'Hit': {'frames': list(range(n)), 'fps': 12, 'next': nxt[1]}},
               fx=target_fx(fall), rmRule='per-frame step (screen px)', bobRule='per frame (see intent)')
@@ -219,7 +266,12 @@ def emit(row):
     ONION[name] = onion
     # defended: the row's opening to the catch, then the Single Leg's defended stand-up into the collar tie
     a2, b2 = [copy.deepcopy(f) for f in a[:contact + 2]], [copy.deepcopy(f) for f in b[:contact + 2]]
-    da, db = defended_tail(sum(f['root'][0] for f in a2))
+    if row in KT:   # its own drop and scramble, then the stand-up into the collar tie
+        a2, b2 = a[:contact + 1] + KT[row][2], b[:contact + 1] + KT[row][3]
+        a2, b2 = [copy.deepcopy(f) for f in a2], [copy.deepcopy(f) for f in b2]
+        da, db = defended_tail(sum(f['root'][0] for f in a2)); da, db = da[2:], db[2:]
+        da[0]['root'] = (20 - sum(f['root'][0] for f in a2), 0)
+    else: da, db = defended_tail(sum(f['root'][0] for f in a2))
     dy = sum(f['root'][1] for f in b2)
     if dy: db[0] = F(db[0], root=(0, -dy))
     sup(b2); sup(db)
@@ -229,9 +281,9 @@ def emit(row):
                            'partner': other, 'partnerDx': 47, 'layering': LAY, 'layeringRule': 'the shooter takes the holder layers throughout'}
     s = build(SA, dname, A2, newPoses=NEW_A, status=CAND.format(ROWNAME[row] + ' defended, shooter'), intent=INTENT[row].split(':')[0] + ' defended: the same entry; the target keeps its balance, the shooter stands with the leg and takes the collar tie; ends Grappling (clinchHold).',
               pair=dpair(dname + 'Hit'), clips={'rule': 'plays from guard; ends in the clinch', dname: {'frames': list(range(n2)), 'fps': 12, 'next': 'clinchHold'}},
-              events=events(n2, contact, dname, 'grapple entry (Grappling / Grappled)'), fx=fxrec({k: v for k, v in sfx.items() if k < len(a2)}, 'dust where the knee or feet hit the mat') if sfx else None,
+              events=events(n2, contact, dname, 'grapple entry (Grappling / Grappled)'), fx=fxrec(KTFX.get(row) or {k: v for k, v in sfx.items() if k < len(a2)}, 'dust where the knee or feet hit the mat') if sfx else None,
               rmRule='per-frame step (screen px)', bobRule='per frame (see intent)')
-    s.pop('approved', None); s['sheetRow'] = ROWNAME[row]; save(s, D + dname + '.json')
+    s.pop('approved', None); s['sheetRow'] = ROWNAME[row]; flips(s, A2); save(s, D + dname + '.json')
     t = build(SB, dname + 'Hit', B2, newPoses=NEW_B, status=CAND.format(ROWNAME[row] + ' defended, target'), intent=TARGET_INTENT.format('is caught but keeps its balance and is bent into the collar tie') + '; ends clinchHeld.',
               pair=dpair(dname), clips={'rule': 'plays from guard; ends in the clinch', dname + 'Hit': {'frames': list(range(n2)), 'fps': 12, 'next': 'clinchHeld'}},
               fx=None, rmRule='per-frame step (screen px)', bobRule='per frame (see intent)')
