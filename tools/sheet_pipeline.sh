@@ -10,3 +10,4 @@ import sys;sys.path.insert(0,'tools/fight-gear');from pathlib import Path;import
 A=Path('production/source/characters/anim/male');hand_masks.run('$s');glove_states.run(A/'$s');close_seams.run(A/'$s')" >/dev/null 2>&1 || echo GLOVEFAIL $s
 [ "$on" != "-" ] && python3 tools/onion.py $s $on >/dev/null
 if [ "$sw" = 1 ]; then python3 tools/smear.py $s --insert $act:$limb --swing 2>&1 | tail -1; else python3 tools/smear.py $s --insert $act:$limb 2>&1 | tail -1; fi
+python3 tools/shear_check.py $s | grep -v "^ok" ; python3 tools/leg_anatomy.py >/dev/null || echo "LEG ANATOMY: see python3 tools/leg_anatomy.py"
