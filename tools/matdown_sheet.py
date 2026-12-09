@@ -2,12 +2,15 @@
 Breakdowns: /mnt/project-files/balance-sheet/mat-down-breakdown-v1.md.
 
 matUpKick / matUpKickHit: supine up-kick from the prone pose (no get-up after it).
+matHeelHookDrag / matHeelHookDragHit: a submission thrown from the mat becomes Heel Hook (card 2026-12-08 21:58Z: drag
+down, hold the submission): the shooter sits up, grabs the near ankle and pulls the standing target forward onto its
+knees into the shooter's guard (shooter guardBottom, target guardTop); the Heel Hook lock then plays from the Guard.
 
 usage: python3 tools/matdown_sheet.py        writes specs; render each state with character-posed.mjs (see matdown_pipeline.sh)"""
 import copy, sys
 sys.path.insert(0, '/mnt/project-files/hex-sprites/tools')
 sys.path.insert(0, '/home/claude/astro-fighters-playtest/tools')
-from gen import build, save
+from gen import build, save, load
 import shots_sheet as S
 from guardmoves import fr, D
 
@@ -57,5 +60,55 @@ def upkick():
     return n
 
 
+def poses(*specs, extra=()):
+    """union of leg poses by name (first wins): the drag mixes the shot's top (kneeling) and bottom (caught leg) frames"""
+    out, seen = [], set()
+    for p in list(extra) + [p for sp in specs for p in sp['legs']['poses']]:
+        if p['name'] not in seen: seen.add(p['name']); out.append(copy.deepcopy(p))
+    return out
+
+
+BCB = load(D + 'backControlBottom.json'); SEAT = dict(fr(BCB, 0), root=(0, 0)); SEAT_DX = int(sys.argv[2]) if len(sys.argv) > 2 else -12; FLIP = len(sys.argv) > 1 and sys.argv[1] == 'flip'   # seated, legs out (approved Back Control bottom)
+DRAG_DX = 33   # where the defended Kani leaves the pair
+
+
+def drag():
+    A, GT, GB = S.A, S.GTOP, S.GBOT
+    band = S.band
+    # shooter (bottom, faces E): prone, sits up, both hands on the near ankle, pulls and falls back into the closed guard
+    a = [PR,
+         F(SEAT, lean=(1, 2), an=band(-60, -60), af=band(-65, -65), expr='squint', root=(SEAT_DX, 0)),          # sits up where its hips lay, reaching
+         F(SEAT, lean=(2, 3), an=band(-62, -62), af=band(-66, -66), expr='squint', root=(9, 0)),               # grabs the ankle (held)
+         F(SEAT, lean=(-1, -3), an=band(-50, -85), af=band(-54, -90), expr='squint', root=(-1, 0)),             # pulls it in, leaning back
+         F(GB[0], an=band(-30, -110), af=band(-26, -100), root=(4, 0)),                              # falls back, legs open
+         GB[0], GB[1], GB[2]]
+    # target (top, faces W): standing, the leg is caught and hauled, it stumbles forward onto its knees into the guard
+    b = [S.B(0), S.B(0),
+         S.B(5, ln='caught-high', expr='squint'),                                                     # leg caught, no reaction before it
+         S.B(5, ln='caught-high', expr='pain', root=(6, 0)),
+         A(8, root=(6, 0)), A(9, root=(5, 0)),                                                       # pitched forward onto the knees
+         F(GT[0], root=(0, 0)), GT[1]]
+    n = len(a); assert len(b) == n; act = 3
+    ev = [{'frame': i, 'type': 'startup' if i < act else 'active' if i == act else 'recovery'} for i in range(n)]
+    ev[act].update({'move': 'matHeelHookDrag', 'damage': 'none', 'effect': 'drag down to Guard (user Guard bottom, target Guard top); the Heel Hook lock follows'})
+    evs = {'rule': 'per-frame gameplay data per facing; the active frame is the haul', 'E': ev, 'W': copy.deepcopy(ev)}
+    ml = {'fromFrame': 4, 'order': S.GUARD_ORDER, 'bottomOver': True}
+    pair = lambda other, top: {'rule': f'paired: the shooter on its back, the target standing {DRAG_DX} px away; ends in the Guard (guardBottom / guardTop, partnerDx 12)',
+                               'partner': other, 'partnerDx': DRAG_DX, 'layering': S.LAY, 'mountLayering': ml, 'landing': 'Guard', **({'top': 'partner'} if top else {})}
+    s = build(S.SB, 'matHeelHookDrag', a, newPoses=poses(S.SB0, S.SA0, BCB, extra=S.NEW_B + NEW_A), status=CAND.format('Heel Hook drag from the mat, shooter'),
+              intent='Heel Hook from the mat: from its back the shooter sits up, grabs the near ankle with both hands, pulls and falls back, closing the guard on the target it hauled in; ends guardBottom (the Heel Hook lock plays next).',
+              pair=pair('matHeelHookDragHit', True), clips={'rule': 'plays from prone; ends guardBottom', 'matHeelHookDrag': {'frames': list(range(n)), 'fps': 12, 'next': 'guardBottom'}},
+              events=evs, rmRule='per-frame step (screen px)', bobRule='per frame (see intent)')
+    s.pop('approved', None)
+    if FLIP: s['faceFlip'] = [i in (1, 2, 3) for i in range(n)]
+    save(s, D + 'matHeelHookDrag.json')
+    t = build(S.SA, 'matHeelHookDragHit', b, newPoses=poses(S.SA0, S.SB0, extra=S.NEW_A + S.NEW_B), status=CAND.format('Heel Hook drag from the mat, target'),
+              intent='Heel Hook drag target: standing guard; the near leg is caught and hauled, it stumbles forward onto its knees inside the guard; ends guardTop.',
+              pair=pair('matHeelHookDrag', False), clips={'rule': 'plays from guard; ends guardTop', 'matHeelHookDragHit': {'frames': list(range(n)), 'fps': 12, 'next': 'guardTop'}},
+              fx=S.fxrec({4: [('dustBig', (30, 63))]}, 'dust where the knees hit the mat'), rmRule='per-frame step (screen px)', bobRule='per frame (see intent)')
+    t.pop('approved', None); save(t, D + 'matHeelHookDragHit.json')
+    return n
+
+
 if __name__ == '__main__':
-    print('matUpKick', upkick())
+    print('matUpKick', upkick()); print('matHeelHookDrag', drag())
