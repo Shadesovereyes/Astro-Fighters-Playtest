@@ -108,12 +108,15 @@ def drag():
               events=evs, rmRule='per-frame step (screen px)', bobRule='per frame (see intent)')
     s.pop('approved', None)
     if FLIP: s['faceFlip'] = [i in (1, 2, 3) for i in range(n)]
+    s.setdefault('overlays', {})['noLagFrames'] = [1, 2, 4, 5]   # prone -> seated and seated -> lean back: hair follows the head
     save(s, D + 'matHeelHookDrag.json')
     t = build(S.SA, 'matHeelHookDragHit', b, newPoses=poses(S.SA0, S.SB0, BCB, extra=S.NEW_A + S.NEW_B + HH_POSES), status=CAND.format('Heel Hook drag from the mat, target'),
               intent='Heel Hook target: standing guard; the near leg is caught and hauled, it lands on its seat with the leg trapped straight into the shooter\'s armpit, posting behind and leaning away from the twist; ends in the held heel hook.',
               pair=pair('matHeelHookDrag', False), clips={'rule': 'plays from guard; ends guardTop', 'matHeelHookDragHit': {'frames': list(range(n)), 'fps': 12, 'next': 'guardTop'}},
               fx=S.fxrec({4: [('dustBig', (30, 63))]}, 'dust where the knees hit the mat'), rmRule='per-frame step (screen px)', bobRule='per frame (see intent)')
-    t.pop('approved', None); save(t, D + 'matHeelHookDragHit.json')
+    # the fall onto the seat drops the head ~10 px in one frame: the lagging hair falls would hang where the standing head was
+    # (Christopher 2026-12-09: 'the hair stutters behind the character'), so they follow with no lag on the drop
+    t.pop('approved', None); t.setdefault('overlays', {})['noLagFrames'] = [4, 5]; save(t, D + 'matHeelHookDragHit.json')
     return n
 
 

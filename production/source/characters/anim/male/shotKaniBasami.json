@@ -102,7 +102,11 @@
       "brown-eyes",
       "purple-eyes"
     ],
-    "pending": []
+    "pending": [],
+    "noLagFrames": [
+      9,
+      10
+    ]
   },
   "bob": {
     "rule": "per frame (see intent)",

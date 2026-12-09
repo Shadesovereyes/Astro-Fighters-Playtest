@@ -218,6 +218,12 @@ def events(Fn, act, move, effect):
     return {'rule': 'per-frame gameplay data per facing; the active frame is the ' + ('landing' if 'takedown' in effect else 'catch'), 'E': e, 'W': copy.deepcopy(e)}
 
 ONION = {}
+def nolag(spec, frames):
+    """hair falls follow the head with no lag on the first two upright frames after a rotated (lying/flying) frame: the
+    earlier bob belongs to a rotated body and leaves the falls hanging detached (Christopher 2026-12-09: hair stutters)"""
+    rot = [bool(f.get('rot') and f['rot'][0]) for f in frames]
+    nl = [k for k in range(len(frames)) if not rot[k] and (rot[k - 1] or rot[k - 2]) and k >= 1]
+    if nl: spec.setdefault('overlays', {})['noLagFrames'] = nl
 def flips(spec, frames):
     """faceFlip per frame (character-posed.mjs): the Kani Basami flight turns the shooter's chest to the mat: the frame is
     mirrored (facing back) before the quarter turn, so head back toward its own side, face down, feet at the target"""
@@ -262,7 +268,9 @@ def emit(row):
     s = build(SA, name, A_, newPoses=NEW_A, status=CAND.format(ROWNAME[row] + ' success, shooter'), intent=INTENT[row] + f'; lands in {land} on top.',
               pair=pair(name + 'Hit'), clips={'rule': f'plays from guard; the partner plays {name}Hit; ends in {land} (next: {nxt[0]})', name: {'frames': list(range(n)), 'fps': 12, 'next': nxt[0]}},
               events=evs, fx=fxrec(sfx, 'dust where the knee or feet hit the mat') if sfx else None, rmRule='per-frame step (screen px)', bobRule='per frame (see intent)')
-    s.pop('approved', None); s['sheetRow'] = ROWNAME[row]; flips(s, A_); save(s, D + name + '.json')
+    s.pop('approved', None); s['sheetRow'] = ROWNAME[row]; flips(s, A_)
+    if row in KT: nolag(s, A_)
+    save(s, D + name + '.json')
     t = build(SB, name + 'Hit', B_, newPoses=NEW_B, status=CAND.format(ROWNAME[row] + ' success, target'), intent=TARGET_INTENT.format(TGT[row]) + f'; ends {nxt[1]}.',
               pair=pair(name), clips={'rule': f'plays from guard; the partner plays {name}; ends in {land} (next: {nxt[1]})', name + 'Hit': {'frames': list(range(n)), 'fps': 12, 'next': nxt[1]}},
               fx=target_fx(fall), rmRule='per-frame step (screen px)', bobRule='per frame (see intent)')
