@@ -17,7 +17,7 @@
       "frameShift": 0
     }
   },
-  "intent": "Heel Hook from the mat: from its back the shooter sits up, grabs the near ankle with both hands, pulls and falls back, closing the guard on the target it hauled in; ends guardBottom (the Heel Hook lock plays next).",
+  "intent": "Heel Hook from the mat (Christopher 2026-12-09: a submission): from its back the shooter sits up, grabs the near ankle with both hands and hauls the target onto its seat, traps the leg (near knee over the hip, ashi garami), clamps the heel in the armpit and twists (held); ends in the held heel hook.",
   "units": "Pixels in the 64x64 frame of the source direction. x grows toward the facing (E). Rows grow downward.",
   "palette": {
     "L": "#f6a35b",
@@ -111,30 +111,30 @@
       13,
       13,
       13,
-      0,
-      0,
-      0,
-      0
+      13,
+      13,
+      14,
+      14
     ],
     "head": [
       0,
       14,
       14,
       14,
-      0,
-      0,
-      0,
-      1
+      14,
+      14,
+      15,
+      15
     ],
     "arms": [
       0,
       13,
       13,
       13,
-      0,
-      0,
-      0,
-      1
+      13,
+      13,
+      14,
+      14
     ]
   },
   "lean": {
@@ -146,20 +146,20 @@
         1,
         2,
         -1,
-        0,
-        0,
-        0,
-        0
+        -2,
+        -2,
+        -3,
+        -3
       ],
       "head": [
         0,
         2,
         3,
         -3,
-        0,
-        0,
-        0,
-        0
+        -4,
+        -4,
+        -5,
+        -5
       ]
     }
   },
@@ -183,7 +183,7 @@
         0
       ],
       [
-        4,
+        -6,
         0
       ],
       [
@@ -217,7 +217,7 @@
         0
       ],
       [
-        -4,
+        6,
         0
       ],
       [
@@ -772,6 +772,32 @@
         "foot": "levelR"
       },
       {
+        "name": "hh-trapped",
+        "construction": "band",
+        "hipX": 33,
+        "hipRow": 52,
+        "kneeX": 42,
+        "kneeRow": 47,
+        "ankle": [
+          50,
+          41
+        ],
+        "foot": "levelR"
+      },
+      {
+        "name": "hh-over",
+        "construction": "band",
+        "hipX": 33,
+        "hipRow": 52,
+        "kneeX": 41,
+        "kneeRow": 44,
+        "ankle": [
+          49,
+          50
+        ],
+        "foot": "levelR"
+      },
+      {
         "name": "kneel-near",
         "construction": "band",
         "hipX": 33,
@@ -915,23 +941,23 @@
     ],
     "near": [
       4,
-      29,
-      29,
-      29,
-      10,
-      10,
-      10,
-      10
+      31,
+      31,
+      31,
+      31,
+      21,
+      21,
+      21
     ],
     "far": [
       5,
-      30,
-      30,
-      30,
-      11,
-      11,
-      11,
-      11
+      32,
+      32,
+      32,
+      32,
+      32,
+      32,
+      32
     ]
   },
   "arms": {
@@ -987,31 +1013,31 @@
         "angle": -30,
         "elbow": {
           "at": 8,
-          "angle": -110
+          "angle": -150
         }
       },
       {
         "construction": "band",
-        "angle": -40,
+        "angle": -30,
         "elbow": {
           "at": 8,
-          "angle": -70
+          "angle": -150
         }
       },
       {
         "construction": "band",
-        "angle": -42,
+        "angle": -25,
         "elbow": {
           "at": 8,
-          "angle": -70
+          "angle": -160
         }
       },
       {
         "construction": "band",
-        "angle": -42,
+        "angle": -25,
         "elbow": {
           "at": 8,
-          "angle": -70
+          "angle": -160
         }
       }
     ],
@@ -1050,34 +1076,34 @@
       },
       {
         "construction": "band",
-        "angle": -26,
+        "angle": -35,
         "elbow": {
           "at": 8,
-          "angle": -100
+          "angle": -155
         }
       },
       {
         "construction": "band",
-        "angle": -36,
+        "angle": -35,
         "elbow": {
           "at": 8,
-          "angle": -66
+          "angle": -155
         }
       },
       {
         "construction": "band",
-        "angle": -36,
+        "angle": -30,
         "elbow": {
           "at": 8,
-          "angle": -66
+          "angle": -165
         }
       },
       {
         "construction": "band",
-        "angle": -38,
+        "angle": -30,
         "elbow": {
           "at": 8,
-          "angle": -66
+          "angle": -165
         }
       }
     ],
@@ -1964,15 +1990,14 @@
     "mountLayering": {
       "fromFrame": 4,
       "order": [
-        "guardBottom far-arm (gripping the far collar, behind the top fighter)",
-        "guardTop far-arm, body, clothing, hair, eyes",
-        "guardBottom body, clothing, hair, eyes (its legs wrap over the top fighter's hips)",
-        "guardTop arms",
-        "guardBottom arms"
+        "shooter body (its legs under the trapped leg)",
+        "target body, look",
+        "target arms",
+        "shooter far arm + arms (clamping the heel)"
       ],
-      "bottomOver": true
+      "bottomArmsOver": true
     },
-    "landing": "Guard",
+    "landing": "Guard (heel hook held)",
     "top": "partner"
   },
   "expressions": {
@@ -2052,10 +2077,10 @@
         "squint",
         "squint",
         "squint",
-        null,
-        null,
-        null,
-        null
+        "squint",
+        "squint",
+        "pain",
+        "pain"
       ]
     },
     "intent": "eyes squeeze as the leg is reaped, shut on the landing, strained under the Mount"
@@ -2071,20 +2096,20 @@
       0,
       0,
       0,
-      270,
-      270,
-      270,
-      270
+      0,
+      0,
+      0,
+      0
     ],
     "dx": [
       10,
       0,
       0,
       0,
-      10,
-      10,
-      10,
-      10
+      0,
+      0,
+      0,
+      0
     ],
     "dy": [
       0,

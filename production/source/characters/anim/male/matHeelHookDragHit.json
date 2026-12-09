@@ -17,7 +17,7 @@
       "frameShift": 0
     }
   },
-  "intent": "Heel Hook drag target: standing guard; the near leg is caught and hauled, it stumbles forward onto its knees inside the guard; ends guardTop.",
+  "intent": "Heel Hook target: standing guard; the near leg is caught and hauled, it lands on its seat with the leg trapped straight into the shooter's armpit, posting behind and leaning away from the twist; ends in the held heel hook.",
   "units": "Pixels in the 64x64 frame of the source direction. x grows toward the facing (E). Rows grow downward.",
   "palette": {
     "L": "#f6a35b",
@@ -111,30 +111,30 @@
       1,
       0,
       0,
-      8,
-      10,
-      10,
-      10
+      13,
+      13,
+      13,
+      13
     ],
     "head": [
       1,
       1,
       0,
       0,
-      8,
-      10,
-      10,
-      10
+      14,
+      14,
+      14,
+      14
     ],
     "arms": [
       2,
       2,
       0,
       0,
-      8,
-      11,
-      11,
-      12
+      13,
+      13,
+      13,
+      13
     ]
   },
   "lean": {
@@ -146,20 +146,20 @@
         0,
         0,
         0,
-        1,
-        0,
-        0,
-        0
+        -1,
+        -1,
+        -2,
+        -2
       ],
       "head": [
         2,
         2,
         2,
         2,
-        7,
-        6,
-        1,
-        1
+        -2,
+        -3,
+        -4,
+        -4
       ]
     }
   },
@@ -183,11 +183,11 @@
         0
       ],
       [
-        6,
+        13,
         0
       ],
       [
-        5,
+        0,
         0
       ],
       [
@@ -217,11 +217,11 @@
         0
       ],
       [
-        -6,
+        -13,
         0
       ],
       [
-        -5,
+        0,
         0
       ],
       [
@@ -978,6 +978,32 @@
         "foot": "levelR"
       },
       {
+        "name": "hh-trapped",
+        "construction": "band",
+        "hipX": 33,
+        "hipRow": 52,
+        "kneeX": 42,
+        "kneeRow": 47,
+        "ankle": [
+          50,
+          41
+        ],
+        "foot": "levelR"
+      },
+      {
+        "name": "hh-over",
+        "construction": "band",
+        "hipX": 33,
+        "hipRow": 52,
+        "kneeX": 41,
+        "kneeRow": 44,
+        "ankle": [
+          49,
+          50
+        ],
+        "foot": "levelR"
+      },
+      {
         "name": "reaped-high",
         "construction": "band",
         "hipX": 32,
@@ -1002,6 +1028,32 @@
           56
         ],
         "foot": "toe30k"
+      },
+      {
+        "name": "sitx-near",
+        "construction": "band",
+        "hipX": 33,
+        "hipRow": 52,
+        "kneeX": 43,
+        "kneeRow": 53,
+        "ankle": [
+          53,
+          53
+        ],
+        "foot": "levelR"
+      },
+      {
+        "name": "sitx-far",
+        "construction": "band",
+        "hipX": 31,
+        "hipRow": 52,
+        "kneeX": 42,
+        "kneeRow": 53,
+        "ankle": [
+          52,
+          53
+        ],
+        "foot": "levelR"
       }
     ],
     "near": [
@@ -1009,20 +1061,20 @@
       3,
       31,
       31,
-      11,
-      4,
-      4,
-      4
+      40,
+      36,
+      36,
+      36
     ],
     "far": [
       2,
       2,
-      37,
-      37,
-      12,
-      5,
-      5,
-      5
+      39,
+      39,
+      41,
+      41,
+      41,
+      41
     ]
   },
   "arms": {
@@ -1075,34 +1127,34 @@
       },
       {
         "construction": "band",
-        "angle": -45,
+        "angle": 30,
         "elbow": {
           "at": 8,
-          "angle": -30
+          "angle": 20
         }
       },
       {
         "construction": "band",
-        "angle": -40,
+        "angle": 40,
         "elbow": {
           "at": 8,
-          "angle": -20
+          "angle": 30
         }
       },
       {
         "construction": "band",
-        "angle": -30,
+        "angle": 45,
         "elbow": {
           "at": 8,
-          "angle": -70
+          "angle": 30
         }
       },
       {
         "construction": "band",
-        "angle": -29,
+        "angle": 45,
         "elbow": {
           "at": 8,
-          "angle": -70
+          "angle": 30
         }
       }
     ],
@@ -1141,34 +1193,34 @@
       },
       {
         "construction": "band",
-        "angle": -50,
+        "angle": 35,
         "elbow": {
           "at": 8,
-          "angle": -35
+          "angle": 25
         }
       },
       {
         "construction": "band",
-        "angle": -46,
+        "angle": 45,
         "elbow": {
           "at": 8,
-          "angle": -26
+          "angle": 35
         }
       },
       {
         "construction": "band",
-        "angle": -36,
+        "angle": 50,
         "elbow": {
           "at": 8,
-          "angle": -76
+          "angle": 35
         }
       },
       {
         "construction": "band",
-        "angle": -36,
+        "angle": 50,
         "elbow": {
           "at": 8,
-          "angle": -76
+          "angle": 35
         }
       }
     ],
@@ -2072,15 +2124,14 @@
     "mountLayering": {
       "fromFrame": 4,
       "order": [
-        "guardBottom far-arm (gripping the far collar, behind the top fighter)",
-        "guardTop far-arm, body, clothing, hair, eyes",
-        "guardBottom body, clothing, hair, eyes (its legs wrap over the top fighter's hips)",
-        "guardTop arms",
-        "guardBottom arms"
+        "shooter body (its legs under the trapped leg)",
+        "target body, look",
+        "target arms",
+        "shooter far arm + arms (clamping the heel)"
       ],
-      "bottomOver": true
+      "bottomArmsOver": true
     },
-    "landing": "Guard"
+    "landing": "Guard (heel hook held)"
   },
   "expressions": {
     "rule": "facial expression per frame, drawn in the eye layers (eye, lid, brow and mouth lines only, no skin): coordinates from the top-left of the frame's eye block, x toward the facing; '@dx,dy' keeps the layer's own pixel (the iris colour)",
@@ -2159,13 +2210,60 @@
         null,
         "squint",
         "pain",
-        null,
-        null,
-        "squint",
-        "squint"
+        "pain",
+        "pain",
+        "pain",
+        "pain"
       ]
     },
     "intent": "strained: eyes squeezed under the weight"
+  },
+  "bodyRotation": {
+    "rule": "quarter turns only",
+    "pivot": [
+      32,
+      44
+    ],
+    "angle": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "dx": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "dy": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "groundSnap": [
+      false,
+      false,
+      false,
+      false,
+      true,
+      true,
+      true,
+      true
+    ]
   },
   "fx": {
     "rule": "dust where the knees hit the mat",
