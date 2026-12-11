@@ -7,7 +7,9 @@
   "fps": 12,
   "sourceDirection": "E",
   "directions": [
+    "S",
     "E",
+    "N",
     "W"
   ],
   "mirror": {
@@ -200,6 +202,58 @@
       ],
       [
         2,
+        0
+      ],
+      [
+        0,
+        0
+      ]
+    ],
+    "S": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ]
+    ],
+    "N": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
         0
       ],
       [
@@ -490,6 +544,34 @@
           "#LLmmmmm",
           ".#dddddd",
           "..######"
+        ]
+      },
+      "sToeDown": {
+        "use": "front view raised foot, instep toward the viewer, toes pointing slightly down (E/W toe30k seen from the front)",
+        "anchor": [
+          3,
+          -1
+        ],
+        "rows": [
+          "#mLLm#",
+          "#mLLLm#",
+          "#dmLLm#",
+          ".#dmd#",
+          "..###"
+        ]
+      },
+      "nToeDown": {
+        "use": "back view raised foot: heel then the sole tilting down to the toes (E/W toe30k seen from behind)",
+        "anchor": [
+          3,
+          -1
+        ],
+        "rows": [
+          "#dmmd#",
+          "#dmmmd#",
+          "#ddmmd#",
+          ".#ddd#",
+          "..###"
         ]
       }
     },
@@ -2135,14 +2217,403 @@
         "foot": "flat"
       },
       {
-        "name": "gen-soccer",
+        "name": "cross-lead",
+        "construction": "band",
+        "hipX": 33,
+        "kneeX": 36,
+        "footX": 37,
+        "hipRow": 43,
+        "kneeRow": 51,
+        "wrapRow": 56,
+        "foot": "flat"
+      },
+      {
+        "name": "cross-rear",
+        "construction": "band",
+        "hipX": 32,
+        "kneeX": 31,
+        "footX": 27,
+        "hipRow": 43,
+        "kneeRow": 50,
+        "wrapRow": 54,
+        "foot": "toe60"
+      },
+      {
+        "name": "lift",
         "construction": "band",
         "hipX": 34,
         "hipRow": 41,
-        "kneeX": 40,
+        "kneeX": 38,
+        "kneeRow": 47,
+        "ankle": [
+          32,
+          53
+        ],
+        "foot": "toe30k"
+      },
+      {
+        "name": "chamber",
+        "construction": "band",
+        "hipX": 34,
+        "hipRow": 40,
+        "kneeX": 41,
+        "kneeRow": 37,
+        "ankle": [
+          38,
+          46
+        ],
+        "foot": "toe30k"
+      },
+      {
+        "name": "round-fold",
+        "construction": "band",
+        "hipX": 34,
+        "hipRow": 40,
+        "kneeX": 41,
+        "kneeRow": 35,
+        "ankle": [
+          37,
+          43
+        ],
+        "foot": "toe30k"
+      },
+      {
+        "name": "low-kick",
+        "construction": "band",
+        "hipX": 34,
+        "hipRow": 41,
+        "kneeX": 41,
         "kneeRow": 46,
         "ankle": [
-          47,
+          50,
+          48
+        ],
+        "foot": "pointFwd"
+      },
+      {
+        "name": "low-recoil",
+        "construction": "band",
+        "hipX": 34,
+        "hipRow": 41,
+        "kneeX": 39,
+        "kneeRow": 46,
+        "ankle": [
+          35,
+          52
+        ],
+        "foot": "toe30k"
+      },
+      {
+        "name": "lead-pivot",
+        "construction": "band",
+        "hipX": 32,
+        "hipRow": 42,
+        "kneeX": 34,
+        "kneeRow": 50,
+        "footX": 35,
+        "wrapRow": 56,
+        "foot": "flat"
+      },
+      {
+        "name": "mt-pivot",
+        "construction": "band",
+        "hipX": 32,
+        "hipRow": 42,
+        "kneeX": 34,
+        "kneeRow": 50,
+        "footX": 35,
+        "wrapRow": 54,
+        "foot": "toe60"
+      },
+      {
+        "name": "mt-lead-flat",
+        "construction": "band",
+        "hipX": 32,
+        "hipRow": 41,
+        "kneeX": 36,
+        "kneeRow": 48,
+        "footX": 38,
+        "wrapRow": 56,
+        "foot": "flat"
+      },
+      {
+        "name": "mt-round",
+        "construction": "band",
+        "hipX": 34,
+        "hipRow": 40,
+        "kneeX": 42,
+        "kneeRow": 35,
+        "ankle": [
+          51,
+          30
+        ],
+        "foot": "pointFwd"
+      },
+      {
+        "name": "teep-chamber",
+        "construction": "band",
+        "hipX": 34,
+        "hipRow": 40,
+        "kneeX": 40,
+        "kneeRow": 34,
+        "ankle": [
+          40,
+          42
+        ],
+        "foot": "toe30k"
+      },
+      {
+        "name": "teep",
+        "construction": "band",
+        "hipX": 35,
+        "hipRow": 40,
+        "kneeX": 44,
+        "kneeRow": 37,
+        "ankle": [
+          52,
+          37
+        ],
+        "foot": "blade"
+      },
+      {
+        "name": "lteep-chamber",
+        "construction": "band",
+        "hipX": 33,
+        "hipRow": 40,
+        "kneeX": 39,
+        "kneeRow": 34,
+        "ankle": [
+          39,
+          42
+        ],
+        "foot": "toe30k"
+      },
+      {
+        "name": "lteep",
+        "construction": "band",
+        "hipX": 33,
+        "hipRow": 40,
+        "kneeX": 42,
+        "kneeRow": 37,
+        "ankle": [
+          50,
+          37
+        ],
+        "foot": "blade"
+      },
+      {
+        "name": "mt-knee",
+        "construction": "band",
+        "hipX": 35,
+        "hipRow": 40,
+        "kneeX": 46,
+        "kneeRow": 33,
+        "ankle": [
+          40,
+          43
+        ],
+        "foot": "toe30k"
+      },
+      {
+        "name": "mt-lead",
+        "construction": "band",
+        "hipX": 32,
+        "hipRow": 41,
+        "kneeX": 36,
+        "kneeRow": 48,
+        "footX": 38,
+        "wrapRow": 54,
+        "foot": "toe60"
+      },
+      {
+        "name": "mt-rear",
+        "construction": "band",
+        "hipX": 31,
+        "hipRow": 41,
+        "kneeX": 29,
+        "kneeRow": 49,
+        "footX": 25,
+        "wrapRow": 56,
+        "foot": "flat"
+      },
+      {
+        "name": "mt-lead-up",
+        "construction": "band",
+        "hipX": 33,
+        "hipRow": 41,
+        "kneeX": 40,
+        "kneeRow": 42,
+        "ankle": [
+          39,
+          50
+        ],
+        "foot": "toe30k"
+      },
+      {
+        "name": "lteep-low",
+        "construction": "band",
+        "hipX": 33,
+        "hipRow": 40,
+        "kneeX": 41,
+        "kneeRow": 42,
+        "ankle": [
+          49,
+          46
+        ],
+        "foot": "blade"
+      },
+      {
+        "name": "axe-up",
+        "construction": "band",
+        "hipX": 34,
+        "hipRow": 40,
+        "kneeX": 39,
+        "kneeRow": 28,
+        "ankle": [
+          44,
+          15
+        ],
+        "foot": "pointFwd"
+      },
+      {
+        "name": "axe-down",
+        "construction": "band",
+        "hipX": 34,
+        "hipRow": 40,
+        "kneeX": 41,
+        "kneeRow": 33,
+        "ankle": [
+          49,
+          27
+        ],
+        "foot": "blade"
+      },
+      {
+        "name": "qm-high",
+        "construction": "band",
+        "hipX": 34,
+        "hipRow": 40,
+        "kneeX": 42,
+        "kneeRow": 31,
+        "ankle": [
+          51,
+          24
+        ],
+        "foot": "pointFwd"
+      },
+      {
+        "name": "hk-heel",
+        "construction": "band",
+        "hipX": 34,
+        "hipRow": 40,
+        "kneeX": 43,
+        "kneeRow": 30,
+        "ankle": [
+          51,
+          27
+        ],
+        "foot": "blade"
+      },
+      {
+        "name": "hk-hook",
+        "construction": "band",
+        "hipX": 34,
+        "hipRow": 40,
+        "kneeX": 43,
+        "kneeRow": 24,
+        "ankle": [
+          53,
+          19
+        ],
+        "foot": "blade"
+      },
+      {
+        "name": "knee-diag",
+        "construction": "band",
+        "hipX": 35,
+        "hipRow": 40,
+        "kneeX": 45,
+        "kneeRow": 35,
+        "ankle": [
+          39,
+          45
+        ],
+        "foot": "toe30k"
+      },
+      {
+        "name": "knee-hz",
+        "construction": "band",
+        "hipX": 35,
+        "hipRow": 40,
+        "kneeX": 45,
+        "kneeRow": 38,
+        "ankle": [
+          37,
+          40
+        ],
+        "foot": "toe30k"
+      },
+      {
+        "name": "knee-curve",
+        "construction": "band",
+        "hipX": 35,
+        "hipRow": 40,
+        "kneeX": 44,
+        "kneeRow": 34,
+        "ankle": [
+          42,
+          43
+        ],
+        "foot": "toe30k"
+      },
+      {
+        "name": "knee-side",
+        "construction": "band",
+        "hipX": 35,
+        "hipRow": 40,
+        "kneeX": 42,
+        "kneeRow": 37,
+        "ankle": [
+          36,
+          44
+        ],
+        "foot": "toe30k"
+      },
+      {
+        "name": "knee-high",
+        "construction": "band",
+        "hipX": 35,
+        "hipRow": 40,
+        "kneeX": 46,
+        "kneeRow": 31,
+        "ankle": [
+          40,
+          41
+        ],
+        "foot": "toe30k"
+      },
+      {
+        "name": "fk-tuck",
+        "construction": "band",
+        "hipX": 33,
+        "hipRow": 40,
+        "kneeX": 38,
+        "kneeRow": 44,
+        "ankle": [
+          34,
+          50
+        ],
+        "foot": "toe30k"
+      },
+      {
+        "name": "gen-soccer",
+        "construction": "band",
+        "hipX": 32,
+        "hipRow": 41,
+        "kneeX": 39,
+        "kneeRow": 46,
+        "ankle": [
+          46,
           52
         ],
         "foot": "pointDR"
@@ -2156,6 +2627,17 @@
         "kneeRow": 46,
         "footX": 42,
         "wrapRow": 52,
+        "foot": "flat"
+      },
+      {
+        "name": "gen-plant",
+        "construction": "band",
+        "hipX": 31,
+        "hipRow": 42,
+        "kneeX": 31,
+        "kneeRow": 50,
+        "footX": 32,
+        "wrapRow": 56,
         "foot": "flat"
       },
       {
@@ -2187,7 +2669,48 @@
       22,
       0,
       0
-    ]
+    ],
+    "sections": {
+      "rule": "front/back-view kick-leg cross-sections read from the S and N reference legs (thigh rows 40-43, knee rows 44-46, calf rows 48-51, lower shin rows 52-54, wrap rows 55-57), lit in the centre; patterns are read back to front across the limb",
+      "S": {
+        "thigh": "mLLLs",
+        "shin": [
+          {
+            "from": 0,
+            "rows": "mmms"
+          },
+          {
+            "from": 2.5,
+            "rows": "mLmms"
+          },
+          {
+            "from": 6,
+            "rows": "sLs"
+          }
+        ],
+        "wrap": "wWw",
+        "wrapLen": 3
+      },
+      "N": {
+        "thigh": "mLLLm",
+        "shin": [
+          {
+            "from": 0,
+            "rows": "msms"
+          },
+          {
+            "from": 2.5,
+            "rows": "sLLLs"
+          },
+          {
+            "from": 6,
+            "rows": "dLL"
+          }
+        ],
+        "wrap": "wWw",
+        "wrapLen": 3
+      }
+    }
   },
   "arms": {
     "source": "The reference near arm (Arms1, E frame). Every row keeps its reference pixels and only moves sideways. The far arm (hidden in the reference) is the same arm, far-shaded and drawn behind the body.",
@@ -2357,17 +2880,17 @@
       "bentFistDy": -1,
       "bentFistRule": "on a bent arm (guard, recoil, wind-up, recover) the fist sits 1 px higher on the wrist",
       "fistFront": {
-        "use": "fist seen knuckles-on, punching toward the viewer: wider than the profile fist because the arm behind it is foreshortened",
+        "use": "open hand seen from the front, palm toward the viewer, fingers up (shove S view)",
         "anchor": [
           2,
-          2
+          4
         ],
         "rows": [
-          ".mLLm.",
-          "mLLLLm",
-          "LLmLLs",
-          "mLLLms",
-          ".sDDs."
+          "mLmL.",
+          "LLLLm",
+          "LLLLm",
+          "mLLLs",
+          ".sDs."
         ]
       },
       "palmUp": {
@@ -2491,11 +3014,9 @@
           1,
           1,
           1,
-          1,
           1
         ],
         "N": [
-          -1,
           -1,
           -1,
           -1,
@@ -3657,5 +4178,572 @@
   "targetState": {
     "rule": "Shove: on the impact frame (2) and not before, the target plays hitReact once, then its idle; before it the target holds its plain guard",
     "state": "hitReact"
+  },
+  "frontal": {
+    "rule": "S and N are built from their reference frames: legs keep their rows (every leg drops the frame's bob rows so the feet stay down); the arms are authored band arms from each shoulder (bent guard arms with the fists up at the chin; a punch toward or away from the viewer is a short, foreshortened straight arm). In S the arms are in front of the body; in N they are behind it.",
+    "legLift": {
+      "R": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "L": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "legLiftRule": "not used (named leg poses)",
+    "views": {
+      "S": {
+        "legPose": {
+          "R": [
+            "plant",
+            "plant",
+            "plant",
+            "plant",
+            "plant",
+            "plant"
+          ],
+          "L": [
+            "plant",
+            "plant",
+            "plant",
+            "plant",
+            "plant",
+            "plant"
+          ]
+        },
+        "legPoseRows": {
+          "plant": [],
+          "far": []
+        },
+        "bobRows": [
+          49
+        ],
+        "legRows": {
+          "R": [
+            41
+          ],
+          "L": [
+            41
+          ]
+        },
+        "legRepeatRows": {
+          "R": [
+            41
+          ],
+          "L": [
+            41
+          ]
+        },
+        "handDy": {
+          "R": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "L": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "armRows": {
+          "R": [
+            35
+          ],
+          "L": [
+            35
+          ]
+        },
+        "armRepeatRows": {
+          "R": [
+            35
+          ],
+          "L": [
+            35
+          ]
+        },
+        "armBand": {
+          "R": {
+            "pivot": [
+              25,
+              24
+            ],
+            "angle": [
+              10,
+              -25,
+              -45,
+              -45,
+              15,
+              10
+            ],
+            "elbow": [
+              {
+                "at": 7,
+                "angle": 192
+              },
+              {
+                "at": 7,
+                "angle": 170
+              },
+              null,
+              null,
+              {
+                "at": 7,
+                "angle": 190
+              },
+              {
+                "at": 7,
+                "angle": 192
+              }
+            ],
+            "scale": [
+              1,
+              0.8,
+              0.4,
+              0.4,
+              0.95,
+              1
+            ],
+            "fist": [
+              "up",
+              "up",
+              "front",
+              "front",
+              "up",
+              "up"
+            ],
+            "z": 4,
+            "pivotDx": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "L": {
+            "pivot": [
+              38,
+              24
+            ],
+            "angle": [
+              -10,
+              25,
+              45,
+              45,
+              -15,
+              -10
+            ],
+            "elbow": [
+              {
+                "at": 7,
+                "angle": 168
+              },
+              {
+                "at": 7,
+                "angle": 190
+              },
+              null,
+              null,
+              {
+                "at": 7,
+                "angle": 170
+              },
+              {
+                "at": 7,
+                "angle": 168
+              }
+            ],
+            "scale": [
+              1,
+              0.8,
+              0.4,
+              0.4,
+              0.95,
+              1
+            ],
+            "fist": [
+              "up",
+              "up",
+              "front",
+              "front",
+              "up",
+              "up"
+            ],
+            "z": 4,
+            "pivotDx": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "headDy": -1,
+        "armRule": "guard seen from the front: elbows down at the sides, forearms nearly upright, the fists in front of each shoulder at the top of the chest, just below where the long hair hangs (the hair layer draws over the arms); a punch toward the viewer is a short straight arm (50% length) bringing the fist in front of the chest centre; on the jab and cross the punching arm points at the viewer: the arm crosses in front of the chest at shoulder height (45%) to a knuckles-on fist (fistFront) just off the chest centre, outlined over the body",
+        "twist": {
+          "pelvis": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "shoulders": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "head": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "twistRule": "the body rotates into each punch: hips, shoulders and head shift sideways (shoulders most, torso sheared between hips and shoulders), toward the punching side's centre on the jab and further on the cross; the legs swing from the hip to the planted feet with the hips (hipDx), and the punching shoulder moves 1 px further in",
+        "hipDx": {
+          "R": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "L": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "footDx": {
+          "R": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "L": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "legPivot": 39,
+        "footFrom": {
+          "R": 56,
+          "L": 56
+        },
+        "variants": {
+          "0": [],
+          "1": [],
+          "2": [],
+          "3": [],
+          "4": [],
+          "5": []
+        }
+      },
+      "N": {
+        "legPose": {
+          "R": [
+            "plant",
+            "plant",
+            "plant",
+            "plant",
+            "plant",
+            "plant"
+          ],
+          "L": [
+            "plant",
+            "plant",
+            "plant",
+            "plant",
+            "plant",
+            "plant"
+          ]
+        },
+        "legPoseRows": {
+          "plant": [],
+          "far": []
+        },
+        "bobRows": [
+          49
+        ],
+        "legRows": {
+          "R": [
+            50
+          ],
+          "L": [
+            50
+          ]
+        },
+        "legRepeatRows": {
+          "R": [
+            50
+          ],
+          "L": [
+            50
+          ]
+        },
+        "handDy": {
+          "R": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "L": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "armRows": {
+          "R": [
+            35
+          ],
+          "L": [
+            35
+          ]
+        },
+        "armRepeatRows": {
+          "R": [
+            35
+          ],
+          "L": [
+            35
+          ]
+        },
+        "armBand": {
+          "R": {
+            "pivot": [
+              39,
+              24
+            ],
+            "angle": [
+              -12,
+              25,
+              15,
+              15,
+              -12,
+              -12
+            ],
+            "elbow": [
+              null,
+              null,
+              null,
+              null,
+              null,
+              null
+            ],
+            "scale": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "fist": [
+              "up",
+              "up",
+              "up",
+              "up",
+              "up",
+              "up"
+            ],
+            "z": -1,
+            "showTo": [
+              7,
+              7,
+              7,
+              7,
+              7,
+              7
+            ],
+            "pivotDx": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "L": {
+            "pivot": [
+              24,
+              24
+            ],
+            "angle": [
+              12,
+              -25,
+              -15,
+              -15,
+              12,
+              12
+            ],
+            "elbow": [
+              null,
+              null,
+              null,
+              null,
+              null,
+              null
+            ],
+            "scale": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "fist": [
+              "up",
+              "up",
+              "up",
+              "up",
+              "up",
+              "up"
+            ],
+            "z": -1,
+            "showTo": [
+              7,
+              7,
+              7,
+              7,
+              7,
+              7
+            ],
+            "pivotDx": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "headDy": -1,
+        "armRule": "from behind the forearms, wrists and fists are in front of the body: only the shoulders and upper arms show (straight band arms cut at 7 px, showTo), hanging slightly out in guard, swinging in when that arm punches away from the viewer",
+        "twist": {
+          "pelvis": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "shoulders": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "head": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "twistRule": "the body rotates into each punch: hips, shoulders and head shift sideways (shoulders most, torso sheared between hips and shoulders), toward the punching side's centre on the jab and further on the cross; the legs swing from the hip to the planted feet with the hips (hipDx), and the punching shoulder moves 1 px further in",
+        "hipDx": {
+          "R": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "L": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "footDx": {
+          "R": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "L": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "legPivot": 39,
+        "footFrom": {
+          "R": 56,
+          "L": 56
+        },
+        "variants": {
+          "0": [],
+          "1": [],
+          "2": [],
+          "3": [],
+          "4": [],
+          "5": []
+        }
+      }
+    },
+    "partVariants": {}
   }
 }
