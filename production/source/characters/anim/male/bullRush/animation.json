@@ -2,7 +2,7 @@
   "schema": "astro-fighters-character-animation-output/v1",
   "body": "male",
   "state": "bullRush",
-  "status": "E/W approved by user 2026-10-28 (v2 sprinter set, head-down charge with arms reaching forward, dust, shoulder ram, e1f5ef2; W mirrors E); S/N to author",
+  "status": "E/W approved by user 2026-10-28 (v2 sprinter set, head-down charge with arms reaching forward, dust, shoulder ram, e1f5ef2; W mirrors E); S/N CANDIDATE 2026-12-11 (v1, tools/late_sn.py)",
   "frames": 14,
   "fps": 12,
   "frameSize": [
@@ -15,10 +15,12 @@
   ],
   "sheetLayout": {
     "rows": [
+      "S",
       "E",
+      "N",
       "W"
     ],
-    "columns": "frames 0–13"
+    "columns": "frames 0\u201313"
   },
   "layers": {
     "body": "body.png",
@@ -193,6 +195,122 @@
       ],
       [
         -1,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ]
+    ],
+    "S": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ]
+    ],
+    "N": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
         0
       ],
       [

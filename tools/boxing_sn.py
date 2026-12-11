@@ -78,6 +78,10 @@ def sn(state, table=None, base='guard', gn=None):
             v = fr['views'][d]
             ext = lambda rows, src: src[:len(rows) + 3] if rows == src[:len(rows)] else rows
             v['bobRows'] = ext(v['bobRows'], stances.CROUCH_ROWS) if isinstance(v['bobRows'], list) else {sd: ext(r, stances.NEAR_ROWS if r == stances.NEAR_ROWS[:len(r)] else stances.CROUCH_ROWS) for sd, r in v['bobRows'].items()}
+    for d in ('S', 'N'):   # a crouch deeper than the guard's crouch rows (Cheap Shot's dip): more thigh/shin rows, still alternating
+        v = fr['views'][d]; need = max(dy) + (v.get('crouch') or 0); more = [50, 43, 56, 42, 57]
+        if isinstance(v['bobRows'], list):
+            v['bobRows'] = v['bobRows'] + [r for r in more if r not in v['bobRows']][:max(0, need - len(v['bobRows']))]
     hb = spec['bob'].get('head') or spec['bob']['dy']
     if min(hb) < 0:   # a jump lifts the body above the guard: the front/back head stays at row 0 (the afro's top row), as universal_sn
         for d in ('S', 'N'):

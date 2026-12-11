@@ -2,7 +2,7 @@
   "schema": "astro-fighters-character-animation-output/v1",
   "body": "male",
   "state": "cheapShot",
-  "status": "CANDIDATE 2026-11-06 (E/W; W mirrors E; S/N to author after approval)",
+  "status": "CANDIDATE 2026-11-06 (E/W; W mirrors E; S/N CANDIDATE 2026-12-11 (v1, tools/late_sn.py) after approval)",
   "frames": 10,
   "fps": 12,
   "frameSize": [
@@ -15,7 +15,9 @@
   ],
   "sheetLayout": {
     "rows": [
+      "S",
       "E",
+      "N",
       "W"
     ],
     "columns": "frames 0\u00e2\u0080\u00939"
@@ -171,6 +173,90 @@
       ],
       [
         3,
+        0
+      ]
+    ],
+    "S": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ]
+    ],
+    "N": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
         0
       ]
     ]
