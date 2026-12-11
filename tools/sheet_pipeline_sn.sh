@@ -8,8 +8,8 @@ python3 tools/$Mo.py $s >/dev/null 2>&1 || { echo SPECFAIL $s; exit 1; }
 python3 tools/$Sn.py $s || { echo SNFAIL $s; exit 1; }
 python3 -c "import sys;sys.path.insert(0,'tools/fight-gear');from add_state_config import add;add('$s')" >/dev/null 2>&1 || echo ADDFAIL $s
 node tools/character-posed.mjs male $s >/tmp/bx/$s.log 2>&1 || { echo RENDERFAIL $s; tail -3 /tmp/bx/$s.log; exit 1; }
-python3 tools/stances.py --outline $s >/dev/null 2>&1; python3 tools/$Mo.py --fx $s >/tmp/bx/$s.fx 2>&1 || { echo FXFAIL $s; tail -2 /tmp/bx/$s.fx; }
-python3 tools/$Sn.py --fx $s || echo SNFXFAIL $s
+python3 tools/stances.py --outline $s >/dev/null 2>&1
+MOD=$Mo python3 tools/$Sn.py --fx $s >/tmp/bx/$s.fx 2>&1 || { echo FXFAIL $s; tail -3 /tmp/bx/$s.fx; }
 python3 -c "
 import sys;sys.path.insert(0,'tools/fight-gear');from pathlib import Path;import hand_masks,glove_states,close_seams
 A=Path('production/source/characters/anim/male');hand_masks.run('$s');glove_states.run(A/'$s');close_seams.run(A/'$s')" >/dev/null 2>&1 || echo GLOVEFAIL $s

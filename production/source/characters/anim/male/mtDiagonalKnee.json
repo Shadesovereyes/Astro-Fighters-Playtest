@@ -7,7 +7,9 @@
   "fps": 12,
   "sourceDirection": "E",
   "directions": [
+    "S",
     "E",
+    "N",
     "W"
   ],
   "mirror": {
@@ -213,6 +215,66 @@
       ],
       [
         2,
+        0
+      ],
+      [
+        0,
+        0
+      ]
+    ],
+    "S": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ]
+    ],
+    "N": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
         0
       ],
       [
@@ -503,6 +565,34 @@
           "#LLmmmmm",
           ".#dddddd",
           "..######"
+        ]
+      },
+      "sToeDown": {
+        "use": "front view raised foot, instep toward the viewer, toes pointing slightly down (E/W toe30k seen from the front)",
+        "anchor": [
+          3,
+          -1
+        ],
+        "rows": [
+          "#mLLm#",
+          "#mLLLm#",
+          "#dmLLm#",
+          ".#dmd#",
+          "..###"
+        ]
+      },
+      "nToeDown": {
+        "use": "back view raised foot: heel then the sole tilting down to the toes (E/W toe30k seen from behind)",
+        "anchor": [
+          3,
+          -1
+        ],
+        "rows": [
+          "#dmmd#",
+          "#dmmmd#",
+          "#ddmmd#",
+          ".#ddd#",
+          "..###"
         ]
       }
     },
@@ -2450,11 +2540,11 @@
         "construction": "band",
         "hipX": 34,
         "hipRow": 40,
-        "kneeX": 46,
-        "kneeRow": 30,
+        "kneeX": 43,
+        "kneeRow": 24,
         "ankle": [
-          45,
-          21
+          53,
+          19
         ],
         "foot": "blade"
       },
@@ -2480,7 +2570,7 @@
         "kneeRow": 38,
         "ankle": [
           37,
-          38
+          40
         ],
         "foot": "toe30k"
       },
@@ -2554,7 +2644,48 @@
       145,
       146,
       153
-    ]
+    ],
+    "sections": {
+      "rule": "front/back-view kick-leg cross-sections read from the S and N reference legs (thigh rows 40-43, knee rows 44-46, calf rows 48-51, lower shin rows 52-54, wrap rows 55-57), lit in the centre; patterns are read back to front across the limb",
+      "S": {
+        "thigh": "mLLLs",
+        "shin": [
+          {
+            "from": 0,
+            "rows": "mmms"
+          },
+          {
+            "from": 2.5,
+            "rows": "mLmms"
+          },
+          {
+            "from": 6,
+            "rows": "sLs"
+          }
+        ],
+        "wrap": "wWw",
+        "wrapLen": 3
+      },
+      "N": {
+        "thigh": "mLLLm",
+        "shin": [
+          {
+            "from": 0,
+            "rows": "msms"
+          },
+          {
+            "from": 2.5,
+            "rows": "sLLLs"
+          },
+          {
+            "from": 6,
+            "rows": "dLL"
+          }
+        ],
+        "wrap": "wWw",
+        "wrapLen": 3
+      }
+    }
   },
   "arms": {
     "source": "The reference near arm (Arms1, E frame). Every row keeps its reference pixels and only moves sideways. The far arm (hidden in the reference) is the same arm, far-shaded and drawn behind the body.",
@@ -2734,17 +2865,17 @@
       "bentFistDy": -1,
       "bentFistRule": "on a bent arm (guard, recoil, wind-up, recover) the fist sits 1 px higher on the wrist",
       "fistFront": {
-        "use": "fist seen knuckles-on, punching toward the viewer: wider than the profile fist because the arm behind it is foreshortened",
+        "use": "fist seen knuckles-on, punched toward the viewer (S view)",
         "anchor": [
           2,
           2
         ],
         "rows": [
-          ".mLLm.",
-          "mLLLLm",
-          "LLmLLs",
-          "mLLLms",
-          ".sDDs."
+          ".mLm.",
+          "mLLLm",
+          "mLLLs",
+          "sLLms",
+          ".sDs."
         ]
       },
       "palmUp": {
@@ -4047,5 +4178,1199 @@
   "targetState": {
     "rule": "Diagonal Knee: on the impact frame (3) and not before, the target plays hitReact once, then its idle; before it the target holds its plain guard",
     "state": "hitReact"
+  },
+  "frontal": {
+    "rule": "S and N are built from their reference frames: legs keep their rows (every leg drops the frame's bob rows so the feet stay down); the arms are authored band arms from each shoulder (bent guard arms with the fists up at the chin; a punch toward or away from the viewer is a short, foreshortened straight arm). In S the arms are in front of the body; in N they are behind it.",
+    "legLift": {
+      "R": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "L": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "legLiftRule": "not used (named leg poses)",
+    "views": {
+      "S": {
+        "legPose": {
+          "R": [
+            "plant",
+            "plant",
+            "plant",
+            "plant",
+            "plant",
+            "plant",
+            "plant"
+          ],
+          "L": [
+            "plant",
+            "plant",
+            "plant",
+            "plant",
+            "plant",
+            "plant",
+            "plant"
+          ]
+        },
+        "legPoseRows": {
+          "plant": [],
+          "far": []
+        },
+        "bobRows": [
+          49,
+          53,
+          47,
+          52,
+          45
+        ],
+        "legRows": {
+          "R": [
+            41
+          ],
+          "L": [
+            41
+          ]
+        },
+        "legRepeatRows": {
+          "R": [
+            41
+          ],
+          "L": [
+            41
+          ]
+        },
+        "handDy": {
+          "R": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "L": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "armRows": {
+          "R": [
+            35
+          ],
+          "L": [
+            35
+          ]
+        },
+        "armRepeatRows": {
+          "R": [
+            35
+          ],
+          "L": [
+            35
+          ]
+        },
+        "armBand": {
+          "R": {
+            "pivot": [
+              25,
+              24
+            ],
+            "angle": [
+              25,
+              25,
+              25,
+              -40,
+              -40,
+              25,
+              25
+            ],
+            "elbow": [
+              {
+                "at": 7,
+                "angle": 196
+              },
+              {
+                "at": 7,
+                "angle": 196
+              },
+              {
+                "at": 7,
+                "angle": 196
+              },
+              {
+                "at": 7,
+                "angle": 200
+              },
+              {
+                "at": 7,
+                "angle": 200
+              },
+              {
+                "at": 7,
+                "angle": 196
+              },
+              {
+                "at": 7,
+                "angle": 196
+              }
+            ],
+            "scale": [
+              1,
+              1,
+              1,
+              0.8,
+              0.8,
+              1,
+              1
+            ],
+            "fist": [
+              "up",
+              "up",
+              "up",
+              "up",
+              "up",
+              "up",
+              "up"
+            ],
+            "z": 4,
+            "pivotDx": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "L": {
+            "pivot": [
+              38,
+              24
+            ],
+            "angle": [
+              -25,
+              -25,
+              -40,
+              50,
+              50,
+              -25,
+              -25
+            ],
+            "elbow": [
+              {
+                "at": 7,
+                "angle": 164
+              },
+              {
+                "at": 7,
+                "angle": 164
+              },
+              {
+                "at": 7,
+                "angle": 175
+              },
+              null,
+              null,
+              {
+                "at": 7,
+                "angle": 164
+              },
+              {
+                "at": 7,
+                "angle": 164
+              }
+            ],
+            "scale": [
+              1,
+              1,
+              0.9,
+              0.55,
+              0.55,
+              1,
+              1
+            ],
+            "fist": [
+              "up",
+              "up",
+              "up",
+              "front",
+              "front",
+              "up",
+              "up"
+            ],
+            "z": 4,
+            "pivotDx": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "headDy": -1,
+        "armRule": "guard seen from the front: elbows down at the sides, forearms nearly upright, the fists in front of each shoulder at the top of the chest, just below where the long hair hangs (the hair layer draws over the arms); a punch toward the viewer is a short straight arm (50% length) bringing the fist in front of the chest centre; on the jab and cross the punching arm points at the viewer: the arm crosses in front of the chest at shoulder height (45%) to a knuckles-on fist (fistFront) just off the chest centre, outlined over the body",
+        "twist": {
+          "pelvis": [
+            0,
+            0,
+            0,
+            1,
+            1,
+            0,
+            0
+          ],
+          "shoulders": [
+            0,
+            -1,
+            0,
+            2,
+            2,
+            0,
+            0
+          ],
+          "head": [
+            0,
+            0,
+            0,
+            1,
+            1,
+            0,
+            0
+          ]
+        },
+        "twistRule": "the body rotates into each punch: hips, shoulders and head shift sideways (shoulders most, torso sheared between hips and shoulders), toward the punching side's centre on the jab and further on the cross; the legs swing from the hip to the planted feet with the hips (hipDx), and the punching shoulder moves 1 px further in",
+        "hipDx": {
+          "R": [
+            0,
+            0,
+            0,
+            1,
+            1,
+            0,
+            0
+          ],
+          "L": [
+            0,
+            0,
+            0,
+            1,
+            1,
+            0,
+            0
+          ]
+        },
+        "footDx": {
+          "R": [
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1
+          ],
+          "L": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "legPivot": 39,
+        "footFrom": {
+          "R": 56,
+          "L": 56
+        },
+        "variants": {
+          "0": [
+            "S-muayThaiGuard-kneeR0",
+            "S-muayThaiGuard-kneeL0",
+            "S-muayThaiGuard-tiptoe"
+          ],
+          "1": [
+            "S-muayThaiGuard-kneeR0",
+            "S-muayThaiGuard-kneeL0"
+          ],
+          "2": [
+            "S-hikeR1",
+            "bend1",
+            "S-plantL1",
+            "S-liftR46"
+          ],
+          "3": [
+            "S-hikeR",
+            "bend2",
+            "S-kneeL",
+            "S-turn1",
+            "S-plantL",
+            "S-liftR41"
+          ],
+          "4": [
+            "S-hikeR",
+            "bend2",
+            "S-kneeL",
+            "S-turn1",
+            "S-plantL",
+            "S-liftR41"
+          ],
+          "5": [
+            "S-hikeR1",
+            "bend1",
+            "S-plantL1",
+            "S-liftR48"
+          ],
+          "6": [
+            "S-muayThaiGuard-kneeR0",
+            "S-muayThaiGuard-kneeL0",
+            "S-muayThaiGuard-tiptoe"
+          ]
+        }
+      },
+      "N": {
+        "legPose": {
+          "R": [
+            "plant",
+            "plant",
+            "plant",
+            "plant",
+            "plant",
+            "plant",
+            "plant"
+          ],
+          "L": [
+            "plant",
+            "plant",
+            "plant",
+            "plant",
+            "plant",
+            "plant",
+            "plant"
+          ]
+        },
+        "legPoseRows": {
+          "plant": [],
+          "far": []
+        },
+        "bobRows": [
+          49,
+          53,
+          47,
+          52,
+          45
+        ],
+        "legRows": {
+          "R": [
+            50
+          ],
+          "L": [
+            50
+          ]
+        },
+        "legRepeatRows": {
+          "R": [
+            50
+          ],
+          "L": [
+            50
+          ]
+        },
+        "handDy": {
+          "R": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "L": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "armRows": {
+          "R": [
+            35
+          ],
+          "L": [
+            35
+          ]
+        },
+        "armRepeatRows": {
+          "R": [
+            35
+          ],
+          "L": [
+            35
+          ]
+        },
+        "armBand": {
+          "R": {
+            "pivot": [
+              39,
+              24
+            ],
+            "angle": [
+              -25,
+              -25,
+              -25,
+              40,
+              40,
+              -25,
+              -25
+            ],
+            "elbow": [
+              {
+                "at": 7,
+                "angle": 164
+              },
+              {
+                "at": 7,
+                "angle": 164
+              },
+              {
+                "at": 7,
+                "angle": 164
+              },
+              null,
+              null,
+              {
+                "at": 7,
+                "angle": 164
+              },
+              {
+                "at": 7,
+                "angle": 164
+              }
+            ],
+            "scale": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "fist": [
+              "up",
+              "up",
+              "up",
+              "up",
+              "up",
+              "up",
+              "up"
+            ],
+            "z": -1,
+            "pivotDx": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "showTo": [
+              null,
+              null,
+              null,
+              7,
+              7,
+              null,
+              null
+            ]
+          },
+          "L": {
+            "pivot": [
+              24,
+              24
+            ],
+            "angle": [
+              25,
+              25,
+              40,
+              -15,
+              -15,
+              25,
+              25
+            ],
+            "elbow": [
+              {
+                "at": 7,
+                "angle": 196
+              },
+              {
+                "at": 7,
+                "angle": 196
+              },
+              null,
+              null,
+              null,
+              {
+                "at": 7,
+                "angle": 196
+              },
+              {
+                "at": 7,
+                "angle": 196
+              }
+            ],
+            "scale": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "fist": [
+              "up",
+              "up",
+              "up",
+              "up",
+              "up",
+              "up",
+              "up"
+            ],
+            "z": -1,
+            "pivotDx": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "showTo": [
+              null,
+              null,
+              7,
+              7,
+              7,
+              null,
+              null
+            ]
+          }
+        },
+        "headDy": -1,
+        "armRule": "from behind the forearms, wrists and fists are in front of the body: only the shoulders and upper arms show (straight band arms cut at 7 px, showTo), hanging slightly out in guard, swinging in when that arm punches away from the viewer",
+        "twist": {
+          "pelvis": [
+            0,
+            0,
+            0,
+            -1,
+            -1,
+            0,
+            0
+          ],
+          "shoulders": [
+            0,
+            1,
+            0,
+            -2,
+            -2,
+            0,
+            0
+          ],
+          "head": [
+            0,
+            0,
+            0,
+            -1,
+            -1,
+            0,
+            0
+          ]
+        },
+        "twistRule": "the body rotates into each punch: hips, shoulders and head shift sideways (shoulders most, torso sheared between hips and shoulders), toward the punching side's centre on the jab and further on the cross; the legs swing from the hip to the planted feet with the hips (hipDx), and the punching shoulder moves 1 px further in",
+        "hipDx": {
+          "R": [
+            0,
+            0,
+            0,
+            -1,
+            -1,
+            0,
+            0
+          ],
+          "L": [
+            0,
+            0,
+            0,
+            -1,
+            -1,
+            0,
+            0
+          ]
+        },
+        "footDx": {
+          "R": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "L": [
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1
+          ]
+        },
+        "legPivot": 39,
+        "footFrom": {
+          "R": 56,
+          "L": 56
+        },
+        "variants": {
+          "0": [
+            "N-muayThaiGuard-kneeR0",
+            "N-muayThaiGuard-kneeL0",
+            "N-muayThaiGuard-tiptoe"
+          ],
+          "1": [
+            "N-muayThaiGuard-kneeR0",
+            "N-muayThaiGuard-kneeL0"
+          ],
+          "2": [
+            "N-hikeR1",
+            "bend1",
+            "N-plantL1",
+            "N-liftR46"
+          ],
+          "3": [
+            "N-hikeR",
+            "bend2",
+            "N-kneeL",
+            "N-turn1",
+            "N-plantL",
+            "N-liftR41"
+          ],
+          "4": [
+            "N-hikeR",
+            "bend2",
+            "N-kneeL",
+            "N-turn1",
+            "N-plantL",
+            "N-liftR41"
+          ],
+          "5": [
+            "N-hikeR1",
+            "bend1",
+            "N-plantL1",
+            "N-liftR48"
+          ],
+          "6": [
+            "N-muayThaiGuard-kneeR0",
+            "N-muayThaiGuard-kneeL0",
+            "N-muayThaiGuard-tiptoe"
+          ]
+        }
+      }
+    },
+    "partVariants": {
+      "S-muayThaiGuard-kneeR0": {
+        "knee": {
+          "side": "R",
+          "dx": -1,
+          "rows": [
+            41,
+            46,
+            57
+          ]
+        }
+      },
+      "S-muayThaiGuard-kneeL0": {
+        "knee": {
+          "side": "L",
+          "dx": 1,
+          "rows": [
+            41,
+            46,
+            57
+          ]
+        }
+      },
+      "S-muayThaiGuard-tiptoe": {
+        "tiptoe": {
+          "side": "L",
+          "hem": 54,
+          "up": 3,
+          "shoe": 60,
+          "foot": {
+            "at": [
+              37,
+              57
+            ],
+            "sample": {
+              "#": [
+                36,
+                61
+              ],
+              "s": [
+                37,
+                61
+              ]
+            },
+            "rows": [
+              "#sss#.",
+              "#sss#.",
+              "#ssss#",
+              "#ssss#",
+              "#ssss#",
+              "#ssss#",
+              "######"
+            ]
+          }
+        }
+      },
+      "N-muayThaiGuard-kneeR0": {
+        "knee": {
+          "side": "R",
+          "dx": 1,
+          "rows": [
+            41,
+            46,
+            57
+          ]
+        }
+      },
+      "N-muayThaiGuard-kneeL0": {
+        "knee": {
+          "side": "L",
+          "dx": -1,
+          "rows": [
+            41,
+            46,
+            57
+          ]
+        }
+      },
+      "N-muayThaiGuard-tiptoe": {
+        "tiptoe": {
+          "side": "L",
+          "hem": 54,
+          "up": 3,
+          "shoe": 60,
+          "foot": {
+            "at": [
+              20,
+              57
+            ],
+            "sample": {
+              "#": [
+                21,
+                61
+              ],
+              "s": [
+                23,
+                61
+              ]
+            },
+            "rows": [
+              ".#sss#",
+              ".#sss#",
+              "#ssss#",
+              "#ssss#",
+              "#ssss#",
+              "#ssss#",
+              "######"
+            ]
+          }
+        }
+      },
+      "S-hikeR1": {
+        "span": [
+          25,
+          37
+        ],
+        "headX": 31,
+        "hike": [
+          -1,
+          0
+        ]
+      },
+      "bend1": {
+        "bob": 1
+      },
+      "S-plantL1": {
+        "plant": {
+          "side": "L",
+          "dx": -1
+        }
+      },
+      "S-liftR46": {
+        "tiptoe": {
+          "side": "R",
+          "hem": 54,
+          "up": 10,
+          "shoe": 60,
+          "keep": 0,
+          "foot": {
+            "at": [
+              20,
+              50
+            ],
+            "sample": {
+              "#": [
+                21,
+                61
+              ],
+              "s": [
+                23,
+                61
+              ]
+            },
+            "rows": [
+              ".#sss#",
+              "#ssss#",
+              "#ssss#",
+              "#ssss#",
+              ".#ss#.",
+              "..##.."
+            ]
+          }
+        }
+      },
+      "S-hikeR": {
+        "span": [
+          25,
+          37
+        ],
+        "headX": 31,
+        "hike": [
+          -2,
+          0
+        ],
+        "tilt": [
+          0,
+          1
+        ]
+      },
+      "bend2": {
+        "bob": 2
+      },
+      "S-kneeL": {
+        "knee": {
+          "side": "L",
+          "dx": 1,
+          "rows": [
+            41,
+            48,
+            58
+          ]
+        }
+      },
+      "S-turn1": {
+        "rotate": {
+          "center": 31,
+          "far": "right",
+          "drop": {
+            "torso": [
+              34
+            ],
+            "pelvis": [
+              35
+            ]
+          },
+          "nearDx": 0,
+          "headDx": 1,
+          "armDx": {
+            "R": 0,
+            "L": -1
+          }
+        },
+        "shade": {
+          "from": 34,
+          "far": "right"
+        }
+      },
+      "S-plantL": {
+        "plant": {
+          "side": "L",
+          "dx": -2
+        }
+      },
+      "S-liftR41": {
+        "tiptoe": {
+          "side": "R",
+          "hem": 54,
+          "up": 15,
+          "shoe": 60,
+          "keep": 4,
+          "foot": {
+            "at": [
+              20,
+              45
+            ],
+            "sample": {
+              "#": [
+                21,
+                61
+              ],
+              "s": [
+                23,
+                61
+              ]
+            },
+            "rows": [
+              ".#sss#",
+              "#ssss#",
+              "#ssss#",
+              "#ssss#",
+              ".#ss#.",
+              "..##.."
+            ]
+          },
+          "z": 4
+        }
+      },
+      "S-liftR48": {
+        "tiptoe": {
+          "side": "R",
+          "hem": 54,
+          "up": 8,
+          "shoe": 60,
+          "keep": 0,
+          "foot": {
+            "at": [
+              20,
+              52
+            ],
+            "sample": {
+              "#": [
+                21,
+                61
+              ],
+              "s": [
+                23,
+                61
+              ]
+            },
+            "rows": [
+              ".#sss#",
+              "#ssss#",
+              "#ssss#",
+              "#ssss#",
+              ".#ss#.",
+              "..##.."
+            ]
+          }
+        }
+      },
+      "N-hikeR1": {
+        "span": [
+          25,
+          37
+        ],
+        "headX": 31,
+        "hike": [
+          0,
+          -1
+        ]
+      },
+      "N-plantL1": {
+        "plant": {
+          "side": "L",
+          "dx": 1
+        }
+      },
+      "N-liftR46": {
+        "tiptoe": {
+          "side": "R",
+          "hem": 54,
+          "up": 10,
+          "shoe": 60,
+          "keep": 0,
+          "foot": {
+            "at": [
+              37,
+              50
+            ],
+            "sample": {
+              "#": [
+                35,
+                61
+              ],
+              "s": [
+                37,
+                61
+              ]
+            },
+            "rows": [
+              "#sss#.",
+              "#ssss#",
+              "#ssss#",
+              "#ssss#",
+              ".#ss#.",
+              "..##.."
+            ]
+          }
+        }
+      },
+      "N-hikeR": {
+        "span": [
+          25,
+          37
+        ],
+        "headX": 31,
+        "hike": [
+          0,
+          -2
+        ],
+        "tilt": [
+          1,
+          0
+        ]
+      },
+      "N-kneeL": {
+        "knee": {
+          "side": "L",
+          "dx": -1,
+          "rows": [
+            41,
+            48,
+            58
+          ]
+        }
+      },
+      "N-turn1": {
+        "rotate": {
+          "center": 31,
+          "far": "right",
+          "drop": {
+            "torso": [
+              34
+            ],
+            "pelvis": [
+              35
+            ]
+          },
+          "nearDx": 0,
+          "headDx": 1,
+          "armDx": {
+            "L": 0,
+            "R": -1
+          }
+        },
+        "shade": {
+          "from": 34,
+          "far": "right"
+        }
+      },
+      "N-plantL": {
+        "plant": {
+          "side": "L",
+          "dx": 2
+        }
+      },
+      "N-liftR41": {
+        "tiptoe": {
+          "side": "R",
+          "hem": 54,
+          "up": 15,
+          "shoe": 60,
+          "keep": 4,
+          "foot": {
+            "at": [
+              37,
+              45
+            ],
+            "sample": {
+              "#": [
+                35,
+                61
+              ],
+              "s": [
+                37,
+                61
+              ]
+            },
+            "rows": [
+              "#sss#.",
+              "#ssss#",
+              "#ssss#",
+              "#ssss#",
+              ".#ss#.",
+              "..##.."
+            ]
+          }
+        }
+      },
+      "N-liftR48": {
+        "tiptoe": {
+          "side": "R",
+          "hem": 54,
+          "up": 8,
+          "shoe": 60,
+          "keep": 0,
+          "foot": {
+            "at": [
+              37,
+              52
+            ],
+            "sample": {
+              "#": [
+                35,
+                61
+              ],
+              "s": [
+                37,
+                61
+              ]
+            },
+            "rows": [
+              "#sss#.",
+              "#ssss#",
+              "#ssss#",
+              "#ssss#",
+              ".#ss#.",
+              "..##.."
+            ]
+          }
+        }
+      }
+    }
   }
 }

@@ -10,10 +10,10 @@ hooks swing the elbow out to shoulder height and the forearm back across, upperc
 the overhand comes over the top and chops down across the face.
 Frames are the spec's (before smear --insert), so the pipeline's inserted in-between copies frame k-1 in S/N.
 Run per state: tools/sheet_pipeline_sn.sh <state> (MOD=boxing_sheet SN=boxing_sn)."""
-import sys, os, math, json, subprocess, io
+import sys, os, math, json, subprocess, io, copy
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import strikes_sn, stances   # this repo's (the project-files tools folder holds an older strikes_sn)
 import universal_sn as U
-import strikes_sn, stances
 from gen import load, save
 R_, D = strikes_sn.R, strikes_sn.D
 G = stances.GA
@@ -60,11 +60,24 @@ SN = {
                      4: dict(L=(-100, 135, 0.8, 'up'), tw=LEADBIG), 5: dict(L=L_BACK, tw=(0, -1, 0))},
 }
 
-def sn(state):
-    """the freshly built E/W spec (boxing_sheet.py) + the S/N frontal views"""
+def sn(state, table=None, base='guard', gn=None):
+    """the freshly built E/W spec + the S/N frontal views. table: {frame: overrides} (S semantics): R/L arms (NR/NL back
+    view), pdx, tw, and the strikes_sn leg keys: kick/kick2 = (side, pose key), kz, var (heavyAttack part variants, S-
+    names), lift = (side, hem row) for a knee raised toward the viewer"""
+    table = table or SN[state]; gn = gn or stances.GN
     spec = load(D + state + '.json')
-    assert 'frontal' not in spec, 'rebuild the E/W spec first (boxing_sheet.py %s)' % state
-    spec = stances.frontal('guard', spec); fr = spec['frontal']; F = spec['frames']
+    assert 'frontal' not in spec, 'rebuild the E/W spec first (%s)' % state
+    spec = stances.frontal(base, spec); fr = spec['frontal']; F = spec['frames']; dy = spec['bob']['dy']
+    if base == 'muayThaiGuard':   # the lead heel stays up only where E's lead foot is on its toes (strikes_sn)
+        lead = [spec['legs']['poses'][i] for i in spec['legs']['far']]
+        for d in ('S', 'N'):
+            for k, vs in fr['views'][d]['variants'].items():
+                if lead[int(k)].get('foot') != 'toe60': vs[:] = [n for n in vs if 'tiptoe' not in fr['partVariants'].get(n, {})]
+    if any(any(x in o for x in ('kick', 'var', 'lift')) for o in table.values()):
+        for d in ('S', 'N'):
+            v = fr['views'][d]
+            ext = lambda rows, src: src[:len(rows) + 3] if rows == src[:len(rows)] else rows
+            v['bobRows'] = ext(v['bobRows'], stances.CROUCH_ROWS) if isinstance(v['bobRows'], list) else {sd: ext(r, stances.NEAR_ROWS if r == stances.NEAR_ROWS[:len(r)] else stances.CROUCH_ROWS) for sd, r in v['bobRows'].items()}
     hb = spec['bob'].get('head') or spec['bob']['dy']
     if min(hb) < 0:   # a jump lifts the body above the guard: the front/back head stays at row 0 (the afro's top row), as universal_sn
         for d in ('S', 'N'):
@@ -72,11 +85,11 @@ def sn(state):
             v['headDy'] = [(h0[k] if isinstance(h0, list) else h0) + max(0, -hb[k]) for k in range(F)]
     for d in ('S', 'N'):
         v = fr['views'][d]; ab = v['armBand']; sg = 1 if d == 'S' else -1
-        for k, o in SN[state].items():
+        for k, o in table.items():
             for sd in 'RL':
                 t = o.get('N' + sd) if d == 'N' and ('N' + sd) in o else (o.get(sd) if d == 'S' else (strikes_sn.mirror_arm(o[sd]) if sd in o else None))
                 if t is None: continue
-                if d == 'N' and o.get(sd) in (L_BACK, R_BACK, R_LOAD): t = stances.GN[sd]   # settling back into the guard: from behind, upper arms only (no glove popping over the shoulder)
+                if d == 'N' and o.get(sd) in (L_BACK, R_BACK, R_LOAD): t = gn[sd]   # settling back into the guard: from behind, upper arms only (no glove popping over the shoulder)
                 elif d == 'N' and 'N' + sd not in o and o[sd][3] == 'front' and o[sd][1] is None: t = (15 if sd == 'R' else -15, None, 1, 'up')   # a straight thrown away from the viewer: only the upper arm shows, the glove hidden in front of him (as the approved Muay Thai jab N)
                 a, e, sc, fist, *eat = t; b = ab[sd]
                 if d == 'N' and sd in o and not (o[sd][1] is not None and ((10 < o[sd][1] % 360 < 170) if sd == 'R' else (190 < o[sd][1] % 360 < 350))): e = None; sc = 1   # upper arm only (showTo below)
@@ -91,7 +104,22 @@ def sn(state):
             if 'tw' in o:
                 for i, part in enumerate(('pelvis', 'shoulders', 'head')): v['twist'][part][k] += sg * o['tw'][i]
                 for sd in 'RL': v['hipDx'][sd][k] += sg * o['tw'][0]
-    if any(o.get(sd, (0, 0, 0, ''))[3] == 'front' for o in SN[state].values() for sd in 'RL'):   # a fist at the viewer, knuckles on (the approved karate S fist); the glove is drawn over it
+            for kk in ('kick', 'kick2'):   # strikes_sn leg machinery
+                if kk not in o: continue
+                side, key = o[kk]
+                lb = v.setdefault('legBand', {'sides': {'R': [False] * F, 'L': [False] * F}, 'pose': {'R': [None] * F, 'L': [None] * F},
+                                              'z': {'R': [3.5 if d == 'S' else 1.5] * F, 'L': [3.5 if d == 'S' else 1.5] * F}, 'offset': {'R': 0, 'L': 0}})
+                lb['sides'][side][k] = True; lb['pose'][side][k] = strikes_sn.legpose(spec, d, key, side, max(dy[k], 0) - 1)
+                v['legPose'][side][k] = 'plant'
+                if kk == 'kick' and 'kz' in o: lb['z'][side][k] = o['kz'] if d == 'S' else 3.5 - o['kz']
+            if 'var' in o:
+                v['variants'][str(k)] = [n.replace('S-', d + '-', 1) for n in o['var']]
+                for n in v['variants'][str(k)]:
+                    if n not in fr['partVariants']: fr['partVariants'][n] = copy.deepcopy(strikes_sn.HEAVY['frontal']['partVariants'].get(n) or strikes_sn.VARS[n])
+            if 'lift' in o:
+                side, hemOut = o['lift']; tv = strikes_sn.lift_variant(d, side, hemOut); n = '%s-lift%s%d' % (d, side, hemOut)
+                fr['partVariants'][n] = tv; v['variants'].setdefault(str(k), []).append(n)
+    if any(o.get(sd, (0, 0, 0, ''))[3] == 'front' for o in table.values() for sd in 'RL'):   # a fist at the viewer, knuckles on (the approved karate S fist); the glove is drawn over it
         spec['arms']['band']['fistFront'] = {'use': 'fist seen knuckles-on, punched toward the viewer (S view)', 'anchor': [2, 2], 'rows': ['.mLm.', 'mLLLm', 'mLLLs', 'sLLms', '.sDs.']}
     spec['status'] = spec['status'].replace('S/N to author', 'S/N CANDIDATE 2026-12-11 (v1)')
     save(spec, D + state + '.json'); print(state, 'S/N', F, 'frames')
@@ -113,11 +141,13 @@ def hand(spec, d, k, side, layers):
                     if q[3] == 255 and q[:3] != (0, 0, 0) and (best is None or (xx - x) ** 2 + (yy - y) ** 2 < best[0]): best = ((xx - x) ** 2 + (yy - y) ** 2, xx, yy)
     return (best[1], best[2]) if best else (round(x), round(y))
 
-def fx(state):
-    """the clip's impact splashes (astro anchored table) on rows S and N at the striking glove: in S on the glove (the
-    target is toward the viewer), in N only where it shows outside the figure (the target is beyond him)"""
+def fx(state, mod=None, points=None):
+    """the clip's own E/W fx (astro.fx), then its impact splashes (astro anchored table) on row S: at the striking glove
+    ('hand' = R, 'farhand' = L) or at the contact height below the head top ('head': knees and kicks land at the viewer);
+    N gets none (the contact is in front of him, hidden by his back)"""
     from PIL import Image
-    import astro, boxing_sheet   # noqa: registers the clips
+    import importlib, astro
+    importlib.import_module(mod or os.environ.get('MOD', 'boxing_sheet')); astro.fx(state)
     d = D + state + '/'; spec = load(D + state + '.json'); f = d + 'fx.png'
     lays = [Image.open(d + n).convert('RGBA') for n in ('body.png', 'arms.png', 'male-gi.png') if os.path.exists(d + n)]
     out = Image.open(f).convert('RGBA') if os.path.exists(f) else Image.new('RGBA', lays[0].size)
@@ -128,8 +158,13 @@ def fx(state):
         for name, an, dx, dy, *_ in items:
             side = 'L' if an == 'farhand' else 'R'; pat = astro.NPAT[name]; h, w = len(pat), len(pat[0])
             for row, v in ((0, 'S'),):   # N: the contact is in front of him, hidden by his back
-                hx, hy = hand(spec, v, k, side, lays[1:2] + lays[:1])
-                x0 = hx - (w - 1) // 2; y0 = hy + (dy if dy < 0 else 0) - (h - 1) // 2
+                if an == 'head' and points and k in points: hx, hy = points[k]   # the kicking foot / the knee toward the viewer
+                elif an == 'head':
+                    opq = [(x, y) for y in range(64) for x in range(64) if lays[0].getpixel((k * 64 + x, row * 64 + y))[3]]
+                    top = min(y for _, y in opq); hd = [x for x, y in opq if y <= top + 9]; hx, hy = (min(hd) + max(hd)) // 2, top + dy
+                else:
+                    hx, hy = hand(spec, v, k, side, lays[1:2] + lays[:1]); hy += (dy if dy < 0 else 0)
+                x0 = hx - (w - 1) // 2; y0 = hy - (h - 1) // 2
                 for yy, line in enumerate(pat):
                     for xx, ch in enumerate(line):
                         if ch == '.': continue
@@ -143,6 +178,10 @@ def restore(state):
     """the approved E/W pixels from HEAD into rows E and W of every 4-row sheet (S, E, N, W); a sheet HEAD lacks keeps its render"""
     strikes_sn.restore(state)
     a = json.load(open(D + state + '/animation.json'))
+    rm = a.get('rootMotion', {})
+    if 'E' in rm and any(y for _, y in rm['E']):   # jumps lift the whole body (Christopher 2026-12-08): the front/back views rise with E's root dy, no x travel
+        for dn in ('S', 'N'): rm[dn] = [[0, y] for _, y in rm['E']]
+        json.dump(a, open(D + state + '/animation.json', 'w'), indent=2)
     h = json.loads(subprocess.check_output(['git', '-C', R_, 'show', 'HEAD:' + os.path.relpath(D + state + '/animation.json', R_)]))
     bad = [k for k in ('frames', 'clips') if a[k] != h[k]] + [dn for dn in ('E', 'W') if a['events'].get(dn) != h['events'].get(dn) or a.get('rootMotion', {}).get(dn) != h.get('rootMotion', {}).get(dn)]
     print(state, 'animation.json E/W', 'MATCH HEAD' if not bad else 'DIFFERS: %s' % bad)
