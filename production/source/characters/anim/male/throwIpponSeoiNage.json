@@ -1029,26 +1029,26 @@
       },
       {
         "construction": "band",
-        "angle": 160,
+        "angle": -170,
         "elbow": {
           "at": 8,
-          "angle": 260
+          "angle": 100
         }
       },
       {
         "construction": "band",
-        "angle": 160,
+        "angle": -170,
         "elbow": {
           "at": 8,
-          "angle": 260
+          "angle": 100
         }
       },
       {
         "construction": "band",
-        "angle": 160,
+        "angle": -170,
         "elbow": {
           "at": 8,
-          "angle": 260
+          "angle": 100
         }
       },
       {
@@ -1151,26 +1151,26 @@
       },
       {
         "construction": "band",
-        "angle": -60,
+        "angle": -20,
         "elbow": {
           "at": 8,
-          "angle": -120
+          "angle": -60
         }
       },
       {
         "construction": "band",
-        "angle": -60,
+        "angle": -20,
         "elbow": {
           "at": 8,
-          "angle": -120
+          "angle": -60
         }
       },
       {
         "construction": "band",
-        "angle": -60,
+        "angle": -20,
         "elbow": {
           "at": 8,
-          "angle": -120
+          "angle": -60
         }
       },
       {
@@ -2145,8 +2145,7 @@
       ]
     },
     "throwerOverFrames": [
-      3,
-      4
+      3
     ],
     "throwerOverRule": "on these frames the thrower (turned in, the receiver on his back) is drawn over the receiver: held far arm, holder far arm, held body, holder body, holder arms, held arms"
   },

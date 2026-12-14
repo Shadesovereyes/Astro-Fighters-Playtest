@@ -214,8 +214,8 @@
         0
       ],
       [
-        4,
-        -16
+        8,
+        -28
       ],
       [
         40,
@@ -259,7 +259,7 @@
       ],
       [
         0,
-        0
+        12
       ]
     ],
     "W": [
@@ -276,8 +276,8 @@
         0
       ],
       [
-        -4,
-        -16
+        -8,
+        -28
       ],
       [
         -40,
@@ -321,7 +321,7 @@
       ],
       [
         0,
-        0
+        12
       ]
     ]
   },
@@ -838,18 +838,18 @@
       },
       {
         "construction": "band",
-        "angle": -62,
+        "angle": -80,
         "elbow": {
           "at": 8,
-          "angle": -100
+          "angle": -85
         }
       },
       {
         "construction": "band",
-        "angle": -62,
+        "angle": -80,
         "elbow": {
           "at": 8,
-          "angle": -100
+          "angle": -85
         }
       },
       {
@@ -1954,8 +1954,7 @@
       ]
     },
     "throwerOverFrames": [
-      3,
-      4
+      3
     ],
     "throwerOverRule": "on these frames the thrower (turned in, the receiver on his back) is drawn over the receiver: held far arm, holder far arm, held body, holder body, holder arms, held arms"
   },

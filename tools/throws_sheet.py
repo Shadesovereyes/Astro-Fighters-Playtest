@@ -179,22 +179,23 @@ def utsurigoshi():
     return a, b, 8, 'Utsuri Goshi', 'Mount', {}, [6]
 
 LAYFROM = {}   # rows whose Mount layering starts earlier than act + 3
-OVER = {'IpponSeoiNage': [3, 4], 'MoroteSeoiNage': [3], 'ArmThrow': [3]}   # thrower drawn over the man on his back (pair.throwerOverFrames)
+OVER = {'IpponSeoiNage': [3], 'MoroteSeoiNage': [3], 'ArmThrow': [3]}   # thrower drawn over the man on his back (pair.throwerOverFrames)
 
 def seoi(two_hands):
     """Ippon (one arm hooked up under his armpit, deep squat, high flight) / Morote (both grips in front, elbows low,
     half squat, one frame quicker); over the shoulder, flat in front, thrower follows into Mount"""
     squat = dict(ln='ms-wide-lead', lf='ms-wide-rear')
     if two_hands:
-        arms = dict(an=band(-30, -150), af=band(-40, -160))
+        load = dict(an=band(-60, -165), af=band(-70, -170))                                       # both fists at his chin, elbows down
+        pull = dict(an=band(-15, -70), af=band(-20, -75))                                         # both fists yanked to the hip
         a = [T(0), T(1), T(2),
-             T(3, **squat, bob=(3, 4, 3), lean=(0, 6), **arms),                                    # 3 load: half squat, both grips in
-             T(4, bob=(1, 3, 1), lean=(0, 10), **arms),                                            # 4 drive + bow in one (onion on him)
-             T(6, lean=(0, 10), **arms), T(6, lean=(0, 10), **arms)] + mount_follow()                # 5 IMPACT (held), 6 held
-        b = [U(0), U(1), U(2), U(3, root=(4, -16)), U(4, root=(42, 0)), U(6, root=(0, 16)), U(7, root=(2, 0)), U(8),
-             SB(6, **ARMS_BACK), SB(7, **ARMS_BACK)] + [MBOT(k) for k in range(4)]
+             T(3, **squat, bob=(2, 3, 2), lean=(0, 5), **load),                                    # 3 load: half squat, two-hand grip
+             T(4, bob=(1, 2, 1), lean=(0, 10), **pull),                                            # 4 snap: sharp bow, fists to the hip
+             T(6, lean=(0, 10), **pull), T(6, lean=(0, 10), **pull)] + mount_follow()                # 5 IMPACT (held), 6 held
+        b = [U(0), U(1), U(2), U(3, root=(4, -8), **ARMS_BACK), F(U(4, root=(44, 4)), **ARMS_BACK), U(6, root=(-2, 12)),
+             U(7, root=(2, 0)), U(8), SB(6, **ARMS_BACK), SB(7, **ARMS_BACK)] + [MBOT(k) for k in range(4)]
         return a, b, 5, 'Morote Seoi Nage', 'Mount', {3: [('puff', (36, 61))]}, [4]
-    arms = dict(an=band(160, 260), af=band(-60, -120))
+    arms = dict(an=band(-170, 100), af=band(-20, -60))   # near elbow up beside his head (the hook), far hand pulls the sleeve to the hip
     a = [T(0), T(1), T(2),
          T(3, **squat, bob=(6, 7, 6), lean=(0, 6), **arms),                                        # 3 load: deep squat, arm hooked up
          T(4, **squat, bob=(4, 6, 4), lean=(0, 8), **arms),                                        # 4 he is on the back
@@ -202,7 +203,7 @@ def seoi(two_hands):
          T(6, lean=(0, 10)), T(6, lean=(0, 10))] + mount_follow()                                   # 6 IMPACT (held), 7 held
     # over the shoulder: chest on his back, head beyond the far shoulder and above the thrower's head (no head clipping),
     # then carried past him before turning over
-    b = [U(0), U(1), U(2), U(3, root=(4, -16)), U(4, root=(40, 0)), U(5, root=(-4, 0)), U(6, root=(6, 16)), U(7, root=(2, 0)), U(8),
+    b = [U(0), U(1), U(2), U(3, root=(8, -28), an=band(-80, -85)), U(4, root=(40, 0), an=band(-80, -85)), U(5, root=(-4, 0)), U(6, root=(6, 16)), U(7, root=(2, 0)), U(8),
          SB(6, **ARMS_BACK), SB(7, **ARMS_BACK)] + [MBOT(k) for k in range(4)]
     return a, b, 6, 'Ippon Seoi Nage', 'Mount', {3: [('puff', (36, 61))]}, [5]
 def ipponseoinage(): return seoi(False)
