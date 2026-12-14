@@ -674,12 +674,12 @@
       {
         "name": "um-knee",
         "construction": "band",
-        "hipX": 32,
-        "hipRow": 42,
-        "kneeX": 25,
-        "kneeRow": 38,
+        "hipX": 31,
+        "hipRow": 44,
+        "kneeX": 27,
+        "kneeRow": 49,
         "ankle": [
-          26,
+          21,
           47
         ],
         "foot": "toe30k"
@@ -687,10 +687,10 @@
       {
         "name": "um-reap",
         "construction": "band",
-        "hipX": 32,
-        "hipRow": 42,
-        "kneeX": 26,
-        "kneeRow": 34,
+        "hipX": 30,
+        "hipRow": 45,
+        "kneeX": 25,
+        "kneeRow": 36,
         "ankle": [
           20,
           26
@@ -700,10 +700,10 @@
       {
         "name": "um-high",
         "construction": "band",
-        "hipX": 32,
-        "hipRow": 42,
-        "kneeX": 28,
-        "kneeRow": 32,
+        "hipX": 30,
+        "hipRow": 45,
+        "kneeX": 27,
+        "kneeRow": 33,
         "ankle": [
           24,
           22
@@ -765,10 +765,10 @@
       {
         "name": "hg-sweep",
         "construction": "band",
-        "hipX": 32,
-        "hipRow": 42,
-        "kneeX": 25,
-        "kneeRow": 45,
+        "hipX": 30,
+        "hipRow": 44,
+        "kneeX": 24,
+        "kneeRow": 46,
         "ankle": [
           18,
           48
@@ -778,10 +778,10 @@
       {
         "name": "hg-high",
         "construction": "band",
-        "hipX": 32,
-        "hipRow": 42,
-        "kneeX": 24,
-        "kneeRow": 42,
+        "hipX": 30,
+        "hipRow": 44,
+        "kneeX": 23,
+        "kneeRow": 43,
         "ankle": [
           16,
           41

@@ -19,18 +19,19 @@ SS0, SSB0 = load(D + 'clinchSweepingShoulder.json'), load(D + 'clinchSweepingSho
 MT0, MB0 = load(D + 'mountTop.json'), load(D + 'mountBottom.json')
 P = lambda name, hx, hr, kx, kr, ax, ar, foot: {'name': name, 'construction': 'band', 'hipX': hx, 'hipRow': hr, 'kneeX': kx, 'kneeRow': kr, 'ankle': [ax, ar], 'foot': foot}
 SUP = {'name': 'sup-far', 'construction': 'band', 'hipX': 31, 'hipRow': 42, 'kneeX': 31, 'kneeRow': 50, 'footX': 32, 'wrapRow': 56, 'foot': 'flat'}
-# thrower legs, in the frame's own (unflipped) coordinates: when the thrower has turned in (faceFlip), "behind" (-x) is
+# raised legs leave from the back of the seat (hip 30,44-45), not the waist, so the buttock stays covered (Christopher
+# 2026-12-14: check for shearing/exposure of the buttocks). Thrower legs, in the frame's own (unflipped) coordinates: when the thrower has turned in (faceFlip), "behind" (-x) is
 # toward the receiver. Straight legs keep the knee on the hip-ankle line (no hyperextension, Christopher 2026-12-08).
 NEW_A = [SUP,
-    P('um-knee', 32, 42, 27, 48, 21, 46, 'toe30k'),    # Uchi-Mata load: thigh driven back between his legs, shin folding up (flexion)
-    P('um-reap', 32, 42, 26, 34, 20, 26, 'toe30k'),    # the reap: straight leg rising back and up, about 45 degrees
-    P('um-high', 32, 42, 28, 32, 24, 22, 'toe30k'),    # the scorpion line: leg near vertical behind him
+    P('um-knee', 31, 44, 27, 49, 21, 47, 'toe30k'),    # Uchi-Mata load: thigh driven back between his legs, shin folding up (flexion)
+    P('um-reap', 30, 45, 25, 36, 20, 26, 'toe30k'),    # the reap: straight leg rising back and up, about 45 degrees
+    P('um-high', 30, 45, 27, 33, 24, 22, 'toe30k'),    # the scorpion line: leg near vertical behind him
     P('ug-sink-near', 33, 43, 36, 49, 34, 57, 'levelR'),  # Ushiro-Goshi: knees bent, hips dropped under him
     P('ug-sink-far', 30, 43, 33, 50, 30, 57, 'levelR'),
     P('ug-step-far', 30, 42, 26, 49, 22, 56, 'levelR'),   # stepping back with the drop
     P('hg-load', 32, 42, 29, 49, 25, 55, 'toe30k'),       # Harai Goshi: sweep leg swinging back, low
-    P('hg-sweep', 32, 42, 25, 45, 18, 48, 'toe30k'),      # straight leg sweeping back across his thighs
-    P('hg-high', 32, 42, 24, 42, 16, 41, 'toe30k'),       # follow-through at hip height
+    P('hg-sweep', 30, 44, 24, 46, 18, 48, 'toe30k'),      # straight leg sweeping back across his thighs
+    P('hg-high', 30, 44, 23, 43, 16, 41, 'toe30k'),       # follow-through at hip height
 ]
 NEW_B = [P('split-near', 32, 42, 37, 36, 42, 30, 'toe30k'),   # Uchi-Mata: his near leg lifted by the reaping thigh, the legs split
          P('dangle-near', 32, 42, 34, 49, 33, 56, 'toe30k'),  # lifted off the mat: legs hanging, toes down
@@ -103,9 +104,9 @@ def ushirogoshi():
          F(t0, **sink, bob=(3, 3, 3), lean=(-1, 0), an=band(-35, -85), af=band(-40, -90)),            # 3 deeper, hips under him
          F(t0, bob=(1, 0, 1), lean=(-1, -4), an=band(-60, -100), af=band(-65, -105)),                 # 4 the lift: hips thrust, leaning back
          F(t0, bob=(0, -1, 0), lean=(-1, -5), an=band(-65, -100), af=band(-70, -105)),                # 5 peak (held)
-         F(t0, ln='stance-rear', lf='ug-step-far', bob=(5, 7, 5), lean=(0, 7), an=band(-25, -40), af=band(-30, -45), root=(-6, 0)),  # 6 steps back, drops him
-         F(t0, ln='stance-rear', lf='ug-step-far', bob=(5, 7, 5), lean=(0, 7), an=band(-20, -30), af=band(-25, -35)),  # 7 IMPACT (held)
-         F(t0, ln='stance-rear', lf='ug-step-far', bob=(5, 7, 5), lean=(0, 7), an=band(-20, -30), af=band(-25, -35)),  # 8 held
+         F(t0, **sink, bob=(4, 6, 4), lean=(0, 7), an=band(-55, -60), af=band(-60, -65), root=(-10, 0)),  # 6 steps back, drops him
+         F(t0, **sink, bob=(4, 6, 4), lean=(0, 7), an=band(-20, -30), af=band(-25, -35)),  # 7 IMPACT (held)
+         F(t0, **sink, bob=(4, 6, 4), lean=(0, 7), an=band(-20, -30), af=band(-25, -35)),  # 8 held
          F(t0, bob=(3, 4, 3), lean=(0, 4), an=band(-50, -90), af=band(-55, -95)),                     # 9 rises
          F(t0, bob=(2, 2, 2), lean=(0, 3)), T(11, flip=False), T(12, flip=False)]
     u0 = U(0)
@@ -115,9 +116,9 @@ def ushirogoshi():
          F(u0, **turned, root=(3, 0), bob=(2, 3, 2), lean=(0, 4), expr=None),                                    # 2 hip in
          F(u0, **turned, root=(0, 0), bob=(2, 3, 2), lean=(0, 4), expr='squint'),                     # 3 caught
          F(u0, **turned, root=(0, -8), ln='dangle-near', lf='dangle-far', lean=(0, -2), expr='squint'),  # 4 lifted clear
-         F(u0, **turned, root=(0, -2), ln='dangle-near', lf='dangle-far', rot=(ROT_BACK, 0, 0, False), expr='pain'),  # 5 tipped back over his hips
-         F(U(6), **turned, root=(-16, 6), rot=(ROT_BACK, 4, 0, False), expr='pain'),                    # 6 dropping (onion)
-         F(U(6), **turned, root=(-10, 4), rot=(ROT_BACK, 4, 0, True), expr='pain'),                     # 7 IMPACT: flat on his back
+         F(u0, **turned, root=(-4, -2), ln='dangle-near', lf='dangle-far', lean=(0, -2), expr='pain'),  # 5 carried out in front (no tip yet: a quarter turn here puts his head through the thrower)
+         F(U(6), **turned, root=(-30, 6), rot=(ROT_BACK, 4, 0, False), expr='pain'),                    # 6 dropping (onion)
+         F(U(6), **turned, root=(-2, 4), rot=(ROT_BACK, 4, 0, True), expr='pain'),                     # 7 IMPACT: flat on his back
          F(U(7), **turned, root=(0, 0), rot=(ROT_BACK, 4, 0, True)), F(U(8), **turned, root=(0, 0), rot=(ROT_BACK, 4, 0, True)),
          F(U(9), **turned, root=(0, 0), rot=(ROT_BACK, 4, 0, True)), F(U(10), **turned, root=(0, 0), rot=(ROT_BACK, 4, 0, True)),
          F(U(11), **turned, root=(0, 0), rot=(ROT_BACK, 4, 0, True))]

@@ -107,15 +107,15 @@
         -8
       ],
       [
-        0,
+        -4,
         -2
       ],
       [
-        -16,
+        -30,
         6
       ],
       [
-        -10,
+        -2,
         4
       ],
       [
@@ -161,15 +161,15 @@
         -8
       ],
       [
-        0,
+        4,
         -2
       ],
       [
-        16,
+        30,
         6
       ],
       [
-        10,
+        2,
         4
       ],
       [
@@ -263,7 +263,7 @@
         16,
         16,
         18,
-        21,
+        18,
         7,
         7,
         7,
@@ -415,15 +415,15 @@
         "male-boxing-trunks E:4": 1,
         "prajioud E:4": 0,
         "male-boxing-boots E:4": 0,
-        "male-gi E:5": 5,
-        "male-blue-armor E:5": 5,
-        "male-red-armor E:5": 5,
+        "male-gi E:5": 4,
+        "male-blue-armor E:5": 4,
+        "male-red-armor E:5": 4,
         "blue-armor-shoulders E:5": 0,
         "red-armor-shoulders E:5": 0,
-        "male-scale-coat E:5": 4,
-        "male-lamellar E:5": 4,
-        "male-studded-leather E:5": 4,
-        "male-plate-harness E:5": 4,
+        "male-scale-coat E:5": 3,
+        "male-lamellar E:5": 3,
+        "male-studded-leather E:5": 3,
+        "male-plate-harness E:5": 3,
         "scale-coat-shoulders E:5": 0,
         "lamellar-shoulders E:5": 0,
         "studded-leather-shoulders E:5": 0,
@@ -740,15 +740,15 @@
         "male-boxing-trunks W:4": 1,
         "prajioud W:4": 0,
         "male-boxing-boots W:4": 0,
-        "male-gi W:5": 5,
-        "male-blue-armor W:5": 5,
-        "male-red-armor W:5": 5,
+        "male-gi W:5": 4,
+        "male-blue-armor W:5": 4,
+        "male-red-armor W:5": 4,
         "blue-armor-shoulders W:5": 0,
         "red-armor-shoulders W:5": 0,
-        "male-scale-coat W:5": 4,
-        "male-lamellar W:5": 4,
-        "male-studded-leather W:5": 4,
-        "male-plate-harness W:5": 4,
+        "male-scale-coat W:5": 3,
+        "male-lamellar W:5": 3,
+        "male-studded-leather W:5": 3,
+        "male-plate-harness W:5": 3,
         "scale-coat-shoulders W:5": 0,
         "lamellar-shoulders W:5": 0,
         "studded-leather-shoulders W:5": 0,
