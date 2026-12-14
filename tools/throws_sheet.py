@@ -179,7 +179,7 @@ def utsurigoshi():
     return a, b, 8, 'Utsuri Goshi', 'Mount', {}, [6]
 
 LAYFROM = {}   # rows whose Mount layering starts earlier than act + 3
-OVER = {'IpponSeoiNage': [3], 'MoroteSeoiNage': [3], 'ArmThrow': [3]}   # thrower drawn over the man on his back (pair.throwerOverFrames)
+OVER = {'IpponSeoiNage': [3], 'MoroteSeoiNage': [3], 'ArmThrow': [3], 'OSotoGari': [2, 3, 4, 5], 'KoUchiGari': [2, 3]}   # thrower drawn over the man on his back (pair.throwerOverFrames)
 
 def seoi(two_hands):
     """Ippon (one arm hooked up under his armpit, deep squat, high flight) / Morote (both grips in front, elbows low,
@@ -241,18 +241,131 @@ ROWS = {'UchiMata': uchimata, 'UshiroGoshi': ushirogoshi, 'HaraiGoshi': haraigos
 INTENT = {k: v.__doc__ for k, v in ROWS.items()}
 ONION = {}
 
+# ---------------- reaps and trips (2026-12-14) ----------------------------------------------------------------------
+# Back-fall reaps reuse the approved Sweeping Shoulder pair (S thrower facing him, SB receiver falling 0 -> 270 straight back)
+# and end on the guard idle (guardTop / guardBottom, partnerDx 12: thrower + receiver root sum = 15). Trips end Prone.
+GT0, GB0 = load(D + 'guardTop.json'), load(D + 'guardBottom.json')
+NEW_B += _borrow(HB0, [GB0])
+def GTOP(k): d = fr(GT0, k); d['root'] = (0, 0); d['flip'] = False; return d
+def GBOT(k): d = fr(GB0, k); d['root'] = (0, 0); d['flip'] = False; return d
+GLAY = GT0['pair']['layering']
+NEW_A += [P('os-swing', 33, 43, 39, 47, 35, 53, 'toe30k'),    # O Soto: reaping leg swung forward past his leg, knee bent (shin folds back)
+          P('ou-hook', 33, 44, 39, 49, 44, 54, 'toe30k'),     # O Uchi: lead leg hooked in between his legs, heel at his calf
+          P('ou-sweep', 33, 45, 40, 45, 47, 46, 'pointFwd'),  # O Uchi: leg swept forward and up in the circle, knee height
+          P('ku-sweep', 33, 43, 38, 50, 44, 55, 'blade'),     # Ko Uchi: sole sweeping his heel at ankle height
+          P('da-sweep', 33, 44, 39, 50, 46, 55, 'blade'),     # Deashi: straight leg, sole sweeping the advancing ankle
+          P('sa-prop', 33, 44, 39, 50, 45, 53, 'blade'),      # Sasae: sole propped on the front of his ankle
+          P('hz-prop', 33, 45, 39, 47, 45, 48, 'blade'),      # Hiza Guruma: sole on his knee
+          P('lean-sup', 31, 42, 29, 49, 28, 56, 'levelR'),
+          P('os-reach', 33, 43, 40, 46, 45, 51, 'toe30k'),    # O Soto: leg swung past his leg (nearly straight, foot behind his knee)
+          P('os-contact', 31, 44, 30, 50, 27, 55, 'toe30k')]  # O Soto contact: straight leg driving down and back through his thigh    # support leg slightly behind: leaning back on it
+NEW_B += [P('ku-out', 32, 42, 37, 48, 42, 53, 'toe30k'),       # Ko Uchi: heel swept out from under him
+          P('da-step', 32, 42, 36, 49, 39, 56, 'levelR')]      # Deashi: his own advancing step (not a reaction)
+def guard_end(a, b, kneel_from):
+    """thrower kneels (half, kneel) into guardTop, receiver closes the guard; appended in place"""
+    a += [F(GTOP(0), bob=(10, 10, 11), lean=(0, 4)), GTOP(1), GTOP(2), GTOP(3)]
+    b += [F(GBOT(0), an=band(-30, -110), af=band(-26, -100), expr='squint'), GBOT(1), GBOT(2), GBOT(3)]
+    LAYFROM[CUR[0]] = kneel_from
+CUR = ['']
+pull = dict(an=band(-40, -70), af=band(-45, -75))
+
+def osotogari():
+    """major outer reap: deep step beside him, chest drives him back onto his heels, the reaping leg swings past his leg and
+    reaps back through his thigh while the head bows down (see-saw); he falls straight back, the thrower follows into his guard"""
+    a = [S(0), S(1, root=(4, 0)),
+         S(2, ln='os-reach', lf='sup-far', lean=(1, 6), root=(4, 0)),                                  # 2 step in, leg swung past his leg
+         S(3, ln='os-contact', lf='sup-far', bob=(2, 3, 2), lean=(1, 8), root=(2, 0), **pull),         # 3 IMPACT: reaps back through his thigh (held)
+         S(3, ln='os-contact', lf='sup-far', bob=(2, 3, 2), lean=(1, 8), **pull),                       # 4 held
+         S(3, ln='um-reap', lf='sup-far', bob=(3, 4, 3), lean=(1, 10), root=(1, 0), **pull),            # 5 see-saw: leg high behind, head down
+         S(4, root=(3, 0)), S(5, root=(3, 0))]                                                           # 6-7 follows him down
+    b = [SB(0), SB(1, root=(-1, 0)), SB(1),
+         SB(2, lean=(0, -2), expr='squint'), SB(2, lean=(0, -3), expr='squint'),                        # 3 IMPACT: leg taken from under him
+         SB(3, ln='reaped-high', lean=(0, -3)),                                                         # 5 leg flung up, falling back
+         SB(4, root=(-3, 0)), SB(5)]
+    a.append(S(6)); b.append(SB(6)); guard_end(a, b, 9)
+    return a, b, 7, 'O Soto Gari', 'Guard', {2: [('puff', (40, 61))]}, [6]
+
+def ouchigari():
+    """major inner reap: chest to chest, the lead leg hooks in between his legs and sweeps his leg forward and out in a circle at
+    knee height while the chest drives him back; the thrower falls with him, straight into the guard"""
+    a = [S(0), S(1, root=(4, 0)),
+         S(1, ln='stance-lead', lean=(1, 7), root=(6, 0)),                                              # 2 steps in close
+         S(2, ln='ou-hook', lf='sup-far', lean=(1, 8), root=(2, 0)),                                     # 3 the hook
+         S(2, ln='ou-sweep', lf='sup-far', bob=(2, 3, 2), lean=(1, 10), root=(2, 0)),                   # 4 IMPACT: sweep (held)
+         S(2, ln='ou-sweep', lf='sup-far', bob=(2, 3, 2), lean=(1, 10)),                                # 5 held
+         S(4, lean=(1, 10), root=(3, 0)), S(5, lean=(1, 9), root=(2, 0))]                               # 6-7 falls with him
+    b = [SB(0), SB(1, root=(-1, 0)), SB(1), SB(1),
+         SB(2, lean=(0, -3)), SB(2, lean=(0, -4)),                                                      # 4 IMPACT: leg swept out
+         SB(4, root=(-3, 0)), SB(5)]
+    guard_end(a, b, 8)
+    return a, b, 7, 'O Uchi Gari', 'Guard', {}, [6]
+
+def kouchigari():
+    """minor inner reap: a push, then the sole sweeps his heel forward at ankle height; the thrower stays upright, the foot shoots
+    out and he sits down backwards; the thrower steps over and kneels into the guard"""
+    a = [S(0), S(1, root=(4, 0), lean=(1, 3)),
+         S(1, ln='ku-sweep', lf='sup-far', lean=(0, 2), root=(2, 0)),                                   # 2 IMPACT: sole on his heel (held)
+         S(1, ln='ku-sweep', lf='sup-far', lean=(0, 2)),                                                # 3 held
+         S(4, root=(4, 0)), S(5, root=(3, 0))]                                                           # 4-5 steps over, kneels
+    b = [SB(0), SB(1, root=(-1, 0)),
+         SB(1, ln='ku-out', lean=(0, -3), expr='squint'), SB(1, ln='ku-out', lean=(0, -6), expr='squint'),             # 2 IMPACT: heel swept out
+         SB(4, root=(-2, 0)), SB(5)]
+    guard_end(a, b, 6)
+    return a, b, 5, 'Ko Uchi Gari', 'Guard', {}, []
+
+def deashiharai():
+    """advancing foot sweep: as he steps forward, the sole sweeps the foot before the weight lands, the hands lift; both feet
+    leave the mat and he drops flat in place (Prone); the thrower stays standing"""
+    lift = dict(an=band(-100, -150), af=band(-95, -145))
+    a = [S(0), S(1), S(1, root=(-2, 0)),                                                                 # 2 gives ground: he steps in
+         S(1, ln='da-sweep', lf='lean-sup', lean=(0, -2), **lift),                                       # 3 IMPACT: the sweep (held)
+         S(1, ln='da-sweep', lf='lean-sup', lean=(0, -2), **lift),
+         S(1, lean=(0, 2)), S(0), S(0, lean=(0, 3)), S(0), S(0), S(0)]
+    b = [SB(0), SB(1), SB(1, ln='da-step', root=(2, 0)),                                                 # 2 his own step forward
+         SB(3, ln='reaped-high', lf='reaped-near', lean=(0, -3)),                                        # 3 IMPACT: both feet out
+         F(SB(4), rot=(270, 10, -8, False)), SB(5), SB(6), SB(7), SB(8), SB(9), SB(10)]                  # 4 in the air at hip height, 5 flat
+    return a, b, 5, 'Deashi Harai', 'Prone', {}, [4]
+
+def _trip(high):
+    """forward trip over a propped foot (ankle: Sasae, knee: Hiza Guruma); thrower stands tall leaning back, pulls up and
+    round; he pitches forward over the foot, through the quarter turns, and lands flat beside him (Prone)"""
+    prop = 'hz-prop' if high else 'sa-prop'
+    up = dict(an=band(-100, -150), af=band(-95, -145)) if not high else dict(an=band(-120, -170), af=band(-60, -30))   # Hiza: wheel (one up, one down)
+    down = dict(an=band(-30, -60), af=band(-35, -65)) if not high else dict(an=band(-60, -100), af=band(-150, -190))
+    a = [S(0), S(1), S(1, lean=(0, -1), **up),
+         S(1, ln=prop, lf='lean-sup', lean=(0, -3), **up),                                               # 3 IMPACT: the prop (held)
+         S(1, ln=prop, lf='lean-sup', lean=(0, -4), **down),                               # 4 draws him over
+         S(1, lf='lean-sup', lean=(0, -2), **down),
+         S(0, lean=(0, 3), root=(-8, 0)), S(0), T(10), T(11), T(12)]
+    hi = -10 if high else 0
+    b = [SB(0), SB(1), SB(1),
+         SB(1, ln='reaped-near', lean=(0, 8), expr='squint'),                                            # 3 IMPACT: foot blocked, pitching
+         F(SB(3), rot=(90, 0, -4 + hi // 2, False), root=(14, 0)),                                       # 4 head first over the foot
+         F(SB(3), rot=(180, 0, -6 + hi, False), root=(32 if high else 30, 0)),                                          # 5 over the top
+         F(SB(4), rot=(270, 10, -3, False), root=(-8 if high else -12, 0)), SB(5), SB(6), SB(7), SB(8)]                    # 6 coming down, 7 flat (Prone)
+    return a, b, 7, 'Hiza Guruma' if high else 'Sasae Tsurikomi Ashi', 'Prone', {}, [5]
+def sasae(): return _trip(False)
+def hizaguruma(): return _trip(True)
+sasae.__doc__ = hizaguruma.__doc__ = _trip.__doc__
+
+ROWS.update({'OSotoGari': osotogari, 'OUchiGari': ouchigari, 'KoUchiGari': kouchigari, 'DeashiHarai': deashiharai,
+             'SasaeTsurikomiAshi': sasae, 'HizaGuruma': hizaguruma})
+INTENT.update({k: v.__doc__ for k, v in ROWS.items()})
+
 def emit(row):
+    CUR[0] = row
     a, b, act, name_, land, afx, onion = ROWS[row]()
     n = len(a); assert len(b) == n, (row, len(a), len(b))
     name = 'throw' + row
     dy = sum(f['root'][1] for f in b)
     if dy: b[-1] = F(b[-1], root=(b[-1]['root'][0], b[-1]['root'][1] - dy))
     pair = lambda other: {'rule': 'paired throw from the clinch (clinchHold / clinchHeld, partnerDx 27)', 'partner': other, 'partnerDx': 27,
-                          'layering': LAY, 'layeringRule': 'the clinch layers until the Mount layering starts' if land == 'Mount' else 'the clinch layers throughout', 'landing': land,
+                          'layering': LAY, 'layeringRule': 'the clinch layers until the Mount/Guard layering starts' if land in ('Mount', 'Guard') else 'the clinch layers throughout', 'landing': land,
                           **({'mountLayering': {'fromFrame': LAYFROM.get(row, act + 3), 'order': MLAY}} if land == 'Mount' else {}),
+                          **({'mountLayering': {'fromFrame': LAYFROM.get(row, act + 2), 'order': GLAY, 'bottomOver': True}} if land == 'Guard' else {}),
                           **({'throwerOverFrames': OVER[row], 'throwerOverRule': 'on these frames the thrower (turned in, the receiver on his back) is drawn over the receiver: held far arm, holder far arm, held body, holder body, holder arms, held arms'} if row in OVER else {})}
-    nxt = ('guard', 'prone') if land == 'Prone' else ('mountTop', 'mountBottom')
-    eff = 'prone 1rd; breaks the hold' if land == 'Prone' else 'takedown to Mount (user Mounting, target Mounted)'
+    nxt = {'Prone': ('guard', 'prone'), 'Mount': ('mountTop', 'mountBottom'), 'Guard': ('guardTop', 'guardBottom')}[land]
+    eff = {'Prone': 'prone 1rd; breaks the hold', 'Mount': 'takedown to Mount (user Mounting, target Mounted)', 'Guard': 'takedown to Guard (user Guard top, target Guard bottom)'}[land]
     s = build(HT, name, a, newPoses=NEW_A, status=CAND.format(name_ + ', thrower'), intent=name_ + ' (thrower): ' + INTENT[row].strip(),
               pair=pair(name + 'Hit'), clips={'rule': f'plays from clinchHold; the partner plays {name}Hit (next: {nxt[0]})', name: {'frames': list(range(n)), 'fps': 12, 'next': nxt[0]}},
               events=events(n, act, name, eff), fx=fxrec(afx, 'dust where the feet drive') if afx else None,
