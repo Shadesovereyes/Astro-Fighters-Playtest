@@ -216,7 +216,7 @@
         -2
       ],
       [
-        -30,
+        -18,
         6
       ],
       [
@@ -270,7 +270,7 @@
         -2
       ],
       [
-        30,
+        18,
         6
       ],
       [
@@ -691,6 +691,45 @@
         "kneeRow": 49,
         "ankle": [
           30,
+          56
+        ],
+        "foot": "toe30k"
+      },
+      {
+        "name": "reaped-near",
+        "construction": "band",
+        "hipX": 32,
+        "hipRow": 42,
+        "kneeX": 37,
+        "kneeRow": 47,
+        "ankle": [
+          43,
+          51
+        ],
+        "foot": "toe30k"
+      },
+      {
+        "name": "reaped-high",
+        "construction": "band",
+        "hipX": 32,
+        "hipRow": 42,
+        "kneeX": 38,
+        "kneeRow": 45,
+        "ankle": [
+          45,
+          47
+        ],
+        "foot": "toe30k"
+      },
+      {
+        "name": "tip-far",
+        "construction": "band",
+        "hipX": 31,
+        "hipRow": 42,
+        "kneeX": 30,
+        "kneeRow": 50,
+        "ankle": [
+          27,
           56
         ],
         "foot": "toe30k"
@@ -1960,13 +1999,13 @@
       0,
       0,
       0,
-      4,
-      4,
-      4,
-      4,
-      4,
-      4,
-      4
+      -8,
+      -8,
+      -8,
+      -8,
+      -8,
+      -8,
+      -8
     ],
     "dy": [
       0,

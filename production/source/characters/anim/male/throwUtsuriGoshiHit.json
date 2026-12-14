@@ -733,6 +733,45 @@
           56
         ],
         "foot": "toe30k"
+      },
+      {
+        "name": "reaped-near",
+        "construction": "band",
+        "hipX": 32,
+        "hipRow": 42,
+        "kneeX": 37,
+        "kneeRow": 47,
+        "ankle": [
+          43,
+          51
+        ],
+        "foot": "toe30k"
+      },
+      {
+        "name": "reaped-high",
+        "construction": "band",
+        "hipX": 32,
+        "hipRow": 42,
+        "kneeX": 38,
+        "kneeRow": 45,
+        "ankle": [
+          45,
+          47
+        ],
+        "foot": "toe30k"
+      },
+      {
+        "name": "tip-far",
+        "construction": "band",
+        "hipX": 31,
+        "hipRow": 42,
+        "kneeX": 30,
+        "kneeRow": 50,
+        "ankle": [
+          27,
+          56
+        ],
+        "foot": "toe30k"
       }
     ],
     "near": [
@@ -886,10 +925,10 @@
       },
       {
         "construction": "band",
-        "angle": 4,
+        "angle": -40,
         "elbow": {
           "at": 8,
-          "angle": 4
+          "angle": -120
         }
       },
       {
@@ -1016,10 +1055,10 @@
       },
       {
         "construction": "band",
-        "angle": -4,
+        "angle": -30,
         "elbow": {
           "at": 8,
-          "angle": -4
+          "angle": -110
         }
       },
       {
@@ -2031,8 +2070,8 @@
         "pain",
         "pain",
         "pain",
-        "squint",
-        "squint",
+        "pain",
+        "pain",
         "squint",
         "squint",
         "squint"

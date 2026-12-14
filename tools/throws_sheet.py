@@ -82,8 +82,8 @@ def uchimata():
          T(3, ln='um-knee', **sup, bob=(4, 6, 4), lean=(0, 9)),                                       # 3 load: knee between his legs
          T(4, ln='um-reap', **sup, bob=(4, 8, 4), lean=(0, 10)),                                      # 4 the reap (smear)
          T(5, ln='um-high', **sup, bob=(4, 9, 4), lean=(0, 10)),                                      # 5 scorpion line, he is over the top
-         T(6, ln='um-high', **sup, bob=(4, 9, 4), lean=(0, 10)),                                      # 6 IMPACT: he lands (held)
-         T(6, ln='um-high', **sup, bob=(4, 9, 4), lean=(0, 10)),                                      # 7 held
+         T(6, ln='um-reap', **sup, bob=(4, 8, 4), lean=(0, 10)),                                      # 6 IMPACT: he lands, the leg already coming down (held)
+         T(6, ln='um-reap', **sup, bob=(4, 8, 4), lean=(0, 10)),                                      # 7 held (a vertical leg over an upright torso reads unnatural, Christopher 2026-12-14)
          T(7, ln='um-knee', **sup, bob=(4, 7, 4), lean=(0, 9)),                                       # 8 leg comes down
          T(9), T(10), T(11), T(12)]
     b = [U(0), U(1), U(2),
@@ -117,18 +117,20 @@ def ushirogoshi():
          F(u0, **turned, root=(0, 0), bob=(2, 3, 2), lean=(0, 4), expr='squint'),                     # 3 caught
          F(u0, **turned, root=(0, -8), ln='dangle-near', lf='dangle-far', lean=(0, -2), expr='squint'),  # 4 lifted clear
          F(u0, **turned, root=(-4, -2), ln='dangle-near', lf='dangle-far', lean=(0, -2), expr='pain'),  # 5 carried out in front (no tip yet: a quarter turn here puts his head through the thrower)
-         F(U(6), **turned, root=(-30, 6), rot=(ROT_BACK, 4, 0, False), expr='pain'),                    # 6 dropping (onion)
-         F(U(6), **turned, root=(-2, 4), rot=(ROT_BACK, 4, 0, True), expr='pain'),                     # 7 IMPACT: flat on his back
-         F(U(7), **turned, root=(0, 0), rot=(ROT_BACK, 4, 0, True)), F(U(8), **turned, root=(0, 0), rot=(ROT_BACK, 4, 0, True)),
-         F(U(9), **turned, root=(0, 0), rot=(ROT_BACK, 4, 0, True)), F(U(10), **turned, root=(0, 0), rot=(ROT_BACK, 4, 0, True)),
-         F(U(11), **turned, root=(0, 0), rot=(ROT_BACK, 4, 0, True))]
+         F(U(6), **turned, root=(-18, 6), rot=(ROT_BACK, ROT_DX, 0, False), expr='pain'),                    # 6 dropping (onion)
+         F(U(6), **turned, root=(-2, 4), rot=(ROT_BACK, ROT_DX, 0, True), expr='pain'),                     # 7 IMPACT: flat on his back
+         F(U(7), **turned, root=(0, 0), rot=(ROT_BACK, ROT_DX, 0, True)), F(U(8), **turned, root=(0, 0), rot=(ROT_BACK, ROT_DX, 0, True)),
+         F(U(9), **turned, root=(0, 0), rot=(ROT_BACK, ROT_DX, 0, True)), F(U(10), **turned, root=(0, 0), rot=(ROT_BACK, ROT_DX, 0, True)),
+         F(U(11), **turned, root=(0, 0), rot=(ROT_BACK, ROT_DX, 0, True))]
     return a, b, 7, 'Ushiro-Goshi', 'Prone', {}, [6]
 ROT_BACK = 90
+ROT_DX = -8   # keeps the lying head inside the 64 px cell (dx 4 cut it flat, Christopher 2026-12-14)
 MLAY = SS0['pair']['mountLayering']['order']
 
-NEW_A += _borrow(HT0, [SS0, MT0]); NEW_B += _borrow(HB0, [MB0])
+NEW_A += _borrow(HT0, [SS0, MT0]); NEW_B += _borrow(HB0, [MB0, SSB0])
 def S(k, **o): d = fr(SS0, k); d['root'] = (0, 0); d['flip'] = False; d.update(o); return d
 def MTOP(k): d = fr(MT0, k); d['root'] = (0, 0); d['flip'] = False; return d
+def SB(k): d = fr(SSB0, k); d['root'] = (0, 0); d['flip'] = False; return d
 def MBOT(k): d = fr(MB0, k); d['root'] = (0, 0); d['flip'] = False; return d
 def mount_follow(step=-10, settle=4):
     """after the landing (thrower turned in, facing him): step over to his hips, turn back and drop onto them (Sweeping
@@ -145,7 +147,7 @@ def haraigoshi():
          T(5, ln='hg-high', **sup, bob=(3, 6, 3), lean=(0, 10)),                                     # 5 follow-through, he is over
          T(6, ln='hg-high', **sup, bob=(3, 6, 3), lean=(0, 10)),                                     # 6 IMPACT (held)
          T(6, ln='hg-load', **sup, bob=(2, 4, 2), lean=(0, 7))] + mount_follow()                     # 7 leg returns
-    b = [U(k) for k in range(7)] + [U(7, root=(2, 0)), U(8), U(9), U(10)] + [MBOT(k) for k in range(4)]
+    b = [U(k) for k in range(7)] + [U(7, root=(2, 0)), U(8), SB(6), SB(7)] + [MBOT(k) for k in range(4)]   # 9-10 under the approved Sweeping Shoulder drop: his legs cover the thrower's seat
     return a, b, 6, 'Harai Goshi', 'Mount', {4: [('puff', (36, 61))]}, []
 
 def utsurigoshi():
@@ -168,7 +170,7 @@ def utsurigoshi():
          F(u0, **turned, root=(0, 0), bob=(2, 3, 2), lean=(0, 4), expr='squint'),                     # 3 caught
          F(u0, **turned, root=(0, -8), ln='dangle-near', lf='dangle-far', lean=(0, -2), expr='squint'),  # 4 lifted clear
          F(u0, **turned, root=(0, 0), ln='dangle-near', lf='dangle-far', lean=(0, -2), expr='squint'),   # 5 held up
-         U(4, root=(26, 0)), U(5), U(6, root=(6, 8)), U(7, root=(2, 0)), U(8), U(9), U(10)] + [MBOT(k) for k in range(3)]
+         U(4, root=(26, 0)), U(5), U(6, root=(6, 8)), U(7, root=(2, 0)), U(8), SB(6), SB(7)] + [MBOT(k) for k in range(3)]
     return a, b, 8, 'Utsuri Goshi', 'Mount', {}, [6]
 
 ROWS = {'UchiMata': uchimata, 'UshiroGoshi': ushirogoshi, 'HaraiGoshi': haraigoshi, 'UtsuriGoshi': utsurigoshi}
