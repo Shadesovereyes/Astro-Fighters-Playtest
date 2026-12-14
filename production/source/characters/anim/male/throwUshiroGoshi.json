@@ -737,6 +737,32 @@
         "foot": "toe30k"
       },
       {
+        "name": "to-bar",
+        "construction": "band",
+        "hipX": 31,
+        "hipRow": 44,
+        "kneeX": 24,
+        "kneeRow": 50,
+        "ankle": [
+          17,
+          56
+        ],
+        "foot": "toe30k"
+      },
+      {
+        "name": "to-sup",
+        "construction": "band",
+        "hipX": 33,
+        "hipRow": 44,
+        "kneeX": 37,
+        "kneeRow": 50,
+        "ankle": [
+          35,
+          56
+        ],
+        "foot": "levelR"
+      },
+      {
         "name": "hg-sweep",
         "construction": "band",
         "hipX": 30,
@@ -903,13 +929,13 @@
     "near": [
       1,
       1,
-      14,
-      14,
+      16,
+      16,
       1,
       1,
-      14,
-      14,
-      14,
+      16,
+      16,
+      16,
       1,
       1,
       1,
@@ -918,13 +944,13 @@
     "far": [
       0,
       0,
-      15,
-      15,
+      17,
+      17,
       0,
       0,
-      15,
-      15,
-      15,
+      17,
+      17,
+      17,
       0,
       0,
       0,

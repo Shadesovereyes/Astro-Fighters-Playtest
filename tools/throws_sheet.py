@@ -29,7 +29,9 @@ NEW_A = [SUP,
     P('ug-sink-near', 33, 43, 36, 49, 34, 57, 'levelR'),  # Ushiro-Goshi: knees bent, hips dropped under him
     P('ug-sink-far', 30, 43, 33, 50, 30, 57, 'levelR'),
     P('ug-step-far', 30, 42, 26, 49, 22, 56, 'levelR'),   # stepping back with the drop
-    P('hg-load', 32, 42, 29, 49, 25, 55, 'toe30k'),       # Harai Goshi: sweep leg swinging back, low
+    P('hg-load', 32, 42, 29, 49, 25, 55, 'toe30k'),
+    P('to-bar', 31, 44, 24, 50, 17, 56, 'toe30k'),       # Tai-Otoshi: straight barring leg back across his shin, foot on the mat
+    P('to-sup', 33, 44, 37, 50, 35, 56, 'levelR'),       # bent support leg under him       # Harai Goshi: sweep leg swinging back, low
     P('hg-sweep', 30, 44, 24, 46, 18, 48, 'toe30k'),      # straight leg sweeping back across his thighs
     P('hg-high', 30, 44, 23, 43, 16, 41, 'toe30k'),       # follow-through at hip height
 ]
@@ -176,7 +178,65 @@ def utsurigoshi():
          U(4, root=(26, 0)), U(5), U(6, root=(6, 8)), U(7, root=(2, 0)), U(8), SB(6, **ARMS_BACK), SB(7, **ARMS_BACK)] + [MBOT(k) for k in range(3)]
     return a, b, 8, 'Utsuri Goshi', 'Mount', {}, [6]
 
-ROWS = {'UchiMata': uchimata, 'UshiroGoshi': ushirogoshi, 'HaraiGoshi': haraigoshi, 'UtsuriGoshi': utsurigoshi}
+LAYFROM = {}   # rows whose Mount layering starts earlier than act + 3
+OVER = {'IpponSeoiNage': [3, 4], 'MoroteSeoiNage': [3], 'ArmThrow': [3]}   # thrower drawn over the man on his back (pair.throwerOverFrames)
+
+def seoi(two_hands):
+    """Ippon (one arm hooked up under his armpit, deep squat, high flight) / Morote (both grips in front, elbows low,
+    half squat, one frame quicker); over the shoulder, flat in front, thrower follows into Mount"""
+    squat = dict(ln='ms-wide-lead', lf='ms-wide-rear')
+    if two_hands:
+        arms = dict(an=band(-30, -150), af=band(-40, -160))
+        a = [T(0), T(1), T(2),
+             T(3, **squat, bob=(3, 4, 3), lean=(0, 6), **arms),                                    # 3 load: half squat, both grips in
+             T(4, bob=(1, 3, 1), lean=(0, 10), **arms),                                            # 4 drive + bow in one (onion on him)
+             T(6, lean=(0, 10), **arms), T(6, lean=(0, 10), **arms)] + mount_follow()                # 5 IMPACT (held), 6 held
+        b = [U(0), U(1), U(2), U(3, root=(4, -16)), U(4, root=(42, 0)), U(6, root=(0, 16)), U(7, root=(2, 0)), U(8),
+             SB(6, **ARMS_BACK), SB(7, **ARMS_BACK)] + [MBOT(k) for k in range(4)]
+        return a, b, 5, 'Morote Seoi Nage', 'Mount', {3: [('puff', (36, 61))]}, [4]
+    arms = dict(an=band(160, 260), af=band(-60, -120))
+    a = [T(0), T(1), T(2),
+         T(3, **squat, bob=(6, 7, 6), lean=(0, 6), **arms),                                        # 3 load: deep squat, arm hooked up
+         T(4, **squat, bob=(4, 6, 4), lean=(0, 8), **arms),                                        # 4 he is on the back
+         T(5, bob=(1, 3, 1), lean=(0, 10), **arms),                                                # 5 drive: legs straight, bow (onion on him)
+         T(6, lean=(0, 10)), T(6, lean=(0, 10))] + mount_follow()                                   # 6 IMPACT (held), 7 held
+    # over the shoulder: chest on his back, head beyond the far shoulder and above the thrower's head (no head clipping),
+    # then carried past him before turning over
+    b = [U(0), U(1), U(2), U(3, root=(4, -16)), U(4, root=(40, 0)), U(5, root=(-4, 0)), U(6, root=(6, 16)), U(7, root=(2, 0)), U(8),
+         SB(6, **ARMS_BACK), SB(7, **ARMS_BACK)] + [MBOT(k) for k in range(4)]
+    return a, b, 6, 'Ippon Seoi Nage', 'Mount', {3: [('puff', (36, 61))]}, [5]
+def ipponseoinage(): return seoi(False)
+def moroteseoinage(): return seoi(True)
+ipponseoinage.__doc__ = moroteseoinage.__doc__ = seoi.__doc__
+
+def taiotoshi():
+    """hand throw, no hip contact: turns in with a gap at the hips, the near leg barred straight across his shin to the
+    mat; the hands wheel him forward over the bar, low and close to the mat; flat in front (Prone); rises to guard"""
+    bar = dict(ln='to-bar', lf='to-sup')
+    a = [T(0), T(1), T(2, root=(-3, 0)),
+         T(3, **bar, bob=(3, 4, 3), lean=(0, 3), an=band(-70, -90), af=band(-80, -100)),           # 3 the bar: leg straight to the mat, leaning away
+         T(4, **bar, bob=(3, 5, 3), lean=(0, 6), an=band(-20, -40), af=band(-30, -50)),            # 4 the wheel: hands drive down
+         T(5, **bar, bob=(3, 5, 3), lean=(0, 7), an=band(-10, -20), af=band(-15, -25)),            # 5 he tips over the bar
+         T(6, **bar, bob=(3, 5, 3), lean=(0, 7)), T(7, root=(3, 0))] + [T(k) for k in range(8, 13)]  # 6 IMPACT (held), 7 draws in
+    low = lambda k, ang, dy: U(k, rot=(ang, 0, dy, False))
+    b = [U(0), U(1), U(2), low(3, 90, -6), F(low(4, 180, -4), root=(48, 0)), U(5, root=(-18, 0))] + [U(k) for k in range(6, 13)]
+    return a, b, 6, 'Tai-Otoshi', 'Prone', {3: [('puff', (22, 61))]}, []
+
+def armthrow():
+    """Greco-Roman: overhooks his near arm and clamps it, turns hip to hip and drops to a knee pulling the arm over; he
+    cartwheels over the thrower's back and the thrower rolls after him, landing kneeling at his hips: straight into Mount"""
+    wrap = dict(an=band(-110, 60), af=band(-60, -150))
+    a = [T(0), T(1, **wrap), T(2, **wrap),
+         T(3, ln='kneel-near', lf='sup-far', bob=(6, 7, 6), lean=(0, 6), **wrap),                  # 3 drops to a knee, arm over the shoulder
+         T(4, ln='kneel-near', lf='sup-far', bob=(6, 9, 6), lean=(0, 10), **wrap, root=(-10, 0)),   # 4 he goes over, thrower rolls after (onion)
+         T(5, ln='kneel-near', lf='sup-far', bob=(8, 10, 8), lean=(0, 10), root=(-10, 0)),
+         S(7, root=(-10, 0)), S(7)] + [MTOP(k) for k in range(4)]                                    # 6 IMPACT: kneeling at his hips (held)
+    b = [U(0), U(1), U(2), U(3, root=(4, -14)), U(4, root=(40, 0)), U(5, root=(-4, 0)), U(6, root=(6, 14))] + [SB(7, **ARMS_BACK, root=(2, 0))] + [MBOT(k) for k in range(4)]
+    LAYFROM['ArmThrow'] = 6
+    return a, b, 6, 'Arm Throw', 'Mount', {}, [4]
+
+ROWS = {'UchiMata': uchimata, 'UshiroGoshi': ushirogoshi, 'HaraiGoshi': haraigoshi, 'UtsuriGoshi': utsurigoshi,
+        'IpponSeoiNage': ipponseoinage, 'MoroteSeoiNage': moroteseoinage, 'TaiOtoshi': taiotoshi, 'ArmThrow': armthrow}
 INTENT = {k: v.__doc__ for k, v in ROWS.items()}
 ONION = {}
 
@@ -188,7 +248,8 @@ def emit(row):
     if dy: b[-1] = F(b[-1], root=(b[-1]['root'][0], b[-1]['root'][1] - dy))
     pair = lambda other: {'rule': 'paired throw from the clinch (clinchHold / clinchHeld, partnerDx 27)', 'partner': other, 'partnerDx': 27,
                           'layering': LAY, 'layeringRule': 'the clinch layers until the Mount layering starts' if land == 'Mount' else 'the clinch layers throughout', 'landing': land,
-                          **({'mountLayering': {'fromFrame': act + 3, 'order': MLAY}} if land == 'Mount' else {})}
+                          **({'mountLayering': {'fromFrame': LAYFROM.get(row, act + 3), 'order': MLAY}} if land == 'Mount' else {}),
+                          **({'throwerOverFrames': OVER[row], 'throwerOverRule': 'on these frames the thrower (turned in, the receiver on his back) is drawn over the receiver: held far arm, holder far arm, held body, holder body, holder arms, held arms'} if row in OVER else {})}
     nxt = ('guard', 'prone') if land == 'Prone' else ('mountTop', 'mountBottom')
     eff = 'prone 1rd; breaks the hold' if land == 'Prone' else 'takedown to Mount (user Mounting, target Mounted)'
     s = build(HT, name, a, newPoses=NEW_A, status=CAND.format(name_ + ', thrower'), intent=name_ + ' (thrower): ' + INTENT[row].strip(),

@@ -31,6 +31,10 @@ for L in sorted(D + st + '/' + n for n in seat_layers()):
                 if 0 <= x + s * d < 64:
                     c = G.getpixel((X + s * d, Y))
                     if c[3] and cloth(c): return c   # cloth only (never the gi's sash red)
+        for dy in (-1, 1, -2, 2):   # a row of outline only: take the cloth just above or below
+            if 0 <= (Y % 64) + dy < 64:
+                c = G.getpixel((X, Y + dy))
+                if c[3] and cloth(c): return c
     for f in range(G.width // 64):
         for r in range(G.height // 64):
             ox, oy = f * 64, r * 64

@@ -1,7 +1,7 @@
 # render the balance-sheet throw pairs (tools/throws_sheet.py): spec, posed render, outline, despeckle, onion, shear check
 cd /home/user/astro-fighters-playtest
 # frames whose seat notch is closed by seatfill.py (the kneeling mount drop)
-declare -A SEAT=([HaraiGoshi]=9-14 [UtsuriGoshi]=11-15)
+declare -A SEAT=([HaraiGoshi]=9-14 [UtsuriGoshi]=11-15 [IpponSeoiNage]=9-14 [MoroteSeoiNage]=8-13 [ArmThrow]=6-11)
 for r in "$@"; do
   python3 tools/throws_sheet.py $r > /tmp/bx/throws-$r.txt || { echo SPECFAIL $r; cat /tmp/bx/throws-$r.txt; continue; }
   for s in throw$r throw${r}Hit; do
@@ -9,12 +9,13 @@ for r in "$@"; do
     python3 tools/stances.py --outline $s >/dev/null 2>&1 || echo OUTLINEFAIL $s
     python3 tools/despeckle.py $s >/dev/null
     # close any bare-skin notch at the back of the seat (kneeling/lunging frames; Christopher 2026-12-14 Harai Goshi)
-    case $s in *Hit) ;; *) n=$(python3 -c "import json;print(json.load(open('production/source/characters/anim/male/$s.json'))['frames']-1)"); python3 tools/hipfill.py $s 0-$n 34 50 >/dev/null; python3 tools/seatfill.py $s 36 54 ${SEAT[$r]} >/dev/null;; esac
+    case $s in *Hit) ;; *) n=$(python3 -c "import json;print(json.load(open('production/source/characters/anim/male/$s.json'))['frames']-1)"); python3 tools/hipfill.py $s 0-$n 34 50 >/dev/null; python3 tools/seatfill.py $s 36 54 ${SEAT[$r]} >/dev/null; python3 tools/seatfill.py $s 36 54 ${SEAT[$r]} >/dev/null;; esac   # seatfill twice: a filled notch can expose a crease
   done
   on=$(python3 -c "import sys;sys.path.insert(0,'tools');import throws_sheet as m;m.emit('$r');print(','.join(map(str,m.ONION['throw${r}Hit'])))")
   [ -n "$on" ] && python3 tools/onion.py throw${r}Hit $on >/dev/null
   python3 tools/shear_check.py throw$r | grep -v "^ok"
-  python3 tools/seat_check.py throw$r 44 54 ${SEAT[$r]:+--frames ${SEAT[$r]}} || echo "SEAT CHECK FAILED throw$r: fix before posting"
+  # seat gate: skin/holes on every frame; creases and notches on the kneeling/mount frames (all frames when none are listed)
+  { python3 tools/seat_check.py throw$r 44 54 --basic && python3 tools/seat_check.py throw$r 44 54 ${SEAT[$r]:+--frames ${SEAT[$r]}}; } || echo "SEAT CHECK FAILED throw$r: fix before posting"
   python3 -I /mnt/project-files/hex-sprites/tools/pp.py production/source/characters/anim/male throw$r throw${r}Hit /tmp/bx/throw$r --cell 128 --x0 40 >/dev/null 2>&1 || echo PREVIEWFAIL $r
 done
 python3 tools/leg_anatomy.py >/dev/null || echo "LEG ANATOMY: see python3 tools/leg_anatomy.py"

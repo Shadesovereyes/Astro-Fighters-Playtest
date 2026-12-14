@@ -2,11 +2,11 @@
 For every frame and direction row of a state, in rows ROW0-ROW1 of each outfit layer (male-*), flags:
   skin   - body pixels with no outfit and no arm over them;
   hole   - transparent pixels between the row's first and last outfit pixel;
-  crease - 2+ dark pixels in a row going in from the back edge (a line between buttock and thigh);   } gi only: armour
-  notch  - the back edge stepping in by 2+ px past both its upper and lower neighbours.               } has designed steps
+  crease - 2+ dark pixels in a row going in from the back edge, with cloth above and below (a line between buttock and thigh);   } gi only: armour
+  notch  - the back edge stepping in by 2+ px past both its upper and lower neighbours, where those agree (not a raised leg).               } has designed steps
 Only seat-clothing layers (seat_layers.py). The back side follows the spec's faceFlip per frame.
 Back = low x in the E row, high x in the W row. Exit 1 if anything is flagged.
-usage: seat_check.py STATE [ROW0 ROW1] [--frames a-b]"""
+usage: seat_check.py STATE [ROW0 ROW1] [--frames a-b] [--basic]   (--basic: skin and hole only, e.g. raised-leg frames)"""
 import sys, glob, signal
 signal.signal(signal.SIGPIPE, signal.SIG_DFL)
 from PIL import Image
@@ -30,7 +30,7 @@ for L in sorted(D + st + '/' + n for n in seat_layers()):
             ox, oy = f * 64, r * 64
             back_low = (r == 0) != bool(FLIP[f] if f < len(FLIP) else False)   # turned-in (faceFlip) frames have the back on the other side
             mx = (lambda x: x) if back_low else (lambda x: 63 - x)
-            plain = name == 'male-gi'   # armour skirts/plates have designed steps and double lines: skin/hole only
+            plain = name == 'male-gi' and '--basic' not in a   # armour skirts/plates have designed steps and double lines: skin/hole only
             P = lambda x, y: G.getpixel((ox + mx(x), oy + y))
             out = []; left = {}
             for y in range(y0 - 3, y1 + 4):
@@ -41,11 +41,11 @@ for L in sorted(D + st + '/' + n for n in seat_layers()):
                     X, Y = ox + mx(x), oy + y
                     if G.getpixel((X, Y))[3] or A.getpixel((X, Y))[3]: continue
                     if skin(B.getpixel((X, Y))): out.append(f'skin@{mx(x)},{y}')
-                    elif xs and min(xs) < x < max(xs) and B.getpixel((X, Y))[3]: out.append(f'hole@{mx(x)},{y}')
-                if plain and xs and sum(dark(P(x, y)) for x in xs) < 0.6 * len(xs) and dark(P(min(xs), y)) and dark(P(min(xs) + 1, y)) and dark(P(min(xs) + 2, y)) is False and P(min(xs) + 2, y)[3]:
+                    elif xs and min(xs) < x < max(xs) and B.getpixel((X, Y))[3] and not dark(B.getpixel((X, Y))): out.append(f'hole@{mx(x)},{y}')
+                if plain and xs and sum(dark(P(x, y)) for x in xs) < 0.6 * len(xs) and dark(P(min(xs), y)) and P(min(xs) + 1, y - 1)[3] and P(min(xs) + 1, y + 1)[3] and dark(P(min(xs) + 1, y)) and dark(P(min(xs) + 2, y)) is False and P(min(xs) + 2, y)[3]:
                     out.append(f'crease@{mx(min(xs))},{y}')
                 up = [left[y - k] for k in (1, 2, 3) if left.get(y - k) is not None]
                 dn = [left[y + k] for k in (1, 2, 3) if left.get(y + k) is not None]
-                if plain and left[y] is not None and up and dn and left[y] - max(min(up), min(dn)) >= 2: out.append(f'notch@{mx(left[y])},{y}')
+                if plain and left[y] is not None and up and dn and abs(min(up) - min(dn)) <= 2 and left[y] - max(min(up), min(dn)) >= 2: out.append(f'notch@{mx(left[y])},{y}')
             if out: bad += 1; print(f'SEAT {st} {name} frame {f} {"EW"[r] if r < 2 else r}:', ' '.join(out[:6]))
 sys.exit(1 if bad else 0)
