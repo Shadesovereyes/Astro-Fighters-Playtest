@@ -689,26 +689,26 @@
         "construction": "band",
         "hipX": 30,
         "hipRow": 45,
-        "kneeX": 25,
-        "kneeRow": 36,
+        "kneeX": 23,
+        "kneeRow": 39,
         "ankle": [
-          20,
-          26
+          16,
+          33
         ],
-        "foot": "toe30k"
+        "foot": "pointUL"
       },
       {
         "name": "um-high",
         "construction": "band",
         "hipX": 30,
         "hipRow": 45,
-        "kneeX": 27,
-        "kneeRow": 33,
+        "kneeX": 25,
+        "kneeRow": 37,
         "ankle": [
-          24,
-          22
+          19,
+          29
         ],
-        "foot": "toe30k"
+        "foot": "pointUL"
       },
       {
         "name": "ug-sink-near",

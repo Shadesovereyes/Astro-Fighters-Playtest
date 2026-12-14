@@ -5,29 +5,42 @@ silhouette edge in a fixed band. Per outfit layer (male-*), in rows ROW0-ROW1, t
   2. holes: a transparent pixel between the row's first and last outfit pixel takes the nearest light outfit colour;
   3. notch (frames FRAMES only): where the back edge of the cloth steps in between the buttock above and the thigh below,
      the edge is carried out to the line of its neighbours: outline on the new edge, cloth inside, the old edge pixel
-     becomes cloth. Back = left in the E row, right in the W row (unflipped frames).
-usage: seatfill.py STATE ROW0 ROW1 [a-b]"""
+     becomes cloth. Back = left in the E row, right in the W row (unflipped frames);
+  4. crease (every frame; not on belt/hem rows): a run of dark pixels going in from the back edge (the line where the buttock meets the
+     thigh) keeps its first, silhouette, pixel and the rest become cloth from the row above or below.
+usage: seatfill.py STATE ROW0 ROW1 [a-b]     (notch on frames a-b; skin, holes and creases on every frame)"""
 import sys, glob
 from PIL import Image
+sys.path.insert(0, '/home/user/astro-fighters-playtest/tools')
+from seat_layers import seat_layers
 D = '/home/user/astro-fighters-playtest/production/source/characters/anim/male/'
 st, y0, y1 = sys.argv[1], int(sys.argv[2]), int(sys.argv[3])
 NF = set(range(*(lambda a, b: (a, b + 1))(*map(int, sys.argv[4].split('-'))))) if len(sys.argv) > 4 else set()
+import json
+FLIP = json.load(open(D + st + '.json')).get('faceFlip') or []
 B = Image.open(D + st + '/body.png').convert('RGBA'); A = Image.open(D + st + '/arms.png').convert('RGBA')
 skin = lambda c: c[3] and c[0] > 150 and c[0] > c[2] + 40
 dark = lambda c: sum(c[:3]) < 90
-for L in sorted(glob.glob(D + st + '/male-*.png')):
+for L in sorted(D + st + '/' + n for n in seat_layers()):
     G = Image.open(L).convert('RGBA'); n = 0
+    gi = L.endswith('male-gi.png')
+    cloth = (lambda c: sum(c[:3]) > 420) if gi else (lambda c: sum(c[:3]) >= 90)
     def light_near(X, Y, x):
         for d in range(1, 6):
             for s in (1, -1):
                 if 0 <= x + s * d < 64:
                     c = G.getpixel((X + s * d, Y))
-                    if c[3] and sum(c[:3]) > 420: return c   # cloth only, never the sash red
+                    if c[3] and cloth(c): return c   # cloth only (never the gi's sash red)
     for f in range(G.width // 64):
         for r in range(G.height // 64):
             ox, oy = f * 64, r * 64
-            if f in NF:   # 3. notch on the back edge (mirror the W row so the back is always low x)
-                mx = (lambda x: x) if r == 0 else (lambda x: 63 - x)
+            back_low = (r == 0) != bool(FLIP[f] if f < len(FLIP) else False)   # turned-in frames: back on the other side
+            mx = (lambda x: x) if back_low else (lambda x: 63 - x)
+            def hem(y):   # a belt row or jacket-hem line runs across most of the row: never a crease
+                xs = [x for x in range(64) if G.getpixel((ox + x, oy + y))[3]]
+                cs = [G.getpixel((ox + x, oy + y)) for x in xs]
+                return xs and (sum(map(dark, cs)) >= 0.6 * len(xs) or sum(c[0] > c[1] + 60 for c in cs) >= 0.5 * len(xs))   # or the belt
+            if f in NF:   # 3. notch on the back edge
                 left = {}
                 for y in range(y0 - 4, y1 + 5):
                     xs = [x for x in range(64) if G.getpixel((ox + mx(x), oy + y))[3]]
@@ -43,13 +56,27 @@ for L in sorted(glob.glob(D + st + '/male-*.png')):
                     fill = light_near(ox + mx(left[y]), oy + y, mx(left[y])) or edge
                     for x in range(bound, left[y] + 1):
                         G.putpixel((ox + mx(x), oy + y), (0, 0, 0, 255) if x == bound else fill); n += 1
+            if True:
+                for y in range(y0, y1 + 1):   # 4. crease (every frame)
+                    if hem(y): continue
+                    xs = [x for x in range(64) if G.getpixel((ox + mx(x), oy + y))[3]]
+                    if not xs: continue
+                    x = min(xs) + 1
+                    red = lambda c: gi and c[3] and c[0] > c[1] + 60   # the gi sash
+                    vert = lambda x: any(red(G.getpixel((ox + mx(x), oy + y + d))) for d in (-1, 1))
+                    while x < 64 and G.getpixel((ox + mx(x), oy + y))[3] and (dark(G.getpixel((ox + mx(x), oy + y))) or (red(G.getpixel((ox + mx(x), oy + y))) and not vert(x))):
+                        c = next((G.getpixel((ox + mx(x), oy + y + d)) for d in (-1, 1, -2, 2)
+                                  if G.getpixel((ox + mx(x), oy + y + d))[3] and cloth(G.getpixel((ox + mx(x), oy + y + d)))), None)
+                        c = c or light_near(ox + mx(x), oy + y, mx(x))
+                        if not c: break
+                        G.putpixel((ox + mx(x), oy + y), c); n += 1; x += 1
             for y in range(y0, y1 + 1):
                 Y = oy + y
                 xs = [x for x in range(64) if G.getpixel((ox + x, Y))[3]]
                 for x in range(64):
                     X = ox + x
                     if G.getpixel((X, Y))[3] or A.getpixel((X, Y))[3]: continue
-                    hole = xs and min(xs) < x < max(xs)
+                    hole = xs and min(xs) < x < max(xs) and B.getpixel((X, Y))[3]   # never the space between the legs
                     if not (skin(B.getpixel((X, Y))) or hole): continue
                     c = light_near(X, Y, x)
                     if c: G.putpixel((X, Y), c); n += 1
