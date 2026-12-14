@@ -886,18 +886,18 @@
       },
       {
         "construction": "band",
-        "angle": 4,
+        "angle": 165,
         "elbow": {
           "at": 8,
-          "angle": 4
+          "angle": 175
         }
       },
       {
         "construction": "band",
-        "angle": -40,
+        "angle": 165,
         "elbow": {
           "at": 8,
-          "angle": -120
+          "angle": 175
         }
       },
       {
@@ -1008,18 +1008,18 @@
       },
       {
         "construction": "band",
-        "angle": -4,
+        "angle": 155,
         "elbow": {
           "at": 8,
-          "angle": -4
+          "angle": 170
         }
       },
       {
         "construction": "band",
-        "angle": -30,
+        "angle": 155,
         "elbow": {
           "at": 8,
-          "angle": -110
+          "angle": 170
         }
       },
       {

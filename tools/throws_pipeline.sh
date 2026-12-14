@@ -6,6 +6,8 @@ for r in "$@"; do
     node tools/character-posed.mjs male $s >/tmp/bx/$s.log 2>&1 || { echo RENDERFAIL $s; tail -3 /tmp/bx/$s.log; continue; }
     python3 tools/stances.py --outline $s >/dev/null 2>&1 || echo OUTLINEFAIL $s
     python3 tools/despeckle.py $s >/dev/null
+    # close any bare-skin notch at the back of the seat (kneeling/lunging frames; Christopher 2026-12-14 Harai Goshi)
+    case $s in *Hit) ;; *) n=$(python3 -c "import json;print(json.load(open('production/source/characters/anim/male/$s.json'))['frames']-1)"); python3 tools/hipfill.py $s 0-$n 34 50 >/dev/null; python3 tools/seatfill.py $s 36 54 >/dev/null;; esac
   done
   on=$(python3 -c "import sys;sys.path.insert(0,'tools');import throws_sheet as m;m.emit('$r');print(','.join(map(str,m.ONION['throw${r}Hit'])))")
   [ -n "$on" ] && python3 tools/onion.py throw${r}Hit $on >/dev/null

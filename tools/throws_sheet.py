@@ -130,7 +130,10 @@ MLAY = SS0['pair']['mountLayering']['order']
 NEW_A += _borrow(HT0, [SS0, MT0]); NEW_B += _borrow(HB0, [MB0, SSB0])
 def S(k, **o): d = fr(SS0, k); d['root'] = (0, 0); d['flip'] = False; d.update(o); return d
 def MTOP(k): d = fr(MT0, k); d['root'] = (0, 0); d['flip'] = False; return d
-def SB(k): d = fr(SSB0, k); d['root'] = (0, 0); d['flip'] = False; return d
+def SB(k, **o): d = fr(SSB0, k); d['root'] = (0, 0); d['flip'] = False; d.update(o); return d
+# the target's bare arms must not cross the kneeling thrower's seat/thighs (skin over the gi reads as his exposed buttock,
+# Christopher 2026-12-14): on the drop frames they are thrown back past his head, clear of the thrower
+ARMS_BACK = dict(an=band(165, 175), af=band(155, 170))
 def MBOT(k): d = fr(MB0, k); d['root'] = (0, 0); d['flip'] = False; return d
 def mount_follow(step=-10, settle=4):
     """after the landing (thrower turned in, facing him): step over to his hips, turn back and drop onto them (Sweeping
@@ -147,7 +150,7 @@ def haraigoshi():
          T(5, ln='hg-high', **sup, bob=(3, 6, 3), lean=(0, 10)),                                     # 5 follow-through, he is over
          T(6, ln='hg-high', **sup, bob=(3, 6, 3), lean=(0, 10)),                                     # 6 IMPACT (held)
          T(6, ln='hg-load', **sup, bob=(2, 4, 2), lean=(0, 7))] + mount_follow()                     # 7 leg returns
-    b = [U(k) for k in range(7)] + [U(7, root=(2, 0)), U(8), SB(6), SB(7)] + [MBOT(k) for k in range(4)]   # 9-10 under the approved Sweeping Shoulder drop: his legs cover the thrower's seat
+    b = [U(k) for k in range(7)] + [U(7, root=(2, 0)), U(8), SB(6, **ARMS_BACK), SB(7, **ARMS_BACK)] + [MBOT(k) for k in range(4)]   # 9-10 under the approved Sweeping Shoulder drop: his legs cover the thrower's seat
     return a, b, 6, 'Harai Goshi', 'Mount', {4: [('puff', (36, 61))]}, []
 
 def utsurigoshi():
@@ -170,7 +173,7 @@ def utsurigoshi():
          F(u0, **turned, root=(0, 0), bob=(2, 3, 2), lean=(0, 4), expr='squint'),                     # 3 caught
          F(u0, **turned, root=(0, -8), ln='dangle-near', lf='dangle-far', lean=(0, -2), expr='squint'),  # 4 lifted clear
          F(u0, **turned, root=(0, 0), ln='dangle-near', lf='dangle-far', lean=(0, -2), expr='squint'),   # 5 held up
-         U(4, root=(26, 0)), U(5), U(6, root=(6, 8)), U(7, root=(2, 0)), U(8), SB(6), SB(7)] + [MBOT(k) for k in range(3)]
+         U(4, root=(26, 0)), U(5), U(6, root=(6, 8)), U(7, root=(2, 0)), U(8), SB(6, **ARMS_BACK), SB(7, **ARMS_BACK)] + [MBOT(k) for k in range(3)]
     return a, b, 8, 'Utsuri Goshi', 'Mount', {}, [6]
 
 ROWS = {'UchiMata': uchimata, 'UshiroGoshi': ushirogoshi, 'HaraiGoshi': haraigoshi, 'UtsuriGoshi': utsurigoshi}
