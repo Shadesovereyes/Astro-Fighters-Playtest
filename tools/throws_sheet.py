@@ -24,8 +24,8 @@ SUP = {'name': 'sup-far', 'construction': 'band', 'hipX': 31, 'hipRow': 42, 'kne
 # toward the receiver. Straight legs keep the knee on the hip-ankle line (no hyperextension, Christopher 2026-12-08).
 NEW_A = [SUP,
     P('um-knee', 31, 44, 27, 49, 21, 47, 'toe30k'),    # Uchi-Mata load: thigh driven back between his legs, shin folding up (flexion)
-    P('um-reap', 30, 45, 25, 36, 20, 26, 'toe30k'),    # the reap: straight leg rising back and up, about 45 degrees
-    P('um-high', 30, 45, 27, 33, 24, 22, 'toe30k'),    # the scorpion line: leg near vertical behind him
+    P('um-reap', 30, 45, 25, 36, 20, 26, 'pointUL'),    # the reap: straight leg rising back and up, about 45 degrees
+    P('um-high', 30, 45, 27, 33, 24, 22, 'pointUL'),    # the scorpion line: leg near vertical behind him
     P('ug-sink-near', 33, 43, 36, 49, 34, 57, 'levelR'),  # Ushiro-Goshi: knees bent, hips dropped under him
     P('ug-sink-far', 30, 43, 33, 50, 30, 57, 'levelR'),
     P('ug-step-far', 30, 42, 26, 49, 22, 56, 'levelR'),   # stepping back with the drop
