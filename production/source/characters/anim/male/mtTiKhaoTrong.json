@@ -2947,6 +2947,21 @@
           "LLLms..",
           "msDs..."
         ]
+      },
+      "fistFrontBig": {
+        "use": "the knuckles-on fist at full extension, nearer the camera (S/N v2 foreshortening, authored, not resampled)",
+        "anchor": [
+          3,
+          3
+        ],
+        "rows": [
+          ".mLmLm.",
+          "mLLLLLm",
+          "mLLLLLs",
+          "mLLLLms",
+          "sLLLmss",
+          ".ssDss."
+        ]
       }
     },
     "guardRule": "boxing guard: elbows down in front of the ribs, forearms angled up and forward, fists at chin height with knuckles forward; the lead (far) hand sits further forward"
@@ -4635,8 +4650,8 @@
             ],
             "angle": [
               -25,
-              15,
-              15,
+              80,
+              80,
               40,
               40,
               -25,
@@ -4662,8 +4677,8 @@
             ],
             "scale": [
               1,
-              1,
-              1,
+              0.45,
+              0.45,
               1,
               1,
               1,
@@ -4705,8 +4720,8 @@
             ],
             "angle": [
               25,
-              -15,
-              -15,
+              -80,
+              -80,
               -40,
               -40,
               25,
@@ -4732,8 +4747,8 @@
             ],
             "scale": [
               1,
-              1,
-              1,
+              0.45,
+              0.45,
               1,
               1,
               1,

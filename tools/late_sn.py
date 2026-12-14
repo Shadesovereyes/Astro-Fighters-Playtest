@@ -33,7 +33,7 @@ NO_SPLASH = {'feintJab'}   # a feint never lands
 
 def build(state):
     T = 'zzSN' + state
-    spec = json.loads(subprocess.check_output(['git', '-C', ROOT, 'show', 'HEAD:' + os.path.relpath(D + state + '.json', ROOT)]))
+    spec = json.loads(subprocess.check_output(['git', '-C', ROOT, 'show', os.environ.get('LATE_BASE', 'HEAD') + ':' + os.path.relpath(D + state + '.json', ROOT)]))
     assert 'frontal' not in spec, state + ' already has S/N'
     spec['state'] = T
     json.dump(spec, open(D + T + '.json', 'w'), indent=1)
@@ -48,6 +48,7 @@ def build(state):
     from pathlib import Path
     import hand_masks, glove_states, close_seams
     hand_masks.run(T); glove_states.run(Path(D) / T); close_seams.run(Path(D) / T)
+    import foreshorten; foreshorten.run(T, table=SN[state])   # v2: gloves grow toward the viewer on straights
     return T
 
 def splash(state, T):
@@ -109,13 +110,13 @@ def merge(state, T):
     anim['sheetLayout']['rows'] = ['S', 'E', 'N', 'W']
     ey = [y for _, y in anim['rootMotion']['E']]
     for dn in ('S', 'N'): anim['rootMotion'][dn] = [[0, y] for y in ey]
-    anim['status'] = anim['status'].replace('S/N to author', 'S/N CANDIDATE 2026-12-11 (v1, tools/late_sn.py)')
+    anim['status'] = anim['status'].replace('S/N to author', 'S/N CANDIDATE 2026-12-14 (v2, tools/late_sn.py)')
     json.dump(anim, open(d + 'animation.json', 'w'), indent=2)
     spec = json.load(open(D + state + '.json')); ts = json.load(open(D + T + '.json'))
     spec['frontal'] = ts['frontal']; spec['directions'] = ['S', 'E', 'N', 'W']; spec['snColumns'] = {'rule': 'S/N rows stretched to the finished columns (late_sn.py)', 'cols': cols}
     for k in ('legs', 'arms'):
         spec[k] = ts[k]   # frontal leg poses / fist shapes the S/N views use; E/W entries unchanged
-    spec['status'] = spec['status'].replace('S/N to author', 'S/N CANDIDATE 2026-12-11 (v1)')
+    spec['status'] = spec['status'].replace('S/N to author', 'S/N CANDIDATE 2026-12-14 (v2)')
     json.dump(spec, open(D + state + '.json', 'w'), indent=1)
     shutil.rmtree(t, ignore_errors=True); os.remove(D + T + '.json')
     for p in os.listdir(ROOT + '.git/fight-gear-hand-masks') if os.path.isdir(ROOT + '.git/fight-gear-hand-masks') else []:

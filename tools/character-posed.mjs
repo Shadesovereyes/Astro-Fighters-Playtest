@@ -296,6 +296,7 @@ function bandArm(p) {
     const fwdTo = B.fistForwardUpTo ?? -135;   // forward fist from straight ahead up to this angle (toward up)
     const mir = { anchor: [B.fist.rows[0].length - 1 - B.fist.anchor[0], B.fist.anchor[1]], rows: B.fist.rows.map((r) => [...r].reverse().join('')) };
     if (p.fistKind === 'front' && B.fistFront) F = B.fistFront;   // knuckles toward the viewer (a punch at the camera)
+    else if (p.fistKind === 'frontBig' && (B.fistFrontBig || B.fistFront)) F = B.fistFrontBig || B.fistFront;   // the same fist at full extension, nearer the camera: drawn larger (S/N v2, 2026-12-14)
     else if (p.fistKind === 'palm' && B.palmUp) F = (a > -60 && a < 60 && B.palmDown) ? B.palmDown : B.palmUp;   // open hand: heel of the palm leads (palm strikes)
     else if (p.fistKind === 'heel' && B.palmHeel) F = B.palmHeel;   // open hand, heel of the palm leading a straight thrust, fingers up (standing Sumo Palm)
     else if (p.fistKind === 'gun' && B.fingerGun) F = B.fingerGun;   // finger gun: index finger pointing along the arm, thumb up (Chakra Bullet)

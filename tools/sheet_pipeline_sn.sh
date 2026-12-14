@@ -13,6 +13,7 @@ MOD=$Mo python3 tools/$Sn.py --fx $s >/tmp/bx/$s.fx 2>&1 || { echo FXFAIL $s; ta
 python3 -c "
 import sys;sys.path.insert(0,'tools/fight-gear');from pathlib import Path;import hand_masks,glove_states,close_seams
 A=Path('production/source/characters/anim/male');hand_masks.run('$s');glove_states.run(A/'$s');close_seams.run(A/'$s')" >/dev/null 2>&1 || echo GLOVEFAIL $s
+LIMB=$limb python3 tools/foreshorten.py $s $Sn | tail -1
 [ "$on" != "-" ] && python3 tools/onion.py $s $on >/dev/null
 if [ "$sw" = 1 ]; then python3 tools/smear.py $s --insert $act:$limb --swing 2>&1 | tail -1; else python3 tools/smear.py $s --insert $act:$limb 2>&1 | tail -1; fi
 python3 tools/$Sn.py --restore $s

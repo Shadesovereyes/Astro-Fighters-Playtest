@@ -2,7 +2,7 @@
   "schema": "astro-fighters-character-posed-animation/v1",
   "body": "male",
   "state": "boxCrossCounter",
-  "status": "E/W approved by user 2026-12-07 16:38 ET (v4: limb-synced smear in-between before impact, whole-body onion on travel frames; W mirrors E); S/N CANDIDATE 2026-12-11 (v1)",
+  "status": "E/W approved by user 2026-12-07 16:38 ET (v4: limb-synced smear in-between before impact, whole-body onion on travel frames; W mirrors E); S/N CANDIDATE 2026-12-14 (v2)",
   "frames": 6,
   "fps": 12,
   "sourceDirection": "E",
@@ -2519,6 +2519,21 @@
           "LLLms..",
           "msDs..."
         ]
+      },
+      "fistFrontBig": {
+        "use": "the knuckles-on fist at full extension, nearer the camera (S/N v2 foreshortening, authored, not resampled)",
+        "anchor": [
+          3,
+          3
+        ],
+        "rows": [
+          ".mLmLm.",
+          "mLLLLLm",
+          "mLLLLLs",
+          "mLLLLms",
+          "sLLLmss",
+          ".ssDss."
+        ]
       }
     },
     "guardRule": "boxing guard: elbows down in front of the ribs, forearms angled up and forward, fists at chin height with knuckles forward; the lead (far) hand sits further forward"
@@ -3881,8 +3896,8 @@
             "fist": [
               "up",
               "up",
-              "front",
-              "front",
+              "frontBig",
+              "frontBig",
               "up",
               "up"
             ],
@@ -3942,7 +3957,7 @@
             ],
             "fist": [
               "up",
-              "front",
+              "frontBig",
               "up",
               "up",
               "up",
@@ -4125,8 +4140,8 @@
             "angle": [
               -12,
               -12,
-              15,
-              15,
+              80,
+              80,
               -12,
               -12
             ],
@@ -4141,8 +4156,8 @@
             "scale": [
               1,
               1,
-              1,
-              1,
+              0.45,
+              0.45,
               1,
               1
             ],
@@ -4179,7 +4194,7 @@
             ],
             "angle": [
               12,
-              -15,
+              -80,
               12,
               12,
               12,
@@ -4195,7 +4210,7 @@
             ],
             "scale": [
               1,
-              1,
+              0.45,
               1,
               1,
               1,

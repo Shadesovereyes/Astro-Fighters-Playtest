@@ -2,7 +2,7 @@
   "schema": "astro-fighters-character-animation-output/v1",
   "body": "male",
   "state": "boxShovelHook",
-  "status": "E/W approved by user 2026-12-07 16:38 ET (v4: limb-synced smear in-between before impact, whole-body onion on travel frames; W mirrors E); S/N CANDIDATE 2026-12-11 (v1)",
+  "status": "E/W approved by user 2026-12-07 16:38 ET (v4: limb-synced smear in-between before impact, whole-body onion on travel frames; W mirrors E); S/N CANDIDATE 2026-12-14 (v2)",
   "frames": 7,
   "fps": 12,
   "frameSize": [

@@ -2947,6 +2947,21 @@
           "LLLms..",
           "msDs..."
         ]
+      },
+      "fistFrontBig": {
+        "use": "the knuckles-on fist at full extension, nearer the camera (S/N v2 foreshortening, authored, not resampled)",
+        "anchor": [
+          3,
+          3
+        ],
+        "rows": [
+          ".mLmLm.",
+          "mLLLLLm",
+          "mLLLLLs",
+          "mLLLLms",
+          "sLLLmss",
+          ".ssDss."
+        ]
       }
     },
     "guardRule": "boxing guard: elbows down in front of the ribs, forearms angled up and forward, fists at chin height with knuckles forward; the lead (far) hand sits further forward"
@@ -4436,8 +4451,8 @@
             0,
             0,
             0,
-            1,
-            1,
+            2,
+            2,
             0,
             0
           ],
@@ -4445,8 +4460,8 @@
             0,
             -1,
             0,
-            2,
-            2,
+            3,
+            3,
             0,
             0
           ],
@@ -4454,8 +4469,8 @@
             0,
             0,
             0,
-            1,
-            1,
+            2,
+            2,
             0,
             0
           ]
@@ -4466,8 +4481,8 @@
             0,
             0,
             0,
-            1,
-            1,
+            2,
+            2,
             0,
             0
           ],
@@ -4475,8 +4490,8 @@
             0,
             0,
             0,
-            1,
-            1,
+            2,
+            2,
             0,
             0
           ]
@@ -4526,7 +4541,7 @@
             "S-hikeR",
             "bend2",
             "S-kneeL",
-            "S-turn1",
+            "S-turn2",
             "S-plantL",
             "S-liftR41"
           ],
@@ -4534,7 +4549,7 @@
             "S-hikeR",
             "bend2",
             "S-kneeL",
-            "S-turn1",
+            "S-turn2",
             "S-plantL",
             "S-liftR41"
           ],
@@ -4721,8 +4736,8 @@
               25,
               25,
               40,
-              -15,
-              -15,
+              -80,
+              -80,
               25,
               25
             ],
@@ -4751,8 +4766,8 @@
               1,
               1,
               1,
-              1,
-              1,
+              0.45,
+              0.45,
               1,
               1
             ],
@@ -4793,8 +4808,8 @@
             0,
             0,
             0,
-            -1,
-            -1,
+            -2,
+            -2,
             0,
             0
           ],
@@ -4802,8 +4817,8 @@
             0,
             1,
             0,
-            -2,
-            -2,
+            -3,
+            -3,
             0,
             0
           ],
@@ -4811,8 +4826,8 @@
             0,
             0,
             0,
-            -1,
-            -1,
+            -2,
+            -2,
             0,
             0
           ]
@@ -4823,8 +4838,8 @@
             0,
             0,
             0,
-            -1,
-            -1,
+            -2,
+            -2,
             0,
             0
           ],
@@ -4832,8 +4847,8 @@
             0,
             0,
             0,
-            -1,
-            -1,
+            -2,
+            -2,
             0,
             0
           ]
@@ -4883,7 +4898,7 @@
             "N-hikeR",
             "bend2",
             "N-kneeL",
-            "N-turn1",
+            "N-turn2",
             "N-plantL",
             "N-liftR41"
           ],
@@ -4891,7 +4906,7 @@
             "N-hikeR",
             "bend2",
             "N-kneeL",
-            "N-turn1",
+            "N-turn2",
             "N-plantL",
             "N-liftR41"
           ],
@@ -5102,27 +5117,29 @@
           ]
         }
       },
-      "S-turn1": {
+      "S-turn2": {
         "rotate": {
           "center": 31,
           "far": "right",
           "drop": {
             "torso": [
+              33,
               34
             ],
             "pelvis": [
-              35
+              34,
+              36
             ]
           },
           "nearDx": 0,
           "headDx": 1,
           "armDx": {
             "R": 0,
-            "L": -1
+            "L": -2
           }
         },
         "shade": {
-          "from": 34,
+          "from": 32,
           "far": "right"
         }
       },
@@ -5275,27 +5292,29 @@
           ]
         }
       },
-      "N-turn1": {
+      "N-turn2": {
         "rotate": {
           "center": 31,
           "far": "right",
           "drop": {
             "torso": [
+              33,
               34
             ],
             "pelvis": [
-              35
+              34,
+              36
             ]
           },
           "nearDx": 0,
           "headDx": 1,
           "armDx": {
             "L": 0,
-            "R": -1
+            "R": -2
           }
         },
         "shade": {
-          "from": 34,
+          "from": 32,
           "far": "right"
         }
       },

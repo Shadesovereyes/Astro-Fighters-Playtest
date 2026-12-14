@@ -2,7 +2,7 @@
  "schema": "astro-fighters-character-posed-animation/v1",
  "body": "male",
  "state": "kidneyShot",
- "status": "E/W approved by user 2026-11-04 (v2 half-jab feint, dip and step in, rear hook to the flank, huge water burst with shards and double ring on impact frame 4, d1675b1; target plays kidneyStruck; W mirrors E); S/N CANDIDATE 2026-12-11 (v1)",
+ "status": "E/W approved by user 2026-11-04 (v2 half-jab feint, dip and step in, rear hook to the flank, huge water burst with shards and double ring on impact frame 4, d1675b1; target plays kidneyStruck; W mirrors E); S/N CANDIDATE 2026-12-14 (v2)",
  "frames": 9,
  "fps": 12,
  "sourceDirection": "E",
@@ -2033,6 +2033,21 @@
      "LLLms..",
      "msDs..."
     ]
+   },
+   "fistFrontBig": {
+    "use": "the knuckles-on fist at full extension, nearer the camera (S/N v2 foreshortening, authored, not resampled)",
+    "anchor": [
+     3,
+     3
+    ],
+    "rows": [
+     ".mLmLm.",
+     "mLLLLLm",
+     "mLLLLLs",
+     "mLLLLms",
+     "sLLLmss",
+     ".ssDss."
+    ]
    }
   },
   "guardRule": "boxing guard: elbows down in front of the ribs, forearms angled up and forward, fists at chin height with knuckles forward; the lead (far) hand sits further forward",
@@ -3613,9 +3628,9 @@
       0,
       -1,
       0,
-      1,
       2,
-      2,
+      3,
+      3,
       0,
       0,
       0
@@ -3624,9 +3639,9 @@
       0,
       -1,
       -1,
-      1,
-      4,
-      4,
+      2,
+      6,
+      6,
       0,
       0,
       0
@@ -3636,8 +3651,8 @@
       0,
       -1,
       0,
-      2,
-      2,
+      3,
+      3,
       0,
       0,
       0
@@ -3649,9 +3664,9 @@
       0,
       -1,
       0,
-      1,
       2,
-      2,
+      3,
+      3,
       0,
       0,
       0
@@ -3660,9 +3675,9 @@
       0,
       -1,
       0,
-      1,
       2,
-      2,
+      3,
+      3,
       0,
       0,
       0
@@ -3884,7 +3899,7 @@
       ],
       "angle": [
        12,
-       -15,
+       -80,
        40,
        40,
        40,
@@ -3906,7 +3921,7 @@
       ],
       "scale": [
        1,
-       1,
+       0.45,
        1,
        1,
        1,
@@ -3958,9 +3973,9 @@
       0,
       1,
       0,
-      -1,
       -2,
-      -2,
+      -3,
+      -3,
       0,
       0,
       0
@@ -3969,9 +3984,9 @@
       0,
       1,
       1,
-      -1,
-      -4,
-      -4,
+      -2,
+      -6,
+      -6,
       0,
       0,
       0
@@ -3981,8 +3996,8 @@
       0,
       1,
       0,
-      -2,
-      -2,
+      -3,
+      -3,
       0,
       0,
       0
@@ -3994,9 +4009,9 @@
       0,
       1,
       0,
-      -1,
       -2,
-      -2,
+      -3,
+      -3,
       0,
       0,
       0
@@ -4005,9 +4020,9 @@
       0,
       1,
       0,
-      -1,
       -2,
-      -2,
+      -3,
+      -3,
       0,
       0,
       0

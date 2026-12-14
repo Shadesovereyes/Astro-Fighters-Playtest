@@ -16,6 +16,9 @@ strikes_sn.NEWLEGS.update({   # S poses (N mirrored), rows at body dy 0
     'axedown-R': ((30, 39), (30, 37), (30, 43), 'sSole'),     # axe kick: heel driven down at the viewer
     'mthigh-R': ((30, 39), (37, 31), (46, 25), 'pointUR'),    # head-height roundhouse, shin across past the far side
     'hook-R': ((30, 39), (23, 27), (16, 18), 'sFoot'),        # spinning hook kick: leg swept out past the near side at head height, heel leading
+    # v2 (2026-12-14): each knee its own entry path: Curved swings the thigh out wide first, Diagonal turns the trunk hard
+    # across (S-turn2), Ti Khao Trong comes straight up (a band leg knee at the viewer hid behind the plum arms and shorts)
+    'cwide-R': ((30, 39), (20, 36), (20, 44), 'sFoot'),       # curved knee load: thigh swung out wide to the near side, shin hanging
 })
 KICK_R = ['S-hikeR', 'bend2', 'S-kneeL', 'S-turn1', 'S-plantL']; KICK_R2 = ['S-hikeR', 'bend2', 'S-kneeL', 'S-turn2', 'S-plantL']; LIFT_R = ['S-hikeR1', 'bend1', 'S-plantL1']
 KICK_L = ['bend2', 'S-kneeR', 'S-plantR']; LIFT_L = ['bend1', 'S-plantR1']
@@ -41,12 +44,12 @@ SN = {
  'mtSpinHookKick': {1: dict(tw=(-1, -2, -1)), 2: dict(tw=(-2, -3, -2)), 3: dict(),
                     4: dict(lift=('R', 41), var=KICK_R), 5: dict(kick=('R', 'hook-R'), var=KICK_R2, tw=(-1, -2, -2)), 6: dict(kick=('R', 'hook-R'), var=KICK_R2, tw=(-1, -2, -2)),
                     7: dict(kick=('R', 'hook-R'), var=KICK_R2, tw=(-1, -2, -1)), 8: dict(lift=('R', 46), var=LIFT_R)},
- 'mtDiagonalKnee': {1: dict(tw=(0, -1, 0)), 2: dict(L=(-40, 175, 0.9, 'up'), lift=('R', 46), var=LIFT_R), 3: dict(R=(-40, 200, 0.8, 'up'), L=(50, None, 0.55, 'front'), lift=('R', 41), var=['S-hikeR', 'bend2', 'S-kneeL', 'S-turn1', 'S-plantL'], tw=(1, 2, 1)),
-                    4: dict(R=(-40, 200, 0.8, 'up'), L=(50, None, 0.55, 'front'), lift=('R', 41), var=['S-hikeR', 'bend2', 'S-kneeL', 'S-turn1', 'S-plantL'], tw=(1, 2, 1)), 5: dict(lift=('R', 48), var=LIFT_R)},
+ 'mtDiagonalKnee': {1: dict(tw=(0, -1, 0)), 2: dict(L=(-40, 175, 0.9, 'up'), lift=('R', 46), var=LIFT_R), 3: dict(R=(-40, 200, 0.8, 'up'), L=(50, None, 0.55, 'front'), lift=('R', 41), var=['S-hikeR', 'bend2', 'S-kneeL', 'S-turn2', 'S-plantL'], tw=(2, 3, 2)),
+                    4: dict(R=(-40, 200, 0.8, 'up'), L=(50, None, 0.55, 'front'), lift=('R', 41), var=['S-hikeR', 'bend2', 'S-kneeL', 'S-turn2', 'S-plantL'], tw=(2, 3, 2)), 5: dict(lift=('R', 48), var=LIFT_R)},
  'mtHorizontalKnee': {1: dict(L=(40, None, 0.6, 'front'), lift=('R', 49), var=LIFT_R), 2: dict(L=(40, None, 0.6, 'front'), R=(20, 40, 1, 'up'), lift=('R', 45), var=KICK_R, tw=(-1, -1, 0)),
                       3: dict(L=(45, None, 0.55, 'front'), R=(40, 30, 1, 'up'), lift=('R', 43), var=KICK_R2, tw=(2, 3, 1)), 4: dict(L=(45, None, 0.55, 'front'), R=(40, 30, 1, 'up'), lift=('R', 43), var=KICK_R2, tw=(2, 3, 1)),
                       5: dict(lift=('R', 48), var=LIFT_R)},
- 'mtCurvedKnee': {1: TIE, 2: dict(TIE, lift=('R', 47), var=LIFT_R, tw=(-1, -1, 0)), 3: dict(PULL, lift=('R', 42), var=KICK_R, tw=(-1, 1, 0)), 4: dict(PULL, lift=('R', 42), var=KICK_R, tw=(-1, 1, 0)),
+ 'mtCurvedKnee': {1: TIE, 2: dict(TIE, kick=('R', 'cwide-R'), var=KICK_R, tw=(-1, -1, 0)), 3: dict(PULL, lift=('R', 42), var=KICK_R, tw=(-1, 1, 0)), 4: dict(PULL, lift=('R', 42), var=KICK_R, tw=(-1, 1, 0)),
                   5: dict(TIE, lift=('R', 48), var=LIFT_R)},
  'mtTiKhaoTrong': {1: TIE, 2: dict(TIE, lift=('R', 46), var=LIFT_R), 3: dict(PULL, lift=('R', 40), var=KICK_R, tw=(1, 1, 0)), 4: dict(PULL, lift=('R', 40), var=KICK_R, tw=(1, 1, 0)), 5: dict(lift=('R', 48), var=LIFT_R)},
  'mtFlyingKnee': {1: dict(TIE, lift=('R', 49), var=LIFT_R), 2: dict(TIE, lift=('R', 44), var=['air0'] + LIFT_R), 3: dict(PULL, lift=('R', 40), lift2=('L', 47), var=['air0', 'S-hikeR', 'S-turn1']),
@@ -101,7 +104,7 @@ def fx(state):
     dy = load(B.D + state + '.json')['bob']['dy']; pts = {}
     for k, o in SN[state].items():
         if 'kick' in o and o['kick'][1] in strikes_sn.NEWLEGS:
-            ax, ay = strikes_sn.NEWLEGS[o['kick'][1]][2]; pts[k] = (ax, ay + max(dy[k], 0) - 1)
+            ax, ay = strikes_sn.NEWLEGS[o['kick'][1]][1 if 'knee' in o['kick'][1] else 2]; pts[k] = (ax, ay + max(dy[k], 0) - 1)
         elif 'lift' in o:
             sd, hem = o['lift']; pts[k] = (strikes_sn.SOCK_X[('S', sd)] + 2, hem - 3)
     B.fx(state, 'mt_sheet', pts)

@@ -17,8 +17,11 @@ import universal_sn as U
 from gen import load, save
 R_, D = strikes_sn.R, strikes_sn.D
 G = stances.GA
-JAB = (80, None, 0.3, 'front'); LONGJAB = (80, None, 0.25, 'front'); UPJAB = (115, None, 0.35, 'front'); BODYJAB = (25, None, 0.6, 'front')   # the glove at the viewer covers the chin (body: the belly)
-CROSS = (-80, None, 0.3, 'front')
+JAB = (125, None, 0.4, 'front'); LONGJAB = (125, None, 0.4, 'front'); UPJAB = (140, None, 0.4, 'front');   # v2: raised so the fist lands over the chin (was 80/0.3, chest height)
+BODYJAB = (25, None, 0.6, 'front')   # the glove at the viewer covers the chin (body: the belly)
+CROSS = (-125, None, 0.4, 'front')
+TWX = float(os.environ.get('TWX', 1.6))   # v2 hook/elbow twist gain
+NST = int(os.environ.get('NST', 80)); NSC = float(os.environ.get('NSC', 0.45))   # the N upper arm of a straight: raised to shoulder height and foreshortened, going forward out of sight (v2)
 L_BACK = (-15, 170, 0.95, 'up'); R_LOAD = (18, 192, 1, 'up'); R_BACK = (15, 190, 0.95, 'up')
 L_HOOKLOAD = (-55, 160, 0.95, 'up'); L_HOOK = (-100, 95, 0.9, 'up', 4); L_HOOKTHRU = (-95, 105, 0.9, 'up', 4)   # elbow up and out at shoulder height, forearm back across: the glove lands in front of the chin
 R_HOOKLOAD = (55, 200, 0.95, 'up'); R_HOOK = (100, -95, 0.9, 'up', 4); R_HOOKTHRU = (95, -105, 0.9, 'up', 4)
@@ -94,9 +97,10 @@ def sn(state, table=None, base='guard', gn=None):
                 t = o.get('N' + sd) if d == 'N' and ('N' + sd) in o else (o.get(sd) if d == 'S' else (strikes_sn.mirror_arm(o[sd]) if sd in o else None))
                 if t is None: continue
                 if d == 'N' and o.get(sd) in (L_BACK, R_BACK, R_LOAD): t = gn[sd]   # settling back into the guard: from behind, upper arms only (no glove popping over the shoulder)
-                elif d == 'N' and 'N' + sd not in o and o[sd][3] == 'front' and o[sd][1] is None: t = (15 if sd == 'R' else -15, None, 1, 'up')   # a straight thrown away from the viewer: only the upper arm shows, the glove hidden in front of him (as the approved Muay Thai jab N)
+                elif d == 'N' and 'N' + sd not in o and o[sd][3] == 'front' and o[sd][1] is None: t = (NST if sd == 'R' else -NST, None, NSC, 'up')   # a straight thrown away from the viewer: only the upper arm shows, angled in and up toward the target, the glove hidden in front of him (v2: was 15, read as no punch)
                 a, e, sc, fist, *eat = t; b = ab[sd]
-                if d == 'N' and sd in o and not (o[sd][1] is not None and ((10 < o[sd][1] % 360 < 170) if sd == 'R' else (190 < o[sd][1] % 360 < 350))): e = None; sc = 1   # upper arm only (showTo below)
+                if d == 'N' and sd in o and not (o[sd][1] is not None and ((10 < o[sd][1] % 360 < 170) if sd == 'R' else (190 < o[sd][1] % 360 < 350))): e = None; sc = sc if (o[sd][3] == 'front' and o[sd][1] is None and 'N' + sd not in o) else 1   # upper arm only (showTo below)
+                if d == 'S' and fist == 'front' and e is None and sc <= 0.4: fist = 'frontBig'   # v2: a fist at full extension toward the viewer is nearer the camera, so larger
                 b['angle'][k] = a; b['scale'][k] = sc; b['fist'][k] = fist
                 b['elbow'][k] = {'at': eat[0] if eat else 7, 'angle': e} if e is not None else None
                 if d == 'N':   # from behind a glove in front of the torso or face is hidden: upper arm only, unless the forearm swings out wide past the body
@@ -105,9 +109,11 @@ def sn(state, table=None, base='guard', gn=None):
                     sh = b.get('showTo'); sh = sh if isinstance(sh, list) else [sh] * F
                     sh[k] = None if wide else 7; b['showTo'] = sh
                 if 'pdx' in o and sd in o['pdx']: b['pivotDx'][k] = sg * o['pdx'][sd]
-            if 'tw' in o:
-                for i, part in enumerate(('pelvis', 'shoulders', 'head')): v['twist'][part][k] += sg * o['tw'][i]
-                for sd in 'RL': v['hipDx'][sd][k] += sg * o['tw'][0]
+            if 'tw' in o:   # v2: a hook or elbow (arm with elbowAt, or a forearm swung across) turns the body harder (TWX)
+                hooky = any(len(o.get(sd) or ()) > 4 or (o.get(sd) and o[sd][1] is not None and abs(o[sd][0]) >= 60) for sd in 'RL')
+                tw = [round(x * TWX) for x in o['tw']] if hooky else o['tw']
+                for i, part in enumerate(('pelvis', 'shoulders', 'head')): v['twist'][part][k] += sg * tw[i]
+                for sd in 'RL': v['hipDx'][sd][k] += sg * tw[0]
             for kk in ('kick', 'kick2'):   # strikes_sn leg machinery
                 if kk not in o: continue
                 side, key = o[kk]
@@ -125,7 +131,9 @@ def sn(state, table=None, base='guard', gn=None):
                 fr['partVariants'][n] = tv; v['variants'].setdefault(str(k), []).append(n)
     if any(o.get(sd, (0, 0, 0, ''))[3] == 'front' for o in table.values() for sd in 'RL'):   # a fist at the viewer, knuckles on (the approved karate S fist); the glove is drawn over it
         spec['arms']['band']['fistFront'] = {'use': 'fist seen knuckles-on, punched toward the viewer (S view)', 'anchor': [2, 2], 'rows': ['.mLm.', 'mLLLm', 'mLLLs', 'sLLms', '.sDs.']}
-    spec['status'] = spec['status'].replace('S/N to author', 'S/N CANDIDATE 2026-12-11 (v1)')
+        spec['arms']['band']['fistFrontBig'] = {'use': 'the knuckles-on fist at full extension, nearer the camera (S/N v2 foreshortening, authored, not resampled)', 'anchor': [3, 3],
+                                              'rows': ['.mLmLm.', 'mLLLLLm', 'mLLLLLs', 'mLLLLms', 'sLLLmss', '.ssDss.']}
+    spec['status'] = spec['status'].replace('S/N to author', 'S/N CANDIDATE 2026-12-14 (v2)')
     save(spec, D + state + '.json'); print(state, 'S/N', F, 'frames')
 
 def hand(spec, d, k, side, layers):

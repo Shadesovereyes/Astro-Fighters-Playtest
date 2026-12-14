@@ -2,7 +2,7 @@
  "schema": "astro-fighters-character-posed-animation/v1",
  "body": "male",
  "state": "feintJab",
- "status": "E/W APPROVED by user 2026-11-29 18:29 ET (v1) (Feint Jab: guard -> guard); S/N CANDIDATE 2026-12-11 (v1)",
+ "status": "E/W APPROVED by user 2026-11-29 18:29 ET (v1) (Feint Jab: guard -> guard); S/N CANDIDATE 2026-12-14 (v2)",
  "frames": 8,
  "fps": 6,
  "sourceDirection": "E",
@@ -1043,6 +1043,21 @@
      "mLLLs",
      "sLLms",
      ".sDs."
+    ]
+   },
+   "fistFrontBig": {
+    "use": "the knuckles-on fist at full extension, nearer the camera (S/N v2 foreshortening, authored, not resampled)",
+    "anchor": [
+     3,
+     3
+    ],
+    "rows": [
+     ".mLmLm.",
+     "mLLLLLm",
+     "mLLLLLs",
+     "mLLLLms",
+     "sLLLmss",
+     ".ssDss."
     ]
    }
   },
@@ -2446,8 +2461,8 @@
       "angle": [
        12,
        25,
-       -15,
-       -15,
+       -80,
+       -80,
        12,
        12,
        12,
@@ -2466,8 +2481,8 @@
       "scale": [
        1,
        1,
-       1,
-       1,
+       0.45,
+       0.45,
        1,
        1,
        1,

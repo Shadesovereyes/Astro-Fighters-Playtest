@@ -2,7 +2,7 @@
   "schema": "astro-fighters-character-posed-animation/v1",
   "body": "male",
   "state": "boxGazellePunch",
-  "status": "E/W approved by user 2026-12-07 16:38 ET (v4: limb-synced smear in-between before impact, whole-body onion on travel frames; W mirrors E); S/N CANDIDATE 2026-12-11 (v1)",
+  "status": "E/W approved by user 2026-12-07 16:38 ET (v4: limb-synced smear in-between before impact, whole-body onion on travel frames; W mirrors E); S/N CANDIDATE 2026-12-14 (v2)",
   "frames": 7,
   "fps": 12,
   "sourceDirection": "E",
@@ -4061,27 +4061,27 @@
           "pelvis": [
             0,
             0,
-            -1,
             -2,
-            -2,
+            -3,
+            -3,
             0,
             0
           ],
           "shoulders": [
             0,
             1,
-            -2,
             -3,
-            -3,
+            -5,
+            -5,
             -1,
             0
           ],
           "head": [
             0,
             0,
-            -1,
             -2,
-            -2,
+            -3,
+            -3,
             0,
             0
           ]
@@ -4091,18 +4091,18 @@
           "R": [
             0,
             0,
-            -1,
             -2,
-            -2,
+            -3,
+            -3,
             0,
             0
           ],
           "L": [
             0,
             0,
-            -1,
             -2,
-            -2,
+            -3,
+            -3,
             0,
             0
           ]
@@ -4357,27 +4357,27 @@
           "pelvis": [
             0,
             0,
-            1,
             2,
-            2,
+            3,
+            3,
             0,
             0
           ],
           "shoulders": [
             0,
             -1,
-            2,
             3,
-            3,
+            5,
+            5,
             1,
             0
           ],
           "head": [
             0,
             0,
-            1,
             2,
-            2,
+            3,
+            3,
             0,
             0
           ]
@@ -4387,18 +4387,18 @@
           "R": [
             0,
             0,
-            1,
             2,
-            2,
+            3,
+            3,
             0,
             0
           ],
           "L": [
             0,
             0,
-            1,
             2,
-            2,
+            3,
+            3,
             0,
             0
           ]

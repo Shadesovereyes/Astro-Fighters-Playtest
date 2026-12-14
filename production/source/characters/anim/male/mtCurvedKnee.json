@@ -2625,6 +2625,34 @@
           50
         ],
         "foot": "toe30k"
+      },
+      {
+        "name": "S-cwide-R-d0",
+        "construction": "band",
+        "hipX": 30,
+        "hipRow": 39,
+        "kneeX": 20,
+        "kneeRow": 36,
+        "ankle": [
+          20,
+          44
+        ],
+        "foot": "sFoot",
+        "section": "S"
+      },
+      {
+        "name": "N-cwide-R-d0",
+        "construction": "band",
+        "hipX": 34,
+        "hipRow": 39,
+        "kneeX": 44,
+        "kneeRow": 36,
+        "ankle": [
+          44,
+          44
+        ],
+        "foot": "sFoot",
+        "section": "N"
       }
     ],
     "near": [
@@ -2946,6 +2974,21 @@
           "LLLLLLm",
           "LLLms..",
           "msDs..."
+        ]
+      },
+      "fistFrontBig": {
+        "use": "the knuckles-on fist at full extension, nearer the camera (S/N v2 foreshortening, authored, not resampled)",
+        "anchor": [
+          3,
+          3
+        ],
+        "rows": [
+          ".mLmLm.",
+          "mLLLLLm",
+          "mLLLLLs",
+          "mLLLLms",
+          "sLLLmss",
+          ".ssDss."
         ]
       }
     },
@@ -4504,10 +4547,11 @@
             "S-muayThaiGuard-kneeL0"
           ],
           "2": [
-            "S-hikeR1",
-            "bend1",
-            "S-plantL1",
-            "S-liftR47"
+            "S-hikeR",
+            "bend2",
+            "S-kneeL",
+            "S-turn1",
+            "S-plantL"
           ],
           "3": [
             "S-hikeR",
@@ -4536,6 +4580,72 @@
             "S-muayThaiGuard-kneeL0",
             "S-muayThaiGuard-tiptoe"
           ]
+        },
+        "legBand": {
+          "sides": {
+            "R": [
+              false,
+              false,
+              true,
+              false,
+              false,
+              false,
+              false
+            ],
+            "L": [
+              false,
+              false,
+              false,
+              false,
+              false,
+              false,
+              false
+            ]
+          },
+          "pose": {
+            "R": [
+              null,
+              null,
+              "S-cwide-R-d0",
+              null,
+              null,
+              null,
+              null
+            ],
+            "L": [
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null
+            ]
+          },
+          "z": {
+            "R": [
+              3.5,
+              3.5,
+              3.5,
+              3.5,
+              3.5,
+              3.5,
+              3.5
+            ],
+            "L": [
+              3.5,
+              3.5,
+              3.5,
+              3.5,
+              3.5,
+              3.5,
+              3.5
+            ]
+          },
+          "offset": {
+            "R": 0,
+            "L": 0
+          }
         }
       },
       "N": {
@@ -4629,11 +4739,11 @@
             ],
             "angle": [
               -25,
-              15,
-              15,
+              80,
+              80,
               40,
               40,
-              15,
+              80,
               -25
             ],
             "elbow": [
@@ -4653,11 +4763,11 @@
             ],
             "scale": [
               1,
+              0.45,
+              0.45,
               1,
               1,
-              1,
-              1,
-              1,
+              0.45,
               1
             ],
             "fist": [
@@ -4696,11 +4806,11 @@
             ],
             "angle": [
               25,
-              -15,
-              -15,
+              -80,
+              -80,
               -40,
               -40,
-              -15,
+              -80,
               25
             ],
             "elbow": [
@@ -4720,11 +4830,11 @@
             ],
             "scale": [
               1,
+              0.45,
+              0.45,
               1,
               1,
-              1,
-              1,
-              1,
+              0.45,
               1
             ],
             "fist": [
@@ -4845,10 +4955,11 @@
             "N-muayThaiGuard-kneeL0"
           ],
           "2": [
-            "N-hikeR1",
-            "bend1",
-            "N-plantL1",
-            "N-liftR47"
+            "N-hikeR",
+            "bend2",
+            "N-kneeL",
+            "N-turn1",
+            "N-plantL"
           ],
           "3": [
             "N-hikeR",
@@ -4877,6 +4988,72 @@
             "N-muayThaiGuard-kneeL0",
             "N-muayThaiGuard-tiptoe"
           ]
+        },
+        "legBand": {
+          "sides": {
+            "R": [
+              false,
+              false,
+              true,
+              false,
+              false,
+              false,
+              false
+            ],
+            "L": [
+              false,
+              false,
+              false,
+              false,
+              false,
+              false,
+              false
+            ]
+          },
+          "pose": {
+            "R": [
+              null,
+              null,
+              "N-cwide-R-d0",
+              null,
+              null,
+              null,
+              null
+            ],
+            "L": [
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null
+            ]
+          },
+          "z": {
+            "R": [
+              1.5,
+              1.5,
+              1.5,
+              1.5,
+              1.5,
+              1.5,
+              1.5
+            ],
+            "L": [
+              1.5,
+              1.5,
+              1.5,
+              1.5,
+              1.5,
+              1.5,
+              1.5
+            ]
+          },
+          "offset": {
+            "R": 0,
+            "L": 0
+          }
         }
       }
     },
@@ -4991,59 +5168,6 @@
           }
         }
       },
-      "S-hikeR1": {
-        "span": [
-          25,
-          37
-        ],
-        "headX": 31,
-        "hike": [
-          -1,
-          0
-        ]
-      },
-      "bend1": {
-        "bob": 1
-      },
-      "S-plantL1": {
-        "plant": {
-          "side": "L",
-          "dx": -1
-        }
-      },
-      "S-liftR47": {
-        "tiptoe": {
-          "side": "R",
-          "hem": 54,
-          "up": 9,
-          "shoe": 60,
-          "keep": 0,
-          "foot": {
-            "at": [
-              20,
-              51
-            ],
-            "sample": {
-              "#": [
-                21,
-                61
-              ],
-              "s": [
-                23,
-                61
-              ]
-            },
-            "rows": [
-              ".#sss#",
-              "#ssss#",
-              "#ssss#",
-              "#ssss#",
-              ".#ss#.",
-              "..##.."
-            ]
-          }
-        }
-      },
       "S-hikeR": {
         "span": [
           25,
@@ -5137,6 +5261,26 @@
           "z": 4
         }
       },
+      "S-hikeR1": {
+        "span": [
+          25,
+          37
+        ],
+        "headX": 31,
+        "hike": [
+          -1,
+          0
+        ]
+      },
+      "bend1": {
+        "bob": 1
+      },
+      "S-plantL1": {
+        "plant": {
+          "side": "L",
+          "dx": -1
+        }
+      },
       "S-liftR48": {
         "tiptoe": {
           "side": "R",
@@ -5161,56 +5305,6 @@
             },
             "rows": [
               ".#sss#",
-              "#ssss#",
-              "#ssss#",
-              "#ssss#",
-              ".#ss#.",
-              "..##.."
-            ]
-          }
-        }
-      },
-      "N-hikeR1": {
-        "span": [
-          25,
-          37
-        ],
-        "headX": 31,
-        "hike": [
-          0,
-          -1
-        ]
-      },
-      "N-plantL1": {
-        "plant": {
-          "side": "L",
-          "dx": 1
-        }
-      },
-      "N-liftR47": {
-        "tiptoe": {
-          "side": "R",
-          "hem": 54,
-          "up": 9,
-          "shoe": 60,
-          "keep": 0,
-          "foot": {
-            "at": [
-              37,
-              51
-            ],
-            "sample": {
-              "#": [
-                35,
-                61
-              ],
-              "s": [
-                37,
-                61
-              ]
-            },
-            "rows": [
-              "#sss#.",
               "#ssss#",
               "#ssss#",
               "#ssss#",
@@ -5307,6 +5401,23 @@
               "..##.."
             ]
           }
+        }
+      },
+      "N-hikeR1": {
+        "span": [
+          25,
+          37
+        ],
+        "headX": 31,
+        "hike": [
+          0,
+          -1
+        ]
+      },
+      "N-plantL1": {
+        "plant": {
+          "side": "L",
+          "dx": 1
         }
       },
       "N-liftR48": {
