@@ -6,13 +6,17 @@ next to them. Run after rendering.  usage: hipfill.py STATE FRAMES(a-b) ROW0 ROW
                                                           lying chest-down, whose buttock is on top (Side Control top)"""
 import sys, glob, os
 from PIL import Image
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from headmask import head_pixels, head_guard
 D = '/home/user/astro-fighters-playtest/production/source/characters/anim/male/'
 st, fr = sys.argv[1], sys.argv[2]; V = sys.argv[3] == 'v'
 y0, y1 = (int(sys.argv[4]), int(sys.argv[5])) if V else (int(sys.argv[3]), int(sys.argv[4]))
 a, b = map(int, fr.split('-'))
 B = Image.open(D + st + '/body.png').convert('RGBA')
+HEAD = head_pixels(D + st)   # never fill over the head
 for L in sorted(glob.glob(D + st + '/male-*.png')):
     G = Image.open(L).convert('RGBA'); n = 0
+    keep = head_guard(D + st, G, HEAD)
     for f in range(a, b + 1):
         for r in range(G.height // 64):
             ox, oy = f * 64, r * 64
@@ -50,4 +54,5 @@ for L in sorted(glob.glob(D + st + '/male-*.png')):
                         G.putpixel((ox + xx, oy + y), (3, 1, 1, 255) if xx == last and dark(bp) else fill); n += 1
                         xx += step
                     if dark(out): G.putpixel((ox + edge, oy + y), fill)
+    n -= keep(G)
     G.save(L); print(os.path.basename(L), n)

@@ -13,6 +13,7 @@ import sys, glob
 from PIL import Image
 sys.path.insert(0, '/home/user/astro-fighters-playtest/tools')
 from seat_layers import seat_layers
+from headmask import head_pixels, head_guard
 D = '/home/user/astro-fighters-playtest/production/source/characters/anim/male/'
 st, y0, y1 = sys.argv[1], int(sys.argv[2]), int(sys.argv[3])
 NF = {k for part in sys.argv[4].split(',') for k in (lambda q: range(int(q[0]), int(q[-1]) + 1))(part.split('-'))} if len(sys.argv) > 4 else set()   # '9-14' or '2,11' or '2-3,11'
@@ -21,8 +22,10 @@ FLIP = json.load(open(D + st + '.json')).get('faceFlip') or []
 B = Image.open(D + st + '/body.png').convert('RGBA'); A = Image.open(D + st + '/arms.png').convert('RGBA')
 skin = lambda c: c[3] and c[0] > 150 and c[0] > c[2] + 40
 dark = lambda c: sum(c[:3]) < 90
+HEAD = head_pixels(D + st)   # never fill over the head (lying/seated frames put it in the seat rows)
 for L in sorted(D + st + '/' + n for n in seat_layers()):
     G = Image.open(L).convert('RGBA'); n = 0
+    keep = head_guard(D + st, G, HEAD)
     gi = L.endswith('male-gi.png')
     cloth = (lambda c: sum(c[:3]) > 420) if gi else (lambda c: sum(c[:3]) >= 90)
     def light_near(X, Y, x):
@@ -84,4 +87,5 @@ for L in sorted(D + st + '/' + n for n in seat_layers()):
                     if not (skin(B.getpixel((X, Y))) or hole): continue
                     c = light_near(X, Y, x)
                     if c: G.putpixel((X, Y), c); n += 1
+    n -= keep(G)
     G.save(L); print(L.split('/')[-1], n)
