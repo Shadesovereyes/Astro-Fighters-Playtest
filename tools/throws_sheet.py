@@ -674,7 +674,8 @@ def taniotoshi_v2():
     """valley drop (tani otoshi): he is upright or pushing back; the thrower steps deep to his side, beside his hip, the near
     hand across his chest, and throws himself down onto his side and back right beside him, the near leg sliding along
     the mat behind both his heels; the arms pull him straight back, his heels are blocked and he topples backward over
-    the leg, flat on his back where he stood (Prone); the thrower sits up onto his knees and rises facing him"""
+    the leg, flat on his back where he stood; the thrower comes up on his knees beside him and drops chest-down across him into
+    Side Control"""
     p = Pair('TaniOtoshi')
     p.add(T(0), U(0, root=(0, 0)))
     # 1 steps deep to his side, chest to his shoulder; he straightens, weight on the heels
@@ -698,16 +699,16 @@ def taniotoshi_v2():
     # 5 IMPACT flat on his back where he stood, the arm slapping the mat
     p.add(LIE(an=band(-40, -60), af=band(-50, -70)), F(U(8), root=(-2, 0), an=band(45, 45), expr='pain'))
     p.add(LIE(an=band(-10, -10), af=band(-20, -20)), F(U(8), root=(0, 0), an=band(30, 30)))
-    # 7 rolls up onto the knees where his hips lay, facing him, 8-10 rises into the guard
-    hip = p.pt_a((32, 44))
+    # 7 rolls up onto the knees beside his hips, facing him (then drops across his chest)
+    hip = (p.pt_b((32, 44))[0] - 10, 0)
     p.add(F(T(0), flip=False, bob=(14, 15, 14), lean=(-1, -4), ln='kneel-near', lf='kneel-far', an=band(-30, -20), af=band(20, 10), root=(0, 0)), F(U(9), root=(0, 0)))
     p.place_a((32, 50), hip)
-    p.add(F(T(0), flip=False, bob=(10, 11, 10), lean=(0, 4), ln='kneel-near', lf='kneel-far', an=band(-20, -10), af=band(-60, -80), root=(0, 0)), F(U(10), root=(0, 0)))
-    p.add(F(T(10), flip=False, root=(-2, 0)), F(U(11), root=(0, 0)))
-    p.add(F(T(12), flip=False, root=(-2, 0)), F(U(12), root=(0, 0)))
-    return p.a, p.b, 5, 'Tani-Otoshi', 'Prone', {2: [('puff', (40, 61))], 5: [('dustBig', (60, 63))]}, []
+    # 8 drops chest-down across him from the side: Side Control (same spacing as the carries: thrower 1 px behind his origin)
+    p.add(F(SCTOP(0), root=(p.ob[0] - 1 - p.oa[0], 0)), F(SCBOT(0), expr='pain', root=(0, 0)))
+    for k in range(4): p.add(SCTOP(k), SCBOT(k))
+    LAYFROM['TaniOtoshi'] = 8
+    return p.a, p.b, 5, 'Tani-Otoshi', 'SideControl', {2: [('puff', (40, 61))], 5: [('dustBig', (60, 63))]}, []
 
-OVER['TaniOtoshi'] = [2, 3]
 ROWS['TaniOtoshi'] = taniotoshi_v2; INTENT['TaniOtoshi'] = taniotoshi_v2.__doc__
 
 BACKBELT, CHIN = (28, 40), (39, 21)   # the small of his back (from above, when he is bent over), the chin / throat
