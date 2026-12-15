@@ -15,7 +15,7 @@ sys.path.insert(0, '/home/user/astro-fighters-playtest/tools')
 from seat_layers import seat_layers
 D = '/home/user/astro-fighters-playtest/production/source/characters/anim/male/'
 st, y0, y1 = sys.argv[1], int(sys.argv[2]), int(sys.argv[3])
-NF = set(range(*(lambda a, b: (a, b + 1))(*map(int, sys.argv[4].split('-'))))) if len(sys.argv) > 4 else set()
+NF = {k for part in sys.argv[4].split(',') for k in (lambda q: range(int(q[0]), int(q[-1]) + 1))(part.split('-'))} if len(sys.argv) > 4 else set()   # '9-14' or '2,11' or '2-3,11'
 import json
 FLIP = json.load(open(D + st + '.json')).get('faceFlip') or []
 B = Image.open(D + st + '/body.png').convert('RGBA'); A = Image.open(D + st + '/arms.png').convert('RGBA')

@@ -501,6 +501,294 @@ def gatorroll():
 ROWS.update({'YokoWakare': yokowakare, 'TaniOtoshi': taniotoshi, 'TawaraGaeshi': tawaragaeshi, 'GatorRoll': gatorroll})
 INTENT.update({k: v.__doc__ for k, v in ROWS.items()})
 
+# ======================= sacrifice throws v2 (2026-12-15, after "sub par ... understand the anatomy") ====================
+# Study: /mnt/project-files/balance-sheet/sacrifice-throws-study-v2.md. Every grip and foot contact is solved with
+# tools/contact.py (pair space: thrower A at 0, receiver B at 27, plus cumulative root); poses are purpose-made per frame.
+import contact as CT
+CONTACTS = {}   # row -> [(frame, (x, y) pair space, label)] for the debug overlay and the numeric check
+# receiver / thrower body points in their own upright frame (E coordinates; the front is +x)
+LAPEL, SLEEVE, BELT, CHEST, NAPE, ANKLES = (36, 27), (39, 33), (37, 41), (37, 31), (29, 21), (33, 57)
+
+class Pair:
+    """builds the two frame lists in step, keeping each actor's pair-space origin (cumulative root) for contact solving"""
+    def __init__(s, row):
+        s.row, s.a, s.b, s.oa, s.ob, s.n = row, [], [], (0, 0), (27, 0), 0
+        CONTACTS[row] = []
+    def pose_name(s, who, tag): return 'v2-%s-%s-%d-%s' % (s.row, who, len(s.a), tag)
+    def leg(s, who, tag, hip, ankle, foot='toe30k', bend=1):
+        q = CT.leg_to(s.pose_name(who, tag), hip, ankle, foot, bend); (NEW_A if who == 'a' else NEW_B).append(q); return q['name']
+    def add(s, fa, fb):
+        """fa / fb carry 'root' as pair-space steps for A, and for B the receiver's E-row step (pair x step = -E)."""
+        ra, rb = fa.get('root', (0, 0)), fb.get('root', (0, 0))
+        s.oa = (s.oa[0] + ra[0], s.oa[1] + ra[1]); s.ob = (s.ob[0] - rb[0], s.ob[1] + rb[1])
+        s.a.append(fa); s.b.append(fb)
+    # --- contact helpers on the frame being added (call after add(), they edit the last frame in place) ---
+    def hand(s, who, arm, target_who, pt, bend=1, label=''):
+        fr = (s.a if who == 'a' else s.b)[-1]; to = (s.b if who == 'a' else s.a)[-1]
+        org, torg = (s.oa, s.ob) if who == 'a' else (s.ob, s.oa)
+        P = CT.to_pair(to, pt, 'B' if who == 'a' else 'A', torg)
+        loc = CT.to_local(fr, P, 'A' if who == 'a' else 'B', org)
+        fr[arm] = CT.arm_to(fr, loc, bend)
+        CONTACTS[s.row].append((len(s.a) - 1, P, label or arm))
+    def foot(s, who, side, target_who, pt, hip, foot='blade', bend=1, short=3, label='foot'):
+        fr = (s.a if who == 'a' else s.b)[-1]; to = (s.b if who == 'a' else s.a)[-1]
+        org, torg = (s.oa, s.ob) if who == 'a' else (s.ob, s.oa)
+        P = CT.to_pair(to, pt, 'B' if who == 'a' else 'A', torg)
+        loc = CT.to_local(fr, P, 'A' if who == 'a' else 'B', org)
+        dx, dy = loc[0] - hip[0], loc[1] - hip[1]; L = max(1e-6, (dx * dx + dy * dy) ** .5)
+        ank = (loc[0] - dx / L * short, loc[1] - dy / L * short)      # the ankle sits short of the contact by the foot
+        fr[side] = s.leg(who, side, hip, ank, foot, bend)
+        CONTACTS[s.row].append((len(s.a) - 1, P, label))
+    def place_b(s, local_pt, target_pair):
+        """move the receiver (the last frame's root) so his local point lands on a pair-space point"""
+        fb = s.b[-1]; P = CT.to_pair(fb, local_pt, 'B', s.ob)
+        ddx, ddy = round(target_pair[0] - P[0]), round(target_pair[1] - P[1])
+        r = fb.get('root', (0, 0)); fb['root'] = (r[0] - ddx, r[1] + ddy); s.ob = (s.ob[0] + ddx, s.ob[1] + ddy)
+    def pt_a(s, local): return CT.to_pair(s.a[-1], local, 'A', s.oa)
+    def pt_b(s, local): return CT.to_pair(s.b[-1], local, 'B', s.ob)
+    def place_a(s, local_pt, target_pair):
+        """move the thrower (the last frame's root x) so his local point lands on a pair-space x"""
+        fa = s.a[-1]; P = CT.to_pair(fa, local_pt, 'A', s.oa); ddx = round(target_pair[0] - P[0])
+        r = fa.get('root', (0, 0)); fa['root'] = (r[0] + ddx, r[1]); s.oa = (s.oa[0] + ddx, s.oa[1])
+
+def LIE(**o):        # on the back, not snapped (dy 8 puts the back on row 63): head behind, front up
+    d = F(MBOT(0)); d['rot'] = (270, 0, 8, False); d.update(o); return d
+def SEATED(**o):     # sitting on the mat, legs forward (approved Back Control bottom frame 0)
+    d = F(SEATB); d.update(o); return d
+def DIVE(base, ang, dy, **o):   # receiver turned a quarter in flight, not snapped
+    d = F(base); d['rot'] = (ang, 0, dy, False); d.update(o); return d
+
+def tomoenage_v2():
+    """circle throw (tomoe nage): high grips pull him onto his toes; the thrower steps in between his feet and sits close to
+    his own heel, the sole meets the belt as he falls forward; the thrower rolls back, the leg straightens and the arms pull
+    him over the head: he pikes over the foot, legs trailing, turns over and breakfalls flat on his back beyond the
+    thrower's head (both end head to head, Prone); the thrower sits up, turns onto a knee and rises facing him"""
+    p = Pair('TomoeNage')
+    # 0 the clinch
+    p.add(T(0), U(0, root=(0, 0)))
+    # 1 kuzushi: pulls up and back, he comes onto his toes
+    p.add(F(T(0), lean=(-1, -3), root=(0, 0)),
+          F(U(0), lean=(0, 6), root=(2, 0), ln=p.leg('b', 'toe-n', (32, 42), (35, 56), 'toe30k'), lf=p.leg('b', 'toe-f', (31, 42), (29, 56), 'toe30k')))
+    p.hand('a', 'an', 'b', LAPEL, label='lapel'); p.hand('a', 'af', 'b', SLEEVE, label='sleeve')
+    # 2 entry: steps in between his feet, knees bending; he falls forward onto a stepping foot
+    p.add(F(T(0), bob=(4, 5, 4), lean=(-1, -4), root=(4, 0), ln=p.leg('a', 'step', (33, 46), (40, 56), 'levelR', -1), lf=p.leg('a', 'back', (31, 46), (27, 56), 'levelR', -1)),
+          F(U(0), lean=(0, 9), bob=(1, 2, 1), root=(3, 0), ln=p.leg('b', 'lunge', (32, 42), (40, 55), 'levelR', -1), lf=p.leg('b', 'trail', (31, 42), (24, 56), 'toe30k')))
+    p.hand('a', 'an', 'b', LAPEL); p.hand('a', 'af', 'b', SLEEVE)
+    # 3 sits close to his heel, near knee drawn up, sole rising to the belt; he pitches over, feet still on the mat
+    p.add(SEATED(root=(6, 0), expr='squint'), F(U(0), lean=(1, 10), bob=(3, 4, 3), root=(-2, 0), expr='squint',
+          ln=p.leg('b', 'fall-st', (32, 42), (38, 56), 'levelR', -1), lf=p.leg('b', 'fall-tr', (31, 42), (25, 57), 'toe30k')))
+    p.foot('a', 'ln', 'b', BELT, (33, 52), 'blade', bend=-1, short=4, label='sole to belt')
+    p.hand('a', 'an', 'b', LAPEL, bend=-1); p.hand('a', 'af', 'b', SLEEVE, bend=-1)
+    # 4 rolls onto his back, the bent leg under the belt takes his weight
+    p.add(LIE(root=(-2, 0)), DIVE(U(0), 90, 0, root=(0, 0), expr='squint'))
+    p.place_b(BELT, (lambda q: (q[0] + 3, q[1] - 16))(p.pt_a((33, 44))))
+    p.foot('a', 'ln', 'b', BELT, (33, 44), 'blade', bend=-1, short=4, label='sole on belt')
+    p.hand('a', 'an', 'b', LAPEL, bend=-1); p.hand('a', 'af', 'b', SLEEVE, bend=-1)
+    p.b[-1]['ln'] = p.leg('b', 'trail-n', (32, 42), (37, 55), 'toe30k'); p.b[-1]['lf'] = p.leg('b', 'trail-f', (31, 42), (35, 56), 'toe30k')
+    # 5 the lift: leg straight up, he rides over the foot, legs swinging up behind
+    p.add(LIE(), DIVE(U(0), 90, 0, root=(0, 0), expr='pain'))
+    p.place_b(BELT, (lambda q: (q[0] - 2, q[1] - 21))(p.pt_a((33, 44))))
+    p.foot('a', 'ln', 'b', BELT, (33, 44), 'blade', short=4, label='sole on belt')
+    p.hand('a', 'an', 'b', LAPEL, bend=-1); p.hand('a', 'af', 'b', SLEEVE, bend=-1)
+    p.b[-1]['ln'] = p.leg('b', 'swing-n', (32, 42), (25, 53), 'toe30k', bend=-1); p.b[-1]['lf'] = p.leg('b', 'swing-f', (31, 42), (23, 52), 'toe30k', bend=-1)
+    p.b[-1]['an'] = band(-170, -175); p.b[-1]['af'] = band(-165, -170)                # arms reaching past the head for the mat
+    # 6 over the top: upside down above and beyond the thrower's head, knees tucked; the hands pull overhead
+    p.add(LIE(ln='lying-near'), DIVE(U(0), 180, -24, root=(0, 0), expr='pain'))
+    p.place_b((32, 30), (lambda q: (q[0] - 14, q[1] - 22))(p.pt_a((32, 14))))       # his chest over the thrower's crown, well clear
+    p.hand('a', 'an', 'b', LAPEL, bend=-1, label='pull over'); p.hand('a', 'af', 'b', SLEEVE, bend=-1)
+    p.b[-1]['ln'] = p.leg('b', 'tuck-n', (32, 42), (38, 48), 'toe30k', bend=-1); p.b[-1]['lf'] = p.leg('b', 'tuck-f', (31, 42), (36, 49), 'toe30k', bend=-1)
+    p.b[-1]['an'] = band(-150, -160); p.b[-1]['af'] = band(-140, -150)
+    # 7 turning down onto his back, slapping arm out, legs following
+    p.add(LIE(ln='lying-near', an=band(-160, -170), af=band(-150, -165)), DIVE(U(0), 270, 2, root=(0, 0), expr='pain'))
+    p.place_b((32, 44), (lambda q: (q[0] - 70, q[1] + 2))(p.pt_a((32, 44))))
+    p.b[-1]['an'] = band(40, 40); p.b[-1]['ln'] = p.leg('b', 'fall-n', (32, 42), (38, 52), 'toe30k', bend=-1); p.b[-1]['lf'] = p.leg('b', 'fall-f', (31, 42), (37, 53), 'toe30k', bend=-1)
+    # 8 IMPACT: flat on his back, the arm slaps the mat at 45 degrees, chin tucked, legs coming down
+    p.add(LIE(ln='lying-near'), F(U(8), root=(0, 0), an=band(45, 45), expr='pain'))
+    p.b[-1]['root'] = (p.b[-1]['root'][0], -p.ob[1]); p.ob = (p.ob[0], 0)
+    # 9 held: legs down
+    p.add(LIE(ln='lying-near', an=band(-10, -10), af=band(-20, -20)), F(U(8), root=(0, 0), an=band(30, 30)))
+    # 10 sits up (Back Control bottom seat), 11 turns onto the near knee facing him, hand posting, 12 rises into the guard
+    p.add(F(T(0), flip=True, bob=(14, 15, 14), lean=(-1, -4), ln='kneel-near', lf='kneel-far', an=band(-30, -20), af=band(20, 10), root=(-2, 0)), F(U(9), root=(0, 0)))   # rolls up onto the knees, hands posting
+    p.add(F(T(0), flip=True, bob=(10, 11, 10), lean=(0, 4), ln='kneel-near', lf='kneel-far', an=band(-20, -10), af=band(-60, -80), root=(-2, 0)), F(U(10), root=(0, 0)))
+    p.add(F(T(10), root=(-4, 0)), F(U(11), root=(0, 0)))
+    p.add(F(T(12), root=(-2, 0)), F(U(12), root=(0, 0)))
+    return p.a, p.b, 8, 'Tomoe Nage', 'Prone', {3: [('puff', (22, 62))], 4: [('dustBig', (18, 63))]}, []
+
+OVER['TomoeNage'] = [3]
+ROWS['TomoeNage'] = tomoenage_v2; INTENT['TomoeNage'] = tomoenage_v2.__doc__
+
+def _tail(p, v1, frm):
+    """append v1's frames from index frm on (the proven Mount / get-up tail), steps unchanged"""
+    a, b = v1()[:2]
+    for i in range(frm, len(a)): p.add(F(a[i]), F(b[i]))
+
+def _at(p, cum_a, cum_bE):
+    """root steps that bring A to pair x cum_a and B to E-row cumulative cum_bE"""
+    return (cum_a - p.oa[0], 0), (cum_bE - (27 - p.ob[0]), 0)
+
+def yokowakare_v2():
+    """side separation (yoko wakare): pulls him forward onto his toes; the thrower throws his own body down across his front,
+    legs shooting past his feet, so his feet are blocked; he pitches forward over the body, belly down, the pull carrying
+    him low over the thrower's chest and head (a flat forward somersault, never upside down); he turns onto his back in
+    the air and lands beyond the thrower's head; the thrower rolls up onto his knees and drops onto his hips into Mount"""
+    p = Pair('YokoWakare')
+    p.add(T(0), U(0, root=(0, 0)))
+    # 1 kuzushi: pulls him forward, he rises onto his toes
+    p.add(F(T(0), lean=(-1, -4), root=(-2, 0)),
+          F(U(0), lean=(0, 7), root=(2, 0), ln=p.leg('b', 'toe-n', (32, 42), (36, 56), 'toe30k'), lf=p.leg('b', 'toe-f', (31, 42), (28, 56), 'toe30k')))
+    p.hand('a', 'an', 'b', LAPEL, label='lapel'); p.hand('a', 'af', 'b', SLEEVE, label='sleeve')
+    # 2 throws the body down: seat hits the mat in front of his feet, legs shooting past them; he falls forward
+    p.add(SEATED(root=(8, 0), expr='squint'), F(U(0), lean=(1, 10), bob=(3, 4, 3), root=(0, 0), expr='squint',
+          ln=p.leg('b', 'blk-n', (32, 42), (37, 56), 'levelR', -1), lf=p.leg('b', 'blk-f', (31, 42), (26, 57), 'toe30k')))
+    p.hand('a', 'an', 'b', LAPEL, bend=-1); p.hand('a', 'af', 'b', SLEEVE, bend=-1)
+    # 3 lying across his front, legs past his feet; his feet are blocked and he pitches over belly down
+    p.add(LIE(root=(8, 0)), DIVE(U(0), 90, 0, root=(0, 0), expr='pain'))
+    p.place_b(BELT, (lambda q: (q[0] + 4, q[1] - 14))(p.pt_a((32, 44))))
+    p.hand('a', 'an', 'b', LAPEL, bend=-1, label='pull'); p.hand('a', 'af', 'b', SLEEVE, bend=-1)
+    p.b[-1]['ln'] = p.leg('b', 'trip-n', (32, 42), (26, 54), 'toe30k', bend=-1); p.b[-1]['lf'] = p.leg('b', 'trip-f', (31, 42), (24, 53), 'toe30k', bend=-1)
+    p.b[-1]['an'] = band(-160, -170); p.b[-1]['af'] = band(-150, -165)
+    # 4 low over the chest and head, still belly down, legs whipping up behind
+    p.add(LIE(), DIVE(U(0), 90, 0, root=(0, 0), expr='pain'))
+    p.place_b(BELT, (lambda q: (q[0] - 6, q[1] - 20))(p.pt_a((32, 30))))
+    p.hand('a', 'an', 'b', LAPEL, bend=-1, label='pull over'); p.hand('a', 'af', 'b', SLEEVE, bend=-1)
+    p.b[-1]['ln'] = p.leg('b', 'whip-n', (32, 42), (22, 47), 'toe30k', bend=-1); p.b[-1]['lf'] = p.leg('b', 'whip-f', (31, 42), (21, 45), 'toe30k', bend=-1)
+    p.b[-1]['an'] = band(-170, -175); p.b[-1]['af'] = band(-165, -170)
+    # 5 turned onto his back just above the mat beyond the head, arm out for the breakfall, legs coming over
+    p.add(LIE(an=band(-160, -170), af=band(-150, -165)), DIVE(U(0), 270, 0, root=(0, 0), expr='pain'))
+    p.place_b((32, 44), (lambda q: (q[0] - 64, q[1] - 4))(p.pt_a((32, 44))))
+    p.b[-1]['an'] = band(40, 40); p.b[-1]['ln'] = p.leg('b', 'over-n', (32, 42), (38, 50), 'toe30k', bend=-1); p.b[-1]['lf'] = p.leg('b', 'over-f', (31, 42), (37, 51), 'toe30k', bend=-1)
+    # 6 IMPACT (v1 landing spot), then the v1 Mount tail
+    ra, rb = _at(p, 23, 57)
+    p.add(LIE(root=ra, an=band(-20, -20), af=band(-10, -10)), F(yokowakare()[1][6], root=rb))
+    # 7 backward shoulder roll toward him: hips over the head, knees tucked (comes out kneeling, facing his head)
+    p.add(F(T(0), ln=p.leg('a', 'roll-n', (33, 44), (42, 46), 'toe30k', bend=-1), lf=p.leg('a', 'roll-f', (31, 44), (40, 47), 'toe30k', bend=-1),
+            an=band(-150, -170), af=band(-140, -160), expr='squint', rot=(180, 0, 0, True), root=(-12, 0)), F(yokowakare()[1][7]))
+    _tail(p, yokowakare, 8)
+    p.a[8]['root'] = (-22, 0)   # 23 - 12 + (-22) = -11, v1's knee step; the tail reaches Mount at -30
+    a, b, act, name_, land, afx, onion = yokowakare()
+    return p.a, p.b, 6, name_, land, {2: [('puff', (40, 61))], 3: [('dustBig', (44, 63))]}, []
+
+ROWS['YokoWakare'] = yokowakare_v2; INTENT['YokoWakare'] = yokowakare_v2.__doc__
+
+def taniotoshi_v2():
+    """valley drop (tani otoshi): he is upright or pushing back; the thrower steps deep to his side, beside his hip, the near
+    hand across his chest, and throws himself down onto his side and back right beside him, the near leg sliding along
+    the mat behind both his heels; the arms pull him straight back, his heels are blocked and he topples backward over
+    the leg, flat on his back where he stood (Prone); the thrower sits up onto his knees and rises facing him"""
+    p = Pair('TaniOtoshi')
+    p.add(T(0), U(0, root=(0, 0)))
+    # 1 steps deep to his side, chest to his shoulder; he straightens, weight on the heels
+    p.add(F(T(0), lean=(0, 2), root=(9, 0), ln=p.leg('a', 'deep', (33, 42), (37, 56), 'levelR', -1), lf=p.leg('a', 'push', (31, 42), (24, 56), 'levelR', -1)),
+          F(U(0), lean=(-1, -3), root=(0, 0)))
+    p.hand('a', 'an', 'b', CHEST, label='across chest'); p.hand('a', 'af', 'b', SLEEVE, label='sleeve')
+    # 2 drops: sits down beside him, the near leg shooting along the mat behind his heels
+    p.add(SEATED(root=(0, 0), expr='squint'), F(U(0), lean=(-1, -6), root=(0, 0), expr='squint'))
+    p.place_a((33, 52), (p.pt_b((30, 60))[0] - 18, 0))
+    p.foot('a', 'ln', 'b', (22, 61), (33, 52), 'levelR', bend=-1, short=3, label='leg behind heels')
+    p.hand('a', 'an', 'b', CHEST, bend=-1); p.hand('a', 'af', 'b', SLEEVE, bend=-1)
+    # 3 on his back beside him, pulling straight back: the heels are blocked, he tips back, a foot leaving the mat
+    p.add(LIE(root=(0, 0)), F(U(0), lean=(-1, -10), bob=(2, 3, 2), root=(-3, 0), expr='pain',
+          ln=p.leg('b', 'tip-n', (32, 42), (40, 52), 'levelR', -1), lf=p.leg('b', 'tip-f', (31, 42), (31, 57), 'toe30k')))
+    p.place_a((32, 44), (p.pt_b((30, 60))[0] - 15, 0))
+    p.foot('a', 'ln', 'b', (25, 61), (33, 44), 'levelR', bend=-1, short=3, label='leg behind heels')
+    p.hand('a', 'an', 'b', CHEST, bend=-1, label='pull back'); p.hand('a', 'af', 'b', SLEEVE, bend=-1)
+    # 4 falling back over the leg, on his back in the air, chin tucked, arm out for the breakfall
+    p.add(LIE(an=band(-60, -90), af=band(-70, -100)), DIVE(U(0), 270, -2, root=(2, 0), expr='pain', an=band(40, 40), af=band(30, 30),
+          ln=p.leg('b', 'up-n', (32, 42), (40, 50), 'toe30k', -1), lf=p.leg('b', 'up-f', (31, 42), (39, 51), 'toe30k', -1)))
+    # 5 IMPACT flat on his back where he stood, the arm slapping the mat
+    p.add(LIE(an=band(-40, -60), af=band(-50, -70)), F(U(8), root=(-2, 0), an=band(45, 45), expr='pain'))
+    p.add(LIE(an=band(-10, -10), af=band(-20, -20)), F(U(8), root=(0, 0), an=band(30, 30)))
+    # 7 rolls up onto the knees where his hips lay, facing him, 8-10 rises into the guard
+    hip = p.pt_a((32, 44))
+    p.add(F(T(0), flip=False, bob=(14, 15, 14), lean=(-1, -4), ln='kneel-near', lf='kneel-far', an=band(-30, -20), af=band(20, 10), root=(0, 0)), F(U(9), root=(0, 0)))
+    p.place_a((32, 50), hip)
+    p.add(F(T(0), flip=False, bob=(10, 11, 10), lean=(0, 4), ln='kneel-near', lf='kneel-far', an=band(-20, -10), af=band(-60, -80), root=(0, 0)), F(U(10), root=(0, 0)))
+    p.add(F(T(10), flip=False, root=(-2, 0)), F(U(11), root=(0, 0)))
+    p.add(F(T(12), flip=False, root=(-2, 0)), F(U(12), root=(0, 0)))
+    return p.a, p.b, 5, 'Tani-Otoshi', 'Prone', {2: [('puff', (40, 61))], 5: [('dustBig', (60, 63))]}, []
+
+OVER['TaniOtoshi'] = [2, 3]
+ROWS['TaniOtoshi'] = taniotoshi_v2; INTENT['TaniOtoshi'] = taniotoshi_v2.__doc__
+
+BACKBELT, CHIN = (28, 40), (39, 21)   # the small of his back (from above, when he is bent over), the chin / throat
+
+def tawaragaeshi_v2():
+    """rice bale reversal (tawara gaeshi): he shoots low for the legs; the thrower sprawls over his back and locks both arms
+    round his waist from above; keeping the lock he sits straight down and rolls onto his back, the bent-over man comes
+    with him, lifted off his feet across the lap, carried upside down over the thrower's chest and head and thrown
+    flat beyond it (both end head to head, Prone); the thrower rolls up onto his knees and rises facing him"""
+    p = Pair('TawaraGaeshi')
+    p.add(T(0), U(0, root=(0, 0)))
+    # 1 he shoots: bent low, head at the thrower's belly; the thrower sprawls over him, arms over the back to the waist
+    p.add(F(T(0), lean=(0, 6), root=(-2, 0)), F(U(0), lean=(-1, 10), bob=(10, 17, 13), root=(6, 0), expr='squint'))
+    p.hand('a', 'an', 'b', BACKBELT, bend=-1, label='body lock'); p.hand('a', 'af', 'b', (30, 38), bend=-1)
+    # 2 sits straight down with the lock: he is pulled across the lap, feet leaving the mat
+    p.add(SEATED(root=(2, 0), expr='squint'), DIVE(U(0), 90, 0, root=(0, 0), expr='pain'))
+    p.place_b((36, 14), (lambda q: (q[0] + 3, q[1]))(p.pt_a((38, 30))))      # his head at the thrower's belly, body across the thighs
+    p.hand('a', 'an', 'b', BACKBELT, bend=-1, label='body lock'); p.hand('a', 'af', 'b', (30, 38), bend=-1)
+    p.b[-1]['ln'] = p.leg('b', 'lift-n', (32, 42), (25, 55), 'toe30k', bend=-1); p.b[-1]['lf'] = p.leg('b', 'lift-f', (31, 42), (23, 54), 'toe30k', bend=-1)
+    p.b[-1]['an'] = band(-120, -140); p.b[-1]['af'] = band(-110, -130)
+    # 3 rolls back: carried upside down over the chest and head, legs over the top
+    p.add(LIE(ln='lying-near', root=(-2, 0)), DIVE(U(0), 180, -24, root=(0, 0), expr='pain'))
+    p.place_b((32, 30), (lambda q: (q[0] - 12, q[1] - 22))(p.pt_a((32, 14))))
+    p.hand('a', 'an', 'b', BACKBELT, bend=-1, label='body lock'); p.hand('a', 'af', 'b', (30, 38), bend=-1)
+    p.b[-1]['ln'] = p.leg('b', 'top-n', (32, 42), (38, 49), 'toe30k', bend=-1); p.b[-1]['lf'] = p.leg('b', 'top-f', (31, 42), (37, 50), 'toe30k', bend=-1)
+    p.b[-1]['an'] = band(-160, -170); p.b[-1]['af'] = band(-150, -165)
+    # 4 released: comes down on his back beyond the head, slapping arm out
+    p.add(LIE(ln='lying-near', an=band(-160, -170), af=band(-150, -165)), DIVE(U(0), 270, 2, root=(0, 0), expr='pain'))
+    p.place_b((32, 44), (lambda q: (q[0] - 70, q[1] + 2))(p.pt_a((32, 44))))
+    p.b[-1]['an'] = band(40, 40); p.b[-1]['ln'] = p.leg('b', 'fall-n', (32, 42), (38, 52), 'toe30k', bend=-1); p.b[-1]['lf'] = p.leg('b', 'fall-f', (31, 42), (37, 53), 'toe30k', bend=-1)
+    # 5 IMPACT flat on his back, head to head
+    p.add(LIE(ln='lying-near', an=band(-120, -140), af=band(-110, -130)), F(U(8), root=(0, 0), an=band(45, 45), expr='pain'))
+    p.b[-1]['root'] = (p.b[-1]['root'][0], -p.ob[1]); p.ob = (p.ob[0], 0)
+    p.add(LIE(an=band(-10, -10), af=band(-20, -20)), F(U(8), root=(0, 0), an=band(30, 30)))
+    p.add(F(T(0), flip=True, bob=(14, 15, 14), lean=(-1, -4), ln='kneel-near', lf='kneel-far', an=band(-30, -20), af=band(20, 10), root=(-2, 0)), F(U(9), root=(0, 0)))
+    p.add(F(T(0), flip=True, bob=(10, 11, 10), lean=(0, 4), ln='kneel-near', lf='kneel-far', an=band(-20, -10), af=band(-60, -80), root=(-2, 0)), F(U(10), root=(0, 0)))
+    p.add(F(T(10), root=(-4, 0)), F(U(11), root=(0, 0)))
+    p.add(F(T(12), root=(-2, 0)), F(U(12), root=(0, 0)))
+    return p.a, p.b, 5, 'Tawara Gaeshi', 'Prone', {1: [('puff', (24, 62))], 2: [('dustBig', (30, 63))]}, []
+
+def gatorroll_v2():
+    """gator roll (from the front headlock): he is bent over; the near arm wraps under his chin and the far hand traps his
+    arm to the thrower's chest; the thrower sits through onto his hip and rolls onto his back, the head never leaving the
+    clamp: the man's legs whip up and over in a tight low arc and he lands flat on his back on the far side; the thrower
+    keeps rolling, a shoulder roll that brings him up on his knees over him, and drops onto his hips into Mount"""
+    p = Pair('GatorRoll')
+    p.add(T(0), U(0, root=(0, 0)))
+    # 1 the lock: he is bent over, the near arm under the chin, the far hand trapping his arm
+    p.add(F(T(0), lean=(0, 6), bob=(2, 4, 3), root=(0, 0)), F(U(0), lean=(-1, 10), bob=(10, 17, 13), root=(4, 0), expr='squint'))
+    p.hand('a', 'an', 'b', CHIN, bend=-1, label='chin'); p.hand('a', 'af', 'b', SLEEVE, bend=-1, label='arm trap')
+    # 2 sits through onto the hip, clamping the head to the chest: he is dragged down, belly down, head at the chest
+    p.add(SEATED(root=(4, 0), expr='squint'), DIVE(U(0), 90, 0, root=(0, 0), expr='pain'))
+    p.place_b((36, 14), (lambda q: (q[0] + 4, q[1] - 2))(p.pt_a((36, 32))))
+    p.hand('a', 'an', 'b', CHIN, bend=-1, label='chin'); p.hand('a', 'af', 'b', SLEEVE, bend=-1)
+    p.b[-1]['ln'] = p.leg('b', 'drag-n', (32, 42), (25, 55), 'toe30k', bend=-1); p.b[-1]['lf'] = p.leg('b', 'drag-f', (31, 42), (23, 56), 'toe30k', bend=-1)
+    # 3 rolls onto his back: the head stays clamped on the chest, the legs whip up and over (upside down, low)
+    p.add(LIE(ln='lying-near', root=(6, 0)), DIVE(U(0), 180, -30, root=(0, 0), expr='pain'))
+    p.place_b((34, 9), (lambda q: (q[0] - 4, q[1] - 3))(p.pt_a((37, 30))))
+    p.hand('a', 'an', 'b', CHIN, bend=-1, label='chin'); p.hand('a', 'af', 'b', SLEEVE, bend=-1)
+    p.b[-1]['ln'] = p.leg('b', 'whip-n', (32, 42), (39, 50), 'toe30k', bend=-1); p.b[-1]['lf'] = p.leg('b', 'whip-f', (31, 42), (38, 51), 'toe30k', bend=-1)
+    p.b[-1]['an'] = band(-150, -160)
+    # 4 he comes down on his back on the far side, head still clamped at the chest
+    ra, rb = _at(p, 10, 54); rb = (rb[0], -p.ob[1]); p.ob = (p.ob[0], 0)
+    p.add(LIE(ln='lying-near', root=ra), DIVE(U(0), 270, 2, root=rb, expr='pain', an=band(40, 40),
+          ln=p.leg('b', 'down-n', (32, 42), (38, 52), 'toe30k', -1), lf=p.leg('b', 'down-f', (31, 42), (37, 53), 'toe30k', -1)))
+    p.hand('a', 'an', 'b', CHIN, bend=-1, label='chin'); p.hand('a', 'af', 'b', SLEEVE, bend=-1)
+    a1, b1 = gatorroll()[:2]
+    # 5 IMPACT: flat on his back; the thrower keeps rolling, back over his shoulder toward him, knees tucked
+    ra, rb = _at(p, -8, 55)
+    p.add(F(T(0), ln=p.leg('a', 'roll-n', (33, 44), (42, 46), 'toe30k', bend=-1), lf=p.leg('a', 'roll-f', (31, 44), (40, 47), 'toe30k', bend=-1),
+            an=band(-150, -170), af=band(-140, -160), expr='squint', rot=(180, 0, 0, True), root=ra), F(b1[5], root=rb))
+    # 6 up on his knees over him, then the v1 tail into Mount
+    ra, rb = _at(p, -24, 55)
+    p.add(F(a1[5], root=ra), F(b1[5], root=rb))
+    for i in range(6, len(a1)): p.add(F(a1[i]), F(b1[i]))
+    LAYFROM['GatorRoll'] = 7
+    return p.a, p.b, 5, 'Gator Roll', 'Mount', {2: [('puff', (24, 62))]}, []
+
+ROWS.update({'TawaraGaeshi': tawaragaeshi_v2, 'GatorRoll': gatorroll_v2})
+INTENT.update({'TawaraGaeshi': tawaragaeshi_v2.__doc__, 'GatorRoll': gatorroll_v2.__doc__})
+
 def emit(row):
     CUR[0] = row
     a, b, act, name_, land, afx, onion = ROWS[row]()

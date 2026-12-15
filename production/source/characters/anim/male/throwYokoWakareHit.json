@@ -17,7 +17,7 @@
       "frameShift": 0
     }
   },
-  "intent": "Yoko Wakare (receiver): side separation: pulls him forward and throws his own body down across his front, legs sliding flat past his feet; he\ntrips over the body and tumbles forward, low, over the thrower's head side; flat on his back; the thrower rolls up onto\nhis knees and drops onto his hips into Mount",
+  "intent": "Yoko Wakare (receiver): side separation (yoko wakare): pulls him forward onto his toes; the thrower throws his own body down across his front,\nlegs shooting past his feet, so his feet are blocked; he pitches forward over the body, belly down, the pull carrying\nhim low over the thrower's chest and head (a flat forward somersault, never upside down); he turns onto his back in\nthe air and lands beyond the thrower's head; the thrower rolls up onto his knees and drops onto his hips into Mount",
   "units": "Pixels in the 64x64 frame of the source direction. x grows toward the facing (E). Rows grow downward.",
   "palette": {
     "L": "#f6a35b",
@@ -109,7 +109,7 @@
     "dy": [
       2,
       2,
-      2,
+      3,
       2,
       2,
       2,
@@ -123,11 +123,11 @@
     ],
     "head": [
       4,
-      5,
-      5,
-      5,
-      5,
-      5,
+      4,
+      4,
+      4,
+      4,
+      4,
       0,
       0,
       0,
@@ -139,7 +139,7 @@
     "arms": [
       2,
       2,
-      2,
+      3,
       2,
       2,
       2,
@@ -159,7 +159,7 @@
       "pelvis": [
         0,
         0,
-        0,
+        1,
         0,
         0,
         0,
@@ -173,11 +173,11 @@
       ],
       "head": [
         5,
-        6,
-        8,
-        6,
-        6,
-        6,
+        7,
+        10,
+        5,
+        5,
+        5,
         0,
         0,
         0,
@@ -196,27 +196,27 @@
         0
       ],
       [
-        0,
-        0
-      ],
-      [
         2,
         0
       ],
       [
-        -10,
-        0
-      ],
-      [
-        66,
-        0
-      ],
-      [
-        -1,
-        0
-      ],
-      [
         0,
+        0
+      ],
+      [
+        5,
+        -11
+      ],
+      [
+        24,
+        -6
+      ],
+      [
+        43,
+        21
+      ],
+      [
+        -17,
         0
       ],
       [
@@ -241,7 +241,7 @@
       ],
       [
         0,
-        0
+        -4
       ]
     ],
     "W": [
@@ -250,27 +250,27 @@
         0
       ],
       [
-        0,
-        0
-      ],
-      [
         -2,
         0
       ],
       [
-        10,
-        0
-      ],
-      [
-        -66,
-        0
-      ],
-      [
-        1,
-        0
-      ],
-      [
         0,
+        0
+      ],
+      [
+        -5,
+        -11
+      ],
+      [
+        -24,
+        -6
+      ],
+      [
+        -43,
+        21
+      ],
+      [
+        17,
         0
       ],
       [
@@ -295,7 +295,7 @@
       ],
       [
         0,
-        0
+        -4
       ]
     ]
   },
@@ -863,15 +863,145 @@
           57
         ],
         "foot": "pointDL"
+      },
+      {
+        "name": "v2-YokoWakare-b-1-toe-n",
+        "construction": "band",
+        "hipX": 32,
+        "hipRow": 42,
+        "kneeX": 34,
+        "kneeRow": 49,
+        "ankle": [
+          36,
+          55
+        ],
+        "foot": "toe30k"
+      },
+      {
+        "name": "v2-YokoWakare-b-1-toe-f",
+        "construction": "band",
+        "hipX": 31,
+        "hipRow": 42,
+        "kneeX": 30,
+        "kneeRow": 49,
+        "ankle": [
+          28,
+          56
+        ],
+        "foot": "toe30k"
+      },
+      {
+        "name": "v2-YokoWakare-b-2-blk-n",
+        "construction": "band",
+        "hipX": 32,
+        "hipRow": 42,
+        "kneeX": 34,
+        "kneeRow": 49,
+        "ankle": [
+          37,
+          55
+        ],
+        "foot": "levelR"
+      },
+      {
+        "name": "v2-YokoWakare-b-2-blk-f",
+        "construction": "band",
+        "hipX": 31,
+        "hipRow": 42,
+        "kneeX": 29,
+        "kneeRow": 49,
+        "ankle": [
+          27,
+          55
+        ],
+        "foot": "toe30k"
+      },
+      {
+        "name": "v2-YokoWakare-b-4-trip-n",
+        "construction": "band",
+        "hipX": 32,
+        "hipRow": 42,
+        "kneeX": 31,
+        "kneeRow": 49,
+        "ankle": [
+          26,
+          54
+        ],
+        "foot": "toe30k"
+      },
+      {
+        "name": "v2-YokoWakare-b-4-trip-f",
+        "construction": "band",
+        "hipX": 31,
+        "hipRow": 42,
+        "kneeX": 30,
+        "kneeRow": 49,
+        "ankle": [
+          24,
+          53
+        ],
+        "foot": "toe30k"
+      },
+      {
+        "name": "v2-YokoWakare-b-5-whip-n",
+        "construction": "band",
+        "hipX": 32,
+        "hipRow": 42,
+        "kneeX": 29,
+        "kneeRow": 48,
+        "ankle": [
+          22,
+          47
+        ],
+        "foot": "toe30k"
+      },
+      {
+        "name": "v2-YokoWakare-b-5-whip-f",
+        "construction": "band",
+        "hipX": 31,
+        "hipRow": 42,
+        "kneeX": 27,
+        "kneeRow": 48,
+        "ankle": [
+          21,
+          45
+        ],
+        "foot": "toe30k"
+      },
+      {
+        "name": "v2-YokoWakare-b-6-over-n",
+        "construction": "band",
+        "hipX": 32,
+        "hipRow": 42,
+        "kneeX": 39,
+        "kneeRow": 43,
+        "ankle": [
+          38,
+          50
+        ],
+        "foot": "toe30k"
+      },
+      {
+        "name": "v2-YokoWakare-b-6-over-f",
+        "construction": "band",
+        "hipX": 31,
+        "hipRow": 42,
+        "kneeX": 38,
+        "kneeRow": 44,
+        "ankle": [
+          37,
+          51
+        ],
+        "foot": "toe30k"
       }
     ],
     "near": [
       3,
-      3,
-      3,
-      3,
-      3,
-      3,
+      22,
+      24,
+      26,
+      28,
+      30,
       4,
       4,
       4,
@@ -882,11 +1012,11 @@
     ],
     "far": [
       2,
-      2,
-      2,
-      2,
-      2,
-      2,
+      23,
+      25,
+      27,
+      29,
+      31,
       5,
       5,
       5,
@@ -922,22 +1052,6 @@
       },
       {
         "construction": "band",
-        "angle": -60,
-        "elbow": {
-          "at": 8,
-          "angle": -98
-        }
-      },
-      {
-        "construction": "band",
-        "angle": -60,
-        "elbow": {
-          "at": 8,
-          "angle": -98
-        }
-      },
-      {
-        "construction": "band",
         "angle": -62,
         "elbow": {
           "at": 8,
@@ -954,10 +1068,26 @@
       },
       {
         "construction": "band",
-        "angle": -10,
+        "angle": -160,
         "elbow": {
           "at": 8,
-          "angle": -16
+          "angle": -170
+        }
+      },
+      {
+        "construction": "band",
+        "angle": -170,
+        "elbow": {
+          "at": 8,
+          "angle": -175
+        }
+      },
+      {
+        "construction": "band",
+        "angle": 40,
+        "elbow": {
+          "at": 8,
+          "angle": 40
         }
       },
       {
@@ -1044,10 +1174,18 @@
       },
       {
         "construction": "band",
-        "angle": -58,
+        "angle": -150,
         "elbow": {
           "at": 8,
-          "angle": -96
+          "angle": -165
+        }
+      },
+      {
+        "construction": "band",
+        "angle": -165,
+        "elbow": {
+          "at": 8,
+          "angle": -170
         }
       },
       {
@@ -1056,14 +1194,6 @@
         "elbow": {
           "at": 8,
           "angle": -96
-        }
-      },
-      {
-        "construction": "band",
-        "angle": -8,
-        "elbow": {
-          "at": 8,
-          "angle": -12
         }
       },
       {
@@ -2096,9 +2226,9 @@
         null,
         null,
         "squint",
-        "squint",
-        "squint",
-        "squint",
+        "pain",
+        "pain",
+        "pain",
         "pain",
         "pain",
         "pain",
@@ -2121,7 +2251,7 @@
       0,
       0,
       90,
-      180,
+      90,
       270,
       270,
       270,
@@ -2137,7 +2267,7 @@
       0,
       0,
       0,
-      10,
+      0,
       10,
       10,
       10,
@@ -2149,10 +2279,10 @@
     "dy": [
       0,
       0,
-      -2,
-      -6,
-      -24,
-      -3,
+      0,
+      0,
+      0,
+      0,
       0,
       0,
       0,

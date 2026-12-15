@@ -3,7 +3,7 @@
   "body": "male",
   "state": "throwTomoeNage",
   "status": "E/W candidate v1 2026-12-14 (Tomoe Nage, thrower), awaiting user approval; S/N to author",
-  "frames": 13,
+  "frames": 14,
   "fps": 12,
   "sourceDirection": "E",
   "directions": [
@@ -17,7 +17,7 @@
       "frameShift": 0
     }
   },
-  "intent": "Tomoe Nage (thrower): circle throw: pulls him forward, steps in under his hips and sits back to his heel, sole in the belly; rolls back\nand lifts him overhead on the straight leg while the hands pull him over; he lands flat on his back beyond the\nthrower's head (Prone); the thrower sits up and rises facing him",
+  "intent": "Tomoe Nage (thrower): circle throw (tomoe nage): high grips pull him onto his toes; the thrower steps in between his feet and sits close to\nhis own heel, the sole meets the belt as he falls forward; the thrower rolls back, the leg straightens and the arms pull\nhim over the head: he pikes over the foot, legs trailing, turns over and breakfalls flat on his back beyond the\nthrower's head (both end head to head, Prone); the thrower sits up, turns onto a knee and rises facing him",
   "units": "Pixels in the 64x64 frame of the source direction. x grows toward the facing (E). Rows grow downward.",
   "palette": {
     "L": "#f6a35b",
@@ -108,47 +108,50 @@
     "rule": "per frame (see intent)",
     "dy": [
       1,
-      2,
-      6,
-      0,
-      0,
-      0,
-      0,
-      0,
+      1,
+      4,
       13,
-      2,
-      1,
-      1,
-      1
-    ],
-    "head": [
-      1,
-      2,
-      7,
+      0,
       0,
       0,
       0,
       0,
       0,
       14,
-      3,
-      2,
+      10,
       1,
+      1
+    ],
+    "head": [
+      1,
+      1,
+      5,
+      14,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      15,
+      11,
+      2,
       1
     ],
     "arms": [
       2,
       2,
-      6,
-      0,
-      0,
-      0,
-      0,
-      0,
+      4,
       13,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      14,
+      10,
       2,
-      2,
-      1,
       2
     ]
   },
@@ -158,32 +161,34 @@
     "dx": {
       "pelvis": [
         1,
-        1,
+        -1,
+        -1,
         -1,
         0,
         0,
         0,
         0,
         0,
-        -1,
         0,
+        -1,
         0,
         0,
         0
       ],
       "head": [
         4,
-        6,
-        -6,
-        0,
-        0,
-        0,
-        0,
-        0,
         -3,
-        6,
+        -4,
+        -3,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        -4,
         4,
-        3,
+        4,
         2
       ]
     }
@@ -196,15 +201,19 @@
         0
       ],
       [
-        3,
+        0,
         0
       ],
       [
-        10,
+        4,
         0
       ],
       [
-        10,
+        6,
+        0
+      ],
+      [
+        -2,
         0
       ],
       [
@@ -228,19 +237,19 @@
         0
       ],
       [
-        -6,
+        -2,
         0
       ],
       [
-        -6,
+        -2,
         0
       ],
       [
-        -6,
+        -4,
         0
       ],
       [
-        -6,
+        -2,
         0
       ]
     ],
@@ -250,15 +259,19 @@
         0
       ],
       [
-        -3,
+        0,
         0
       ],
       [
-        -10,
+        -4,
         0
       ],
       [
-        -10,
+        -6,
+        0
+      ],
+      [
+        2,
         0
       ],
       [
@@ -282,19 +295,19 @@
         0
       ],
       [
-        6,
+        2,
         0
       ],
       [
-        6,
+        2,
         0
       ],
       [
-        6,
+        4,
         0
       ],
       [
-        6,
+        2,
         0
       ]
     ]
@@ -1193,35 +1206,102 @@
           51
         ],
         "foot": "toe30k"
+      },
+      {
+        "name": "v2-TomoeNage-a-2-step",
+        "construction": "band",
+        "hipX": 33,
+        "hipRow": 46,
+        "kneeX": 39,
+        "kneeRow": 49,
+        "ankle": [
+          40,
+          56
+        ],
+        "foot": "levelR"
+      },
+      {
+        "name": "v2-TomoeNage-a-2-back",
+        "construction": "band",
+        "hipX": 31,
+        "hipRow": 46,
+        "kneeX": 33,
+        "kneeRow": 53,
+        "ankle": [
+          27,
+          56
+        ],
+        "foot": "levelR"
+      },
+      {
+        "name": "v2-TomoeNage-a-4-ln",
+        "construction": "band",
+        "hipX": 33,
+        "hipRow": 52,
+        "kneeX": 31,
+        "kneeRow": 45,
+        "ankle": [
+          37,
+          47
+        ],
+        "foot": "blade"
+      },
+      {
+        "name": "v2-TomoeNage-a-5-ln",
+        "construction": "band",
+        "hipX": 33,
+        "hipRow": 44,
+        "kneeX": 40,
+        "kneeRow": 42,
+        "ankle": [
+          45,
+          46
+        ],
+        "foot": "blade"
+      },
+      {
+        "name": "v2-TomoeNage-a-6-ln",
+        "construction": "band",
+        "hipX": 33,
+        "hipRow": 44,
+        "kneeX": 40,
+        "kneeRow": 43,
+        "ankle": [
+          47,
+          43
+        ],
+        "foot": "blade"
       }
     ],
     "near": [
       1,
       1,
-      47,
-      46,
-      45,
-      45,
+      48,
+      50,
+      51,
+      52,
       39,
       39,
-      43,
-      3,
-      1,
+      39,
+      39,
+      18,
+      18,
       1,
       1
     ],
     "far": [
       0,
       0,
-      17,
-      40,
-      40,
-      40,
-      40,
-      40,
+      49,
       44,
-      2,
-      0,
+      40,
+      40,
+      40,
+      40,
+      40,
+      40,
+      19,
+      19,
       0,
       0
     ]
@@ -1252,63 +1332,55 @@
       },
       {
         "construction": "band",
-        "angle": -40,
+        "angle": -80,
         "elbow": {
           "at": 8,
-          "angle": -70
+          "angle": -80
         }
       },
       {
         "construction": "band",
-        "angle": -40,
+        "angle": -87,
         "elbow": {
           "at": 8,
-          "angle": -70
+          "angle": -87
         }
       },
       {
         "construction": "band",
-        "angle": -85,
+        "angle": -131,
         "elbow": {
           "at": 8,
-          "angle": -110
+          "angle": -97
         }
       },
       {
         "construction": "band",
-        "angle": -85,
+        "angle": -61,
         "elbow": {
           "at": 8,
-          "angle": -110
+          "angle": -61
         }
       },
       {
         "construction": "band",
-        "angle": -150,
+        "angle": -78,
         "elbow": {
           "at": 8,
-          "angle": -160
+          "angle": -78
         }
       },
       {
         "construction": "band",
-        "angle": -70,
+        "angle": -135,
         "elbow": {
           "at": 8,
-          "angle": -150
+          "angle": -135
         }
       },
       {
         "construction": "band",
-        "angle": -70,
-        "elbow": {
-          "at": 8,
-          "angle": -150
-        }
-      },
-      {
-        "construction": "band",
-        "angle": -40,
+        "angle": -160,
         "elbow": {
           "at": 8,
           "angle": -170
@@ -1316,10 +1388,34 @@
       },
       {
         "construction": "band",
-        "angle": -22,
+        "angle": -70,
         "elbow": {
           "at": 8,
-          "angle": -60
+          "angle": -150
+        }
+      },
+      {
+        "construction": "band",
+        "angle": -10,
+        "elbow": {
+          "at": 8,
+          "angle": -10
+        }
+      },
+      {
+        "construction": "band",
+        "angle": -30,
+        "elbow": {
+          "at": 8,
+          "angle": -20
+        }
+      },
+      {
+        "construction": "band",
+        "angle": -20,
+        "elbow": {
+          "at": 8,
+          "angle": -10
         }
       },
       {
@@ -1328,14 +1424,6 @@
         "elbow": {
           "at": 8,
           "angle": 230
-        }
-      },
-      {
-        "construction": "band",
-        "angle": -20,
-        "elbow": {
-          "at": 8,
-          "angle": 212
         }
       },
       {
@@ -1358,42 +1446,58 @@
       },
       {
         "construction": "band",
-        "angle": -45,
+        "angle": -63,
         "elbow": {
           "at": 8,
-          "angle": -75
+          "angle": -63
         }
       },
       {
         "construction": "band",
-        "angle": -45,
+        "angle": -63,
         "elbow": {
           "at": 8,
-          "angle": -75
+          "angle": -63
         }
       },
       {
         "construction": "band",
-        "angle": -80,
+        "angle": -131,
         "elbow": {
           "at": 8,
-          "angle": -105
+          "angle": -29
         }
       },
       {
         "construction": "band",
-        "angle": -80,
+        "angle": -43,
         "elbow": {
           "at": 8,
-          "angle": -105
+          "angle": -43
         }
       },
       {
         "construction": "band",
-        "angle": -145,
+        "angle": -61,
         "elbow": {
           "at": 8,
-          "angle": -155
+          "angle": -61
+        }
+      },
+      {
+        "construction": "band",
+        "angle": -123,
+        "elbow": {
+          "at": 8,
+          "angle": -123
+        }
+      },
+      {
+        "construction": "band",
+        "angle": -150,
+        "elbow": {
+          "at": 8,
+          "angle": -165
         }
       },
       {
@@ -1406,26 +1510,26 @@
       },
       {
         "construction": "band",
+        "angle": -20,
+        "elbow": {
+          "at": 8,
+          "angle": -20
+        }
+      },
+      {
+        "construction": "band",
+        "angle": 20,
+        "elbow": {
+          "at": 8,
+          "angle": 10
+        }
+      },
+      {
+        "construction": "band",
         "angle": -60,
         "elbow": {
           "at": 8,
-          "angle": -140
-        }
-      },
-      {
-        "construction": "band",
-        "angle": -46,
-        "elbow": {
-          "at": 8,
-          "angle": -160
-        }
-      },
-      {
-        "construction": "band",
-        "angle": -30,
-        "elbow": {
-          "at": 8,
-          "angle": -70
+          "angle": -80
         }
       },
       {
@@ -1434,14 +1538,6 @@
         "elbow": {
           "at": 8,
           "angle": 230
-        }
-      },
-      {
-        "construction": "band",
-        "angle": -45,
-        "elbow": {
-          "at": 8,
-          "angle": 222
         }
       },
       {
@@ -1553,6 +1649,7 @@
       "bandFollowsBody": true,
       "sway": {
         "E": [
+          -1,
           -1,
           -1,
           -1,
@@ -2339,9 +2436,14 @@
       "clinchHold arms"
     ],
     "layeringRule": "the clinch layers throughout",
-    "landing": "Prone"
+    "landing": "Prone",
+    "throwerOverFrames": [
+      3
+    ],
+    "throwerOverRule": "on these frames the thrower (turned in, the receiver on his back) is drawn over the receiver: held far arm, holder far arm, held body, holder body, holder arms, held arms"
   },
   "faceFlip": [
+    false,
     false,
     false,
     false,
@@ -2373,7 +2475,8 @@
         9,
         10,
         11,
-        12
+        12,
+        13
       ],
       "fps": 12,
       "next": "guard"
@@ -2408,18 +2511,18 @@
       },
       {
         "frame": 6,
+        "type": "startup"
+      },
+      {
+        "frame": 7,
+        "type": "startup"
+      },
+      {
+        "frame": 8,
         "type": "active",
         "move": "throwTomoeNage",
         "damage": "throw",
         "effect": "prone 1rd; breaks the hold"
-      },
-      {
-        "frame": 7,
-        "type": "recovery"
-      },
-      {
-        "frame": 8,
-        "type": "recovery"
       },
       {
         "frame": 9,
@@ -2435,6 +2538,10 @@
       },
       {
         "frame": 12,
+        "type": "recovery"
+      },
+      {
+        "frame": 13,
         "type": "recovery"
       }
     ],
@@ -2465,18 +2572,18 @@
       },
       {
         "frame": 6,
+        "type": "startup"
+      },
+      {
+        "frame": 7,
+        "type": "startup"
+      },
+      {
+        "frame": 8,
         "type": "active",
         "move": "throwTomoeNage",
         "damage": "throw",
         "effect": "prone 1rd; breaks the hold"
-      },
-      {
-        "frame": 7,
-        "type": "recovery"
-      },
-      {
-        "frame": 8,
-        "type": "recovery"
       },
       {
         "frame": 9,
@@ -2492,6 +2599,10 @@
       },
       {
         "frame": 12,
+        "type": "recovery"
+      },
+      {
+        "frame": 13,
         "type": "recovery"
       }
     ]
@@ -2578,6 +2689,7 @@
         "squint",
         "squint",
         "squint",
+        "squint",
         null,
         null,
         null,
@@ -2596,12 +2708,13 @@
       0,
       0,
       0,
-      270,
-      270,
-      270,
-      270,
-      270,
       0,
+      270,
+      270,
+      270,
+      270,
+      270,
+      270,
       0,
       0,
       0,
@@ -2611,11 +2724,12 @@
       0,
       0,
       0,
-      10,
-      10,
-      10,
-      10,
-      10,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
       0,
       0,
       0,
@@ -2627,11 +2741,12 @@
       0,
       0,
       0,
-      0,
-      0,
-      0,
-      0,
-      0,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
       0,
       0,
       0,
@@ -2642,11 +2757,12 @@
       false,
       false,
       true,
-      true,
-      true,
-      true,
-      true,
-      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
       false,
       false,
       false,
@@ -2662,8 +2778,20 @@
           {
             "pattern": "puff",
             "at": [
-              20,
+              22,
               62
+            ]
+          }
+        ]
+      },
+      {
+        "frame": 4,
+        "splash": [
+          {
+            "pattern": "dustBig",
+            "at": [
+              18,
+              63
             ]
           }
         ]

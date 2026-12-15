@@ -16,7 +16,7 @@ D = '/home/user/astro-fighters-playtest/production/source/characters/anim/male/'
 a = sys.argv[1:]; st = a[0]
 y0, y1 = (int(a[1]), int(a[2])) if len(a) > 2 and a[1].isdigit() else (44, 54)
 fr = None
-if '--frames' in a: s, e = map(int, a[a.index('--frames') + 1].split('-')); fr = range(s, e + 1)
+if '--frames' in a: fr = sorted({k for part in a[a.index('--frames') + 1].split(',') for k in (lambda q: range(int(q[0]), int(q[-1]) + 1))(part.split('-'))})
 import json
 FLIP = json.load(open(D + st + '/animation.json')).get('faceFlip') or json.load(open(D + st + '.json')).get('faceFlip') or []
 ROT = (json.load(open(D + st + '.json')).get('bodyRotation') or {}).get('angle') or []   # rotated (lying) frames have no seat at rows 44-54: skipped

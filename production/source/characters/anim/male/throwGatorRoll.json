@@ -3,7 +3,7 @@
   "body": "male",
   "state": "throwGatorRoll",
   "status": "E/W candidate v1 2026-12-14 (Gator Roll, thrower), awaiting user approval; S/N to author",
-  "frames": 12,
+  "frames": 13,
   "fps": 12,
   "sourceDirection": "E",
   "directions": [
@@ -17,7 +17,7 @@
       "frameShift": 0
     }
   },
-  "intent": "Gator Roll (thrower): gator roll (from the front headlock): the head and an arm locked under his armpit, the thrower drops to his hip and\nrolls through; the receiver's legs whip over in a tight low arc, the head never leaves the lock; the thrower comes out on\ntop on his knees and drops onto his hips into Mount",
+  "intent": "Gator Roll (thrower): gator roll (from the front headlock): he is bent over; the near arm wraps under his chin and the far hand traps his\narm to the thrower's chest; the thrower sits through onto his hip and rolls onto his back, the head never leaving the\nclamp: the man's legs whip up and over in a tight low arc and he lands flat on his back on the far side; the thrower\nkeeps rolling, a shoulder roll that brings him up on his knees over him, and drops onto his hips into Mount",
   "units": "Pixels in the 64x64 frame of the source direction. x grows toward the facing (E). Rows grow downward.",
   "palette": {
     "L": "#f6a35b",
@@ -112,6 +112,7 @@
       13,
       0,
       0,
+      1,
       10,
       10,
       10,
@@ -122,10 +123,11 @@
     ],
     "head": [
       1,
-      2,
+      4,
       14,
       0,
       0,
+      1,
       10,
       10,
       10,
@@ -136,10 +138,11 @@
     ],
     "arms": [
       2,
-      2,
+      3,
       13,
       0,
       0,
+      2,
       11,
       11,
       11,
@@ -159,6 +162,7 @@
         -1,
         0,
         0,
+        1,
         0,
         0,
         0,
@@ -173,6 +177,7 @@
         -3,
         0,
         0,
+        4,
         6,
         5,
         4,
@@ -195,19 +200,23 @@
         0
       ],
       [
-        -6,
+        4,
         0
       ],
       [
-        -6,
+        6,
         0
       ],
       [
-        -6,
+        0,
         0
       ],
       [
-        -6,
+        -18,
+        0
+      ],
+      [
+        -16,
         0
       ],
       [
@@ -245,19 +254,23 @@
         0
       ],
       [
-        6,
+        -4,
         0
       ],
       [
-        6,
+        -6,
         0
       ],
       [
-        6,
+        0,
         0
       ],
       [
-        6,
+        18,
+        0
+      ],
+      [
+        16,
         0
       ],
       [
@@ -1180,6 +1193,32 @@
           51
         ],
         "foot": "toe30k"
+      },
+      {
+        "name": "v2-GatorRoll-a-5-roll-n",
+        "construction": "band",
+        "hipX": 33,
+        "hipRow": 44,
+        "kneeX": 39,
+        "kneeRow": 40,
+        "ankle": [
+          42,
+          46
+        ],
+        "foot": "toe30k"
+      },
+      {
+        "name": "v2-GatorRoll-a-5-roll-f",
+        "construction": "band",
+        "hipX": 31,
+        "hipRow": 44,
+        "kneeX": 37,
+        "kneeRow": 41,
+        "ankle": [
+          40,
+          47
+        ],
+        "foot": "toe30k"
       }
     ],
     "near": [
@@ -1188,6 +1227,7 @@
       43,
       39,
       39,
+      48,
       18,
       18,
       18,
@@ -1202,6 +1242,7 @@
       44,
       40,
       40,
+      49,
       19,
       19,
       19,
@@ -1237,34 +1278,42 @@
       },
       {
         "construction": "band",
-        "angle": -60,
+        "angle": -97,
         "elbow": {
           "at": 8,
-          "angle": -140
+          "angle": -10
         }
       },
       {
         "construction": "band",
-        "angle": -60,
+        "angle": -58,
         "elbow": {
           "at": 8,
-          "angle": -140
+          "angle": -58
         }
       },
       {
         "construction": "band",
-        "angle": -110,
+        "angle": -66,
         "elbow": {
           "at": 8,
-          "angle": -150
+          "angle": -66
         }
       },
       {
         "construction": "band",
-        "angle": -130,
+        "angle": -94,
         "elbow": {
           "at": 8,
-          "angle": -160
+          "angle": -42
+        }
+      },
+      {
+        "construction": "band",
+        "angle": -150,
+        "elbow": {
+          "at": 8,
+          "angle": -170
         }
       },
       {
@@ -1335,34 +1384,42 @@
       },
       {
         "construction": "band",
-        "angle": -50,
+        "angle": -28,
         "elbow": {
           "at": 8,
-          "angle": -130
+          "angle": -28
         }
       },
       {
         "construction": "band",
-        "angle": -50,
+        "angle": -70,
         "elbow": {
           "at": 8,
-          "angle": -130
+          "angle": -70
         }
       },
       {
         "construction": "band",
-        "angle": -100,
+        "angle": -75,
         "elbow": {
           "at": 8,
-          "angle": -140
+          "angle": -75
         }
       },
       {
         "construction": "band",
-        "angle": -120,
+        "angle": -124,
         "elbow": {
           "at": 8,
-          "angle": -150
+          "angle": -124
+        }
+      },
+      {
+        "construction": "band",
+        "angle": -140,
+        "elbow": {
+          "at": 8,
+          "angle": -160
         }
       },
       {
@@ -1522,6 +1579,7 @@
       "bandFollowsBody": true,
       "sway": {
         "E": [
+          -1,
           -1,
           -1,
           -1,
@@ -2309,7 +2367,7 @@
     "layeringRule": "the clinch layers until the Mount/Guard layering starts",
     "landing": "Mount",
     "mountLayering": {
-      "fromFrame": 6,
+      "fromFrame": 7,
       "order": [
         "mountBottom body, clothing, hair, eyes",
         "mountTop body, clothing, hair, eyes, far arm",
@@ -2334,7 +2392,8 @@
         8,
         9,
         10,
-        11
+        11,
+        12
       ],
       "fps": 12,
       "next": "mountTop"
@@ -2393,6 +2452,10 @@
       {
         "frame": 11,
         "type": "recovery"
+      },
+      {
+        "frame": 12,
+        "type": "recovery"
       }
     ],
     "W": [
@@ -2445,6 +2508,10 @@
       },
       {
         "frame": 11,
+        "type": "recovery"
+      },
+      {
+        "frame": 12,
         "type": "recovery"
       }
     ]
@@ -2527,6 +2594,7 @@
         "squint",
         "squint",
         "squint",
+        "squint",
         null,
         null,
         null,
@@ -2550,6 +2618,7 @@
       0,
       270,
       270,
+      180,
       0,
       0,
       0,
@@ -2562,8 +2631,9 @@
       0,
       0,
       0,
-      10,
-      10,
+      0,
+      0,
+      0,
       0,
       0,
       0,
@@ -2576,7 +2646,8 @@
       0,
       0,
       0,
-      0,
+      8,
+      8,
       0,
       0,
       0,
@@ -2590,7 +2661,8 @@
       false,
       false,
       true,
-      true,
+      false,
+      false,
       true,
       false,
       false,
@@ -2600,6 +2672,59 @@
       false,
       false
     ]
+  },
+  "fx": {
+    "rule": "dust where the feet drive",
+    "frames": [
+      {
+        "frame": 2,
+        "splash": [
+          {
+            "pattern": "puff",
+            "at": [
+              24,
+              62
+            ]
+          }
+        ]
+      }
+    ],
+    "palette": {
+      "W": "#ffffff",
+      "w": "#e3e3e3",
+      "#": "#000000"
+    },
+    "patterns": {
+      "dustBig": [
+        "......##.........##.....",
+        ".....#WW#..##...#WW#....",
+        "..##.#WWw##WW#.#WWWw#.#.",
+        ".#WW##WWwwWWWw##WWwww#W#",
+        "#WWWwWWwwwWWwwwWWWwwwWw#",
+        "#wWWwwwwWWWWwwwwWWwwwww#",
+        "#wwwwwWWWWWWWwwwwwwwwww#",
+        ".#wwwwwwwwwwwwwwwwwwww#.",
+        "..####################.."
+      ],
+      "lines": [
+        "#.....#.....#",
+        ".#....#....#.",
+        "..#...#...#..",
+        "......#......",
+        "...#.....#..."
+      ],
+      "puff": [
+        "..##..",
+        ".#WW#.",
+        "#WWww#",
+        "#wwww#",
+        ".####."
+      ],
+      "speck": [
+        "#w#",
+        ".#."
+      ]
+    }
   },
   "sheetRow": "Gator Roll"
 }

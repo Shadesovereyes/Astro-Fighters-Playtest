@@ -3,7 +3,7 @@
   "body": "male",
   "state": "throwTaniOtoshi",
   "status": "E/W candidate v1 2026-12-14 (Tani-Otoshi, thrower), awaiting user approval; S/N to author",
-  "frames": 12,
+  "frames": 11,
   "fps": 12,
   "sourceDirection": "E",
   "directions": [
@@ -17,7 +17,7 @@
       "frameShift": 0
     }
   },
-  "intent": "Tani-Otoshi (thrower): valley drop: steps in at his side, drops onto his back beside him with the leg sliding behind his heels and pulls\nhim straight back over it; he falls BACKWARD where he stood (Prone); the thrower sits up and rises",
+  "intent": "Tani-Otoshi (thrower): valley drop (tani otoshi): he is upright or pushing back; the thrower steps deep to his side, beside his hip, the near\nhand across his chest, and throws himself down onto his side and back right beside him, the near leg sliding along\nthe mat behind both his heels; the arms pull him straight back, his heels are blocked and he topples backward over\nthe leg, flat on his back where he stood (Prone); the thrower sits up onto his knees and rises facing him",
   "units": "Pixels in the 64x64 frame of the source direction. x grows toward the facing (E). Rows grow downward.",
   "palette": {
     "L": "#f6a35b",
@@ -108,44 +108,41 @@
     "rule": "per frame (see intent)",
     "dy": [
       1,
-      2,
-      6,
-      0,
-      0,
-      0,
-      0,
+      1,
       13,
-      2,
-      1,
-      1,
-      1
-    ],
-    "head": [
-      1,
-      2,
-      7,
       0,
       0,
       0,
       0,
       14,
-      3,
-      2,
+      10,
       1,
+      1
+    ],
+    "head": [
+      1,
+      1,
+      14,
+      0,
+      0,
+      0,
+      0,
+      15,
+      11,
+      2,
       1
     ],
     "arms": [
       2,
       2,
-      6,
-      0,
-      0,
-      0,
-      0,
       13,
+      0,
+      0,
+      0,
+      0,
+      14,
+      10,
       2,
-      2,
-      1,
       2
     ]
   },
@@ -155,30 +152,28 @@
     "dx": {
       "pelvis": [
         1,
-        1,
-        -1,
-        0,
-        0,
-        0,
         0,
         -1,
         0,
+        0,
+        0,
+        0,
+        -1,
         0,
         0,
         0
       ],
       "head": [
         4,
-        6,
-        -6,
-        0,
-        0,
-        0,
-        0,
+        2,
         -3,
-        6,
+        0,
+        0,
+        0,
+        0,
+        -4,
         4,
-        3,
+        4,
         2
       ]
     }
@@ -191,15 +186,15 @@
         0
       ],
       [
-        6,
+        9,
         0
       ],
       [
-        -6,
+        0,
         0
       ],
       [
-        -6,
+        7,
         0
       ],
       [
@@ -219,19 +214,15 @@
         0
       ],
       [
-        2,
+        0,
         0
       ],
       [
-        2,
+        -2,
         0
       ],
       [
-        2,
-        0
-      ],
-      [
-        2,
+        -2,
         0
       ]
     ],
@@ -241,15 +232,15 @@
         0
       ],
       [
-        -6,
+        -9,
         0
       ],
       [
-        6,
+        0,
         0
       ],
       [
-        6,
+        -7,
         0
       ],
       [
@@ -269,19 +260,15 @@
         0
       ],
       [
-        -2,
+        0,
         0
       ],
       [
-        -2,
+        2,
         0
       ],
       [
-        -2,
-        0
-      ],
-      [
-        -2,
+        2,
         0
       ]
     ]
@@ -1180,33 +1167,83 @@
           51
         ],
         "foot": "toe30k"
+      },
+      {
+        "name": "v2-TaniOtoshi-a-1-deep",
+        "construction": "band",
+        "hipX": 33,
+        "hipRow": 42,
+        "kneeX": 35,
+        "kneeRow": 49,
+        "ankle": [
+          37,
+          55
+        ],
+        "foot": "levelR"
+      },
+      {
+        "name": "v2-TaniOtoshi-a-1-push",
+        "construction": "band",
+        "hipX": 31,
+        "hipRow": 42,
+        "kneeX": 28,
+        "kneeRow": 48,
+        "ankle": [
+          25,
+          55
+        ],
+        "foot": "levelR"
+      },
+      {
+        "name": "v2-TaniOtoshi-a-3-ln",
+        "construction": "band",
+        "hipX": 33,
+        "hipRow": 52,
+        "kneeX": 39,
+        "kneeRow": 55,
+        "ankle": [
+          46,
+          57
+        ],
+        "foot": "levelR"
+      },
+      {
+        "name": "v2-TaniOtoshi-a-4-ln",
+        "construction": "band",
+        "hipX": 33,
+        "hipRow": 44,
+        "kneeX": 29,
+        "kneeRow": 50,
+        "ankle": [
+          26,
+          56
+        ],
+        "foot": "levelR"
       }
     ],
     "near": [
       1,
-      1,
-      47,
+      48,
+      50,
+      51,
       39,
       39,
       39,
-      39,
-      43,
-      3,
-      1,
+      18,
+      18,
       1,
       1
     ],
     "far": [
       0,
-      0,
-      17,
-      40,
-      40,
-      40,
-      40,
+      49,
       44,
-      2,
-      0,
+      40,
+      40,
+      40,
+      40,
+      19,
+      19,
       0,
       0
     ]
@@ -1237,26 +1274,26 @@
       },
       {
         "construction": "band",
-        "angle": -70,
+        "angle": -31,
         "elbow": {
           "at": 8,
-          "angle": -100
+          "angle": -79
         }
       },
       {
         "construction": "band",
-        "angle": -40,
+        "angle": -101,
         "elbow": {
           "at": 8,
-          "angle": -70
+          "angle": -101
         }
       },
       {
         "construction": "band",
-        "angle": -85,
+        "angle": -33,
         "elbow": {
           "at": 8,
-          "angle": -110
+          "angle": -33
         }
       },
       {
@@ -1269,34 +1306,34 @@
       },
       {
         "construction": "band",
-        "angle": -70,
-        "elbow": {
-          "at": 8,
-          "angle": -150
-        }
-      },
-      {
-        "construction": "band",
-        "angle": -70,
-        "elbow": {
-          "at": 8,
-          "angle": -150
-        }
-      },
-      {
-        "construction": "band",
         "angle": -40,
         "elbow": {
           "at": 8,
-          "angle": -170
+          "angle": -60
         }
       },
       {
         "construction": "band",
-        "angle": -22,
+        "angle": -10,
         "elbow": {
           "at": 8,
-          "angle": -60
+          "angle": -10
+        }
+      },
+      {
+        "construction": "band",
+        "angle": -30,
+        "elbow": {
+          "at": 8,
+          "angle": -20
+        }
+      },
+      {
+        "construction": "band",
+        "angle": -20,
+        "elbow": {
+          "at": 8,
+          "angle": -10
         }
       },
       {
@@ -1305,14 +1342,6 @@
         "elbow": {
           "at": 8,
           "angle": 230
-        }
-      },
-      {
-        "construction": "band",
-        "angle": -20,
-        "elbow": {
-          "at": 8,
-          "angle": 212
         }
       },
       {
@@ -1335,66 +1364,66 @@
       },
       {
         "construction": "band",
-        "angle": -80,
+        "angle": -19,
         "elbow": {
           "at": 8,
-          "angle": -110
+          "angle": -66
         }
       },
       {
         "construction": "band",
-        "angle": -45,
-        "elbow": {
-          "at": 8,
-          "angle": -75
-        }
-      },
-      {
-        "construction": "band",
-        "angle": -80,
-        "elbow": {
-          "at": 8,
-          "angle": -105
-        }
-      },
-      {
-        "construction": "band",
-        "angle": -65,
-        "elbow": {
-          "at": 8,
-          "angle": -95
-        }
-      },
-      {
-        "construction": "band",
-        "angle": -60,
-        "elbow": {
-          "at": 8,
-          "angle": -140
-        }
-      },
-      {
-        "construction": "band",
-        "angle": -60,
-        "elbow": {
-          "at": 8,
-          "angle": -140
-        }
-      },
-      {
-        "construction": "band",
-        "angle": -46,
-        "elbow": {
-          "at": 8,
-          "angle": -160
-        }
-      },
-      {
-        "construction": "band",
-        "angle": -30,
+        "angle": -112,
         "elbow": {
           "at": 8,
           "angle": -70
+        }
+      },
+      {
+        "construction": "band",
+        "angle": -32,
+        "elbow": {
+          "at": 8,
+          "angle": -32
+        }
+      },
+      {
+        "construction": "band",
+        "angle": -70,
+        "elbow": {
+          "at": 8,
+          "angle": -100
+        }
+      },
+      {
+        "construction": "band",
+        "angle": -50,
+        "elbow": {
+          "at": 8,
+          "angle": -70
+        }
+      },
+      {
+        "construction": "band",
+        "angle": -20,
+        "elbow": {
+          "at": 8,
+          "angle": -20
+        }
+      },
+      {
+        "construction": "band",
+        "angle": 20,
+        "elbow": {
+          "at": 8,
+          "angle": 10
+        }
+      },
+      {
+        "construction": "band",
+        "angle": -60,
+        "elbow": {
+          "at": 8,
+          "angle": -80
         }
       },
       {
@@ -1403,14 +1432,6 @@
         "elbow": {
           "at": 8,
           "angle": 230
-        }
-      },
-      {
-        "construction": "band",
-        "angle": -45,
-        "elbow": {
-          "at": 8,
-          "angle": 222
         }
       },
       {
@@ -1522,7 +1543,6 @@
       "bandFollowsBody": true,
       "sway": {
         "E": [
-          -1,
           -1,
           -1,
           -1,
@@ -2307,7 +2327,12 @@
       "clinchHold arms"
     ],
     "layeringRule": "the clinch layers throughout",
-    "landing": "Prone"
+    "landing": "Prone",
+    "throwerOverFrames": [
+      2,
+      3
+    ],
+    "throwerOverRule": "on these frames the thrower (turned in, the receiver on his back) is drawn over the receiver: held far arm, holder far arm, held body, holder body, holder arms, held arms"
   },
   "faceFlipRule": "frames 2-11: the holder has turned in (back to the held fighter), so the frame faces the other way; the clip ends facing the thrown fighter (the runtime facing turns with it)",
   "clips": {
@@ -2324,8 +2349,7 @@
         7,
         8,
         9,
-        10,
-        11
+        10
       ],
       "fps": 12,
       "next": "guard"
@@ -2356,14 +2380,14 @@
       },
       {
         "frame": 5,
-        "type": "startup"
-      },
-      {
-        "frame": 6,
         "type": "active",
         "move": "throwTaniOtoshi",
         "damage": "throw",
         "effect": "prone 1rd; breaks the hold"
+      },
+      {
+        "frame": 6,
+        "type": "recovery"
       },
       {
         "frame": 7,
@@ -2379,10 +2403,6 @@
       },
       {
         "frame": 10,
-        "type": "recovery"
-      },
-      {
-        "frame": 11,
         "type": "recovery"
       }
     ],
@@ -2409,14 +2429,14 @@
       },
       {
         "frame": 5,
-        "type": "startup"
-      },
-      {
-        "frame": 6,
         "type": "active",
         "move": "throwTaniOtoshi",
         "damage": "throw",
         "effect": "prone 1rd; breaks the hold"
+      },
+      {
+        "frame": 6,
+        "type": "recovery"
       },
       {
         "frame": 7,
@@ -2432,10 +2452,6 @@
       },
       {
         "frame": 10,
-        "type": "recovery"
-      },
-      {
-        "frame": 11,
         "type": "recovery"
       }
     ]
@@ -2515,7 +2531,6 @@
       "E": [
         null,
         null,
-        null,
         "squint",
         "squint",
         "squint",
@@ -2546,17 +2561,15 @@
       0,
       0,
       0,
-      0,
       0
     ],
     "dx": [
       0,
       0,
       0,
-      10,
-      10,
-      10,
-      10,
+      0,
+      0,
+      0,
       0,
       0,
       0,
@@ -2567,11 +2580,10 @@
       0,
       0,
       0,
-      0,
-      0,
-      0,
-      0,
-      0,
+      8,
+      8,
+      8,
+      8,
       0,
       0,
       0,
@@ -2580,12 +2592,11 @@
     "groundSnap": [
       false,
       false,
+      true,
       false,
-      true,
-      true,
-      true,
-      true,
-      true,
+      false,
+      false,
+      false,
       false,
       false,
       false,
@@ -2603,6 +2614,18 @@
             "at": [
               40,
               61
+            ]
+          }
+        ]
+      },
+      {
+        "frame": 5,
+        "splash": [
+          {
+            "pattern": "dustBig",
+            "at": [
+              60,
+              63
             ]
           }
         ]

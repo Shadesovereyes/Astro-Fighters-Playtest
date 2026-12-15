@@ -3,7 +3,7 @@
   "body": "male",
   "state": "throwTawaraGaeshi",
   "status": "E/W candidate v1 2026-12-14 (Tawara Gaeshi, thrower), awaiting user approval; S/N to author",
-  "frames": 12,
+  "frames": 11,
   "fps": 12,
   "sourceDirection": "E",
   "directions": [
@@ -17,7 +17,7 @@
       "frameShift": 0
     }
   },
-  "intent": "Tawara Gaeshi (thrower): rice bale reversal (from the front headlock): he is bent over; both arms wrap over his back round the belly, the\nthrower sits straight back and rolls, carrying him upside down over his own chest and head; flat beyond the head (Prone);\nthe thrower rolls back up",
+  "intent": "Tawara Gaeshi (thrower): rice bale reversal (tawara gaeshi): he shoots low for the legs; the thrower sprawls over his back and locks both arms\nround his waist from above; keeping the lock he sits straight down and rolls onto his back, the bent-over man comes\nwith him, lifted off his feet across the lap, carried upside down over the thrower's chest and head and thrown\nflat beyond it (both end head to head, Prone); the thrower rolls up onto his knees and rises facing him",
   "units": "Pixels in the 64x64 frame of the source direction. x grows toward the facing (E). Rows grow downward.",
   "palette": {
     "L": "#f6a35b",
@@ -108,30 +108,28 @@
     "rule": "per frame (see intent)",
     "dy": [
       1,
-      2,
-      13,
-      0,
-      0,
-      0,
-      0,
-      13,
-      2,
       1,
+      13,
+      0,
+      0,
+      0,
+      0,
+      14,
+      10,
       1,
       1
     ],
     "head": [
       1,
-      2,
-      14,
-      0,
-      0,
-      0,
-      0,
-      14,
-      3,
-      2,
       1,
+      14,
+      0,
+      0,
+      0,
+      0,
+      15,
+      11,
+      2,
       1
     ],
     "arms": [
@@ -142,10 +140,9 @@
       0,
       0,
       0,
-      13,
+      14,
+      10,
       2,
-      2,
-      1,
       2
     ]
   },
@@ -164,21 +161,19 @@
         -1,
         0,
         0,
-        0,
         0
       ],
       "head": [
         4,
-        5,
-        -3,
-        0,
-        0,
-        0,
-        0,
-        -3,
         6,
+        -3,
+        0,
+        0,
+        0,
+        0,
+        -4,
         4,
-        3,
+        4,
         2
       ]
     }
@@ -191,11 +186,7 @@
         0
       ],
       [
-        0,
-        0
-      ],
-      [
-        4,
+        -2,
         0
       ],
       [
@@ -203,7 +194,7 @@
         0
       ],
       [
-        0,
+        -2,
         0
       ],
       [
@@ -227,7 +218,7 @@
         0
       ],
       [
-        -2,
+        -4,
         0
       ],
       [
@@ -241,11 +232,7 @@
         0
       ],
       [
-        0,
-        0
-      ],
-      [
-        -4,
+        2,
         0
       ],
       [
@@ -253,7 +240,7 @@
         0
       ],
       [
-        0,
+        2,
         0
       ],
       [
@@ -277,7 +264,7 @@
         0
       ],
       [
-        2,
+        4,
         0
       ],
       [
@@ -1190,9 +1177,8 @@
       39,
       39,
       39,
-      43,
-      3,
-      1,
+      18,
+      18,
       1,
       1
     ],
@@ -1204,9 +1190,8 @@
       40,
       40,
       40,
-      44,
-      2,
-      0,
+      19,
+      19,
       0,
       0
     ]
@@ -1237,26 +1222,26 @@
       },
       {
         "construction": "band",
-        "angle": -40,
+        "angle": -39,
         "elbow": {
           "at": 8,
-          "angle": -120
+          "angle": -39
         }
       },
       {
         "construction": "band",
-        "angle": -40,
+        "angle": -92,
         "elbow": {
           "at": 8,
-          "angle": -120
+          "angle": -92
         }
       },
       {
         "construction": "band",
-        "angle": -140,
+        "angle": -128,
         "elbow": {
           "at": 8,
-          "angle": -160
+          "angle": -128
         }
       },
       {
@@ -1269,34 +1254,34 @@
       },
       {
         "construction": "band",
-        "angle": -70,
+        "angle": -120,
         "elbow": {
           "at": 8,
-          "angle": -150
+          "angle": -140
         }
       },
       {
         "construction": "band",
-        "angle": -70,
+        "angle": -10,
         "elbow": {
           "at": 8,
-          "angle": -150
+          "angle": -10
         }
       },
       {
         "construction": "band",
-        "angle": -40,
+        "angle": -30,
         "elbow": {
           "at": 8,
-          "angle": -170
+          "angle": -20
         }
       },
       {
         "construction": "band",
-        "angle": -22,
+        "angle": -20,
         "elbow": {
           "at": 8,
-          "angle": -60
+          "angle": -10
         }
       },
       {
@@ -1305,14 +1290,6 @@
         "elbow": {
           "at": 8,
           "angle": 230
-        }
-      },
-      {
-        "construction": "band",
-        "angle": -20,
-        "elbow": {
-          "at": 8,
-          "angle": 212
         }
       },
       {
@@ -1335,31 +1312,31 @@
       },
       {
         "construction": "band",
-        "angle": -45,
+        "angle": -38,
         "elbow": {
           "at": 8,
-          "angle": -125
+          "angle": -38
         }
       },
       {
         "construction": "band",
-        "angle": -45,
+        "angle": -88,
         "elbow": {
           "at": 8,
-          "angle": -125
+          "angle": -88
         }
       },
       {
         "construction": "band",
-        "angle": -135,
+        "angle": -127,
         "elbow": {
           "at": 8,
-          "angle": -155
+          "angle": -127
         }
       },
       {
         "construction": "band",
-        "angle": -155,
+        "angle": -150,
         "elbow": {
           "at": 8,
           "angle": -165
@@ -1367,10 +1344,26 @@
       },
       {
         "construction": "band",
-        "angle": -60,
+        "angle": -110,
         "elbow": {
           "at": 8,
-          "angle": -140
+          "angle": -130
+        }
+      },
+      {
+        "construction": "band",
+        "angle": -20,
+        "elbow": {
+          "at": 8,
+          "angle": -20
+        }
+      },
+      {
+        "construction": "band",
+        "angle": 20,
+        "elbow": {
+          "at": 8,
+          "angle": 10
         }
       },
       {
@@ -1378,23 +1371,7 @@
         "angle": -60,
         "elbow": {
           "at": 8,
-          "angle": -140
-        }
-      },
-      {
-        "construction": "band",
-        "angle": -46,
-        "elbow": {
-          "at": 8,
-          "angle": -160
-        }
-      },
-      {
-        "construction": "band",
-        "angle": -30,
-        "elbow": {
-          "at": 8,
-          "angle": -70
+          "angle": -80
         }
       },
       {
@@ -1403,14 +1380,6 @@
         "elbow": {
           "at": 8,
           "angle": 230
-        }
-      },
-      {
-        "construction": "band",
-        "angle": -45,
-        "elbow": {
-          "at": 8,
-          "angle": 222
         }
       },
       {
@@ -1522,7 +1491,6 @@
       "bandFollowsBody": true,
       "sway": {
         "E": [
-          -1,
           -1,
           -1,
           -1,
@@ -2317,7 +2285,6 @@
     false,
     false,
     false,
-    false,
     true,
     true,
     true,
@@ -2338,8 +2305,7 @@
         7,
         8,
         9,
-        10,
-        11
+        10
       ],
       "fps": 12,
       "next": "guard"
@@ -2394,10 +2360,6 @@
       {
         "frame": 10,
         "type": "recovery"
-      },
-      {
-        "frame": 11,
-        "type": "recovery"
       }
     ],
     "W": [
@@ -2446,10 +2408,6 @@
       },
       {
         "frame": 10,
-        "type": "recovery"
-      },
-      {
-        "frame": 11,
         "type": "recovery"
       }
     ]
@@ -2534,7 +2492,6 @@
         "squint",
         "squint",
         "squint",
-        "squint",
         null,
         null,
         null,
@@ -2560,17 +2517,15 @@
       0,
       0,
       0,
-      0,
       0
     ],
     "dx": [
       0,
       0,
       0,
-      10,
-      10,
-      10,
-      10,
+      0,
+      0,
+      0,
       0,
       0,
       0,
@@ -2581,11 +2536,10 @@
       0,
       0,
       0,
-      0,
-      0,
-      0,
-      0,
-      0,
+      8,
+      8,
+      8,
+      8,
       0,
       0,
       0,
@@ -2595,11 +2549,10 @@
       false,
       false,
       true,
-      true,
-      true,
-      true,
-      true,
-      true,
+      false,
+      false,
+      false,
+      false,
       false,
       false,
       false,
@@ -2610,13 +2563,25 @@
     "rule": "dust where the feet drive",
     "frames": [
       {
-        "frame": 2,
+        "frame": 1,
         "splash": [
           {
             "pattern": "puff",
             "at": [
               24,
               62
+            ]
+          }
+        ]
+      },
+      {
+        "frame": 2,
+        "splash": [
+          {
+            "pattern": "dustBig",
+            "at": [
+              30,
+              63
             ]
           }
         ]
