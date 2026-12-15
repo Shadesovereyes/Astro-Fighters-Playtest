@@ -399,6 +399,108 @@ firemanscarry.__doc__ = kataguruma.__doc__ = carry.__doc__
 ROWS.update({'FiremansCarry': firemanscarry, 'KataGuruma': kataguruma})
 INTENT.update({k: v.__doc__ for k, v in ROWS.items()})
 
+# ---------------- sacrifice throws (2026-12-15) ------------------------------------------------------------------------
+# The thrower goes to the mat: lying frames are the approved quarter turn (rot 270 in E: on his back, head behind him, front
+# up), built on the mountBottom / guardBottom frame so the body sits on the ground; in upright leg/arm coordinates "forward"
+# turns into "up" when he lies back. Seated = backControlBottom frame 0 (SEATB).
+NEW_A += _borrow(HT0, [MB0, GB0, BCB0]) + [
+    P('tn-up', 33, 44, 40, 44, 47, 44, 'blade'),         # Tomoe: straight leg forward (lying: straight up, sole in his belly)
+    P('tn-chamber', 33, 44, 39, 40, 44, 45, 'blade'),    # Tomoe: knee drawn in, sole coming to the belly (lying: knee to chest)
+    P('tn-low', 32, 44, 37, 48, 42, 51, 'toe30k')]       # foot reaching in low as he sinks
+LIEA = lambda **o: F(MBOT(0), **o)   # thrower on his back (rot 270, head behind him)
+SEATA = lambda **o: F(SEATB, **o)
+RISE = [T(9), T(10), T(11), T(12)]   # rising into the guard, turned toward where he landed (Hip Toss recovery)
+GRIP_UP = dict(an=band(-85, -110), af=band(-80, -105))   # lying: hands up holding his lapels
+for _n in ('tn-up', 'tn-chamber'): pass
+
+def tomoenage():
+    """circle throw: pulls him forward, steps in under his hips and sits back to his heel, sole in the belly; rolls back
+    and lifts him overhead on the straight leg while the hands pull him over; he lands flat on his back beyond the
+    thrower's head (Prone); the thrower sits up and rises facing him"""
+    a = [S(0), S(1, root=(3, 0), **pull),
+         S(1, ln='tn-low', lf='ms-wide-rear', bob=(6, 7, 6), lean=(-1, -6), root=(10, 0), **pull),         # 2 steps in under him, leaning back
+         LIEA(ln='tn-chamber', root=(10, 0), **GRIP_UP),                                                    # 3 sits at his feet and rolls back, sole on the belly
+         LIEA(ln='tn-up', **GRIP_UP),                                                                       # 4 the lift: leg straight up
+         LIEA(ln='tn-up', an=band(-150, -160), af=band(-145, -155)),                                        # 5 hands carry him over the head
+         LIEA(), LIEA(),                                                                                     # 6 IMPACT (held)
+         SEATA()] + [F(r, root=(-6, 0)) for r in RISE]                                                       # 8 sits up, rises toward him
+    b = [U(0), U(1, root=(0, 0)),
+         U(2, lean=(0, 8), root=(2, 0), expr='squint'),                                                     # 2 pulled forward onto his toes
+         F(U(3), rot=(90, 0, TN['on'], False), root=(-18, 0)),                                                # 3 belly on the sole, horizontal
+         F(U(3), rot=(90, 0, TN['hi'], False), root=(0, 0)),                                                # 4 lifted high on the straight leg
+         F(U(4), rot=(180, 0, TN['over'], False), root=(62, 0)),                                            # 5 upside down over the thrower's head
+         U(6, root=(31, 0)), U(7, root=(0, 0)), U(8), U(9), U(10), U(11), U(12)]                           # 6 IMPACT: flat beyond his head
+    return a, b, 6, 'Tomoe Nage', 'Prone', {3: [('puff', (20, 62))]}, [5]
+TN = dict(on=-8, hi=-15, over=-30)
+
+ROWS.update({'TomoeNage': tomoenage})
+INTENT.update({k: v.__doc__ for k, v in ROWS.items()})
+
+def yokowakare():
+    """side separation: pulls him forward and throws his own body down across his front, legs sliding flat past his feet; he
+    trips over the body and tumbles forward, low, over the thrower's head side; flat on his back; the thrower rolls up onto
+    his knees and drops onto his hips into Mount"""
+    a = [S(0), S(1, root=(3, 0), **pull),
+         S(1, ln='tn-low', lf='ms-wide-rear', bob=(6, 7, 6), lean=(-1, -6), root=(6, 0), **pull),          # 2 drops across his front
+         LIEA(root=(14, 0), **GRIP_UP), LIEA(**GRIP_UP),                                                    # 3 lying across his feet, 4 he trips
+         LIEA(an=band(-150, -160), af=band(-145, -155)), LIEA(),                                            # 5 pulls him over, 6 IMPACT (held)
+         F(S(5), root=(-15, 0)), S(6, root=(-19, 0)), S(7, root=(-19, 0))] + [MTOP(k) for k in range(3)]     # 7 up on the knees, 8-9 onto his hips
+    b = [U(0), U(1, root=(0, 0)), U(2, lean=(0, 8), root=(2, 0), expr='squint'),
+         F(U(3), rot=(90, 0, -6, False), root=(-10, 0)),                                                      # 3 pitches over the body, low
+         F(U(4), rot=(180, 0, -24, False), root=(66, 0)),                                                    # 4 tumbles over beyond his head
+         F(U(5), root=(-1, 0)), U(6, root=(0, 0)), U(7, root=(-2, 0)), SB(6, **ARMS_BACK), SB(7, **ARMS_BACK)] + [MBOT(k) for k in range(3)]
+    return a, b, 6, 'Yoko Wakare', 'Mount', {2: [('puff', (40, 61))]}, []
+
+def taniotoshi():
+    """valley drop: steps in at his side, drops onto his back beside him with the leg sliding behind his heels and pulls
+    him straight back over it; he falls BACKWARD where he stood (Prone); the thrower sits up and rises"""
+    a = [S(0), S(1, root=(6, 0)),
+         S(1, ln='tn-low', lf='ms-wide-rear', bob=(6, 7, 6), lean=(-1, -6), root=(-6, 0), **pull),         # 2 drops beside him, leg behind his heels
+         LIEA(root=(-6, 0), **GRIP_UP), LIEA(an=band(-60, -90), af=band(-65, -95)),                          # 3 on the mat, 4 pulls him back
+         LIEA(), LIEA(), SEATA()] + [F(r, flip=False, root=(2, 0)) for r in RISE]                           # 6 IMPACT (held), 7 sits up
+    b = [SB(0), SB(1), SB(1, lean=(0, -3)),
+         SB(2, lean=(0, -4), expr='squint'),                                                               # 3 heels blocked
+         SB(3, ln='reaped-high', lean=(0, -3), root=(-6, 0)),                                                            # 4 tipping back over the leg
+         SB(4, root=(-8, 0)), SB(5), SB(6), SB(7), SB(8), SB(9), SB(10)]                                                 # 5 IMPACT flat on his back
+    return a, b, 6, 'Tani-Otoshi', 'Prone', {2: [('puff', (40, 61))]}, []
+
+BENT = dict(lean=(-1, 10), bob=(4, 8, 6))   # in the front headlock: bent over, head low under the thrower's chest
+def tawaragaeshi():
+    """rice bale reversal (from the front headlock): he is bent over; both arms wrap over his back round the belly, the
+    thrower sits straight back and rolls, carrying him upside down over his own chest and head; flat beyond the head (Prone);
+    the thrower rolls back up"""
+    wrap = dict(an=band(-40, -120), af=band(-45, -125))
+    a = [S(0), S(1, lean=(0, 5), **wrap),                                                                  # 1 arms over his back
+         SEATA(root=(4, 0), **wrap),                                                                       # 2 sits straight back with him
+         LIEA(root=(2, 0), an=band(-140, -160), af=band(-135, -155)),                                      # 3 rolls back: he goes over upside down
+         LIEA(an=band(-160, -170), af=band(-155, -165)), LIEA(), LIEA(),                                   # 5 IMPACT (held)
+         SEATA()] + [F(r, root=(-2, 0)) for r in RISE]
+    b = [U(0), U(0, root=(2, 0), **BENT), U(0, root=(4, 0), lean=(-1, 10), bob=(8, 12, 9), expr='squint'),
+         F(U(4), rot=(180, 0, -28, False), root=(25, 0)),                                                  # 3 upside down over his chest
+         F(U(5), rot=(270, 10, -6, False), root=(30, 0)),                                                  # 4 coming down beyond the head
+         U(6, root=(20, 0)), U(7, root=(0, 0)), U(8), U(9), U(10), U(11), U(12)]
+    return a, b, 5, 'Tawara Gaeshi', 'Prone', {2: [('puff', (24, 62))]}, [3]
+
+def gatorroll():
+    """gator roll (from the front headlock): the head and an arm locked under his armpit, the thrower drops to his hip and
+    rolls through; the receiver's legs whip over in a tight low arc, the head never leaves the lock; the thrower comes out on
+    top on his knees and drops onto his hips into Mount"""
+    lock = dict(an=band(-60, -140), af=band(-50, -130))
+    a = [S(0), S(1, lean=(0, 6), **lock),                                                                  # 1 the lock: arm round the head
+         SEATA(root=(-6, 0), **lock),                                                                      # 2 drops to the hip
+         LIEA(root=(-6, 0), an=band(-110, -150), af=band(-100, -140)),                                     # 3 rolls through, head clamped
+         LIEA(root=(-6, 0), an=band(-130, -160), af=band(-120, -150)),
+         S(6, root=(-6, 0)), S(7, root=(-6, 0))] + [MTOP(k % 4) for k in range(5)]                         # 5 IMPACT: on top, knees down
+    b = [U(0), U(0, root=(2, 0), **BENT), U(0, root=(4, 0), lean=(-1, 10), bob=(10, 14, 10), expr='squint'),
+         F(U(3), rot=(90, 0, -4, False), root=(8, 0)),                                                    # 3 legs whip over, low
+         F(U(4), rot=(180, 0, -24, False), root=(46, 0)),
+         U(6, root=(-5, 0)), U(7, root=(0, 0)), SB(6, **ARMS_BACK), SB(7, **ARMS_BACK)] + [MBOT(k) for k in range(3)]
+    LAYFROM['GatorRoll'] = 6
+    return a, b, 5, 'Gator Roll', 'Mount', {}, [4]
+
+ROWS.update({'YokoWakare': yokowakare, 'TaniOtoshi': taniotoshi, 'TawaraGaeshi': tawaragaeshi, 'GatorRoll': gatorroll})
+INTENT.update({k: v.__doc__ for k, v in ROWS.items()})
+
 def emit(row):
     CUR[0] = row
     a, b, act, name_, land, afx, onion = ROWS[row]()
