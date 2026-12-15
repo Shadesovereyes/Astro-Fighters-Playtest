@@ -838,6 +838,9 @@ def yokowakare_armbar():
 OVER['YokoWakareArmbar'] = [4, 5, 6, 7, 8, 9]
 ROWS['YokoWakareArmbar'] = yokowakare_armbar; INTENT['YokoWakareArmbar'] = yokowakare_armbar.__doc__
 
+# thrown and lying fighters draw in a 96 px cell (Christopher 2026-12-15); throws_pipeline.sh ends with tools/widen.py
+WIDE = {'size': 96}
+
 def emit(row):
     CUR[0] = row
     a, b, act, name_, land, afx, onion = ROWS[row]()
@@ -858,11 +861,11 @@ def emit(row):
               pair=pair(name + 'Hit'), clips={'rule': ('plays as a counter to the shot; ' if row in COUNTER else 'plays from clinchHold; ') + f'the partner plays {name}Hit (next: {nxt[0]})', name: {'frames': list(range(n)), 'fps': 12, 'next': nxt[0]}},
               events=events(n, act, name, eff), fx=fxrec(afx, 'dust where the feet drive') if afx else None,
               rmRule='per-frame step (screen px)', bobRule='per frame (see intent)')
-    s.pop('approved', None); s['sheetRow'] = name_; flips(s, a); save(s, D + name + '.json')
+    s.pop('approved', None); s['sheetRow'] = name_; flips(s, a); s['cell'] = WIDE; save(s, D + name + '.json')
     t = build(HB, name + 'Hit', b, newPoses=NEW_B, status=CAND.format(name_ + ', receiver'), intent=name_ + ' (receiver): ' + INTENT[row].strip(),
               pair=pair(name), clips={'rule': f'plays on the held fighter; ends {nxt[1]}', name + 'Hit': {'frames': list(range(n)), 'fps': 12, 'next': nxt[1]}},
               fx=land_fx(act), rmRule='per-frame step (screen px)', bobRule='per frame (see intent)')
-    t.pop('approved', None); flips(t, b); nolag(t, b); save(t, D + name + 'Hit.json')
+    t.pop('approved', None); flips(t, b); nolag(t, b); t['cell'] = WIDE; save(t, D + name + 'Hit.json')
     ONION[name + 'Hit'] = onion
     return name, n
 

@@ -2503,5 +2503,8 @@
       }
     ]
   },
-  "sheetRow": "Hiza Guruma"
+  "sheetRow": "Hiza Guruma",
+  "cell": {
+    "size": 96
+  }
 }

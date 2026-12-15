@@ -2327,5 +2327,8 @@
     true,
     true,
     true
-  ]
+  ],
+  "cell": {
+    "size": 96
+  }
 }

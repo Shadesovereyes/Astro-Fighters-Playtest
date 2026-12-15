@@ -2636,5 +2636,8 @@
   "breakFree": {
     "rule": "Sand Burial v2: when the Root ends (or the target is freed) the testbed plays sandBreakFree once, then the idle",
     "state": "sandBreakFree"
+  },
+  "cell": {
+    "size": 96
   }
 }

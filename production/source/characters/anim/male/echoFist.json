@@ -3169,5 +3169,8 @@
   "targetState": {
     "rule": "Echo Fist v2: on the hit the target plays echoReverb once (three jolts, one per echo, shockwave arcs bursting out of its back), then its idle",
     "state": "echoReverb"
+  },
+  "cell": {
+    "size": 96
   }
 }

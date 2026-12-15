@@ -1426,5 +1426,8 @@
       "mountBottom arms",
       "mountTop arms"
     ]
+  },
+  "cell": {
+    "size": 96
   }
 }

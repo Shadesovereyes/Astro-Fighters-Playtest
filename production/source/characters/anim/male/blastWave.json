@@ -4288,5 +4288,8 @@
       }
     },
     "partVariants": {}
+  },
+  "cell": {
+    "size": 96
   }
 }

@@ -2704,5 +2704,8 @@
       ]
     }
   },
-  "sheetRow": "Fireman's Carry"
+  "sheetRow": "Fireman's Carry",
+  "cell": {
+    "size": 96
+  }
 }

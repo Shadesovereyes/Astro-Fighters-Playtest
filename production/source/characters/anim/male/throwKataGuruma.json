@@ -2796,5 +2796,8 @@
       ]
     }
   },
-  "sheetRow": "Kata Guruma"
+  "sheetRow": "Kata Guruma",
+  "cell": {
+    "size": 96
+  }
 }

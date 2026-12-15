@@ -2640,5 +2640,8 @@
       ]
     }
   },
-  "sheetRow": "Tai-Otoshi"
+  "sheetRow": "Tai-Otoshi",
+  "cell": {
+    "size": 96
+  }
 }

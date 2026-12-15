@@ -2490,5 +2490,8 @@
       }
     ]
   },
-  "sheetRow": "Deashi Harai"
+  "sheetRow": "Deashi Harai",
+  "cell": {
+    "size": 96
+  }
 }

@@ -13267,5 +13267,8 @@
     "state": "lightningImpaled",
     "loopFrom": null,
     "element": "air"
+  },
+  "cell": {
+    "size": 96
   }
 }

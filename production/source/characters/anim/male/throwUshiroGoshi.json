@@ -2572,5 +2572,8 @@
       }
     ]
   },
-  "sheetRow": "Ushiro-Goshi"
+  "sheetRow": "Ushiro-Goshi",
+  "cell": {
+    "size": 96
+  }
 }

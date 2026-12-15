@@ -3312,5 +3312,8 @@
       "prone",
       "getUp"
     ]
+  },
+  "cell": {
+    "size": 96
   }
 }

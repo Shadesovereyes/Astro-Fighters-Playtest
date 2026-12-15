@@ -3190,5 +3190,8 @@
     "onSuccess": "clinch",
     "holder": "caster",
     "targetState": "viceGripped"
+  },
+  "cell": {
+    "size": 96
   }
 }

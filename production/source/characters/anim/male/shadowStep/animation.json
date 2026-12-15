@@ -6,12 +6,12 @@
   "frames": 9,
   "fps": 10,
   "frameSize": [
-    64,
-    64
+    96,
+    96
   ],
   "pivot": [
-    32,
-    63
+    48,
+    95
   ],
   "sheetLayout": {
     "rows": [
@@ -1508,5 +1508,17 @@
       0.3,
       0
     ]
+  },
+  "cellOrigin": [
+    16,
+    32
+  ],
+  "cell": {
+    "size": 96,
+    "origin": [
+      16,
+      32
+    ],
+    "rule": "wide draw cell (Christopher 2026-12-15): the 64 px frame sits at cellOrigin; a runtime draws the cell at (pivot origin - cellOrigin); tools/widen.py"
   }
 }

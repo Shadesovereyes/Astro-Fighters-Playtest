@@ -2737,5 +2737,8 @@
       ]
     }
   },
-  "sheetRow": "Ippon Seoi Nage"
+  "sheetRow": "Ippon Seoi Nage",
+  "cell": {
+    "size": 96
+  }
 }

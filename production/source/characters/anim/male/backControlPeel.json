@@ -2327,5 +2327,8 @@
         "type": "recovery"
       }
     ]
+  },
+  "cell": {
+    "size": 96
   }
 }

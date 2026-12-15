@@ -2695,5 +2695,8 @@
       ]
     }
   },
-  "sheetRow": "Morote Seoi Nage"
+  "sheetRow": "Morote Seoi Nage",
+  "cell": {
+    "size": 96
+  }
 }

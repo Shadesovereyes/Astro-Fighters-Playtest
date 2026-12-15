@@ -2994,5 +2994,8 @@
     "intent": "eyes squeezed shut with the brow pulled down on the impact frames 0-2 (no mouth: user 2026-10-14), a squint on frame 3, open again from frame 4 (user 2026-10-14)"
   },
   "loop": true,
-  "loopFrom": 4
+  "loopFrom": 4,
+  "cell": {
+    "size": 96
+  }
 }

@@ -2503,5 +2503,8 @@
       }
     ]
   },
-  "sheetRow": "Sasae Tsurikomi Ashi"
+  "sheetRow": "Sasae Tsurikomi Ashi",
+  "cell": {
+    "size": 96
+  }
 }

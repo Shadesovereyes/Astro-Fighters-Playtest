@@ -3580,5 +3580,8 @@
     "impactFrame": 5,
     "blastFrames": 10,
     "draw": "soul_blast2"
+  },
+  "cell": {
+    "size": 96
   }
 }

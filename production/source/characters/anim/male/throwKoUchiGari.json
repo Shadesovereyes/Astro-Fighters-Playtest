@@ -2552,5 +2552,8 @@
     },
     "intent": "strained: eyes squeezed under the weight"
   },
-  "sheetRow": "Ko Uchi Gari"
+  "sheetRow": "Ko Uchi Gari",
+  "cell": {
+    "size": 96
+  }
 }

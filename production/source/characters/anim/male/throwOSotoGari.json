@@ -2733,5 +2733,8 @@
       ]
     }
   },
-  "sheetRow": "O Soto Gari"
+  "sheetRow": "O Soto Gari",
+  "cell": {
+    "size": 96
+  }
 }

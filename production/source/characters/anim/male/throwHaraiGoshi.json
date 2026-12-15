@@ -2733,5 +2733,8 @@
       ]
     }
   },
-  "sheetRow": "Harai Goshi"
+  "sheetRow": "Harai Goshi",
+  "cell": {
+    "size": 96
+  }
 }

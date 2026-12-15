@@ -3577,5 +3577,8 @@
     "state": "tidalSlammed",
     "loopFrom": null,
     "element": "water"
+  },
+  "cell": {
+    "size": 96
   }
 }

@@ -2640,5 +2640,8 @@
       ]
     }
   },
-  "sheetRow": "Uchi-Mata"
+  "sheetRow": "Uchi-Mata",
+  "cell": {
+    "size": 96
+  }
 }

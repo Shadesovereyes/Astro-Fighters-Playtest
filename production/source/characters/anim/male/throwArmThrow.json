@@ -2558,5 +2558,8 @@
       }
     ]
   },
-  "sheetRow": "Arm Throw"
+  "sheetRow": "Arm Throw",
+  "cell": {
+    "size": 96
+  }
 }

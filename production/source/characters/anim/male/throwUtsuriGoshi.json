@@ -2722,5 +2722,8 @@
       }
     ]
   },
-  "sheetRow": "Utsuri Goshi"
+  "sheetRow": "Utsuri Goshi",
+  "cell": {
+    "size": 96
+  }
 }

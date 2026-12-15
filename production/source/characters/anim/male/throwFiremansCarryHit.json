@@ -2379,5 +2379,8 @@
     false,
     false,
     false
-  ]
+  ],
+  "cell": {
+    "size": 96
+  }
 }

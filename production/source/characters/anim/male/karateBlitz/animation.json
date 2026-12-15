@@ -6,12 +6,12 @@
   "frames": 9,
   "fps": 12,
   "frameSize": [
-    64,
-    64
+    96,
+    96
   ],
   "pivot": [
-    32,
-    63
+    48,
+    95
   ],
   "sheetLayout": {
     "rows": [
@@ -20,7 +20,7 @@
       "N",
       "W"
     ],
-    "columns": "frames 0\u00e2\u0080\u00938"
+    "columns": "frames 0â8"
   },
   "layers": {
     "body": "body.png",
@@ -945,5 +945,17 @@
       "held": 5,
       "rule": "impact frame held one extra tick with impact fx (tools/smear.py --impact)"
     }
-  ]
+  ],
+  "cellOrigin": [
+    16,
+    32
+  ],
+  "cell": {
+    "size": 96,
+    "origin": [
+      16,
+      32
+    ],
+    "rule": "wide draw cell (Christopher 2026-12-15): the 64 px frame sits at cellOrigin; a runtime draws the cell at (pivot origin - cellOrigin); tools/widen.py"
+  }
 }

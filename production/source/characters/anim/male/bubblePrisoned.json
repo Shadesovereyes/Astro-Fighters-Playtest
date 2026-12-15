@@ -3258,5 +3258,8 @@
   "loop": true,
   "loopFrom": 3,
   "loopTo": 8,
-  "then": "bubblePrisonRelease"
+  "then": "bubblePrisonRelease",
+  "cell": {
+    "size": 96
+  }
 }

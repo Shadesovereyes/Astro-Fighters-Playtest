@@ -31,6 +31,16 @@ const rig = JSON.parse(fs.readFileSync(path.join(rigDir, 'rig.json'), 'utf8'));
 const overlays = JSON.parse(fs.readFileSync(path.join(rigDir, 'overlays.json'), 'utf8'));
 const order = rig.frameOrder;
 const F = spec.frames;
+// cell (optional): a wider draw cell for clips that outgrow the 64 px frame (lying and thrown fighters, Sign kit clips,
+// gap closers: Christopher 2026-12-15). Posing still works in the 64 px reference frame; the output cell pads it,
+// by default evenly left and right and all at the top (the feet keep the bottom row), and cellOrigin in animation.json
+// says where the 64 px frame sits inside the cell, so a runtime draws the cell at (pivot origin - cellOrigin).
+const CELL = spec.cell?.size ?? FRAME;
+const [OX, OY] = spec.cell?.origin ?? [(CELL - FRAME) / 2, CELL - FRAME];
+if (CELL < FRAME || OX < 0 || OY < 0 || OX + FRAME > CELL || OY + FRAME > CELL || !Number.isInteger(OX) || !Number.isInteger(OY)) throw new Error(`cell ${CELL} origin ${OX},${OY} does not hold the 64 px frame`);
+if (CELL !== FRAME && OX * 2 !== CELL - FRAME) throw new Error('a wide cell is padded evenly left and right (mirrored rows flip about its centre)');
+// a frame pixel (64 px frame coordinates) inside the cell
+const inCell = (x, y) => x >= -OX && y >= -OY && x < CELL - OX && y < CELL - OY;
 if (F > 16) throw new Error('Animations are capped at 16 frames');
 for (const [name, list] of [['bob', spec.bob.dy], ['legs.near', spec.legs.near], ['legs.far', spec.legs.far], ['arms.near', spec.arms.near], ['arms.far', spec.arms.far],
   ...Object.entries(spec.rootMotion).filter(([k]) => k !== 'rule')]) {
@@ -1432,7 +1442,7 @@ function clothingFrame(l, dir, k, fr) {
 report.clothingOutlineAdded = {}; report.clothingGapFill = {}; report.clothingLooseRemoved = {};
 
 // ---- sheets ---------------------------------------------------------------------------------------------
-const W = F * FRAME, H = spec.directions.length * FRAME;
+const W = F * CELL, H = spec.directions.length * CELL;
 layerNames.push(...clothingLayers.map((l) => l.name));
 // ---- expressions and impact FX (optional, per frame) ---------------------------------------------------
 // expressions: a facial expression per frame (eyes shut, grimace) drawn in the eye layers: on a listed frame each eye
@@ -1471,11 +1481,14 @@ spec.directions.forEach((dir, r) => {
     const other = JSON.parse(fs.readFileSync(path.join(animDir, `${b.state}.json`), 'utf8')), row = other.directions.indexOf(b.dir);
     if (row < 0) throw new Error(`borrow: ${b.state} has no ${b.dir} row`);
     const fr = {};
+    // the other state's cell may be wider (its animation.json frameSize and cellOrigin)
+    const oa = JSON.parse(fs.readFileSync(path.join(animDir, b.state, 'animation.json'), 'utf8'));
+    const OC = oa.frameSize?.[0] ?? FRAME, [oox, ooy] = oa.cellOrigin ?? [0, 0];
     for (const n of layerNames) {
       const img = readPng(path.join(animDir, b.state, `${n}.png`)), m = new Map();
-      for (let y = 0; y < FRAME; y++) for (let x = 0; x < FRAME; x++) {
-        const sx = b.frame * FRAME + x, sy = row * FRAME + y;
-        if (opaque(img, sx, sy)) { const bx = x + (b.dx || 0); if (bx < 0 || bx >= FRAME) throw new Error(`borrow ${kk}: dx pushes pixels out of the frame`); m.set(key(mirrors[dir] ? FRAME - 1 - bx : bx, y + (b.dy || 0)), hexAt(img, sx, sy)); }
+      for (let y = 0; y < OC; y++) for (let x = 0; x < OC; x++) {
+        const sx = b.frame * OC + x, sy = row * OC + y;
+        if (opaque(img, sx, sy)) { const bx = x - oox + (b.dx || 0), by = y - ooy + (b.dy || 0); if (!inCell(bx, by)) throw new Error(`borrow ${kk}: pixels fall outside the cell`); m.set(key(mirrors[dir] ? FRAME - 1 - bx : bx, by), hexAt(img, sx, sy)); }
       }
       fr[n] = m;
     }
@@ -1485,9 +1498,9 @@ spec.directions.forEach((dir, r) => {
     if (EX || FX) applyFace(dir, k, fr);
     for (const n of layerNames) for (const [p, c] of fr[n]) {
       const [x, y] = unkey(p);
-      if (!(x >= 0 && y >= 0 && x < FRAME && y < FRAME) && spec.clothing?.[n]?.clipToFrame) continue;   // a stowed weapon past a downed fighter's frame
-      if (!(x >= 0 && y >= 0 && x < FRAME && y < FRAME)) throw new Error(`${n} ${dir}:${k} leaves the 64x64 frame at ${p}`);
-      const i = ((r * FRAME + y) * W + k * FRAME + x) * 4;
+      if (!inCell(x, y) && spec.clothing?.[n]?.clipToFrame) continue;   // a stowed weapon past a downed fighter's frame
+      if (!inCell(x, y)) throw new Error(`${n} ${dir}:${k} leaves the ${CELL}x${CELL} cell at ${p}`);
+      const i = ((r * CELL + y + OY) * W + k * CELL + x + OX) * 4;
       Buffer.from(c + 'ff', 'hex').copy(sheets[n], i);
     }
   });
@@ -1540,6 +1553,7 @@ const definition = JSON.stringify({
   schema: 'astro-fighters-character-animation-output/v1',
   body: bodyName, state, status: spec.status, frames: F, fps: spec.fps,
   frameSize: [FRAME, FRAME], pivot: [32, 63],
+  ...(CELL !== FRAME ? { cell: { size: CELL, origin: [OX, OY], rule: 'wide cell: these sheets are the 64 px frame every post tool works on; .wide/ holds the full cell render; tools/widen.py merges them into the final cell sheets' } } : {}),
   sheetLayout: { rows: spec.directions, columns: `frames 0–${F - 1}` },
   layers: Object.fromEntries([...layerNames, ...(spec.arms.farLayer ? ["far-arm"] : []), ...(SFX ? ["fx"] : [])].map((n) => [n, `${n}.png`])),
   pendingLayers: spec.overlays.pending,
@@ -1561,8 +1575,8 @@ if (spec.arms.farLayer) {
       const ks = m ? (k + shift) % F : k;
       for (const q of FAR_ARM_PX[ks] || []) {
         let [x, y] = unkey(q); if (m) x = FRAME - 1 - x;
-        if (x < 0 || y < 0 || x >= FRAME || y >= FRAME) continue;
-        const i = ((r * FRAME + y) * W + k * FRAME + x) * 4;
+        if (!inCell(x, y)) continue;
+        const i = ((r * CELL + y + OY) * W + k * CELL + x + OX) * 4;
         bodyBuf.copy(far, i, i, i + 4); bodyBuf.fill(0, i, i + 4);
       }
     }
@@ -1589,32 +1603,33 @@ if (BR || FF) {
       const q = ((((m ? -a0 : a0) / 90) % 4) + 4) % 4, ddx = (BR?.dx?.[k] || 0) * (m ? -1 : 1), ddy = BR?.dy?.[k] || 0;
       const flip = !!FF?.[k], snap = !!BR?.groundSnap?.[k];
       if (!q && !ddx && !ddy && !flip && !snap) continue;
-      const pv = BR?.pivot || [32, 44], px = m ? FRAME - 1 - pv[0] : pv[0], py = pv[1];
-      const idx = (x, y) => ((r * FRAME + y) * W + k * FRAME + x) * 4;
+      // in cell coordinates: the pivot is given in the 64 px frame
+      const pv = BR?.pivot || [32, 44], px = (m ? FRAME - 1 - pv[0] : pv[0]) + OX, py = pv[1] + OY;
+      const C = CELL, idx = (x, y) => ((r * C + y) * W + k * C + x) * 4;
       // destination pixel -> source pixel (or -1)
-      const map = new Int32Array(FRAME * FRAME).fill(-1);
-      for (let y = 0; y < FRAME; y++) for (let x = 0; x < FRAME; x++) {
+      const map = new Int32Array(C * C).fill(-1);
+      for (let y = 0; y < C; y++) for (let x = 0; x < C; x++) {
         let ux = x - ddx - px, uy = y - ddy - py;
         for (let t = 0; t < q; t++) [ux, uy] = [uy, -ux]; // undo clockwise quarter turns
         let sx = ux + px; const sy = uy + py;
-        if (flip) sx = FRAME - 1 - sx;
-        if (sx >= 0 && sy >= 0 && sx < FRAME && sy < FRAME) map[y * FRAME + x] = sy * FRAME + sx;
+        if (flip) sx = C - 1 - sx;
+        if (sx >= 0 && sy >= 0 && sx < C && sy < C) map[y * C + x] = sy * C + sx;
       }
       let shift = 0;
       if (snap) {
         let low = -1;
-        for (let i = 0; i < FRAME * FRAME; i++) if (map[i] >= 0 && sheets.body[idx(map[i] % FRAME, Math.floor(map[i] / FRAME)) + 3]) low = Math.floor(i / FRAME);
-        if (low >= 0) shift = FRAME - 1 - low;
+        for (let i = 0; i < C * C; i++) if (map[i] >= 0 && sheets.body[idx(map[i] % C, Math.floor(map[i] / C)) + 3]) low = Math.floor(i / C);
+        if (low >= 0) shift = C - 1 - low;
       }
       for (const nm of names) {
-        const b = sheets[nm], cell = Buffer.alloc(FRAME * FRAME * 4);
-        for (let i = 0; i < FRAME * FRAME; i++) {
-          const ty = Math.floor(i / FRAME) + shift;
-          if (map[i] < 0 || ty < 0 || ty >= FRAME) continue;
-          const si = idx(map[i] % FRAME, Math.floor(map[i] / FRAME));
-          b.copy(cell, (ty * FRAME + (i % FRAME)) * 4, si, si + 4);
+        const b = sheets[nm], cell = Buffer.alloc(C * C * 4);
+        for (let i = 0; i < C * C; i++) {
+          const ty = Math.floor(i / C) + shift;
+          if (map[i] < 0 || ty < 0 || ty >= C) continue;
+          const si = idx(map[i] % C, Math.floor(map[i] / C));
+          b.copy(cell, (ty * C + (i % C)) * 4, si, si + 4);
         }
-        for (let y = 0; y < FRAME; y++) cell.copy(b, idx(0, y), y * FRAME * 4, (y + 1) * FRAME * 4);
+        for (let y = 0; y < C; y++) cell.copy(b, idx(0, y), y * C * 4, (y + 1) * C * 4);
       }
     }
   }
@@ -1633,8 +1648,8 @@ if (SFX) {
     const m = !!mirrors[dir], r = spec.directions.indexOf(dir);
     const put = (k, x, y, c) => {
       x = Math.round(x); y = Math.round(y); if (m) x = FRAME - 1 - x;
-      if (x < 0 || y < 0 || x >= FRAME || y >= FRAME) return;
-      const i = ((r * FRAME + y) * W + k * FRAME + x) * 4, [R, G, B] = hex(c);
+      if (!inCell(x, y)) return;
+      const i = ((r * CELL + y + OY) * W + k * CELL + x + OX) * 4, [R, G, B] = hex(c);
       fx[i] = R; fx[i + 1] = G; fx[i + 2] = B; fx[i + 3] = 255;
     };
     for (const e of spec.fx.frames) {
@@ -1659,7 +1674,25 @@ if (SFX) {
   }
   sheets.fx = fx;
 }
-const files = { ...Object.fromEntries(Object.entries(sheets).map(([n, buf]) => [`${n}.png`, encodePng(W, H, buf)])), 'animation.json': definition };
+// a wide cell writes two sets: the 64 px frame (cropped from the cell) where it always goes, so every post tool keeps
+// working unchanged, and the whole cell in .wide/ for tools/widen.py to merge back after the post tools have run
+const W64 = F * FRAME, H64 = spec.directions.length * FRAME;
+const crop = (buf) => {
+  if (CELL === FRAME) return buf;
+  const out = Buffer.alloc(W64 * H64 * 4);
+  for (let r = 0; r < spec.directions.length; r++) for (let k = 0; k < F; k++) for (let y = 0; y < FRAME; y++) {
+    const si = ((r * CELL + y + OY) * W + k * CELL + OX) * 4;
+    buf.copy(out, ((r * FRAME + y) * W64 + k * FRAME) * 4, si, si + FRAME * 4);
+  }
+  return out;
+};
+const wideFiles = {};
+const files = { ...Object.fromEntries(Object.entries(sheets).map(([n, buf]) => [`${n}.png`, encodePng(W64, H64, crop(buf))])), 'animation.json': definition };
+if (CELL !== FRAME) {
+  for (const [n, buf] of Object.entries(sheets)) wideFiles[`${n}.png`] = encodePng(W, H, buf);
+  const wd = JSON.parse(definition); delete wd.cell;
+  wideFiles['animation.json'] = JSON.stringify({ ...wd, frameSize: [CELL, CELL], pivot: [32 + OX, 63 + OY], cellOrigin: [OX, OY] }, null, 2) + '\n';
+}
 // arms.farWeaponOver (per frame): in the side view the far arm is drawn in the body layer, so its showing pixels go
 // into the same helper mask (mirrored for a mirrored direction) and the far hand's blade can be drawn over it
 const fwo = spec.arms.farWeaponOver;
@@ -1678,9 +1711,9 @@ if (Object.keys(WEAPON_ARM).length) {
   const mask = Buffer.alloc(W * H * 4);
   for (const [id, S] of Object.entries(WEAPON_ARM)) {
     const [dir, k] = id.split(':'), r = spec.directions.indexOf(dir);
-    for (const q of S) { const [x, y] = unkey(q); if (x < 0 || y < 0 || x >= FRAME || y >= FRAME) continue; mask.fill(255, ((r * FRAME + y) * W + Number(k) * FRAME + x) * 4, ((r * FRAME + y) * W + Number(k) * FRAME + x) * 4 + 4); }
+    for (const q of S) { const [x, y] = unkey(q); if (!inCell(x, y)) continue; const i = ((r * CELL + y + OY) * W + Number(k) * CELL + x + OX) * 4; mask.fill(255, i, i + 4); }
   }
-  files['arm-weapon-mask.png'] = encodePng(W, H, mask);
+  files['arm-weapon-mask.png'] = encodePng(W64, H64, crop(mask));
 }
 if (flag === '--check') {
   const tmp = path.join(outDir, '.check.png');
@@ -1696,6 +1729,9 @@ if (flag === '--check') {
   console.log(`Animation ${bodyName}/${state} outputs are current and pass QC.`);
 } else {
   fs.mkdirSync(outDir, { recursive: true });
+  const wideDir = path.join(outDir, '.wide');
+  fs.rmSync(wideDir, { recursive: true, force: true });
+  if (Object.keys(wideFiles).length) { fs.mkdirSync(wideDir); for (const [rel, data] of Object.entries(wideFiles)) fs.writeFileSync(path.join(wideDir, rel), data); }
   for (const [rel, data] of Object.entries(files)) fs.writeFileSync(path.join(outDir, rel), data);
   console.log(`Wrote ${Object.keys(files).length} files to ${path.relative(root, outDir)}/`);
   console.log(`QC: ${JSON.stringify(qc)}`);

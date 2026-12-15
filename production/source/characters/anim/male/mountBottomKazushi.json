@@ -1899,5 +1899,8 @@
     "tactical": {
       "rule": "no displacement: the pair stays in Mount on its cells"
     }
+  },
+  "cell": {
+    "size": 96
   }
 }

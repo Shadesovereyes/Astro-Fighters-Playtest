@@ -3163,5 +3163,8 @@
   "travel": {
     "rule": "Mach Dash is a teleport dash (Movement +15): the fighter ends the clip 40 px further forward (sum of rootMotion); the game moves the fighter by that distance",
     "E": 40
+  },
+  "cell": {
+    "size": 96
   }
 }
