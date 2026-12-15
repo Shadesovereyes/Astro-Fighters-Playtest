@@ -595,13 +595,13 @@ def tomoenage_v2():
     p.b[-1]['an'] = band(-170, -175); p.b[-1]['af'] = band(-165, -170)                # arms reaching past the head for the mat
     # 6 over the top: upside down above and beyond the thrower's head, knees tucked; the hands pull overhead
     p.add(LIE(ln='lying-near'), DIVE(U(0), 180, -24, root=(0, 0), expr='pain'))
-    p.place_b((32, 30), (lambda q: (q[0] - 14, q[1] - 22))(p.pt_a((32, 14))))       # his chest over the thrower's crown, well clear
+    p.place_b((32, 30), (lambda q: (q[0] - 22, q[1] - 22))(p.pt_a((32, 14))))       # his chest over the thrower's crown, well clear
     p.hand('a', 'an', 'b', LAPEL, bend=-1, label='pull over'); p.hand('a', 'af', 'b', SLEEVE, bend=-1)
     p.b[-1]['ln'] = p.leg('b', 'tuck-n', (32, 42), (38, 48), 'toe30k', bend=-1); p.b[-1]['lf'] = p.leg('b', 'tuck-f', (31, 42), (36, 49), 'toe30k', bend=-1)
     p.b[-1]['an'] = band(-150, -160); p.b[-1]['af'] = band(-140, -150)
     # 7 turning down onto his back, slapping arm out, legs following
     p.add(LIE(ln='lying-near', an=band(-160, -170), af=band(-150, -165)), DIVE(U(0), 270, 2, root=(0, 0), expr='pain'))
-    p.place_b((32, 44), (lambda q: (q[0] - 70, q[1] + 2))(p.pt_a((32, 44))))
+    p.place_b((32, 44), (lambda q: (q[0] - 80, q[1] + 2))(p.pt_a((32, 44))))
     p.b[-1]['an'] = band(40, 40); p.b[-1]['ln'] = p.leg('b', 'fall-n', (32, 42), (38, 52), 'toe30k', bend=-1); p.b[-1]['lf'] = p.leg('b', 'fall-f', (31, 42), (37, 53), 'toe30k', bend=-1)
     # 8 IMPACT: flat on his back, the arm slaps the mat at 45 degrees, chin tucked, legs coming down
     p.add(LIE(ln='lying-near'), F(U(8), root=(0, 0), an=band(45, 45), expr='pain'))
