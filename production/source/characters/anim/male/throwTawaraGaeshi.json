@@ -3,7 +3,7 @@
   "body": "male",
   "state": "throwTawaraGaeshi",
   "status": "E/W candidate v1 2026-12-14 (Tawara Gaeshi, thrower), awaiting user approval; S/N to author",
-  "frames": 11,
+  "frames": 14,
   "fps": 12,
   "sourceDirection": "E",
   "directions": [
@@ -17,7 +17,7 @@
       "frameShift": 0
     }
   },
-  "intent": "Tawara Gaeshi (thrower): rice bale reversal (tawara gaeshi): he shoots low for the legs; the thrower sprawls over his back and locks both arms\nround his waist from above; keeping the lock he sits straight down and rolls onto his back, the bent-over man comes\nwith him, lifted off his feet across the lap, carried upside down over the thrower's chest and head and thrown\nflat beyond it (both end head to head, Prone); the thrower rolls up onto his knees and rises facing him",
+  "intent": "Tawara Gaeshi (thrower): rice bale reversal (tawara gaeshi), a COUNTER to the Double Leg / Single Leg: he shoots low for the legs; the thrower sprawls over his back and locks both arms\nround his waist from above; keeping the lock he sits straight down and rolls onto his back, the bent-over man comes\nwith him, lifted off his feet across the lap, carried upside down over the thrower's chest and head and thrown\nflat beyond it (both end head to head, Prone); the thrower rolls up onto his knees and rises facing him",
   "units": "Pixels in the 64x64 frame of the source direction. x grows toward the facing (E). Rows grow downward.",
   "palette": {
     "L": "#f6a35b",
@@ -109,6 +109,9 @@
     "dy": [
       1,
       1,
+      1,
+      1,
+      1,
       13,
       0,
       0,
@@ -122,6 +125,9 @@
     "head": [
       1,
       1,
+      1,
+      1,
+      1,
       14,
       0,
       0,
@@ -133,6 +139,9 @@
       1
     ],
     "arms": [
+      2,
+      2,
+      2,
       2,
       2,
       13,
@@ -151,7 +160,10 @@
     "torsoShear": true,
     "dx": {
       "pelvis": [
-        1,
+        0,
+        0,
+        0,
+        0,
         0,
         -1,
         0,
@@ -164,7 +176,10 @@
         0
       ],
       "head": [
-        4,
+        2,
+        2,
+        2,
+        2,
         6,
         -3,
         0,
@@ -181,6 +196,18 @@
   "rootMotion": {
     "rule": "per-frame step (screen px)",
     "E": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
       [
         0,
         0
@@ -227,6 +254,18 @@
       ]
     ],
     "W": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
       [
         0,
         0
@@ -1167,10 +1206,104 @@
           51
         ],
         "foot": "toe30k"
+      },
+      {
+        "name": "reaped-near",
+        "construction": "band",
+        "hipX": 32,
+        "hipRow": 42,
+        "kneeX": 38,
+        "kneeRow": 47,
+        "ankle": [
+          39,
+          55
+        ],
+        "foot": "toe30k"
+      },
+      {
+        "name": "reaped-high",
+        "construction": "band",
+        "hipX": 32,
+        "hipRow": 42,
+        "kneeX": 38,
+        "kneeRow": 45,
+        "ankle": [
+          45,
+          47
+        ],
+        "foot": "toe30k"
+      },
+      {
+        "name": "tip-far",
+        "construction": "band",
+        "hipX": 31,
+        "hipRow": 42,
+        "kneeX": 30,
+        "kneeRow": 50,
+        "ankle": [
+          27,
+          56
+        ],
+        "foot": "toe30k"
+      },
+      {
+        "name": "caught-high",
+        "construction": "band",
+        "hipX": 32,
+        "hipRow": 42,
+        "kneeX": 40,
+        "kneeRow": 40,
+        "ankle": [
+          42,
+          49
+        ],
+        "foot": "toe30k"
+      },
+      {
+        "name": "ankle-caught",
+        "construction": "band",
+        "hipX": 32,
+        "hipRow": 42,
+        "kneeX": 37,
+        "kneeRow": 49,
+        "ankle": [
+          39,
+          56
+        ],
+        "foot": "levelR"
+      },
+      {
+        "name": "fold-near",
+        "construction": "band",
+        "hipX": 31,
+        "hipRow": 42,
+        "kneeX": 36,
+        "kneeRow": 51,
+        "ankle": [
+          32,
+          58
+        ],
+        "foot": "levelR"
+      },
+      {
+        "name": "fold-far",
+        "construction": "band",
+        "hipX": 30,
+        "hipRow": 42,
+        "kneeX": 35,
+        "kneeRow": 51,
+        "ankle": [
+          31,
+          58
+        ],
+        "foot": "levelR"
       }
     ],
     "near": [
-      1,
+      3,
+      3,
+      3,
+      3,
       1,
       43,
       39,
@@ -1183,7 +1316,10 @@
       1
     ],
     "far": [
-      0,
+      2,
+      2,
+      2,
+      2,
       0,
       44,
       40,
@@ -1214,10 +1350,34 @@
     "near": [
       {
         "construction": "band",
-        "angle": -82,
+        "angle": -30,
         "elbow": {
           "at": 8,
-          "angle": -118
+          "angle": 200
+        }
+      },
+      {
+        "construction": "band",
+        "angle": -30,
+        "elbow": {
+          "at": 8,
+          "angle": 200
+        }
+      },
+      {
+        "construction": "band",
+        "angle": -30,
+        "elbow": {
+          "at": 8,
+          "angle": 200
+        }
+      },
+      {
+        "construction": "band",
+        "angle": -30,
+        "elbow": {
+          "at": 8,
+          "angle": 200
         }
       },
       {
@@ -1304,10 +1464,34 @@
     "far": [
       {
         "construction": "band",
-        "angle": -90,
+        "angle": -50,
         "elbow": {
           "at": 8,
-          "angle": -126
+          "angle": 215
+        }
+      },
+      {
+        "construction": "band",
+        "angle": -50,
+        "elbow": {
+          "at": 8,
+          "angle": 215
+        }
+      },
+      {
+        "construction": "band",
+        "angle": -50,
+        "elbow": {
+          "at": 8,
+          "angle": 215
+        }
+      },
+      {
+        "construction": "band",
+        "angle": -50,
+        "elbow": {
+          "at": 8,
+          "angle": 215
         }
       },
       {
@@ -1491,6 +1675,9 @@
       "bandFollowsBody": true,
       "sway": {
         "E": [
+          -1,
+          -1,
+          -1,
           -1,
           -1,
           -1,
@@ -2263,9 +2450,9 @@
     }
   },
   "pair": {
-    "rule": "paired throw from the clinch (clinchHold / clinchHeld, partnerDx 27)",
+    "rule": "counter to the Double Leg / Single Leg shot (shotDoubleLeg entry frames 0-3, partnerDx 47): the defender throws the shooter",
     "partner": "throwTawaraGaeshiHit",
-    "partnerDx": 27,
+    "partnerDx": 47,
     "layering": [
       "clinchHold far-arm",
       "clinchHeld far-arm",
@@ -2285,6 +2472,9 @@
     false,
     false,
     false,
+    false,
+    false,
+    false,
     true,
     true,
     true,
@@ -2292,7 +2482,7 @@
   ],
   "faceFlipRule": "frames 2-11: the holder has turned in (back to the held fighter), so the frame faces the other way; the clip ends facing the thrown fighter (the runtime facing turns with it)",
   "clips": {
-    "rule": "plays from clinchHold; the partner plays throwTawaraGaeshiHit (next: guard)",
+    "rule": "plays as a counter to the shot; the partner plays throwTawaraGaeshiHit (next: guard)",
     "throwTawaraGaeshi": {
       "frames": [
         0,
@@ -2305,7 +2495,10 @@
         7,
         8,
         9,
-        10
+        10,
+        11,
+        12,
+        13
       ],
       "fps": 12,
       "next": "guard"
@@ -2336,22 +2529,22 @@
       },
       {
         "frame": 5,
+        "type": "startup"
+      },
+      {
+        "frame": 6,
+        "type": "startup"
+      },
+      {
+        "frame": 7,
+        "type": "startup"
+      },
+      {
+        "frame": 8,
         "type": "active",
         "move": "throwTawaraGaeshi",
         "damage": "throw",
         "effect": "prone 1rd; breaks the hold"
-      },
-      {
-        "frame": 6,
-        "type": "recovery"
-      },
-      {
-        "frame": 7,
-        "type": "recovery"
-      },
-      {
-        "frame": 8,
-        "type": "recovery"
       },
       {
         "frame": 9,
@@ -2359,6 +2552,18 @@
       },
       {
         "frame": 10,
+        "type": "recovery"
+      },
+      {
+        "frame": 11,
+        "type": "recovery"
+      },
+      {
+        "frame": 12,
+        "type": "recovery"
+      },
+      {
+        "frame": 13,
         "type": "recovery"
       }
     ],
@@ -2385,22 +2590,22 @@
       },
       {
         "frame": 5,
+        "type": "startup"
+      },
+      {
+        "frame": 6,
+        "type": "startup"
+      },
+      {
+        "frame": 7,
+        "type": "startup"
+      },
+      {
+        "frame": 8,
         "type": "active",
         "move": "throwTawaraGaeshi",
         "damage": "throw",
         "effect": "prone 1rd; breaks the hold"
-      },
-      {
-        "frame": 6,
-        "type": "recovery"
-      },
-      {
-        "frame": 7,
-        "type": "recovery"
-      },
-      {
-        "frame": 8,
-        "type": "recovery"
       },
       {
         "frame": 9,
@@ -2408,6 +2613,18 @@
       },
       {
         "frame": 10,
+        "type": "recovery"
+      },
+      {
+        "frame": 11,
+        "type": "recovery"
+      },
+      {
+        "frame": 12,
+        "type": "recovery"
+      },
+      {
+        "frame": 13,
         "type": "recovery"
       }
     ]
@@ -2487,6 +2704,9 @@
       "E": [
         null,
         null,
+        null,
+        null,
+        null,
         "squint",
         "squint",
         "squint",
@@ -2510,6 +2730,9 @@
       0,
       0,
       0,
+      0,
+      0,
+      0,
       270,
       270,
       270,
@@ -2530,9 +2753,15 @@
       0,
       0,
       0,
+      0,
+      0,
+      0,
       0
     ],
     "dy": [
+      0,
+      0,
+      0,
       0,
       0,
       0,
@@ -2546,6 +2775,9 @@
       0
     ],
     "groundSnap": [
+      false,
+      false,
+      false,
       false,
       false,
       true,
@@ -2563,7 +2795,7 @@
     "rule": "dust where the feet drive",
     "frames": [
       {
-        "frame": 1,
+        "frame": 4,
         "splash": [
           {
             "pattern": "puff",
@@ -2575,7 +2807,7 @@
         ]
       },
       {
-        "frame": 2,
+        "frame": 5,
         "splash": [
           {
             "pattern": "dustBig",

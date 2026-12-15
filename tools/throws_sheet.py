@@ -505,6 +505,7 @@ INTENT.update({k: v.__doc__ for k, v in ROWS.items()})
 # Study: /mnt/project-files/balance-sheet/sacrifice-throws-study-v2.md. Every grip and foot contact is solved with
 # tools/contact.py (pair space: thrower A at 0, receiver B at 27, plus cumulative root); poses are purpose-made per frame.
 import contact as CT
+PDX = {}        # row -> starting partnerDx when the throw does not start from the clinch (27)
 CONTACTS = {}   # row -> [(frame, (x, y) pair space, label)] for the debug overlay and the numeric check
 # receiver / thrower body points in their own upright frame (E coordinates; the front is +x)
 LAPEL, SLEEVE, BELT, CHEST, NAPE, ANKLES = (36, 27), (39, 33), (37, 41), (37, 31), (29, 21), (33, 57)
@@ -512,7 +513,7 @@ LAPEL, SLEEVE, BELT, CHEST, NAPE, ANKLES = (36, 27), (39, 33), (37, 41), (37, 31
 class Pair:
     """builds the two frame lists in step, keeping each actor's pair-space origin (cumulative root) for contact solving"""
     def __init__(s, row):
-        s.row, s.a, s.b, s.oa, s.ob, s.n = row, [], [], (0, 0), (27, 0), 0
+        s.row, s.a, s.b, s.oa, s.ob, s.n = row, [], [], (0, 0), (PDX.get(row, 27), 0), 0
         CONTACTS[row] = []
     def pose_name(s, who, tag): return 'v2-%s-%s-%d-%s' % (s.row, who, len(s.a), tag)
     def leg(s, who, tag, hip, ankle, foot='toe30k', bend=1):
@@ -624,13 +625,14 @@ def _tail(p, v1, frm):
 
 def _at(p, cum_a, cum_bE):
     """root steps that bring A to pair x cum_a and B to E-row cumulative cum_bE"""
-    return (cum_a - p.oa[0], 0), (cum_bE - (27 - p.ob[0]), 0)
+    return (cum_a - p.oa[0], 0), (cum_bE - (PDX.get(p.row, 27) - p.ob[0]), 0)
 
 def yokowakare_v2():
     """side separation (yoko wakare): pulls him forward onto his toes; the thrower throws his own body down across his front,
     legs shooting past his feet, so his feet are blocked; he pitches forward over the body, belly down, the pull carrying
     him low over the thrower's chest and head (a flat forward somersault, never upside down); he turns onto his back in
-    the air and lands beyond the thrower's head; the thrower rolls up onto his knees and drops onto his hips into Mount"""
+    the air and lands beyond the thrower's head; both stay down head to head (both prone; the thrower may chain the
+    Arm bar)"""
     p = Pair('YokoWakare')
     p.add(T(0), U(0, root=(0, 0)))
     # 1 kuzushi: pulls him forward, he rises onto his toes
@@ -658,15 +660,13 @@ def yokowakare_v2():
     p.place_b((32, 44), (lambda q: (q[0] - 64, q[1] - 4))(p.pt_a((32, 44))))
     p.b[-1]['an'] = band(40, 40); p.b[-1]['ln'] = p.leg('b', 'over-n', (32, 42), (38, 50), 'toe30k', bend=-1); p.b[-1]['lf'] = p.leg('b', 'over-f', (31, 42), (37, 51), 'toe30k', bend=-1)
     # 6 IMPACT (v1 landing spot), then the v1 Mount tail
-    ra, rb = _at(p, 23, 57)
+    ra, rb = _at(p, 23, 57); rb = (rb[0], -p.ob[1]); p.ob = (p.ob[0], 0)
     p.add(LIE(root=ra, an=band(-20, -20), af=band(-10, -10)), F(yokowakare()[1][6], root=rb))
-    # 7 backward shoulder roll toward him: hips over the head, knees tucked (comes out kneeling, facing his head)
-    p.add(F(T(0), ln=p.leg('a', 'roll-n', (33, 44), (42, 46), 'toe30k', bend=-1), lf=p.leg('a', 'roll-f', (31, 44), (40, 47), 'toe30k', bend=-1),
-            an=band(-150, -170), af=band(-140, -160), expr='squint', rot=(180, 0, 0, True), root=(-12, 0)), F(yokowakare()[1][7]))
-    _tail(p, yokowakare, 8)
-    p.a[8]['root'] = (-22, 0)   # 23 - 12 + (-22) = -11, v1's knee step; the tail reaches Mount at -30
-    a, b, act, name_, land, afx, onion = yokowakare()
-    return p.a, p.b, 6, name_, land, {2: [('puff', (40, 61))], 3: [('dustBig', (44, 63))]}, []
+    # 7-8 both stay down, head to head (BothProne: the thrower may chain the Arm bar from here)
+    imp = F(p.b[-1]); imp['root'] = (0, 0)
+    p.add(LIE(an=band(-10, -10), af=band(-20, -20)), F(imp, root=(8, 0)))   # the impact frame sits 8 px further left in the sheet (lag)
+    p.add(LIE(an=band(-10, -10), af=band(-20, -20)), F(imp))
+    return p.a, p.b, 6, 'Yoko Wakare', 'BothProne', {2: [('puff', (40, 61))], 3: [('dustBig', (44, 63))]}, []
 
 ROWS['YokoWakare'] = yokowakare_v2; INTENT['YokoWakare'] = yokowakare_v2.__doc__
 
@@ -711,17 +711,23 @@ def taniotoshi_v2():
 
 ROWS['TaniOtoshi'] = taniotoshi_v2; INTENT['TaniOtoshi'] = taniotoshi_v2.__doc__
 
-BACKBELT, CHIN = (28, 40), (39, 21)   # the small of his back (from above, when he is bent over), the chin / throat
+BACKBELT, CHIN = (28, 40), (39, 21)
+SDL0, SDLH0 = load(D + 'shotDoubleLeg.json'), load(D + 'shotDoubleLegHit.json')
+NEW_A += _borrow(HT0, [SDLH0]); NEW_B += _borrow(HB0, [SDL0])
+PDX['TawaraGaeshi'] = 47
+COUNTER = {'TawaraGaeshi': 'counter to the Double Leg / Single Leg shot (shotDoubleLeg entry frames 0-3, partnerDx 47): the defender throws the shooter'}   # the small of his back (from above, when he is bent over), the chin / throat
 
 def tawaragaeshi_v2():
-    """rice bale reversal (tawara gaeshi): he shoots low for the legs; the thrower sprawls over his back and locks both arms
+    """rice bale reversal (tawara gaeshi), a COUNTER to the Double Leg / Single Leg: he shoots low for the legs; the thrower sprawls over his back and locks both arms
     round his waist from above; keeping the lock he sits straight down and rolls onto his back, the bent-over man comes
     with him, lifted off his feet across the lap, carried upside down over the thrower's chest and head and thrown
     flat beyond it (both end head to head, Prone); the thrower rolls up onto his knees and rises facing him"""
     p = Pair('TawaraGaeshi')
-    p.add(T(0), U(0, root=(0, 0)))
-    # 1 he shoots: bent low, head at the thrower's belly; the thrower sprawls over him, arms over the back to the waist
-    p.add(F(T(0), lean=(0, 6), root=(-2, 0)), F(U(0), lean=(-1, 10), bob=(10, 17, 13), root=(6, 0), expr='squint'))
+    # 0-3 COUNTER: he shoots the double leg from range (the approved shotDoubleLeg entry); the thrower in his guard
+    for k in range(4):
+        p.add(dict(fr(SDLH0, k), root=(0, 0), flip=False), dict(fr(SDL0, k), root=tuple(SDL0['rootMotion']['E'][k]), flip=False))
+    # 4 his head reaches the hips: the thrower sprawls over his back, head at the thrower's belly; the thrower sprawls over him, arms over the back to the waist
+    p.add(F(T(0), lean=(0, 6), root=(-2, 0)), F(U(0), lean=(-1, 10), bob=(10, 17, 13), root=(8, 0), expr='squint'))
     p.hand('a', 'an', 'b', BACKBELT, bend=-1, label='body lock'); p.hand('a', 'af', 'b', (30, 38), bend=-1)
     # 2 sits straight down with the lock: he is pulled across the lap, feet leaving the mat
     p.add(SEATED(root=(2, 0), expr='squint'), DIVE(U(0), 90, 0, root=(0, 0), expr='pain'))
@@ -747,7 +753,7 @@ def tawaragaeshi_v2():
     p.add(F(T(0), flip=True, bob=(10, 11, 10), lean=(0, 4), ln='kneel-near', lf='kneel-far', an=band(-20, -10), af=band(-60, -80), root=(-2, 0)), F(U(10), root=(0, 0)))
     p.add(F(T(10), root=(-4, 0)), F(U(11), root=(0, 0)))
     p.add(F(T(12), root=(-2, 0)), F(U(12), root=(0, 0)))
-    return p.a, p.b, 5, 'Tawara Gaeshi', 'Prone', {1: [('puff', (24, 62))], 2: [('dustBig', (30, 63))]}, []
+    return p.a, p.b, 8, 'Tawara Gaeshi', 'Prone', {4: [('puff', (24, 62))], 5: [('dustBig', (30, 63))]}, []
 
 def gatorroll_v2():
     """gator roll (from the front headlock): he is bent over; the near arm wraps under his chin and the far hand traps his
@@ -790,6 +796,48 @@ def gatorroll_v2():
 ROWS.update({'TawaraGaeshi': tawaragaeshi_v2, 'GatorRoll': gatorroll_v2})
 INTENT.update({'TawaraGaeshi': tawaragaeshi_v2.__doc__, 'GatorRoll': gatorroll_v2.__doc__})
 
+def yokowakare_armbar():
+    """Arm bar chained from Yoko Wakare (juji gatame): both are down head to head; the thrower rolls up onto his knees
+    beside the man's head and catches the near arm with both hands, steps the far leg over the head and sits down
+    tight to the shoulder, then falls back: lying the other way, the legs across the chest and face, the arm straight
+    between the thighs, the wrist pulled to his chest and the hips lifting into the elbow; the man's pain eyes and strain
+    on each crank (frames 6-9 loop while the submission is maintained)"""
+    p = Pair('YokoWakareArmbar')
+    lie = lambda **o: LIE(an=band(-10, -10), af=band(-20, -20), **o)
+    imp = lambda **o: F(yokowakare()[1][6], **o)
+    p.add(lie(root=(23, 0)), imp(root=(65, 0)))                                   # 0 the end of the throw: both down
+    sh = p.pt_b((32, 23))                                                          # his near shoulder, pair space
+    # 1 rolls up onto the knees beside his head, facing him, reaching for the near arm
+    p.add(F(T(0), flip=True, bob=(14, 15, 14), lean=(0, 6), ln='kneel-near', lf='kneel-far', root=(0, 0)), imp(root=(0, 0), expr='squint'))
+    p.place_a((32, 50), (sh[0] + 22, 0))
+    p.b[-1]['an'] = band(-90, -90)                                                # his arm up to push
+    # 2 both hands on the wrist; posts the far leg over his head (half kneeling)
+    p.add(F(T(0), flip=True, bob=(10, 11, 10), lean=(0, 8), ln='kneel-near', lf=p.leg('a', 'post', (31, 50), (22, 57), 'levelL', -1), root=(0, 0)), imp(root=(0, 0), expr='squint'))
+    p.place_a((32, 50), (sh[0] + 18, 0)); p.b[-1]['an'] = band(-130, -130)
+    p.a[-1]['an'] = band(-35, -25); p.a[-1]['af'] = band(-45, -30)                 # both hands down on his raised wrist
+    # 3 sits down tight to the shoulder, the arm hugged to the chest
+    p.add(SEATED(flip=True, root=(0, 0), expr='squint'), imp(root=(0, 0), expr='pain'))
+    p.place_a((32, 52), (sh[0] + 12, 0)); p.b[-1]['an'] = band(-150, -150)
+    # 4 falls back the other way: legs across the chest, the arm straight between the thighs
+    flat = lambda **o: F(LIE(**o), flip=True, rot=(90, 0, 10, False))   # mirrored + quarter turn: on the back, head toward his head
+    for k, (lift, ex) in enumerate([(0, 'pain'), (2, 'pain'), (3, 'pain'), (2, 'pain'), (3, 'pain'), (2, 'pain')]):
+        p.add(flat(root=(0, 0)), imp(root=(0, 0), expr=ex))
+        if k == 0: p.place_a((32, 44), (sh[0] + 2, 0))
+        fa = p.a[-1]; fb = p.b[-1]
+        if lift: fa['root'] = (fa['root'][0], -lift if k % 2 else 0)
+        # legs lie straight along his torso (the receiver's lying frame is ground-snapped, so these are set in the thrower's own frame)
+        fa['ln'] = p.leg('a', 'jj-n', (33, 44), (36, 57), 'levelR', 1); fa['lf'] = p.leg('a', 'jj-f', (31, 44), (35, 56), 'levelR', 1)
+        fb['an'] = band(-160, -160)                                                # his arm straight overhead, between the thighs
+        fa['an'] = CT.arm_to(fa, (38, 30), -1); fa['af'] = CT.arm_to(fa, (39, 31), -1)
+    # hip lifts alternate (0 / -lift): root y must sum to 0
+    ys = sum(f['root'][1] for f in p.a)
+    if ys: p.a[-1]['root'] = (p.a[-1]['root'][0], p.a[-1]['root'][1] - ys)
+    LAYFROM['YokoWakareArmbar'] = 4
+    return p.a, p.b, 5, 'Yoko Wakare Arm bar', 'ArmbarChain', {}, []
+
+OVER['YokoWakareArmbar'] = [4, 5, 6, 7, 8, 9]
+ROWS['YokoWakareArmbar'] = yokowakare_armbar; INTENT['YokoWakareArmbar'] = yokowakare_armbar.__doc__
+
 def emit(row):
     CUR[0] = row
     a, b, act, name_, land, afx, onion = ROWS[row]()
@@ -797,16 +845,17 @@ def emit(row):
     name = 'throw' + row
     dy = sum(f['root'][1] for f in b)
     if dy: b[-1] = F(b[-1], root=(b[-1]['root'][0], b[-1]['root'][1] - dy))
-    pair = lambda other: {'rule': 'paired throw from the clinch (clinchHold / clinchHeld, partnerDx 27)', 'partner': other, 'partnerDx': 27,
+    pdx = PDX.get(row, 27)
+    pair = lambda other: {'rule': COUNTER.get(row, 'paired throw from the clinch (clinchHold / clinchHeld, partnerDx 27)'), 'partner': other, 'partnerDx': pdx,
                           'layering': LAY, 'layeringRule': 'the clinch layers until the Mount/Guard layering starts' if land in ('Mount', 'Guard', 'SideControl') else 'the clinch layers throughout', 'landing': land,
                           **({'mountLayering': {'fromFrame': LAYFROM.get(row, act + 3), 'order': MLAY}} if land == 'Mount' else {}),
                           **({'mountLayering': {'fromFrame': LAYFROM.get(row, act + 2), 'order': GLAY, 'bottomOver': True}} if land == 'Guard' else {}),
                           **({'mountLayering': {'fromFrame': LAYFROM.get(row, act), 'order': SCLAY, 'bottomOver': True}} if land == 'SideControl' else {}),
                           **({'throwerOverFrames': OVER[row], 'throwerOverRule': 'on these frames the thrower (turned in, the receiver on his back) is drawn over the receiver: held far arm, holder far arm, held body, holder body, holder arms, held arms'} if row in OVER else {})}
-    nxt = {'Prone': ('guard', 'prone'), 'Mount': ('mountTop', 'mountBottom'), 'Guard': ('guardTop', 'guardBottom'), 'SideControl': ('sideControlTop', 'sideControlBottom')}[land]
-    eff = {'Prone': 'prone 1rd; breaks the hold', 'Mount': 'takedown to Mount (user Mounting, target Mounted)', 'Guard': 'takedown to Guard (user Guard top, target Guard bottom)', 'SideControl': 'takedown to Side Control (user Side Control top, target Side Control bottom)'}[land]
+    nxt = {'Prone': ('guard', 'prone'), 'BothProne': ('prone', 'prone'), 'ArmbarChain': ('prone', 'prone'), 'Mount': ('mountTop', 'mountBottom'), 'Guard': ('guardTop', 'guardBottom'), 'SideControl': ('sideControlTop', 'sideControlBottom')}[land]
+    eff = {'Prone': 'prone 1rd; breaks the hold', 'ArmbarChain': 'Arm bar chained from Yoko Wakare: Maintained Submission (frames 6-9 loop), Cripple', 'BothProne': 'both prone 1rd; breaks the hold; the thrower may chain Arm bar (throwYokoWakareArmbar)', 'Mount': 'takedown to Mount (user Mounting, target Mounted)', 'Guard': 'takedown to Guard (user Guard top, target Guard bottom)', 'SideControl': 'takedown to Side Control (user Side Control top, target Side Control bottom)'}[land]
     s = build(HT, name, a, newPoses=NEW_A, status=CAND.format(name_ + ', thrower'), intent=name_ + ' (thrower): ' + INTENT[row].strip(),
-              pair=pair(name + 'Hit'), clips={'rule': f'plays from clinchHold; the partner plays {name}Hit (next: {nxt[0]})', name: {'frames': list(range(n)), 'fps': 12, 'next': nxt[0]}},
+              pair=pair(name + 'Hit'), clips={'rule': ('plays as a counter to the shot; ' if row in COUNTER else 'plays from clinchHold; ') + f'the partner plays {name}Hit (next: {nxt[0]})', name: {'frames': list(range(n)), 'fps': 12, 'next': nxt[0]}},
               events=events(n, act, name, eff), fx=fxrec(afx, 'dust where the feet drive') if afx else None,
               rmRule='per-frame step (screen px)', bobRule='per frame (see intent)')
     s.pop('approved', None); s['sheetRow'] = name_; flips(s, a); save(s, D + name + '.json')

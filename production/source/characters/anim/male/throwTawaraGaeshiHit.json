@@ -3,7 +3,7 @@
   "body": "male",
   "state": "throwTawaraGaeshiHit",
   "status": "E/W candidate v1 2026-12-14 (Tawara Gaeshi, receiver), awaiting user approval; S/N to author",
-  "frames": 11,
+  "frames": 14,
   "fps": 12,
   "sourceDirection": "E",
   "directions": [
@@ -17,7 +17,7 @@
       "frameShift": 0
     }
   },
-  "intent": "Tawara Gaeshi (receiver): rice bale reversal (tawara gaeshi): he shoots low for the legs; the thrower sprawls over his back and locks both arms\nround his waist from above; keeping the lock he sits straight down and rolls onto his back, the bent-over man comes\nwith him, lifted off his feet across the lap, carried upside down over the thrower's chest and head and thrown\nflat beyond it (both end head to head, Prone); the thrower rolls up onto his knees and rises facing him",
+  "intent": "Tawara Gaeshi (receiver): rice bale reversal (tawara gaeshi), a COUNTER to the Double Leg / Single Leg: he shoots low for the legs; the thrower sprawls over his back and locks both arms\nround his waist from above; keeping the lock he sits straight down and rolls onto his back, the bent-over man comes\nwith him, lifted off his feet across the lap, carried upside down over the thrower's chest and head and thrown\nflat beyond it (both end head to head, Prone); the thrower rolls up onto his knees and rises facing him",
   "units": "Pixels in the 64x64 frame of the source direction. x grows toward the facing (E). Rows grow downward.",
   "palette": {
     "L": "#f6a35b",
@@ -107,7 +107,10 @@
   "bob": {
     "rule": "per frame (see intent)",
     "dy": [
-      2,
+      1,
+      4,
+      7,
+      9,
       10,
       2,
       2,
@@ -120,7 +123,10 @@
       0
     ],
     "head": [
+      1,
       4,
+      7,
+      10,
       17,
       4,
       4,
@@ -134,6 +140,9 @@
     ],
     "arms": [
       2,
+      3,
+      6,
+      8,
       13,
       2,
       2,
@@ -152,6 +161,9 @@
     "dx": {
       "pelvis": [
         0,
+        1,
+        1,
+        1,
         -1,
         0,
         0,
@@ -164,7 +176,10 @@
         0
       ],
       "head": [
+        2,
         5,
+        8,
+        10,
         10,
         5,
         5,
@@ -186,7 +201,19 @@
         0
       ],
       [
-        6,
+        2,
+        0
+      ],
+      [
+        8,
+        0
+      ],
+      [
+        8,
+        0
+      ],
+      [
+        8,
         0
       ],
       [
@@ -232,7 +259,19 @@
         0
       ],
       [
-        -6,
+        -2,
+        0
+      ],
+      [
+        -8,
+        0
+      ],
+      [
+        -8,
+        0
+      ],
+      [
+        -8,
         0
       ],
       [
@@ -839,7 +878,148 @@
         "foot": "pointDL"
       },
       {
-        "name": "v2-TawaraGaeshi-b-3-lift-n",
+        "name": "drive-rear",
+        "construction": "band",
+        "hipX": 31,
+        "kneeX": 28,
+        "footX": 23,
+        "hipRow": 44,
+        "kneeRow": 51,
+        "wrapRow": 56,
+        "foot": "flat"
+      },
+      {
+        "name": "reap-near",
+        "construction": "band",
+        "hipX": 33,
+        "hipRow": 44,
+        "kneeX": 38,
+        "kneeRow": 50,
+        "ankle": [
+          44,
+          56
+        ],
+        "foot": "toe30k"
+      },
+      {
+        "name": "reap-high",
+        "construction": "band",
+        "hipX": 33,
+        "hipRow": 45,
+        "kneeX": 39,
+        "kneeRow": 50,
+        "ankle": [
+          46,
+          53
+        ],
+        "foot": "toe30k"
+      },
+      {
+        "name": "drop-near",
+        "construction": "band",
+        "hipX": 33,
+        "hipRow": 47,
+        "kneeX": 40,
+        "kneeRow": 53,
+        "ankle": [
+          33,
+          57
+        ],
+        "foot": "pointDL"
+      },
+      {
+        "name": "drop-far",
+        "construction": "band",
+        "hipX": 31,
+        "hipRow": 47,
+        "kneeX": 37,
+        "kneeRow": 53,
+        "ankle": [
+          27,
+          57
+        ],
+        "foot": "pointDL"
+      },
+      {
+        "name": "half-near",
+        "construction": "band",
+        "hipX": 33,
+        "hipRow": 50,
+        "kneeX": 41,
+        "kneeRow": 56,
+        "ankle": [
+          29,
+          58
+        ],
+        "foot": "levelL"
+      },
+      {
+        "name": "half-far",
+        "construction": "band",
+        "hipX": 31,
+        "hipRow": 50,
+        "kneeX": 39,
+        "kneeRow": 55,
+        "ankle": [
+          27,
+          57
+        ],
+        "foot": "levelL"
+      },
+      {
+        "name": "lunge-lead",
+        "construction": "band",
+        "hipX": 33,
+        "hipRow": 44,
+        "kneeX": 41,
+        "kneeRow": 49,
+        "ankle": [
+          40,
+          57
+        ],
+        "foot": "levelR"
+      },
+      {
+        "name": "lunge-rear",
+        "construction": "band",
+        "hipX": 31,
+        "hipRow": 44,
+        "kneeX": 24,
+        "kneeRow": 50,
+        "ankle": [
+          15,
+          55
+        ],
+        "foot": "toe30k"
+      },
+      {
+        "name": "run-lead",
+        "construction": "band",
+        "hipX": 33,
+        "hipRow": 42,
+        "kneeX": 39,
+        "kneeRow": 49,
+        "ankle": [
+          37,
+          57
+        ],
+        "foot": "levelR"
+      },
+      {
+        "name": "run-rear",
+        "construction": "band",
+        "hipX": 31,
+        "hipRow": 42,
+        "kneeX": 27,
+        "kneeRow": 50,
+        "ankle": [
+          22,
+          56
+        ],
+        "foot": "toe30k"
+      },
+      {
+        "name": "v2-TawaraGaeshi-b-6-lift-n",
         "construction": "band",
         "hipX": 32,
         "hipRow": 42,
@@ -852,7 +1032,7 @@
         "foot": "toe30k"
       },
       {
-        "name": "v2-TawaraGaeshi-b-3-lift-f",
+        "name": "v2-TawaraGaeshi-b-6-lift-f",
         "construction": "band",
         "hipX": 31,
         "hipRow": 42,
@@ -865,7 +1045,7 @@
         "foot": "toe30k"
       },
       {
-        "name": "v2-TawaraGaeshi-b-4-top-n",
+        "name": "v2-TawaraGaeshi-b-7-top-n",
         "construction": "band",
         "hipX": 32,
         "hipRow": 42,
@@ -878,7 +1058,7 @@
         "foot": "toe30k"
       },
       {
-        "name": "v2-TawaraGaeshi-b-4-top-f",
+        "name": "v2-TawaraGaeshi-b-7-top-f",
         "construction": "band",
         "hipX": 31,
         "hipRow": 42,
@@ -891,7 +1071,7 @@
         "foot": "toe30k"
       },
       {
-        "name": "v2-TawaraGaeshi-b-5-fall-n",
+        "name": "v2-TawaraGaeshi-b-8-fall-n",
         "construction": "band",
         "hipX": 32,
         "hipRow": 42,
@@ -904,7 +1084,7 @@
         "foot": "toe30k"
       },
       {
-        "name": "v2-TawaraGaeshi-b-5-fall-f",
+        "name": "v2-TawaraGaeshi-b-8-fall-f",
         "construction": "band",
         "hipX": 31,
         "hipRow": 42,
@@ -920,9 +1100,12 @@
     "near": [
       3,
       3,
-      22,
-      24,
-      26,
+      25,
+      14,
+      3,
+      33,
+      35,
+      37,
       4,
       4,
       4,
@@ -933,9 +1116,12 @@
     "far": [
       2,
       2,
-      23,
-      25,
-      27,
+      22,
+      22,
+      2,
+      34,
+      36,
+      38,
       5,
       5,
       5,
@@ -962,10 +1148,34 @@
     "near": [
       {
         "construction": "band",
-        "angle": -62,
+        "angle": -20,
         "elbow": {
           "at": 8,
-          "angle": -100
+          "angle": 212
+        }
+      },
+      {
+        "construction": "band",
+        "angle": -55,
+        "elbow": {
+          "at": 8,
+          "angle": -70
+        }
+      },
+      {
+        "construction": "band",
+        "angle": -55,
+        "elbow": {
+          "at": 8,
+          "angle": -35
+        }
+      },
+      {
+        "construction": "band",
+        "angle": -50,
+        "elbow": {
+          "at": 8,
+          "angle": -10
         }
       },
       {
@@ -1052,10 +1262,34 @@
     "far": [
       {
         "construction": "band",
-        "angle": -58,
+        "angle": -45,
         "elbow": {
           "at": 8,
-          "angle": -96
+          "angle": 222
+        }
+      },
+      {
+        "construction": "band",
+        "angle": -60,
+        "elbow": {
+          "at": 8,
+          "angle": -75
+        }
+      },
+      {
+        "construction": "band",
+        "angle": -60,
+        "elbow": {
+          "at": 8,
+          "angle": -40
+        }
+      },
+      {
+        "construction": "band",
+        "angle": -55,
+        "elbow": {
+          "at": 8,
+          "angle": -20
         }
       },
       {
@@ -1239,6 +1473,9 @@
       "bandFollowsBody": true,
       "sway": {
         "E": [
+          -1,
+          -1,
+          -1,
           -1,
           -1,
           -1,
@@ -2011,9 +2248,9 @@
     }
   },
   "pair": {
-    "rule": "paired throw from the clinch (clinchHold / clinchHeld, partnerDx 27)",
+    "rule": "counter to the Double Leg / Single Leg shot (shotDoubleLeg entry frames 0-3, partnerDx 47): the defender throws the shooter",
     "partner": "throwTawaraGaeshi",
-    "partnerDx": 27,
+    "partnerDx": 47,
     "layering": [
       "clinchHold far-arm",
       "clinchHeld far-arm",
@@ -2099,6 +2336,9 @@
     "frames": {
       "E": [
         null,
+        null,
+        null,
+        null,
         "squint",
         "pain",
         "pain",
@@ -2122,6 +2362,9 @@
     "angle": [
       0,
       0,
+      0,
+      0,
+      0,
       90,
       180,
       270,
@@ -2138,6 +2381,9 @@
       0,
       0,
       0,
+      0,
+      0,
+      0,
       10,
       10,
       10,
@@ -2146,6 +2392,9 @@
       10
     ],
     "dy": [
+      0,
+      0,
+      0,
       0,
       0,
       0,
@@ -2159,6 +2408,9 @@
       0
     ],
     "groundSnap": [
+      false,
+      false,
+      false,
       false,
       false,
       false,
@@ -2186,7 +2438,10 @@
         7,
         8,
         9,
-        10
+        10,
+        11,
+        12,
+        13
       ],
       "fps": 12,
       "next": "prone"
@@ -2196,7 +2451,7 @@
     "rule": "the landing throws a dust cloud with impact lines, which breaks into two puffs and specks",
     "frames": [
       {
-        "frame": 5,
+        "frame": 8,
         "splash": [
           {
             "pattern": "dustBig",
@@ -2215,7 +2470,7 @@
         ]
       },
       {
-        "frame": 6,
+        "frame": 9,
         "splash": [
           {
             "pattern": "puff",
@@ -2234,7 +2489,7 @@
         ]
       },
       {
-        "frame": 7,
+        "frame": 10,
         "splash": [
           {
             "pattern": "speck",

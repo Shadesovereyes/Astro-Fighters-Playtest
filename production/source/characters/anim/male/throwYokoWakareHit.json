@@ -3,7 +3,7 @@
   "body": "male",
   "state": "throwYokoWakareHit",
   "status": "E/W candidate v1 2026-12-14 (Yoko Wakare, receiver), awaiting user approval; S/N to author",
-  "frames": 13,
+  "frames": 9,
   "fps": 12,
   "sourceDirection": "E",
   "directions": [
@@ -17,7 +17,7 @@
       "frameShift": 0
     }
   },
-  "intent": "Yoko Wakare (receiver): side separation (yoko wakare): pulls him forward onto his toes; the thrower throws his own body down across his front,\nlegs shooting past his feet, so his feet are blocked; he pitches forward over the body, belly down, the pull carrying\nhim low over the thrower's chest and head (a flat forward somersault, never upside down); he turns onto his back in\nthe air and lands beyond the thrower's head; the thrower rolls up onto his knees and drops onto his hips into Mount",
+  "intent": "Yoko Wakare (receiver): side separation (yoko wakare): pulls him forward onto his toes; the thrower throws his own body down across his front,\nlegs shooting past his feet, so his feet are blocked; he pitches forward over the body, belly down, the pull carrying\nhim low over the thrower's chest and head (a flat forward somersault, never upside down); he turns onto his back in\nthe air and lands beyond the thrower's head; both stay down head to head (both prone; the thrower may chain the\nArm bar)",
   "units": "Pixels in the 64x64 frame of the source direction. x grows toward the facing (E). Rows grow downward.",
   "palette": {
     "L": "#f6a35b",
@@ -115,10 +115,6 @@
       2,
       0,
       0,
-      0,
-      0,
-      0,
-      0,
       0
     ],
     "head": [
@@ -130,10 +126,6 @@
       4,
       0,
       0,
-      0,
-      0,
-      0,
-      0,
       0
     ],
     "arms": [
@@ -143,10 +135,6 @@
       2,
       2,
       2,
-      0,
-      0,
-      0,
-      0,
       0,
       0,
       0
@@ -165,10 +153,6 @@
         0,
         0,
         0,
-        0,
-        0,
-        0,
-        0,
         0
       ],
       "head": [
@@ -180,11 +164,7 @@
         5,
         0,
         0,
-        0,
-        0,
-        0,
-        0,
-        1
+        0
       ]
     }
   },
@@ -217,31 +197,15 @@
       ],
       [
         -17,
-        0
-      ],
-      [
-        -2,
-        0
-      ],
-      [
-        0,
-        0
-      ],
-      [
-        0,
-        0
-      ],
-      [
-        0,
-        0
-      ],
-      [
-        0,
-        0
-      ],
-      [
-        0,
         -4
+      ],
+      [
+        8,
+        0
+      ],
+      [
+        0,
+        0
       ]
     ],
     "W": [
@@ -271,31 +235,15 @@
       ],
       [
         17,
-        0
-      ],
-      [
-        2,
-        0
-      ],
-      [
-        0,
-        0
-      ],
-      [
-        0,
-        0
-      ],
-      [
-        0,
-        0
-      ],
-      [
-        0,
-        0
-      ],
-      [
-        0,
         -4
+      ],
+      [
+        -8,
+        0
+      ],
+      [
+        0,
+        0
       ]
     ]
   },
@@ -1004,10 +952,6 @@
       30,
       4,
       4,
-      4,
-      4,
-      4,
-      4,
       4
     ],
     "far": [
@@ -1017,10 +961,6 @@
       27,
       29,
       31,
-      5,
-      5,
-      5,
-      5,
       5,
       5,
       5
@@ -1108,42 +1048,10 @@
       },
       {
         "construction": "band",
-        "angle": 165,
+        "angle": 4,
         "elbow": {
           "at": 8,
-          "angle": 175
-        }
-      },
-      {
-        "construction": "band",
-        "angle": 165,
-        "elbow": {
-          "at": 8,
-          "angle": 175
-        }
-      },
-      {
-        "construction": "band",
-        "angle": -70,
-        "elbow": {
-          "at": 8,
-          "angle": -150
-        }
-      },
-      {
-        "construction": "band",
-        "angle": -70,
-        "elbow": {
-          "at": 8,
-          "angle": -150
-        }
-      },
-      {
-        "construction": "band",
-        "angle": -70,
-        "elbow": {
-          "at": 8,
-          "angle": -150
+          "angle": 4
         }
       }
     ],
@@ -1214,42 +1122,10 @@
       },
       {
         "construction": "band",
-        "angle": 155,
+        "angle": -4,
         "elbow": {
           "at": 8,
-          "angle": 170
-        }
-      },
-      {
-        "construction": "band",
-        "angle": 155,
-        "elbow": {
-          "at": 8,
-          "angle": 170
-        }
-      },
-      {
-        "construction": "band",
-        "angle": -60,
-        "elbow": {
-          "at": 8,
-          "angle": -140
-        }
-      },
-      {
-        "construction": "band",
-        "angle": -60,
-        "elbow": {
-          "at": 8,
-          "angle": -140
-        }
-      },
-      {
-        "construction": "band",
-        "angle": -60,
-        "elbow": {
-          "at": 8,
-          "angle": -140
+          "angle": -4
         }
       }
     ],
@@ -1353,10 +1229,6 @@
       "bandFollowsBody": true,
       "sway": {
         "E": [
-          -1,
-          -1,
-          -1,
-          -1,
           -1,
           -1,
           -1,
@@ -2138,17 +2010,8 @@
       "clinchHeld arms",
       "clinchHold arms"
     ],
-    "layeringRule": "the clinch layers until the Mount/Guard layering starts",
-    "landing": "Mount",
-    "mountLayering": {
-      "fromFrame": 9,
-      "order": [
-        "mountBottom body, clothing, hair, eyes",
-        "mountTop body, clothing, hair, eyes, far arm",
-        "mountBottom arms",
-        "mountTop arms"
-      ]
-    }
+    "layeringRule": "the clinch layers throughout",
+    "landing": "BothProne"
   },
   "expressions": {
     "rule": "facial expression per frame, drawn in the eye layers (eye, lid, brow and mouth lines only, no skin): coordinates from the top-left of the frame's eye block, x toward the facing; '@dx,dy' keeps the layer's own pixel (the iris colour)",
@@ -2231,11 +2094,7 @@
         "pain",
         "pain",
         "pain",
-        "pain",
-        "pain",
-        "squint",
-        "squint",
-        "squint"
+        "pain"
       ]
     },
     "intent": "eyes squeeze as they are loaded and thrown, shut on the landing (frames 5-7), squinting while lying"
@@ -2255,10 +2114,6 @@
       270,
       270,
       270,
-      270,
-      270,
-      270,
-      270,
       270
     ],
     "dx": [
@@ -2270,17 +2125,9 @@
       0,
       10,
       10,
-      10,
-      10,
-      10,
-      10,
       10
     ],
     "dy": [
-      0,
-      0,
-      0,
-      0,
       0,
       0,
       0,
@@ -2300,15 +2147,11 @@
       false,
       true,
       true,
-      true,
-      true,
-      true,
-      true,
       true
     ]
   },
   "clips": {
-    "rule": "plays on the held fighter; ends mountBottom",
+    "rule": "plays on the held fighter; ends prone",
     "throwYokoWakareHit": {
       "frames": [
         0,
@@ -2319,14 +2162,10 @@
         5,
         6,
         7,
-        8,
-        9,
-        10,
-        11,
-        12
+        8
       ],
       "fps": 12,
-      "next": "mountBottom"
+      "next": "prone"
     }
   },
   "fx": {
