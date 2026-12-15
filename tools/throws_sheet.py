@@ -179,7 +179,7 @@ def utsurigoshi():
     return a, b, 8, 'Utsuri Goshi', 'Mount', {}, [6]
 
 LAYFROM = {}   # rows whose Mount layering starts earlier than act + 3
-OVER = {'IpponSeoiNage': [3], 'MoroteSeoiNage': [3], 'ArmThrow': [3], 'OSotoGari': [2, 3, 4, 5], 'KoUchiGari': [2, 3], 'OUchiGari': [2, 3, 4, 5], 'FiremansCarry': [2, 3, 4], 'KataGuruma': [2, 3, 4, 5, 6]}   # thrower drawn over the man on his back (pair.throwerOverFrames)
+OVER = {'IpponSeoiNage': [3], 'MoroteSeoiNage': [3], 'ArmThrow': [3], 'OSotoGari': [2, 3, 4, 5], 'KoUchiGari': [2, 3], 'OUchiGari': [2, 3, 4, 5], 'FiremansCarry': [2], 'KataGuruma': [2]}   # thrower drawn over the man on his back (pair.throwerOverFrames)
 
 def seoi(two_hands):
     """Ippon (one arm hooked up under his armpit, deep squat, high flight) / Morote (both grips in front, elbows low,
@@ -360,31 +360,35 @@ NEW_A += _borrow(HT0, [SS0, MT0, SCT0]); NEW_B += _borrow(HB0, [MB0, SSB0, GB0, 
 def SCTOP(k): d = fr(SCT0, k); d['root'] = (0, 0); d['flip'] = False; return d
 def SCBOT(k): d = fr(SCB0, k); d['root'] = (0, 0); d['flip'] = False; return d
 SCLAY = SCT0['pair']['layering']
-CARRY = dict(lift=(14, -16), liftStand=(14, -24), hi=-6, slide=(-13, 26))   # receiver root on the load, extra rise on the stand-up, slide off the front
+CARRY = dict(lift=(10, -14), liftStand=(10, -18), hi=-8, slide=(-16, 0), land=0, dx=0)   # receiver root on the load, extra rise on the stand-up, slide off the front
 
 def carry(stand):
-    """Fireman's Carry (wrestling): level change to the knees, head under his arm and the near arm between his legs, loads
-    him across the shoulders and rolls him off the front from the knees. Kata Guruma (judo shoulder wheel): same grip from a
-    half squat, then STANDS UP with him high on the shoulders and wheels him off the front. Both land Side Control top."""
-    low = dict(an=band(-20, -40), af=band(-120, -170))       # near arm between his legs, far hand pulls his arm over the shoulder
-    load = dict(an=band(-150, -100), af=band(-130, -175))    # both hands up holding leg and arm across the shoulders
-    knees = ('kneel-near', 'kneel-far') if not stand else ('half-near', 'half-far')
+    """Fireman's Carry (wrestling) / Kata Guruma (judo shoulder wheel): pulls his near arm, ducks the head under it, near arm
+    round his thigh; he is loaded belly-down across the back of the shoulders, belt behind the thrower's head, head hanging on
+    the front side. Fireman's: from the knees, tips him off the front. Kata Guruma: from a deep upright squat (back straight,
+    legs do the work), STANDS UP with him, then bows and wheels him over the shoulder to the front. Both land Side Control top."""
+    duck = dict(an=band(-25, -45), af=band(-70, -30))         # near arm reaching between his legs, far hand pulling his sleeve down
+    wrap = dict(an=band(-170, -80), af=band(-60, -20))        # near arm up round his thigh over the shoulder, far hand pulls his arm down in front
+    legs = dict(ln='ms-wide-lead', lf='ms-wide-rear') if stand else dict(ln='kneel-near', lf='kneel-far')
+    sq = (5, 6, 5) if stand else None
+    def low(**o):
+        return S(5, **legs, **({'bob': sq} if sq else {}), **o)
     a = [S(0), S(1, root=(4, 0)),
-         S(5, ln=knees[0], lf=knees[1], lean=(1, 10), root=(8, 0), **low),                              # 2 level change, head under his arm
-         S(5, ln=knees[0], lf=knees[1], lean=(1, 4), root=(2, 0), **load),                              # 3 IMPACT: loaded on the shoulders (held)
-         S(5, ln=knees[0], lf=knees[1], lean=(1, 4), **load)]                                           # 4 held
-    lx, ly = CARRY['liftStand' if stand else 'lift']; sx, sy = CARRY['slide']; sy -= ly + 26
-    b = [SB(0), SB(1, root=(-1, 0)), SB(1),
-         F(SB(4), rot=(270, 10, 0, False), root=(lx, ly), expr='squint'),                               # 3 IMPACT: across his shoulders
-         F(SB(4), rot=(270, 10, 0, False), expr='squint')]
+         low(lean=(1, 7), root=(8, 0), **duck),                                                          # 2 ducks under the arm
+         low(lean=(0, 1), root=(2, 0), **wrap),                                                          # 3 IMPACT: loaded, back upright (held)
+         low(lean=(0, 1), **wrap)]                                                                       # 4 held
+    lx, ly = CARRY['liftStand' if stand else 'lift']; sx, sy = CARRY['slide']
+    DRAPE = lambda **o: F(SB(4), flip=True, rot=(270, CARRY['dx'], 0, False), an=band(-90, -95), af=band(-85, -90), expr='squint', **o)
+    b = [SB(0), SB(1, root=(-1, 0)), SB(1), DRAPE(root=(lx, ly)), DRAPE()]                              # 3 IMPACT: belly down across the shoulders
+    up = 0
     if stand:
-        a += [S(1, lean=(1, 3), **load), S(1, lean=(1, 3), **load)]                                      # 5 stands up with him (held)
-        b += [F(SB(4), rot=(270, 10, 0, False), root=(0, CARRY['hi']), expr='pain'), F(SB(4), rot=(270, 10, 0, False), expr='pain')]
-        sy -= CARRY['hi']
-    a += [S(4, lean=(1, 10), root=(4, 0)),                                                               # wheels/rolls him off the front
-          F(SCTOP(0), rot=(90, -10, 1, False), root=(5, 0))]                                              # drops across him: Side Control
-    b += [F(SB(4), rot=(270, 10, -3, False), root=(sx, sy), expr='pain'),
-          F(SCBOT(0), expr='pain')]                                                                      # IMPACT: flat on his back
+        a += [S(1, lean=(0, 1), **wrap), S(1, lean=(0, 1), **wrap),                                     # 5 stands up with him (held)
+              S(1, lean=(1, 10), root=(4, 0), **wrap)]                                                   # 7 bows: the wheel
+        b += [DRAPE(root=(0, CARRY['hi'])), DRAPE()]; up = CARRY['hi']
+    else:
+        a += [S(5, ln='kneel-near', lf='kneel-far', lean=(1, 10), root=(4, 0), **wrap)]                   # 5 tips forward from the knees
+    b += [F(SB(3), rot=(180, 0, -4, False), root=(sx, sy - ly - up), expr='pain')]                      # wheeling over the front, head first
+    a += [F(SCTOP(0), root=(5, 0))]; b += [F(SCBOT(0), expr='pain', root=(10, CARRY['land']))]           # IMPACT: flat on his back; drops across him
     a += [SCTOP(k) for k in range(4)]; b += [SCBOT(k) for k in range(4)]
     land_at = len(a) - 5
     LAYFROM[CUR[0]] = land_at

@@ -17,7 +17,7 @@
       "frameShift": 0
     }
   },
-  "intent": "Kata Guruma (receiver): Fireman's Carry (wrestling): level change to the knees, head under his arm and the near arm between his legs, loads\nhim across the shoulders and rolls him off the front from the knees. Kata Guruma (judo shoulder wheel): same grip from a\nhalf squat, then STANDS UP with him high on the shoulders and wheels him off the front. Both land Side Control top.",
+  "intent": "Kata Guruma (receiver): Fireman's Carry (wrestling) / Kata Guruma (judo shoulder wheel): pulls his near arm, ducks the head under it, near arm\nround his thigh; he is loaded belly-down across the back of the shoulders, belt behind the thrower's head, head hanging on\nthe front side. Fireman's: from the knees, tips him off the front. Kata Guruma: from a deep upright squat (back straight,\nlegs do the work), STANDS UP with him, then bows and wheels him over the shoulder to the front. Both land Side Control top.",
   "units": "Pixels in the 64x64 frame of the source direction. x grows toward the facing (E). Rows grow downward.",
   "palette": {
     "L": "#f6a35b",
@@ -204,8 +204,8 @@
         0
       ],
       [
-        14,
-        -24
+        10,
+        -18
       ],
       [
         0,
@@ -213,18 +213,18 @@
       ],
       [
         0,
-        -6
+        -8
       ],
       [
         0,
         0
       ],
       [
-        -13,
-        30
+        -16,
+        26
       ],
       [
-        0,
+        10,
         0
       ],
       [
@@ -258,8 +258,8 @@
         0
       ],
       [
-        -14,
-        -24
+        -10,
+        -18
       ],
       [
         0,
@@ -267,18 +267,18 @@
       ],
       [
         0,
-        -6
+        -8
       ],
       [
         0,
         0
       ],
       [
-        13,
-        30
+        16,
+        26
       ],
       [
-        0,
+        -10,
         0
       ],
       [
@@ -873,7 +873,7 @@
       4,
       4,
       4,
-      4,
+      10,
       20,
       20,
       20,
@@ -888,7 +888,7 @@
       5,
       5,
       5,
-      5,
+      11,
       21,
       21,
       21,
@@ -938,42 +938,42 @@
       },
       {
         "construction": "band",
-        "angle": -30,
+        "angle": -90,
         "elbow": {
           "at": 8,
-          "angle": -150
+          "angle": -95
         }
       },
       {
         "construction": "band",
-        "angle": -30,
+        "angle": -90,
         "elbow": {
           "at": 8,
-          "angle": -150
+          "angle": -95
         }
       },
       {
         "construction": "band",
-        "angle": -30,
+        "angle": -90,
         "elbow": {
           "at": 8,
-          "angle": -150
+          "angle": -95
         }
       },
       {
         "construction": "band",
-        "angle": -30,
+        "angle": -90,
         "elbow": {
           "at": 8,
-          "angle": -150
+          "angle": -95
         }
       },
       {
         "construction": "band",
-        "angle": -30,
+        "angle": 30,
         "elbow": {
           "at": 8,
-          "angle": -150
+          "angle": -170
         }
       },
       {
@@ -1044,42 +1044,42 @@
       },
       {
         "construction": "band",
-        "angle": -26,
+        "angle": -85,
         "elbow": {
           "at": 8,
-          "angle": -140
+          "angle": -90
         }
       },
       {
         "construction": "band",
-        "angle": -26,
+        "angle": -85,
         "elbow": {
           "at": 8,
-          "angle": -140
+          "angle": -90
         }
       },
       {
         "construction": "band",
-        "angle": -26,
+        "angle": -85,
         "elbow": {
           "at": 8,
-          "angle": -140
+          "angle": -90
         }
       },
       {
         "construction": "band",
-        "angle": -26,
+        "angle": -85,
         "elbow": {
           "at": 8,
-          "angle": -140
+          "angle": -90
         }
       },
       {
         "construction": "band",
-        "angle": -26,
+        "angle": 25,
         "elbow": {
           "at": 8,
-          "angle": -140
+          "angle": -160
         }
       },
       {
@@ -2021,11 +2021,7 @@
       "bottomOver": true
     },
     "throwerOverFrames": [
-      2,
-      3,
-      4,
-      5,
-      6
+      2
     ],
     "throwerOverRule": "on these frames the thrower (turned in, the receiver on his back) is drawn over the receiver: held far arm, holder far arm, held body, holder body, holder arms, held arms"
   },
@@ -2107,8 +2103,8 @@
         null,
         "squint",
         "squint",
-        "pain",
-        "pain",
+        "squint",
+        "squint",
         "pain",
         "pain",
         "squint",
@@ -2133,7 +2129,7 @@
       270,
       270,
       270,
-      270,
+      180,
       270,
       270,
       270,
@@ -2144,11 +2140,11 @@
       0,
       0,
       0,
-      10,
-      10,
-      10,
-      10,
-      10,
+      0,
+      0,
+      0,
+      0,
+      0,
       10,
       10,
       10,
@@ -2163,7 +2159,7 @@
       0,
       0,
       0,
-      -3,
+      -4,
       0,
       0,
       0,
@@ -2305,5 +2301,20 @@
         ".#."
       ]
     }
-  }
+  },
+  "faceFlip": [
+    false,
+    false,
+    false,
+    true,
+    true,
+    true,
+    true,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+  ]
 }
