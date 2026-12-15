@@ -811,6 +811,32 @@
           56
         ],
         "foot": "levelR"
+      },
+      {
+        "name": "scb-near",
+        "construction": "band",
+        "hipX": 32,
+        "hipRow": 42,
+        "kneeX": 44,
+        "kneeRow": 48,
+        "ankle": [
+          36,
+          57
+        ],
+        "foot": "pointDL"
+      },
+      {
+        "name": "scb-far",
+        "construction": "band",
+        "hipX": 31,
+        "hipRow": 42,
+        "kneeX": 42,
+        "kneeRow": 48,
+        "ankle": [
+          35,
+          57
+        ],
+        "foot": "pointDL"
       }
     ],
     "near": [

@@ -19,6 +19,7 @@ fr = None
 if '--frames' in a: s, e = map(int, a[a.index('--frames') + 1].split('-')); fr = range(s, e + 1)
 import json
 FLIP = json.load(open(D + st + '/animation.json')).get('faceFlip') or json.load(open(D + st + '.json')).get('faceFlip') or []
+ROT = (json.load(open(D + st + '.json')).get('bodyRotation') or {}).get('angle') or []   # rotated (lying) frames have no seat at rows 44-54: skipped
 B = Image.open(D + st + '/body.png').convert('RGBA'); A = Image.open(D + st + '/arms.png').convert('RGBA')
 skin = lambda c: c[3] and c[0] > 150 and c[0] > c[2] + 40
 dark = lambda c: c[3] and sum(c[:3]) < 90
@@ -26,6 +27,7 @@ bad = 0
 for L in sorted(D + st + '/' + n for n in seat_layers()):
     G = Image.open(L).convert('RGBA'); name = L.split('/')[-1][:-4]
     for f in (fr or range(G.width // 64)):
+        if f < len(ROT) and ROT[f]: continue
         for r in range(G.height // 64):
             ox, oy = f * 64, r * 64
             back_low = (r == 0) != bool(FLIP[f] if f < len(FLIP) else False)   # turned-in (faceFlip) frames have the back on the other side
