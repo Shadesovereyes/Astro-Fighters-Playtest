@@ -2856,5 +2856,8 @@
       ]
     }
   },
-  "sheetRow": "Tawara Gaeshi"
+  "sheetRow": "Tawara Gaeshi",
+  "cell": {
+    "size": 96
+  }
 }

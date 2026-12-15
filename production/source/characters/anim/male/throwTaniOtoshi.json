@@ -2856,5 +2856,8 @@
       ]
     }
   },
-  "sheetRow": "Tani-Otoshi"
+  "sheetRow": "Tani-Otoshi",
+  "cell": {
+    "size": 96
+  }
 }

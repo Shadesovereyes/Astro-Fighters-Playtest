@@ -2781,5 +2781,8 @@
       false
     ]
   },
-  "sheetRow": "Yoko Wakare Arm bar"
+  "sheetRow": "Yoko Wakare Arm bar",
+  "cell": {
+    "size": 96
+  }
 }

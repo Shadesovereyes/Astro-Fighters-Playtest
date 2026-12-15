@@ -2925,5 +2925,8 @@
       ]
     }
   },
-  "sheetRow": "Tomoe Nage"
+  "sheetRow": "Tomoe Nage",
+  "cell": {
+    "size": 96
+  }
 }
