@@ -746,6 +746,277 @@
           56
         ],
         "foot": "toe30k"
+      },
+      {
+        "name": "cg-near",
+        "construction": "band",
+        "hipX": 31,
+        "hipRow": 40,
+        "kneeX": 45,
+        "kneeRow": 49,
+        "ankle": [
+          34,
+          54
+        ],
+        "foot": "pointDL"
+      },
+      {
+        "name": "cg-far",
+        "construction": "band",
+        "hipX": 30,
+        "hipRow": 40,
+        "kneeX": 43,
+        "kneeRow": 50,
+        "ankle": [
+          32,
+          55
+        ],
+        "foot": "pointDL"
+      },
+      {
+        "name": "kneel-near",
+        "construction": "band",
+        "hipX": 33,
+        "hipRow": 52,
+        "kneeX": 41,
+        "kneeRow": 57,
+        "ankle": [
+          28,
+          58
+        ],
+        "foot": "levelL"
+      },
+      {
+        "name": "kneel-far",
+        "construction": "band",
+        "hipX": 31,
+        "hipRow": 52,
+        "kneeX": 39,
+        "kneeRow": 56,
+        "ankle": [
+          26,
+          57
+        ],
+        "foot": "levelL"
+      },
+      {
+        "name": "sitx-near",
+        "construction": "band",
+        "hipX": 33,
+        "hipRow": 52,
+        "kneeX": 43,
+        "kneeRow": 53,
+        "ankle": [
+          53,
+          53
+        ],
+        "foot": "levelR"
+      },
+      {
+        "name": "sitx-far",
+        "construction": "band",
+        "hipX": 31,
+        "hipRow": 52,
+        "kneeX": 42,
+        "kneeRow": 53,
+        "ankle": [
+          52,
+          53
+        ],
+        "foot": "levelR"
+      },
+      {
+        "name": "ku-out",
+        "construction": "band",
+        "hipX": 32,
+        "hipRow": 42,
+        "kneeX": 37,
+        "kneeRow": 48,
+        "ankle": [
+          42,
+          53
+        ],
+        "foot": "toe30k"
+      },
+      {
+        "name": "da-step",
+        "construction": "band",
+        "hipX": 32,
+        "hipRow": 42,
+        "kneeX": 36,
+        "kneeRow": 49,
+        "ankle": [
+          39,
+          56
+        ],
+        "foot": "levelR"
+      },
+      {
+        "name": "scb-near",
+        "construction": "band",
+        "hipX": 32,
+        "hipRow": 42,
+        "kneeX": 44,
+        "kneeRow": 48,
+        "ankle": [
+          36,
+          57
+        ],
+        "foot": "pointDL"
+      },
+      {
+        "name": "scb-far",
+        "construction": "band",
+        "hipX": 31,
+        "hipRow": 42,
+        "kneeX": 42,
+        "kneeRow": 48,
+        "ankle": [
+          35,
+          57
+        ],
+        "foot": "pointDL"
+      },
+      {
+        "name": "drive-rear",
+        "construction": "band",
+        "hipX": 31,
+        "kneeX": 28,
+        "footX": 23,
+        "hipRow": 44,
+        "kneeRow": 51,
+        "wrapRow": 56,
+        "foot": "flat"
+      },
+      {
+        "name": "reap-near",
+        "construction": "band",
+        "hipX": 33,
+        "hipRow": 44,
+        "kneeX": 38,
+        "kneeRow": 50,
+        "ankle": [
+          44,
+          56
+        ],
+        "foot": "toe30k"
+      },
+      {
+        "name": "reap-high",
+        "construction": "band",
+        "hipX": 33,
+        "hipRow": 45,
+        "kneeX": 39,
+        "kneeRow": 50,
+        "ankle": [
+          46,
+          53
+        ],
+        "foot": "toe30k"
+      },
+      {
+        "name": "drop-near",
+        "construction": "band",
+        "hipX": 33,
+        "hipRow": 47,
+        "kneeX": 40,
+        "kneeRow": 53,
+        "ankle": [
+          33,
+          57
+        ],
+        "foot": "pointDL"
+      },
+      {
+        "name": "drop-far",
+        "construction": "band",
+        "hipX": 31,
+        "hipRow": 47,
+        "kneeX": 37,
+        "kneeRow": 53,
+        "ankle": [
+          27,
+          57
+        ],
+        "foot": "pointDL"
+      },
+      {
+        "name": "half-near",
+        "construction": "band",
+        "hipX": 33,
+        "hipRow": 50,
+        "kneeX": 41,
+        "kneeRow": 56,
+        "ankle": [
+          29,
+          58
+        ],
+        "foot": "levelL"
+      },
+      {
+        "name": "half-far",
+        "construction": "band",
+        "hipX": 31,
+        "hipRow": 50,
+        "kneeX": 39,
+        "kneeRow": 55,
+        "ankle": [
+          27,
+          57
+        ],
+        "foot": "levelL"
+      },
+      {
+        "name": "lunge-lead",
+        "construction": "band",
+        "hipX": 33,
+        "hipRow": 44,
+        "kneeX": 41,
+        "kneeRow": 49,
+        "ankle": [
+          40,
+          57
+        ],
+        "foot": "levelR"
+      },
+      {
+        "name": "lunge-rear",
+        "construction": "band",
+        "hipX": 31,
+        "hipRow": 44,
+        "kneeX": 24,
+        "kneeRow": 50,
+        "ankle": [
+          15,
+          55
+        ],
+        "foot": "toe30k"
+      },
+      {
+        "name": "run-lead",
+        "construction": "band",
+        "hipX": 33,
+        "hipRow": 42,
+        "kneeX": 39,
+        "kneeRow": 49,
+        "ankle": [
+          37,
+          57
+        ],
+        "foot": "levelR"
+      },
+      {
+        "name": "run-rear",
+        "construction": "band",
+        "hipX": 31,
+        "hipRow": 42,
+        "kneeX": 27,
+        "kneeRow": 50,
+        "ankle": [
+          22,
+          56
+        ],
+        "foot": "toe30k"
       }
     ],
     "near": [
@@ -1910,7 +2181,7 @@
       "clinchHeld arms",
       "clinchHold arms"
     ],
-    "layeringRule": "the clinch layers until the Mount layering starts",
+    "layeringRule": "the clinch layers until the Mount/Guard layering starts",
     "landing": "Mount",
     "mountLayering": {
       "fromFrame": 8,

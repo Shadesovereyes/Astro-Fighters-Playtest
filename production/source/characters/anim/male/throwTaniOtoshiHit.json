@@ -865,6 +865,147 @@
         "foot": "pointDL"
       },
       {
+        "name": "drive-rear",
+        "construction": "band",
+        "hipX": 31,
+        "kneeX": 28,
+        "footX": 23,
+        "hipRow": 44,
+        "kneeRow": 51,
+        "wrapRow": 56,
+        "foot": "flat"
+      },
+      {
+        "name": "reap-near",
+        "construction": "band",
+        "hipX": 33,
+        "hipRow": 44,
+        "kneeX": 38,
+        "kneeRow": 50,
+        "ankle": [
+          44,
+          56
+        ],
+        "foot": "toe30k"
+      },
+      {
+        "name": "reap-high",
+        "construction": "band",
+        "hipX": 33,
+        "hipRow": 45,
+        "kneeX": 39,
+        "kneeRow": 50,
+        "ankle": [
+          46,
+          53
+        ],
+        "foot": "toe30k"
+      },
+      {
+        "name": "drop-near",
+        "construction": "band",
+        "hipX": 33,
+        "hipRow": 47,
+        "kneeX": 40,
+        "kneeRow": 53,
+        "ankle": [
+          33,
+          57
+        ],
+        "foot": "pointDL"
+      },
+      {
+        "name": "drop-far",
+        "construction": "band",
+        "hipX": 31,
+        "hipRow": 47,
+        "kneeX": 37,
+        "kneeRow": 53,
+        "ankle": [
+          27,
+          57
+        ],
+        "foot": "pointDL"
+      },
+      {
+        "name": "half-near",
+        "construction": "band",
+        "hipX": 33,
+        "hipRow": 50,
+        "kneeX": 41,
+        "kneeRow": 56,
+        "ankle": [
+          29,
+          58
+        ],
+        "foot": "levelL"
+      },
+      {
+        "name": "half-far",
+        "construction": "band",
+        "hipX": 31,
+        "hipRow": 50,
+        "kneeX": 39,
+        "kneeRow": 55,
+        "ankle": [
+          27,
+          57
+        ],
+        "foot": "levelL"
+      },
+      {
+        "name": "lunge-lead",
+        "construction": "band",
+        "hipX": 33,
+        "hipRow": 44,
+        "kneeX": 41,
+        "kneeRow": 49,
+        "ankle": [
+          40,
+          57
+        ],
+        "foot": "levelR"
+      },
+      {
+        "name": "lunge-rear",
+        "construction": "band",
+        "hipX": 31,
+        "hipRow": 44,
+        "kneeX": 24,
+        "kneeRow": 50,
+        "ankle": [
+          15,
+          55
+        ],
+        "foot": "toe30k"
+      },
+      {
+        "name": "run-lead",
+        "construction": "band",
+        "hipX": 33,
+        "hipRow": 42,
+        "kneeX": 39,
+        "kneeRow": 49,
+        "ankle": [
+          37,
+          57
+        ],
+        "foot": "levelR"
+      },
+      {
+        "name": "run-rear",
+        "construction": "band",
+        "hipX": 31,
+        "hipRow": 42,
+        "kneeX": 27,
+        "kneeRow": 50,
+        "ankle": [
+          22,
+          56
+        ],
+        "foot": "toe30k"
+      },
+      {
         "name": "v2-TaniOtoshi-b-3-tip-n",
         "construction": "band",
         "hipX": 32,
@@ -921,8 +1062,8 @@
       3,
       3,
       3,
-      22,
-      24,
+      33,
+      35,
       4,
       4,
       4,
@@ -936,8 +1077,8 @@
       2,
       2,
       2,
-      23,
-      25,
+      34,
+      36,
       5,
       5,
       5,

@@ -1195,6 +1195,97 @@
         "foot": "toe30k"
       },
       {
+        "name": "reaped-near",
+        "construction": "band",
+        "hipX": 32,
+        "hipRow": 42,
+        "kneeX": 38,
+        "kneeRow": 47,
+        "ankle": [
+          39,
+          55
+        ],
+        "foot": "toe30k"
+      },
+      {
+        "name": "reaped-high",
+        "construction": "band",
+        "hipX": 32,
+        "hipRow": 42,
+        "kneeX": 38,
+        "kneeRow": 45,
+        "ankle": [
+          45,
+          47
+        ],
+        "foot": "toe30k"
+      },
+      {
+        "name": "tip-far",
+        "construction": "band",
+        "hipX": 31,
+        "hipRow": 42,
+        "kneeX": 30,
+        "kneeRow": 50,
+        "ankle": [
+          27,
+          56
+        ],
+        "foot": "toe30k"
+      },
+      {
+        "name": "caught-high",
+        "construction": "band",
+        "hipX": 32,
+        "hipRow": 42,
+        "kneeX": 40,
+        "kneeRow": 40,
+        "ankle": [
+          42,
+          49
+        ],
+        "foot": "toe30k"
+      },
+      {
+        "name": "ankle-caught",
+        "construction": "band",
+        "hipX": 32,
+        "hipRow": 42,
+        "kneeX": 37,
+        "kneeRow": 49,
+        "ankle": [
+          39,
+          56
+        ],
+        "foot": "levelR"
+      },
+      {
+        "name": "fold-near",
+        "construction": "band",
+        "hipX": 31,
+        "hipRow": 42,
+        "kneeX": 36,
+        "kneeRow": 51,
+        "ankle": [
+          32,
+          58
+        ],
+        "foot": "levelR"
+      },
+      {
+        "name": "fold-far",
+        "construction": "band",
+        "hipX": 30,
+        "hipRow": 42,
+        "kneeX": 35,
+        "kneeRow": 51,
+        "ankle": [
+          31,
+          58
+        ],
+        "foot": "levelR"
+      },
+      {
         "name": "v2-GatorRoll-a-5-roll-n",
         "construction": "band",
         "hipX": 33,
@@ -1227,7 +1318,7 @@
       43,
       39,
       39,
-      48,
+      55,
       18,
       18,
       18,
@@ -1242,7 +1333,7 @@
       44,
       40,
       40,
-      49,
+      56,
       19,
       19,
       19,

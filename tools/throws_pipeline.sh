@@ -2,10 +2,15 @@
 cd /home/user/astro-fighters-playtest
 # frames whose seat notch is closed by seatfill.py (the kneeling mount drop)
 declare -A SEAT=([HaraiGoshi]=9-14 [UtsuriGoshi]=11-15 [IpponSeoiNage]=9-14 [MoroteSeoiNage]=8-13 [ArmThrow]=6-11 [OSotoGari]=8-12 [OUchiGari]=7-11 [KoUchiGari]=5-9 [FiremansCarry]=2-5 [KataGuruma]=2-4 [GatorRoll]=6-12 [TomoeNage]=2,10-12 [TaniOtoshi]=1,7 [TawaraGaeshi]=10-11)
+# a chain clip that opens on another clip's last frame inherits its cell offset
+declare -A CHAIN_FROM=([throwYokoWakareArmbar]=throwYokoWakare [throwYokoWakareArmbarHit]=throwYokoWakareHit)
 for r in "$@"; do
   python3 tools/throws_sheet.py $r > /tmp/bx/throws-$r.txt || { echo SPECFAIL $r; cat /tmp/bx/throws-$r.txt; continue; }
   for s in throw$r throw${r}Hit; do
     node tools/character-posed.mjs male $s >/tmp/bx/$s.log 2>&1 || { echo RENDERFAIL $s; tail -3 /tmp/bx/$s.log; continue; }
+    # turned frames cut flat by the 64 px cell (Christopher 2026-12-15 Yoko Wakare): move them inside, root compensated, render again
+    st=0; [ -n "${CHAIN_FROM[$s]}" ] && st=$(python3 -c "import json;print((json.load(open('production/source/characters/anim/male/${CHAIN_FROM[$s]}.json')).get('cellFit') or {'dx':[0]})['dx'][-1])")
+    python3 tools/cellfit.py $s --start $st >/tmp/bx/$s.fit; tail -1 /tmp/bx/$s.fit | grep -q fits || echo "CELL $(tail -1 /tmp/bx/$s.fit)"
     python3 tools/stances.py --outline $s >/dev/null 2>&1 || echo OUTLINEFAIL $s
     python3 tools/despeckle.py $s >/dev/null
     # close any bare-skin notch at the back of the seat (kneeling/lunging frames; Christopher 2026-12-14 Harai Goshi)
