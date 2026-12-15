@@ -748,6 +748,58 @@
         "foot": "pointDL"
       },
       {
+        "name": "kneel-near",
+        "construction": "band",
+        "hipX": 33,
+        "hipRow": 52,
+        "kneeX": 41,
+        "kneeRow": 57,
+        "ankle": [
+          28,
+          58
+        ],
+        "foot": "levelL"
+      },
+      {
+        "name": "kneel-far",
+        "construction": "band",
+        "hipX": 31,
+        "hipRow": 52,
+        "kneeX": 39,
+        "kneeRow": 56,
+        "ankle": [
+          26,
+          57
+        ],
+        "foot": "levelL"
+      },
+      {
+        "name": "sitx-near",
+        "construction": "band",
+        "hipX": 33,
+        "hipRow": 52,
+        "kneeX": 43,
+        "kneeRow": 53,
+        "ankle": [
+          53,
+          53
+        ],
+        "foot": "levelR"
+      },
+      {
+        "name": "sitx-far",
+        "construction": "band",
+        "hipX": 31,
+        "hipRow": 52,
+        "kneeX": 42,
+        "kneeRow": 53,
+        "ankle": [
+          52,
+          53
+        ],
+        "foot": "levelR"
+      },
+      {
         "name": "ku-out",
         "construction": "band",
         "hipX": 32,
@@ -1910,7 +1962,14 @@
         "guardBottom arms"
       ],
       "bottomOver": true
-    }
+    },
+    "throwerOverFrames": [
+      2,
+      3,
+      4,
+      5
+    ],
+    "throwerOverRule": "on these frames the thrower (turned in, the receiver on his back) is drawn over the receiver: held far arm, holder far arm, held body, holder body, holder arms, held arms"
   },
   "expressions": {
     "rule": "facial expression per frame, drawn in the eye layers (eye, lid, brow and mouth lines only, no skin): coordinates from the top-left of the frame's eye block, x toward the facing; '@dx,dy' keeps the layer's own pixel (the iris colour)",

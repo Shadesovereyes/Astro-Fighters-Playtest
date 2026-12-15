@@ -111,7 +111,7 @@
       1,
       1,
       1,
-      0,
+      13,
       0,
       0,
       0,
@@ -123,7 +123,7 @@
       2,
       2,
       2,
-      0,
+      14,
       0,
       0,
       0,
@@ -135,7 +135,7 @@
       1,
       1,
       1,
-      0,
+      13,
       0,
       0,
       0,
@@ -152,7 +152,7 @@
         0,
         0,
         0,
-        0,
+        -1,
         0,
         0,
         0,
@@ -164,7 +164,7 @@
         3,
         -3,
         -6,
-        0,
+        -3,
         0,
         0,
         0,
@@ -193,11 +193,11 @@
         0
       ],
       [
-        -2,
+        -12,
         0
       ],
       [
-        0,
+        10,
         0
       ],
       [
@@ -235,11 +235,11 @@
         0
       ],
       [
-        2,
+        12,
         0
       ],
       [
-        0,
+        -10,
         0
       ],
       [
@@ -722,6 +722,58 @@
         "foot": "pointDL"
       },
       {
+        "name": "kneel-near",
+        "construction": "band",
+        "hipX": 33,
+        "hipRow": 52,
+        "kneeX": 41,
+        "kneeRow": 57,
+        "ankle": [
+          28,
+          58
+        ],
+        "foot": "levelL"
+      },
+      {
+        "name": "kneel-far",
+        "construction": "band",
+        "hipX": 31,
+        "hipRow": 52,
+        "kneeX": 39,
+        "kneeRow": 56,
+        "ankle": [
+          26,
+          57
+        ],
+        "foot": "levelL"
+      },
+      {
+        "name": "sitx-near",
+        "construction": "band",
+        "hipX": 33,
+        "hipRow": 52,
+        "kneeX": 43,
+        "kneeRow": 53,
+        "ankle": [
+          53,
+          53
+        ],
+        "foot": "levelR"
+      },
+      {
+        "name": "sitx-far",
+        "construction": "band",
+        "hipX": 31,
+        "hipRow": 52,
+        "kneeX": 42,
+        "kneeRow": 53,
+        "ankle": [
+          52,
+          53
+        ],
+        "foot": "levelR"
+      },
+      {
         "name": "ku-out",
         "construction": "band",
         "hipX": 32,
@@ -751,9 +803,9 @@
     "near": [
       3,
       3,
-      14,
-      14,
-      4,
+      18,
+      18,
+      16,
       4,
       12,
       12,
@@ -765,7 +817,7 @@
       2,
       2,
       2,
-      5,
+      17,
       5,
       13,
       13,
@@ -823,10 +875,10 @@
       },
       {
         "construction": "band",
-        "angle": -30,
+        "angle": -40,
         "elbow": {
           "at": 8,
-          "angle": -150
+          "angle": -170
         }
       },
       {
@@ -905,10 +957,10 @@
       },
       {
         "construction": "band",
-        "angle": -26,
+        "angle": -46,
         "elbow": {
           "at": 8,
-          "angle": -140
+          "angle": -160
         }
       },
       {
@@ -1930,7 +1982,7 @@
         null,
         "squint",
         "squint",
-        "squint",
+        "pain",
         "pain",
         "squint",
         null,
@@ -1951,7 +2003,7 @@
       0,
       0,
       0,
-      270,
+      0,
       270,
       270,
       270,
@@ -1963,7 +2015,7 @@
       0,
       0,
       0,
-      10,
+      0,
       10,
       10,
       10,
@@ -1975,7 +2027,7 @@
       0,
       0,
       0,
-      -4,
+      0,
       0,
       0,
       0,
@@ -1987,7 +2039,7 @@
       false,
       false,
       false,
-      false,
+      true,
       true,
       true,
       true,

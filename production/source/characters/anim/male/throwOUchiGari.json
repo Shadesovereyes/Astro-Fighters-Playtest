@@ -114,7 +114,7 @@
       2,
       2,
       5,
-      8,
+      12,
       10,
       10,
       10,
@@ -128,7 +128,7 @@
       3,
       3,
       5,
-      8,
+      12,
       10,
       10,
       11,
@@ -142,7 +142,7 @@
       2,
       2,
       5,
-      8,
+      13,
       11,
       12,
       12,
@@ -175,7 +175,7 @@
         10,
         10,
         10,
-        9,
+        10,
         4,
         1,
         1,
@@ -195,7 +195,7 @@
         0
       ],
       [
-        6,
+        2,
         0
       ],
       [
@@ -211,11 +211,11 @@
         0
       ],
       [
-        3,
+        5,
         0
       ],
       [
-        2,
+        4,
         0
       ],
       [
@@ -245,7 +245,7 @@
         0
       ],
       [
-        -6,
+        -2,
         0
       ],
       [
@@ -261,11 +261,11 @@
         0
       ],
       [
-        -3,
+        -5,
         0
       ],
       [
-        -2,
+        -4,
         0
       ],
       [
@@ -1015,6 +1015,32 @@
           56
         ],
         "foot": "levelR"
+      },
+      {
+        "name": "os-reach",
+        "construction": "band",
+        "hipX": 33,
+        "hipRow": 43,
+        "kneeX": 40,
+        "kneeRow": 46,
+        "ankle": [
+          45,
+          51
+        ],
+        "foot": "toe30k"
+      },
+      {
+        "name": "os-contact",
+        "construction": "band",
+        "hipX": 31,
+        "hipRow": 44,
+        "kneeX": 30,
+        "kneeRow": 50,
+        "ankle": [
+          27,
+          55
+        ],
+        "foot": "toe30k"
       }
     ],
     "near": [
@@ -1025,7 +1051,7 @@
       29,
       29,
       23,
-      25,
+      18,
       18,
       18,
       18,
@@ -1039,7 +1065,7 @@
       4,
       4,
       24,
-      26,
+      19,
       19,
       19,
       19,
@@ -1120,10 +1146,10 @@
       },
       {
         "construction": "band",
-        "angle": -45,
+        "angle": -30,
         "elbow": {
           "at": 8,
-          "angle": -30
+          "angle": -70
         }
       },
       {
@@ -1218,10 +1244,10 @@
       },
       {
         "construction": "band",
-        "angle": -50,
+        "angle": -36,
         "elbow": {
           "at": 8,
-          "angle": -35
+          "angle": -76
         }
       },
       {
@@ -2153,7 +2179,14 @@
         "guardBottom arms"
       ],
       "bottomOver": true
-    }
+    },
+    "throwerOverFrames": [
+      2,
+      3,
+      4,
+      5
+    ],
+    "throwerOverRule": "on these frames the thrower (turned in, the receiver on his back) is drawn over the receiver: held far arm, holder far arm, held body, holder body, holder arms, held arms"
   },
   "faceFlipRule": "frames 2-11: the holder has turned in (back to the held fighter), so the frame faces the other way; the clip ends facing the thrown fighter (the runtime facing turns with it)",
   "clips": {
@@ -2366,7 +2399,7 @@
         null,
         null,
         null,
-        null,
+        "squint",
         "squint",
         "squint",
         "squint",

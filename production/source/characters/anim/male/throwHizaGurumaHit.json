@@ -206,11 +206,11 @@
         0
       ],
       [
-        -8,
+        8,
         0
       ],
       [
-        0,
+        4,
         0
       ],
       [
@@ -252,11 +252,11 @@
         0
       ],
       [
-        8,
+        -8,
         0
       ],
       [
-        0,
+        -4,
         0
       ],
       [
@@ -733,6 +733,58 @@
           55
         ],
         "foot": "pointDL"
+      },
+      {
+        "name": "kneel-near",
+        "construction": "band",
+        "hipX": 33,
+        "hipRow": 52,
+        "kneeX": 41,
+        "kneeRow": 57,
+        "ankle": [
+          28,
+          58
+        ],
+        "foot": "levelL"
+      },
+      {
+        "name": "kneel-far",
+        "construction": "band",
+        "hipX": 31,
+        "hipRow": 52,
+        "kneeX": 39,
+        "kneeRow": 56,
+        "ankle": [
+          26,
+          57
+        ],
+        "foot": "levelL"
+      },
+      {
+        "name": "sitx-near",
+        "construction": "band",
+        "hipX": 33,
+        "hipRow": 52,
+        "kneeX": 43,
+        "kneeRow": 53,
+        "ankle": [
+          53,
+          53
+        ],
+        "foot": "levelR"
+      },
+      {
+        "name": "sitx-far",
+        "construction": "band",
+        "hipX": 31,
+        "hipRow": 52,
+        "kneeX": 42,
+        "kneeRow": 53,
+        "ankle": [
+          52,
+          53
+        ],
+        "foot": "levelR"
       },
       {
         "name": "ku-out",

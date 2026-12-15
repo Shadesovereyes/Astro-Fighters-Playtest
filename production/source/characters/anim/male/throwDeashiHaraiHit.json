@@ -167,7 +167,7 @@
         5,
         3,
         3,
-        -3,
+        -9,
         0,
         0,
         0,
@@ -195,11 +195,11 @@
       ],
       [
         0,
-        0
+        4
       ],
       [
         0,
-        0
+        -4
       ],
       [
         0,
@@ -241,11 +241,11 @@
       ],
       [
         0,
-        0
+        4
       ],
       [
         0,
-        0
+        -4
       ],
       [
         0,
@@ -735,6 +735,58 @@
         "foot": "pointDL"
       },
       {
+        "name": "kneel-near",
+        "construction": "band",
+        "hipX": 33,
+        "hipRow": 52,
+        "kneeX": 41,
+        "kneeRow": 57,
+        "ankle": [
+          28,
+          58
+        ],
+        "foot": "levelL"
+      },
+      {
+        "name": "kneel-far",
+        "construction": "band",
+        "hipX": 31,
+        "hipRow": 52,
+        "kneeX": 39,
+        "kneeRow": 56,
+        "ankle": [
+          26,
+          57
+        ],
+        "foot": "levelL"
+      },
+      {
+        "name": "sitx-near",
+        "construction": "band",
+        "hipX": 33,
+        "hipRow": 52,
+        "kneeX": 43,
+        "kneeRow": 53,
+        "ankle": [
+          53,
+          53
+        ],
+        "foot": "levelR"
+      },
+      {
+        "name": "sitx-far",
+        "construction": "band",
+        "hipX": 31,
+        "hipRow": 52,
+        "kneeX": 42,
+        "kneeRow": 53,
+        "ankle": [
+          52,
+          53
+        ],
+        "foot": "levelR"
+      },
+      {
         "name": "ku-out",
         "construction": "band",
         "hipX": 32,
@@ -764,7 +816,7 @@
     "near": [
       3,
       3,
-      15,
+      19,
       10,
       4,
       4,
@@ -1994,7 +2046,7 @@
       0,
       0,
       0,
-      -8,
+      -4,
       0,
       0,
       0,

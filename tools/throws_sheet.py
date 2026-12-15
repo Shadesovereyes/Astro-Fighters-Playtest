@@ -179,7 +179,7 @@ def utsurigoshi():
     return a, b, 8, 'Utsuri Goshi', 'Mount', {}, [6]
 
 LAYFROM = {}   # rows whose Mount layering starts earlier than act + 3
-OVER = {'IpponSeoiNage': [3], 'MoroteSeoiNage': [3], 'ArmThrow': [3], 'OSotoGari': [2, 3, 4, 5], 'KoUchiGari': [2, 3]}   # thrower drawn over the man on his back (pair.throwerOverFrames)
+OVER = {'IpponSeoiNage': [3], 'MoroteSeoiNage': [3], 'ArmThrow': [3], 'OSotoGari': [2, 3, 4, 5], 'KoUchiGari': [2, 3], 'OUchiGari': [2, 3, 4, 5]}   # thrower drawn over the man on his back (pair.throwerOverFrames)
 
 def seoi(two_hands):
     """Ippon (one arm hooked up under his armpit, deep squat, high flight) / Morote (both grips in front, elbows low,
@@ -246,6 +246,7 @@ ONION = {}
 # and end on the guard idle (guardTop / guardBottom, partnerDx 12: thrower + receiver root sum = 15). Trips end Prone.
 GT0, GB0 = load(D + 'guardTop.json'), load(D + 'guardBottom.json')
 NEW_B += _borrow(HB0, [GB0])
+BCB0 = load(D + 'backControlBottom.json'); NEW_B += _borrow(HB0, [BCB0]); SEATB = dict(fr(BCB0, 0), root=(0, 0), flip=False); SEAT_DX = -12   # seated, legs out (approved Back Control bottom)
 def GTOP(k): d = fr(GT0, k); d['root'] = (0, 0); d['flip'] = False; return d
 def GBOT(k): d = fr(GB0, k); d['root'] = (0, 0); d['flip'] = False; return d
 GLAY = GT0['pair']['layering']
@@ -289,11 +290,11 @@ def ouchigari():
     """major inner reap: chest to chest, the lead leg hooks in between his legs and sweeps his leg forward and out in a circle at
     knee height while the chest drives him back; the thrower falls with him, straight into the guard"""
     a = [S(0), S(1, root=(4, 0)),
-         S(1, ln='stance-lead', lean=(1, 7), root=(6, 0)),                                              # 2 steps in close
+         S(1, ln='stance-lead', lean=(1, 7), root=(2, 0)),                                              # 2 steps in close
          S(2, ln='ou-hook', lf='sup-far', lean=(1, 8), root=(2, 0)),                                     # 3 the hook
          S(2, ln='ou-sweep', lf='sup-far', bob=(2, 3, 2), lean=(1, 10), root=(2, 0)),                   # 4 IMPACT: sweep (held)
          S(2, ln='ou-sweep', lf='sup-far', bob=(2, 3, 2), lean=(1, 10)),                                # 5 held
-         S(4, lean=(1, 10), root=(3, 0)), S(5, lean=(1, 9), root=(2, 0))]                               # 6-7 falls with him
+         S(4, lean=(1, 10), root=(5, 0)), F(GTOP(0), lean=(1, 10), bob=(12, 12, 13), root=(4, 0))]       # 6-7 falls with him, chest on chest
     b = [SB(0), SB(1, root=(-1, 0)), SB(1), SB(1),
          SB(2, lean=(0, -3)), SB(2, lean=(0, -4)),                                                      # 4 IMPACT: leg swept out
          SB(4, root=(-3, 0)), SB(5)]
@@ -309,7 +310,7 @@ def kouchigari():
          S(4, root=(4, 0)), S(5, root=(3, 0))]                                                           # 4-5 steps over, kneels
     b = [SB(0), SB(1, root=(-1, 0)),
          SB(1, ln='ku-out', lean=(0, -3), expr='squint'), SB(1, ln='ku-out', lean=(0, -6), expr='squint'),             # 2 IMPACT: heel swept out
-         SB(4, root=(-2, 0)), SB(5)]
+         F(SEATB, expr='pain', root=(SEAT_DX, 0)), SB(5, root=(-2 - SEAT_DX, 0))]                         # 4 sits down hard, 5 rolls back
     guard_end(a, b, 6)
     return a, b, 5, 'Ko Uchi Gari', 'Guard', {}, []
 
@@ -322,8 +323,8 @@ def deashiharai():
          S(1, ln='da-sweep', lf='lean-sup', lean=(0, -2), **lift),
          S(1, lean=(0, 2)), S(0), S(0, lean=(0, 3)), S(0), S(0), S(0)]
     b = [SB(0), SB(1), SB(1, ln='da-step', root=(2, 0)),                                                 # 2 his own step forward
-         SB(3, ln='reaped-high', lf='reaped-near', lean=(0, -3)),                                        # 3 IMPACT: both feet out
-         F(SB(4), rot=(270, 10, -8, False)), SB(5), SB(6), SB(7), SB(8), SB(9), SB(10)]                  # 4 in the air at hip height, 5 flat
+         SB(3, ln='reaped-high', lf='reaped-near', lean=(0, -9), root=(0, 4)),                                        # 3 IMPACT: both feet out
+         F(SB(4), rot=(270, 10, -4, False), root=(0, -4)), SB(5), SB(6), SB(7), SB(8), SB(9), SB(10)]                  # 4 in the air at hip height, 5 flat
     return a, b, 5, 'Deashi Harai', 'Prone', {}, [4]
 
 def _trip(high):
@@ -335,14 +336,14 @@ def _trip(high):
     a = [S(0), S(1), S(1, lean=(0, -1), **up),
          S(1, ln=prop, lf='lean-sup', lean=(0, -3), **up),                                               # 3 IMPACT: the prop (held)
          S(1, ln=prop, lf='lean-sup', lean=(0, -4), **down),                               # 4 draws him over
-         S(1, lf='lean-sup', lean=(0, -2), **down),
-         S(0, lean=(0, 3), root=(-8, 0)), S(0), T(10), T(11), T(12)]
+         F(S(1, lean=(0, 4), **down), flip=True),                                                        # 5 pivots to face the throw (after Christopher 2026-12-15)
+         F(S(0, lean=(0, 3)), flip=True, root=(6, 0)), F(S(0), flip=True), T(10), T(11), T(12)]          # 6 steps away so he lands clear
     hi = -10 if high else 0
     b = [SB(0), SB(1), SB(1),
          SB(1, ln='reaped-near', lean=(0, 8), expr='squint'),                                            # 3 IMPACT: foot blocked, pitching
          F(SB(3), rot=(90, 0, -4 + hi // 2, False), root=(14, 0)),                                       # 4 head first over the foot
          F(SB(3), rot=(180, 0, -6 + hi, False), root=(32 if high else 30, 0)),                                          # 5 over the top
-         F(SB(4), rot=(270, 10, -3, False), root=(-8 if high else -12, 0)), SB(5), SB(6), SB(7), SB(8)]                    # 6 coming down, 7 flat (Prone)
+         F(SB(4), rot=(270, 10, -3, False), root=(8 if high else 6, 0)), SB(5, root=(4, 0)), SB(6), SB(7), SB(8)]                    # 6 coming down, 7 flat (Prone)
     return a, b, 7, 'Hiza Guruma' if high else 'Sasae Tsurikomi Ashi', 'Prone', {}, [5]
 def sasae(): return _trip(False)
 def hizaguruma(): return _trip(True)
