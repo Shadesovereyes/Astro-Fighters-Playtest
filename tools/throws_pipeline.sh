@@ -3,6 +3,7 @@ cd /home/user/astro-fighters-playtest
 # frames whose seat notch is closed by seatfill.py (the kneeling mount drop)
 declare -A SEAT=([HaraiGoshi]=9-14 [UtsuriGoshi]=11-15 [IpponSeoiNage]=9-14 [MoroteSeoiNage]=8-13 [ArmThrow]=6-11 [OSotoGari]=8-12 [OUchiGari]=7-11 [KoUchiGari]=5-9 [FiremansCarry]=2-5 [KataGuruma]=2-4 [GatorRoll]=6-12 [TomoeNage]=2,10-12 [TaniOtoshi]=1,7 [TawaraGaeshi]=10-11 [GrecoSuplex]=8-14 [UraNage]=8-9 [ReverseLift]=7 [AnklePick]=2-9 [SnapDown]=2-8 [ArmSpin]=3-11)
 # a chain clip that opens on another clip's last frame inherits its cell offset
+ROTSEAT_HIT='SnapDown'
 declare -A CHAIN_FROM=([throwYokoWakareArmbar]=throwYokoWakare [throwYokoWakareArmbarHit]=throwYokoWakareHit)
 for r in "$@"; do
   python3 tools/throws_sheet.py $r > /tmp/bx/throws-$r.txt || { echo SPECFAIL $r; cat /tmp/bx/throws-$r.txt; continue; }
@@ -26,5 +27,7 @@ for r in "$@"; do
   python3 tools/widen.py throw$r throw${r}Hit >/dev/null || echo WIDENFAIL $r
   # turned frames (seatfill/seat_check skip them): close the seat beside the belt (Christopher 2026-12-16 North-South "fix the seat")
   python3 tools/rotseat.py throw$r >/dev/null; python3 tools/rotseat.py --check throw$r >/dev/null || echo "ROTSEAT CHECK FAILED throw$r"
+  # receivers whose turned frames show the seat (Snap Down v2 all-fours bottom); other receivers' flags are hands at the belt, left alone
+  case " $ROTSEAT_HIT " in *" $r "*) python3 tools/rotseat.py throw${r}Hit >/dev/null; python3 tools/rotseat.py --check throw${r}Hit >/dev/null || echo "ROTSEAT CHECK FAILED throw${r}Hit";; esac
 done
 python3 tools/leg_anatomy.py >/dev/null || echo "LEG ANATOMY: see python3 tools/leg_anatomy.py"

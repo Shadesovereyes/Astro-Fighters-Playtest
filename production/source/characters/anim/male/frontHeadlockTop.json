@@ -107,22 +107,22 @@
   "bob": {
     "rule": "a slow breath",
     "dy": [
-      7,
-      7,
-      7,
-      7
+      13,
+      13,
+      13,
+      13
     ],
     "head": [
-      10,
-      11,
-      10,
-      11
+      16,
+      17,
+      16,
+      17
     ],
     "arms": [
-      8,
-      8,
-      8,
-      8
+      14,
+      14,
+      14,
+      14
     ]
   },
   "lean": {
@@ -136,10 +136,10 @@
         0
       ],
       "head": [
-        16,
-        16,
-        16,
-        16
+        11,
+        11,
+        11,
+        11
       ]
     }
   },
@@ -147,7 +147,7 @@
     "rule": "in place",
     "E": [
       [
-        4,
+        0,
         0
       ],
       [
@@ -165,7 +165,7 @@
     ],
     "W": [
       [
-        -4,
+        0,
         0
       ],
       [
@@ -1297,19 +1297,45 @@
           58
         ],
         "foot": "levelR"
+      },
+      {
+        "name": "fh-sink-n",
+        "construction": "band",
+        "hipX": 33,
+        "hipRow": 55,
+        "kneeX": 26,
+        "kneeRow": 57,
+        "ankle": [
+          19,
+          57
+        ],
+        "foot": "toe30k"
+      },
+      {
+        "name": "fh-sink-f",
+        "construction": "band",
+        "hipX": 31,
+        "hipRow": 55,
+        "kneeX": 34,
+        "kneeRow": 59,
+        "ankle": [
+          27,
+          60
+        ],
+        "foot": "levelR"
       }
     ],
     "near": [
-      63,
-      63,
-      63,
-      63
+      65,
+      65,
+      65,
+      65
     ],
     "far": [
-      64,
-      64,
-      64,
-      64
+      66,
+      66,
+      66,
+      66
     ]
   },
   "arms": {
@@ -1330,68 +1356,68 @@
     "near": [
       {
         "construction": "band",
-        "angle": -57,
+        "angle": -8,
         "elbow": {
           "at": 8,
-          "angle": -57
+          "angle": -8
         }
       },
       {
         "construction": "band",
-        "angle": -55,
+        "angle": -11,
         "elbow": {
           "at": 8,
-          "angle": -55
+          "angle": -11
         }
       },
       {
         "construction": "band",
-        "angle": -57,
+        "angle": -8,
         "elbow": {
           "at": 8,
-          "angle": -57
+          "angle": -8
         }
       },
       {
         "construction": "band",
-        "angle": -55,
+        "angle": -11,
         "elbow": {
           "at": 8,
-          "angle": -55
+          "angle": -11
         }
       }
     ],
     "far": [
       {
         "construction": "band",
-        "angle": -67,
+        "angle": -31,
         "elbow": {
           "at": 8,
-          "angle": -67
+          "angle": -31
         }
       },
       {
         "construction": "band",
-        "angle": -67,
+        "angle": -31,
         "elbow": {
           "at": 8,
-          "angle": -67
+          "angle": -31
         }
       },
       {
         "construction": "band",
-        "angle": -67,
+        "angle": -31,
         "elbow": {
           "at": 8,
-          "angle": -67
+          "angle": -31
         }
       },
       {
         "construction": "band",
-        "angle": -67,
+        "angle": -31,
         "elbow": {
           "at": 8,
-          "angle": -67
+          "angle": -31
         }
       }
     ],
@@ -2261,18 +2287,12 @@
   },
   "pair": {
     "rule": "paired position idle: frontHeadlockTop (E, the controlling fighter) with frontHeadlockBottom (W); the partner pivot sits partnerDx px ahead",
-    "partnerDx": 33,
+    "partnerDx": 40,
     "layering": [
       "frontHeadlockBottom far-arm, body (on his knees, head low)",
       "frontHeadlockTop far-arm, body (sprawled over him, chest on his head)",
       "frontHeadlockBottom arms (posting on the mat)",
       "frontHeadlockTop arms (round the neck, on the triceps)"
-    ],
-    "throwerOverFrames": [
-      0,
-      1,
-      2,
-      3
     ],
     "partner": "frontHeadlockBottom",
     "top": "self"
@@ -2374,46 +2394,5 @@
   },
   "cell": {
     "size": 96
-  },
-  "bodyRotation": {
-    "rule": "quarter turns only",
-    "pivot": [
-      32,
-      44
-    ],
-    "angle": [
-      0,
-      0,
-      0,
-      0
-    ],
-    "dx": [
-      -4,
-      -4,
-      -4,
-      -4
-    ],
-    "dy": [
-      0,
-      0,
-      0,
-      0
-    ],
-    "groundSnap": [
-      false,
-      false,
-      false,
-      false
-    ]
-  },
-  "cellFit": {
-    "rule": "turned frames moved inside the 64 px cell by bodyRotation dx; the root step compensates (tools/cellfit.py)",
-    "dx": [
-      -4,
-      -4,
-      -4,
-      -4
-    ],
-    "start": 0
   }
 }
