@@ -24,5 +24,7 @@ for r in "$@"; do
   python3 -I /mnt/project-files/hex-sprites/tools/pp.py production/source/characters/anim/male throw$r throw${r}Hit /tmp/bx/throw$r --cell 128 --x0 40 >/dev/null 2>&1 || echo PREVIEWFAIL $r
   # last: merge the 64 px frame sheets into the 96 px draw cell (Christopher 2026-12-15; tools/widen.py)
   python3 tools/widen.py throw$r throw${r}Hit >/dev/null || echo WIDENFAIL $r
+  # turned frames (seatfill/seat_check skip them): close the seat beside the belt (Christopher 2026-12-16 North-South "fix the seat")
+  python3 tools/rotseat.py throw$r >/dev/null; python3 tools/rotseat.py --check throw$r >/dev/null || echo "ROTSEAT CHECK FAILED throw$r"
 done
 python3 tools/leg_anatomy.py >/dev/null || echo "LEG ANATOMY: see python3 tools/leg_anatomy.py"

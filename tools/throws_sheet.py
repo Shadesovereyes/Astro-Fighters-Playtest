@@ -994,12 +994,12 @@ def reverselift():
           DIVE(u0, 180, -24, **turned, root=(0, 0), expr='pain', an=band(-160, -170), af=band(-150, -165), **stack))   # knees folded to his chest
     # 8 coming down together: his legs fold on over, the thrower's chest dropping onto his hips, knees swinging down
     ra, _ = _at(p, RL_ROLL - 3, 0)
-    p.add(NST(0, rot=(270, 10, RL_ROLL_DY // 2, False), lean=(0, 3), ln=RL_SWING[0], lf=RL_SWING[1], root=ra, expr='squint'),
+    p.add(NST(0, rot=(270, 10, RL_ROLL_DY // 2, False), lean=(0, 3), ln=RL_TRAIL[0], lf=RL_TRAIL[1], root=ra, expr='squint'),
           DIVE(u0, 180, -24, **turned, root=(0, 0), expr='pain', an=band(-160, -170), af=band(-150, -165), **RL_FOLD))
     # 9 IMPACT (the slam): his shoulders and back hit flat, hips still up in the lock, legs in the air (stacked); the thrower's
     #   chest crashes onto his, knees not yet down
     ra, rb = _at(p, RL_NS, 27 - (RL_NS + NS_DX))
-    p.add(NST(0, root=ra, lean=(0, 4), ln=RL_SWING[0], lf=RL_SWING[1], rot=(270, 10, -1, False), expr='squint'),
+    p.add(NST(0, root=ra, lean=(0, 4), rot=(270, 10, -1, False), expr='squint'),   # knees hit the mat with him
           NSB(0, root=(rb[0], -p.ob[1]), expr='pain', **RL_UP)); p.ob = (p.ob[0], 0)
     # 10 the weight settles: his legs come down, knees up; the thrower's knees reach the mat behind his head
     p.add(NST(0, lean=(0, 5)), NSB(0, expr='pain'))
