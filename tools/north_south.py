@@ -17,15 +17,19 @@ LAYERING = ['northSouthBottom far-arm, body, clothing, hair, eyes (flat under th
             'northSouthBottom arms (framing on the attacker)', 'northSouthTop arms (locked round the hips)']
 
 def specs():
-    tl = [P('ns-near', 33, 42, 36, 51, 39, 59, 'pointDR'), P('ns-far', 31, 42, 34, 51, 37, 59, 'pointDR')]      # sprawled back, toes to the mat
+    tl = [P('ns-near', 33, 42, NS_KNEE[0], NS_KNEE[1], NS_ANK[0], NS_ANK[1], 'levelR'), P('ns-far', 31, 42, NS_KNEE[0] - 2, NS_KNEE[1] + 1, NS_ANK[0] - 2, NS_ANK[1] + 1, 'levelR')]   # knees down on the mat past his head, shins along the mat, toes tucked
     bl = [P('nsb-near', 32, 42, 44, 48, 36, 57, 'pointDL'), P('nsb-far', 31, 42, 42, 48, 35, 57, 'pointDL')]   # knees bent, feet planted
-    t = F(fr(MT), bob=(0, 0, 0), lean=(0, 2), ln='ns-near', lf='ns-far', an=band(-105, -125), af=band(-100, -120), expr='squint',
-          rot=(270, 10, NS_TOP_DY, False))
-    b = F(fr(MB), ln='nsb-near', lf='nsb-far', an=band(-80, -120), af=band(-70, -110), expr='pain')
+    t = F(fr(MT), bob=(0, 0, 0), lean=(0, NS_LEAN), ln='ns-near', lf='ns-far', an=band(*NS_AN), af=band(NS_AN[0] + 6, NS_AN[1] + 6), expr='squint',
+          rot=(270, NS_TOP_DX, NS_TOP_DY, False))
+    b = F(fr(MB), ln='nsb-near', lf='nsb-far', an=band(*NS_BAN), af=band(NS_BAN[0] + 5, NS_BAN[1] + 5), expr='pain')
     A = breathe(t, amp=((0, 0, 0), (0, 0, 0), (0, 0, 1), (0, 0, 1)), arms=[(0, 0), (0, 0), (-2, 0), (-2, 0)])
     B = breathe(b, amp=((0, 0, 0), (0, 1, 0), (0, 1, 1), (0, 0, 1)), arms=[(0, 0), (2, 0), (2, 2), (0, 2)])
     return tl, bl, A, B
-NS_TOP_DY = -2
+NS_TOP_DY, NS_TOP_DX = 1, 10
+NS_KNEE, NS_ANK = (41, 43), (42, 54)   # upright: thigh forward (hips flexed 90), shin down -> laid chest-down: thigh to the mat, shin along it
+NS_AN = (-120, -140)
+NS_LEAN = 7   # torso shear: upright forward = down once chest-down: the chest sinks onto his chest while the hips stay up over his head
+NS_BAN = (-35, -75)   # bottom: hands framing on the top's near shoulder (upright down = toward his own hips once supine)
 
 def run():
     tl, bl, A, B = specs()

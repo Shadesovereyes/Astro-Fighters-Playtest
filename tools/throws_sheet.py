@@ -981,21 +981,48 @@ def reverselift():
     # 6 over the top, upside down, shoulders to the mat behind the thrower's head; the thrower arched on his upper back
     p.add(F(LIE(), rot=(270, 0, 4, False), root=(-4, 0)), DIVE(u0, 180, -24, **turned, root=(0, 0), expr='pain', an=band(-160, -170), af=band(-150, -165)))
     p.place_b((32, 22), (lambda q: (q[0] - 6, 58))(p.pt_a((32, 14))))
+    #   v1.4: the thrower does not land on his back: still in the air he goes on over, upside down, chest against the back
+    #   of the man's hips, legs high, the lock tight (both inverted mid-air)
+    p.a[-1] = F(T(0), rot=(180, 0, RL_INV_DY, False), lean=(0, 3), root=(-4 + RL_INV_X, 0), expr='squint',
+                ln=RL_TRAIL[0], lf=RL_TRAIL[1]); p.oa = (p.oa[0] + RL_INV_X, p.oa[1])
     _lock(p, pt=BELT, label='still locked')
     # 7 both inverted: the man stacked on his shoulders, hips up inside the lock; the thrower comes over the top of him in
     #   the air, chest down across his upturned hips, head past them, legs still trailing high: the lock never opens
+    stack = dict(ln=p.leg('b', 'stack-n', (33, 44), (40, 47), 'toe30k', bend=-1), lf=p.leg('b', 'stack-f', (31, 44), (38, 48), 'toe30k', bend=-1))
     ra, _ = _at(p, RL_ROLL, 0)
-    p.add(NST(0, rot=(270, 10, RL_ROLL_DY, False), root=ra, expr='squint'),
-          DIVE(u0, 180, -24, **turned, root=(0, 0), expr='pain', an=band(-160, -170), af=band(-150, -165),
-               ln=p.leg('b', 'stack-n', (33, 44), (40, 47), 'toe30k', bend=-1), lf=p.leg('b', 'stack-f', (31, 44), (38, 48), 'toe30k', bend=-1)))   # knees folded to his chest
-    # 8 IMPACT (the slam): both crash down together, the man flat on his back, the thrower stacked chest to chest: North-South
+    p.add(NST(0, rot=(270, 10, RL_ROLL_DY, False), lean=(0, 0), ln=RL_TRAIL[0], lf=RL_TRAIL[1], root=ra, expr='squint'),
+          DIVE(u0, 180, -24, **turned, root=(0, 0), expr='pain', an=band(-160, -170), af=band(-150, -165), **stack))   # knees folded to his chest
+    # 8 coming down together: his legs fold on over, the thrower's chest dropping onto his hips, knees swinging down
+    ra, _ = _at(p, RL_ROLL - 3, 0)
+    p.add(NST(0, rot=(270, 10, RL_ROLL_DY // 2, False), lean=(0, 3), ln=RL_SWING[0], lf=RL_SWING[1], root=ra, expr='squint'),
+          DIVE(u0, 180, -24, **turned, root=(0, 0), expr='pain', an=band(-160, -170), af=band(-150, -165), **RL_FOLD))
+    # 9 IMPACT (the slam): his shoulders and back hit flat, hips still up in the lock, legs in the air (stacked); the thrower's
+    #   chest crashes onto his, knees not yet down
     ra, rb = _at(p, RL_NS, 27 - (RL_NS + NS_DX))
-    p.add(NST(0, root=ra), NSB(0, root=(rb[0], -p.ob[1]), expr='pain')); p.ob = (p.ob[0], 0)
-    for k in range(1, 4): p.add(NST(k), NSB(k))
-    LAYFROM['ReverseLift'] = 8
-    return p.a, p.b, 8, 'Reverse Lift', 'NorthSouth', {2: [('puff', (36, 62))], 8: [('dustBig', (RL_DUST, 63))]}, [4]
+    p.add(NST(0, root=ra, lean=(0, 4), ln=RL_SWING[0], lf=RL_SWING[1], rot=(270, 10, -1, False), expr='squint'),
+          NSB(0, root=(rb[0], -p.ob[1]), expr='pain', **RL_UP)); p.ob = (p.ob[0], 0)
+    # 10 the weight settles: his legs come down, knees up; the thrower's knees reach the mat behind his head
+    p.add(NST(0, lean=(0, 5)), NSB(0, expr='pain'))
+    # 11-14 chest pressure, the lock tight round his hips: North-South (the idle)
+    for k in range(4): p.add(NST(k), NSB(k))
+    LAYFROM['ReverseLift'] = 7
+    return p.a, p.b, 9, 'Reverse Lift', 'NorthSouth', {2: [('puff', (36, 62))], 9: [('dustBig', (RL_DUST, 63))]}, [4]
 
 RL_ROLL, RL_ROLL_DY, RL_NS, RL_DUST = -41, -12, -46, 0   # tuned on the preview
+RL_INV_X, RL_INV_DY = -20, -18
+def _rl_legs():   # thrower trailing / swinging legs, receiver folded / tabletop legs (band legs solved by contact.leg_to)
+    import contact as _ct
+    def L(name, hip, ank, foot='toe30k', bend=1, who='a'):
+        q = _ct.leg_to(name, hip, ank, foot, bend); (NEW_A if who == 'a' else NEW_B).append(q); return name
+    trail = (L('rl-trail-n', (33, 42), (36, 61), 'levelR'), L('rl-trail-f', (31, 42), (34, 61), 'levelR'))              # legs straight back, in the air
+    swing = (L('rl-swing-n', (33, 42), (40, 57), 'levelR', -1), L('rl-swing-f', (31, 42), (38, 58), 'levelR', -1))     # knees dropping toward the mat
+    fold = dict(ln=L('rl-fold-n', (33, 44), (44, 45), 'toe30k', -1, 'b'), lf=L('rl-fold-f', (31, 44), (42, 46), 'toe30k', -1, 'b'))   # knees past his chest
+    def K(name, hx, hr, kx, kr, ax, ar, foot):
+        NEW_B.append({'name': name, 'construction': 'band', 'hipX': hx, 'hipRow': hr, 'kneeX': kx, 'kneeRow': kr, 'ankle': [ax, ar], 'foot': foot}); return name
+    up = dict(ln=K('rl-up-n', 32, 42, 43, 42, 44, 52, 'pointDL'), lf=K('rl-up-f', 31, 42, 42, 43, 43, 53, 'pointDL'))   # supine: thighs straight up, shins level over his chest (stacked, hips in the lock)
+    half = dict(ln=L('rl-half-n', (32, 42), (40, 55), 'pointDL', 1, 'b'), lf=L('rl-half-f', (31, 42), (39, 56), 'pointDL', 1, 'b'))  # coming down to knees up
+    return trail, swing, fold, up, half
+RL_TRAIL, RL_SWING, RL_FOLD, RL_UP, RL_HALF = _rl_legs()
 
 ROWS['ReverseLift'] = reverselift; INTENT['ReverseLift'] = reverselift.__doc__
 

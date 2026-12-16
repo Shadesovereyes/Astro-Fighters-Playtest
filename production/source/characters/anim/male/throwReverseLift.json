@@ -3,7 +3,7 @@
   "body": "male",
   "state": "throwReverseLift",
   "status": "E/W candidate v1 2026-12-14 (Reverse Lift, thrower), awaiting user approval; S/N to author",
-  "frames": 12,
+  "frames": 15,
   "fps": 12,
   "sourceDirection": "E",
   "directions": [
@@ -113,6 +113,9 @@
       1,
       0,
       0,
+      1,
+      0,
+      0,
       0,
       0,
       0,
@@ -127,6 +130,9 @@
       0,
       -2,
       0,
+      1,
+      0,
+      0,
       0,
       0,
       0,
@@ -139,6 +145,9 @@
       2,
       4,
       1,
+      0,
+      0,
+      2,
       0,
       0,
       0,
@@ -165,6 +174,9 @@
         0,
         0,
         0,
+        0,
+        0,
+        0,
         0
       ],
       "head": [
@@ -174,12 +186,15 @@
         -5,
         -10,
         0,
+        3,
         0,
-        2,
-        2,
-        2,
-        2,
-        2
+        3,
+        4,
+        5,
+        7,
+        7,
+        7,
+        7
       ]
     }
   },
@@ -211,15 +226,27 @@
         0
       ],
       [
-        -4,
+        -24,
         0
       ],
       [
-        -32,
+        -12,
         0
       ],
       [
-        -5,
+        -3,
+        0
+      ],
+      [
+        -2,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
         0
       ],
       [
@@ -261,15 +288,27 @@
         0
       ],
       [
-        4,
+        24,
         0
       ],
       [
-        32,
+        12,
         0
       ],
       [
-        5,
+        3,
+        0
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
         0
       ],
       [
@@ -1303,26 +1342,78 @@
         "construction": "band",
         "hipX": 33,
         "hipRow": 42,
-        "kneeX": 36,
-        "kneeRow": 51,
+        "kneeX": 41,
+        "kneeRow": 43,
         "ankle": [
-          39,
-          59
+          42,
+          54
         ],
-        "foot": "pointDR"
+        "foot": "levelR"
       },
       {
         "name": "ns-far",
         "construction": "band",
         "hipX": 31,
         "hipRow": 42,
+        "kneeX": 39,
+        "kneeRow": 44,
+        "ankle": [
+          40,
+          55
+        ],
+        "foot": "levelR"
+      },
+      {
+        "name": "rl-trail-n",
+        "construction": "band",
+        "hipX": 33,
+        "hipRow": 42,
         "kneeX": 34,
-        "kneeRow": 51,
+        "kneeRow": 49,
+        "ankle": [
+          35,
+          56
+        ],
+        "foot": "levelR"
+      },
+      {
+        "name": "rl-trail-f",
+        "construction": "band",
+        "hipX": 31,
+        "hipRow": 42,
+        "kneeX": 32,
+        "kneeRow": 49,
+        "ankle": [
+          33,
+          56
+        ],
+        "foot": "levelR"
+      },
+      {
+        "name": "rl-swing-n",
+        "construction": "band",
+        "hipX": 33,
+        "hipRow": 42,
+        "kneeX": 36,
+        "kneeRow": 48,
+        "ankle": [
+          39,
+          55
+        ],
+        "foot": "levelR"
+      },
+      {
+        "name": "rl-swing-f",
+        "construction": "band",
+        "hipX": 31,
+        "hipRow": 42,
+        "kneeX": 34,
+        "kneeRow": 48,
         "ankle": [
           37,
-          59
+          55
         ],
-        "foot": "pointDR"
+        "foot": "levelR"
       }
     ],
     "near": [
@@ -1332,7 +1423,10 @@
       1,
       1,
       39,
-      39,
+      59,
+      59,
+      61,
+      61,
       57,
       57,
       57,
@@ -1346,7 +1440,10 @@
       0,
       0,
       40,
-      40,
+      60,
+      60,
+      62,
+      62,
       58,
       58,
       58,
@@ -1420,50 +1517,74 @@
       },
       {
         "construction": "band",
-        "angle": -156,
+        "angle": -72,
         "elbow": {
           "at": 8,
-          "angle": -156
+          "angle": -72
         }
       },
       {
         "construction": "band",
-        "angle": -105,
+        "angle": -120,
         "elbow": {
           "at": 8,
-          "angle": -125
+          "angle": -140
         }
       },
       {
         "construction": "band",
-        "angle": -105,
+        "angle": -120,
         "elbow": {
           "at": 8,
-          "angle": -125
+          "angle": -140
         }
       },
       {
         "construction": "band",
-        "angle": -105,
+        "angle": -120,
         "elbow": {
           "at": 8,
-          "angle": -125
+          "angle": -140
         }
       },
       {
         "construction": "band",
-        "angle": -107,
+        "angle": -120,
         "elbow": {
           "at": 8,
-          "angle": -125
+          "angle": -140
         }
       },
       {
         "construction": "band",
-        "angle": -107,
+        "angle": -120,
         "elbow": {
           "at": 8,
-          "angle": -125
+          "angle": -140
+        }
+      },
+      {
+        "construction": "band",
+        "angle": -120,
+        "elbow": {
+          "at": 8,
+          "angle": -140
+        }
+      },
+      {
+        "construction": "band",
+        "angle": -122,
+        "elbow": {
+          "at": 8,
+          "angle": -140
+        }
+      },
+      {
+        "construction": "band",
+        "angle": -122,
+        "elbow": {
+          "at": 8,
+          "angle": -140
         }
       }
     ],
@@ -1518,50 +1639,74 @@
       },
       {
         "construction": "band",
-        "angle": -155,
+        "angle": -70,
         "elbow": {
           "at": 8,
-          "angle": -155
+          "angle": -70
         }
       },
       {
         "construction": "band",
-        "angle": -100,
+        "angle": -114,
         "elbow": {
           "at": 8,
-          "angle": -120
+          "angle": -134
         }
       },
       {
         "construction": "band",
-        "angle": -100,
+        "angle": -114,
         "elbow": {
           "at": 8,
-          "angle": -120
+          "angle": -134
         }
       },
       {
         "construction": "band",
-        "angle": -100,
+        "angle": -114,
         "elbow": {
           "at": 8,
-          "angle": -120
+          "angle": -134
         }
       },
       {
         "construction": "band",
-        "angle": -100,
+        "angle": -114,
         "elbow": {
           "at": 8,
-          "angle": -120
+          "angle": -134
         }
       },
       {
         "construction": "band",
-        "angle": -100,
+        "angle": -114,
         "elbow": {
           "at": 8,
-          "angle": -120
+          "angle": -134
+        }
+      },
+      {
+        "construction": "band",
+        "angle": -114,
+        "elbow": {
+          "at": 8,
+          "angle": -134
+        }
+      },
+      {
+        "construction": "band",
+        "angle": -114,
+        "elbow": {
+          "at": 8,
+          "angle": -134
+        }
+      },
+      {
+        "construction": "band",
+        "angle": -114,
+        "elbow": {
+          "at": 8,
+          "angle": -134
         }
       }
     ],
@@ -1665,6 +1810,9 @@
       "bandFollowsBody": true,
       "sway": {
         "E": [
+          -1,
+          -1,
+          -1,
           -1,
           -1,
           -1,
@@ -2452,7 +2600,7 @@
     "layeringRule": "the clinch layers until the Mount/Guard layering starts",
     "landing": "NorthSouth",
     "mountLayering": {
-      "fromFrame": 8,
+      "fromFrame": 7,
       "order": [
         "northSouthBottom far-arm, body, clothing, hair, eyes (flat under the attacker)",
         "northSouthTop far-arm, body, clothing, hair, eyes (chest down over the defender)",
@@ -2469,6 +2617,9 @@
     false,
     false,
     false,
+    true,
+    true,
+    true,
     true,
     true,
     true,
@@ -2491,7 +2642,10 @@
         8,
         9,
         10,
-        11
+        11,
+        12,
+        13,
+        14
       ],
       "fps": 12,
       "next": "northSouthTop"
@@ -2534,14 +2688,14 @@
       },
       {
         "frame": 8,
+        "type": "startup"
+      },
+      {
+        "frame": 9,
         "type": "active",
         "move": "throwReverseLift",
         "damage": "throw",
         "effect": "lift to North-South (user North-South top, target North-South bottom)"
-      },
-      {
-        "frame": 9,
-        "type": "recovery"
       },
       {
         "frame": 10,
@@ -2549,6 +2703,18 @@
       },
       {
         "frame": 11,
+        "type": "recovery"
+      },
+      {
+        "frame": 12,
+        "type": "recovery"
+      },
+      {
+        "frame": 13,
+        "type": "recovery"
+      },
+      {
+        "frame": 14,
         "type": "recovery"
       }
     ],
@@ -2587,14 +2753,14 @@
       },
       {
         "frame": 8,
+        "type": "startup"
+      },
+      {
+        "frame": 9,
         "type": "active",
         "move": "throwReverseLift",
         "damage": "throw",
         "effect": "lift to North-South (user North-South top, target North-South bottom)"
-      },
-      {
-        "frame": 9,
-        "type": "recovery"
       },
       {
         "frame": 10,
@@ -2602,6 +2768,18 @@
       },
       {
         "frame": 11,
+        "type": "recovery"
+      },
+      {
+        "frame": 12,
+        "type": "recovery"
+      },
+      {
+        "frame": 13,
+        "type": "recovery"
+      },
+      {
+        "frame": 14,
         "type": "recovery"
       }
     ]
@@ -2690,6 +2868,9 @@
         "squint",
         "squint",
         "squint",
+        "squint",
+        "squint",
+        "squint",
         "squint"
       ]
     },
@@ -2707,6 +2888,9 @@
       0,
       0,
       0,
+      270,
+      180,
+      270,
       270,
       270,
       270,
@@ -2727,6 +2911,9 @@
       10,
       10,
       10,
+      10,
+      10,
+      10,
       10
     ],
     "dy": [
@@ -2736,14 +2923,20 @@
       0,
       0,
       -10,
-      4,
+      -18,
       -12,
-      -2,
-      -2,
-      -2,
-      -2
+      -6,
+      -1,
+      1,
+      1,
+      1,
+      1,
+      1
     ],
     "groundSnap": [
+      false,
+      false,
+      false,
       false,
       false,
       false,
@@ -2774,7 +2967,7 @@
         ]
       },
       {
-        "frame": 8,
+        "frame": 9,
         "splash": [
           {
             "pattern": "dustBig",

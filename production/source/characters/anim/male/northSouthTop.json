@@ -136,10 +136,10 @@
         0
       ],
       "head": [
-        2,
-        2,
-        2,
-        2
+        7,
+        7,
+        7,
+        7
       ]
     }
   },
@@ -548,26 +548,26 @@
         "construction": "band",
         "hipX": 33,
         "hipRow": 42,
-        "kneeX": 36,
-        "kneeRow": 51,
+        "kneeX": 41,
+        "kneeRow": 43,
         "ankle": [
-          39,
-          59
+          42,
+          54
         ],
-        "foot": "pointDR"
+        "foot": "levelR"
       },
       {
         "name": "ns-far",
         "construction": "band",
         "hipX": 31,
         "hipRow": 42,
-        "kneeX": 34,
-        "kneeRow": 51,
+        "kneeX": 39,
+        "kneeRow": 44,
         "ankle": [
-          37,
-          59
+          40,
+          55
         ],
-        "foot": "pointDR"
+        "foot": "levelR"
       }
     ],
     "near": [
@@ -601,68 +601,68 @@
     "near": [
       {
         "construction": "band",
-        "angle": -105,
+        "angle": -120,
         "elbow": {
           "at": 8,
-          "angle": -125
+          "angle": -140
         }
       },
       {
         "construction": "band",
-        "angle": -105,
+        "angle": -120,
         "elbow": {
           "at": 8,
-          "angle": -125
+          "angle": -140
         }
       },
       {
         "construction": "band",
-        "angle": -107,
+        "angle": -122,
         "elbow": {
           "at": 8,
-          "angle": -125
+          "angle": -140
         }
       },
       {
         "construction": "band",
-        "angle": -107,
+        "angle": -122,
         "elbow": {
           "at": 8,
-          "angle": -125
+          "angle": -140
         }
       }
     ],
     "far": [
       {
         "construction": "band",
-        "angle": -100,
+        "angle": -114,
         "elbow": {
           "at": 8,
-          "angle": -120
+          "angle": -134
         }
       },
       {
         "construction": "band",
-        "angle": -100,
+        "angle": -114,
         "elbow": {
           "at": 8,
-          "angle": -120
+          "angle": -134
         }
       },
       {
         "construction": "band",
-        "angle": -100,
+        "angle": -114,
         "elbow": {
           "at": 8,
-          "angle": -120
+          "angle": -134
         }
       },
       {
         "construction": "band",
-        "angle": -100,
+        "angle": -114,
         "elbow": {
           "at": 8,
-          "angle": -120
+          "angle": -134
         }
       }
     ],
@@ -1664,10 +1664,10 @@
       10
     ],
     "dy": [
-      -2,
-      -2,
-      -2,
-      -2
+      1,
+      1,
+      1,
+      1
     ],
     "groundSnap": [
       false,
