@@ -4767,18 +4767,22 @@ CLIPS['blizzard'] = ('Blizzard', 10, _B2[2].replace('Blizzard v2 (', 'Blizzard v
 def _silhK(state, k, L=8):   # the shadow figure with a knife held forward in the near hand: a dark blade (smoky edge) with an ice-white cutting edge and tip
     from PIL import Image
     d = D + state + '/'; row = load(D + state + '.json')['directions'].index('E'); m = [[0] * 64 for _ in range(64)]; eye = set()
+    import json as _js
+    try: _am = _js.load(open(d + "animation.json"))
+    except Exception: _am = {}
+    C = (_am.get('frameSize') or [64])[0]; cx, cy = _am.get('cellOrigin') or (0, 0)   # wide draw cells (2026-12-15): read the 64 px frame inside the cell
     for n in ('body.png', 'far-arm.png', 'male-gi.png', 'arms.png', 'fade-hair.png'):
         if not os.path.exists(d + n): continue
         px = Image.open(d + n).convert('RGBA').load()
         for y in range(64):
             for x in range(64):
-                if px[k * 64 + x, row * 64 + y][3]: m[y][x] = 1
+                if px[k * C + cx + x, row * C + cy + y][3]: m[y][x] = 1
     ap = Image.open(d + 'arms.png').convert('RGBA').load()
-    arm = [(x, y) for y in range(64) for x in range(64) if ap[k * 64 + x, row * 64 + y][3]]
+    arm = [(x, y) for y in range(64) for x in range(64) if ap[k * C + cx + x, row * C + cy + y][3]]
     hx, hy = max(arm, key=lambda q: (q[0], -q[1]))
     ep = d + 'brown-eyes.png'
     if os.path.exists(ep):
-        px = Image.open(ep).convert('RGBA').load(); eye = {(x, y) for y in range(64) for x in range(64) if px[k * 64 + x, row * 64 + y][3]}
+        px = Image.open(ep).convert('RGBA').load(); eye = {(x, y) for y in range(64) for x in range(64) if px[k * C + cx + x, row * C + cy + y][3]}
     knife = {}
     knife[(hx + 1, hy)] = 'x'; knife[(hx + 1, hy + 1)] = 'x'   # the grip in the fist, a guard
     knife[(hx + 1, hy - 1)] = 'x'

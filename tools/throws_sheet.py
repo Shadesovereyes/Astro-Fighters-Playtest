@@ -839,6 +839,178 @@ OVER['YokoWakareArmbar'] = [4, 5, 6, 7, 8, 9]
 ROWS['YokoWakareArmbar'] = yokowakare_armbar; INTENT['YokoWakareArmbar'] = yokowakare_armbar.__doc__
 
 # thrown and lying fighters draw in a 96 px cell (Christopher 2026-12-15); throws_pipeline.sh ends with tools/widen.py
+# ======================= lifts (2026-12-16): Greco Suplex, Reverse Lift, Ura-Nage, Lateral Drop ==========================
+# Study: /mnt/project-files/balance-sheet/lifts-study-v1.md. Separators from the approved Suplex (lift, turn him over and
+# slam him in FRONT, follow into Mount): the Greco Suplex arches BACK and throws him over the thrower's own head; the Reverse
+# Lift takes him from behind (back to chest) and twists him over; Ura-Nage is a sacrifice: the thrower falls flat and stays
+# down; the Lateral Drop throws him over the hip to the side and lands chest to chest across him (Side Control).
+BACKW = (27, 39)      # the small of his back (body lock: both hands meet here)
+BACKC = (28, 31)      # between the shoulder blades
+HIPB = (28, 45)       # the back of the hip / seat
+UPLIFT = lambda: dict(ln='dangle-near', lf='dangle-far')
+KNEE_DROP = dict(ln='ms-wide-lead', lf='ms-wide-rear')
+
+def _lock(p, bend=-1, pt=BACKW, label='body lock'):
+    p.hand('a', 'an', 'b', pt, bend=bend, label=label); p.hand('a', 'af', 'b', (pt[0] + 1, pt[1] + 1), bend=bend)
+
+def _mount_tail(p, cum_a, cum_b):
+    """after the landing: the thrower comes up on his knees over him and drops onto the hips (the approved Gator Roll
+    tail: kneel, sit, mountTop); the receiver under it lies flat and settles into mountBottom"""
+    a1, b1 = gatorroll()[:2]
+    ra, rb = _at(p, cum_a, cum_b)
+    p.add(F(a1[5], root=ra), F(b1[5], root=rb))
+    for i in range(6, len(a1)): p.add(F(a1[i]), F(b1[i]))
+
+def grecosuplex():
+    """Greco Suplex (belly to belly): both arms locked round his body under the arms, chest to chest; the thrower drops
+    his level and steps his hips in under him, then explodes up and back: legs drive, he arches so hard his feet leave the
+    mat and he flies back horizontal, the man carried over the top of his own head; the man lands upside down on his
+    shoulders behind the thrower's head and goes flat on his back; the thrower keeps the arch going over his shoulder,
+    comes up on his knees over him and drops onto the hips into Mount"""
+    p = Pair('GrecoSuplex')
+    p.add(T(0), U(0, root=(0, 0)))
+    # 1 level change: knees bend, hips under him, both arms slip under his arms round the body
+    p.add(F(T(0), **KNEE_DROP, bob=(5, 6, 5), lean=(0, 3), root=(5, 0)), F(U(0), lean=(0, 2), root=(0, 0)))
+    _lock(p)
+    # 2 hips in: chest to chest, the lock tight, his weight comes onto the thrower's chest
+    p.add(F(T(0), **KNEE_DROP, bob=(6, 7, 6), lean=(-1, -1), root=(3, 0)), F(U(0), lean=(0, 4), root=(1, 0), expr='squint'))
+    _lock(p)
+    # 3 the lift: legs drive straight, chest up, his feet leave the mat
+    p.add(F(T(0), bob=(0, -1, 0), lean=(-1, -6), root=(0, 0)), F(U(0), **UPLIFT(), lean=(0, 3), root=(2, -12), expr='squint'))
+    _lock(p)
+    # 4 the arch: the thrower throws his head back, the man tips back over him, legs swinging up (onion)
+    p.add(F(T(0), bob=(0, -2, 0), lean=(-1, -10), root=(-2, 0)), F(U(0), **UPLIFT(), lean=(1, 10), root=(2, -8), expr='pain'))
+    _lock(p)
+    # 5 airborne: the thrower horizontal in the air (on his back, head behind him), the man belly down on top of him, head first
+    p.add(F(LIE(), rot=(270, 0, -10, False), ln='lying-near', root=(-6, 0)), DIVE(U(0), 90, 0, root=(0, 0), expr='pain', **UPLIFT()))
+    p.place_b(CHEST, (lambda q: (q[0] - 10, q[1] - 9))(p.pt_a(CHEST)))
+    _lock(p, pt=BACKC)
+    # 6 the man's shoulders hit first behind the thrower's head (upside down); the thrower lands on his upper back, arched
+    bridge = {}   # the approved mountBottom legs: knees up, feet planted, hips off the mat (the bridge)
+    p.add(F(LIE(), rot=(270, 0, 4, False), **bridge, root=(-4, 0)), DIVE(U(0), 180, -24, root=(0, 0), expr='pain', an=band(-160, -170), af=band(-150, -165)))
+    p.place_b((32, 22), (lambda q: (q[0] - 6, 58))(p.pt_a((32, 14))))
+    _lock(p, pt=BACKC, label='still locked')
+    # 7 IMPACT: flat on his back beyond the thrower's head; the thrower rolls back over his shoulder, knees tucked
+    ra, rb = _at(p, -16, 57)
+    p.add(F(T(0), ln=p.leg('a', 'roll-n', (33, 44), (42, 46), 'toe30k', bend=-1), lf=p.leg('a', 'roll-f', (31, 44), (40, 47), 'toe30k', bend=-1),
+            an=band(-150, -170), af=band(-140, -160), expr='squint', rot=(180, 0, 0, True), root=ra),
+          F(U(6), root=(rb[0], -p.ob[1]), expr='pain')); p.ob = (p.ob[0], 0)
+    _mount_tail(p, -28, 57)
+    LAYFROM['GrecoSuplex'] = 8
+    return p.a, p.b, 7, 'Greco Suplex', 'Mount', {1: [('puff', (36, 62))], 6: [('dustBig', (10, 63))]}, [4]
+
+ROWS['GrecoSuplex'] = grecosuplex; INTENT['GrecoSuplex'] = grecosuplex.__doc__
+
+def uranage():
+    """Ura-Nage (back throw, a counter): he steps in to attack; the thrower drops his hips well below the man's belt, the
+    near arm wraps round the small of his back and the far palm goes flat on his belly; legs and hips drive up and through
+    as the thrower throws himself straight backward: the man is scooped up over the thrower's near shoulder, upside down,
+    and slammed flat on his back beyond the thrower's head. The thrower lands flat on his own back (a sacrifice: no bridge,
+    no turn), then sits up, posts and rises facing him (Prone)"""
+    p = Pair('UraNage')
+    p.add(T(0), U(0, root=(0, 0)))
+    # 1 he steps in to attack, weight coming forward onto the lead foot
+    p.add(F(T(0), lean=(0, 1), root=(0, 0)), F(U(0), lean=(0, 6), bob=(1, 2, 1), root=(3, 0)))
+    # 2 drops the hips well under his belt: near arm round the small of his back, far palm flat on his belly
+    p.add(F(T(0), **KNEE_DROP, bob=(8, 10, 8), lean=(0, 4), root=(5, 0)), F(U(0), lean=(0, 5), root=(0, 0), expr='squint'))
+    p.hand('a', 'an', 'b', BACKW, bend=-1, label='arm round the back'); p.hand('a', 'af', 'b', BELT, bend=1, label='palm on the belly')
+    # 3 the scoop: legs drive, hips thrust up and forward under him, he is lifted off the mat and tipped back onto the shoulder
+    p.add(F(T(0), bob=(1, 1, 1), lean=(-1, -7), root=(0, 0)), F(U(0), **UPLIFT(), lean=(0, -6), root=(0, -12), expr='squint'))
+    p.place_b(BELT, (lambda q: (q[0] + 3, q[1] + 2))(p.pt_a((37, 34))))          # his belly on the thrower's chest, lifted
+    p.hand('a', 'an', 'b', BACKW, bend=-1); p.hand('a', 'af', 'b', BELT, bend=1)
+    # 4 falling straight back: the thrower horizontal, the man over his near shoulder, head first behind him (onion)
+    p.add(F(LIE(), rot=(270, 0, -2, False), ln='lying-near', root=(-6, 0), expr='squint'), DIVE(U(0), 90, 0, root=(0, 0), expr='pain', **UPLIFT()))
+    p.place_b(BELT, (lambda q: (q[0] - 2, q[1] - 10))(p.pt_a((32, 30))))
+    p.hand('a', 'an', 'b', BACKW, bend=-1); p.hand('a', 'af', 'b', BELT, bend=1)
+    # 5 the thrower's back hits; the man upside down above the thrower's head, the palm still driving him over
+    p.add(F(LIE(), ln='lying-near', root=(-2, 0)), DIVE(U(0), 180, -24, root=(0, 0), expr='pain', an=band(-160, -170), af=band(-150, -165)))
+    p.place_b((32, 22), (lambda q: (q[0] - 8, 56))(p.pt_a((32, 14))))          # his shoulders just past the thrower's head
+    p.hand('a', 'af', 'b', BELT, bend=-1, label='palm drives him over')
+    # 6 IMPACT: flat on his back beyond the thrower's head, arm slapping the mat
+    ra, rb = _at(p, -8, 83)   # head to head: his pivot ~48 px behind the thrower's
+    p.add(F(LIE(), ln='lying-near', an=band(-150, -165), af=band(-140, -160), root=ra), F(U(8), root=(rb[0], -p.ob[1]), an=band(45, 45), expr='pain')); p.ob = (p.ob[0], 0)
+    # 7 held
+    p.add(F(LIE(), ln='lying-near', an=band(-10, -10), af=band(-20, -20)), F(U(8), root=(0, 0), an=band(30, 30)))
+    # 8 sits up, 9 onto the near knee facing him, posting, 10-11 rises into the guard
+    p.add(F(T(0), flip=True, bob=(14, 15, 14), lean=(-1, -4), ln='kneel-near', lf='kneel-far', an=band(-30, -20), af=band(20, 10), root=(-2, 0)), F(U(9), root=(0, 0)))
+    p.add(F(T(0), flip=True, bob=(10, 11, 10), lean=(0, 4), ln='kneel-near', lf='kneel-far', an=band(-20, -10), af=band(-60, -80), root=(-2, 0)), F(U(10), root=(0, 0)))
+    p.add(F(T(10), root=(-4, 0)), F(U(11), root=(0, 0)))
+    p.add(F(T(12), root=(-2, 0)), F(U(12), root=(0, 0)))
+    return p.a, p.b, 6, 'Ura-Nage', 'Prone', {2: [('puff', (36, 62))], 5: [('dustBig', (20, 63))]}, [4]
+
+ROWS['UraNage'] = uranage; INTENT['UraNage'] = uranage.__doc__
+
+def reverselift():
+    """Reverse Lift (Greco, from behind): he turns his back to step in for a hip throw; the thrower sinks in behind him,
+    chest to his back, and locks both hands round his belly; hips thrust up under his seat and lift him clear, his feet
+    dangling; then the reverse: the thrower arches backward and throws him back over his own head, back to chest, the man
+    upside down; as he goes over he twists toward the mat and lands flat on his back beyond the thrower's head; the
+    thrower rolls through over his shoulder, comes up on his knees over him and drops onto the hips into Mount"""
+    p = Pair('ReverseLift')
+    t0 = T(0); u0 = U(0); turned = dict(flip=True)
+    waist = dict(an=band(-45, -95), af=band(-50, -100))
+    sink = dict(ln='ms-wide-lead', lf='ms-wide-rear')
+    p.add(t0, F(u0, root=(0, 0)))
+    # 1 he turns in for his own hip throw, his back coming to the thrower's chest
+    p.add(F(t0), F(u0, **turned, root=(8, 0), bob=(1, 2, 1), lean=(0, 3), expr=None))
+    # 2 hip in; the thrower sinks behind him, chest to his back, both hands locking round his belly
+    p.add(F(t0, **sink, bob=(4, 5, 4), lean=(0, 3), root=(3, 0)), F(u0, **turned, root=(3, 0), bob=(2, 3, 2), lean=(0, 4), expr='squint'))
+    _lock(p, bend=1, pt=BELT, label='hands locked round the belly')
+    # 3 the lift: hips thrust up under his seat, he comes off the mat, legs dangling
+    p.add(F(t0, bob=(1, 0, 1), lean=(-1, -5), root=(0, 0)), F(u0, **turned, **UPLIFT(), root=(0, -12), lean=(0, -2), expr='squint'))
+    p.place_b(HIPB, (lambda q: (q[0] + 2, q[1] - 2))(p.pt_a((37, 42))))           # his seat on the thrower's hips
+    _lock(p, bend=1, pt=BELT)
+    # 4 the reverse: the thrower throws his head back, the man tipping back over him, feet swinging up (onion)
+    p.add(F(t0, bob=(0, -2, 0), lean=(-1, -10), root=(-2, 0)), F(u0, **turned, **UPLIFT(), root=(0, -6), lean=(1, -10), expr='pain'))
+    _lock(p, bend=1, pt=BELT)
+    # 5 airborne: the thrower horizontal, the man on his back on top of him (back to chest), head first over the head
+    p.add(F(LIE(), rot=(270, 0, -10, False), ln='lying-near', root=(-6, 0)), DIVE(u0, 90, 0, **turned, root=(0, 0), expr='pain', **UPLIFT()))
+    p.place_b(BACKC, (lambda q: (q[0] - 10, q[1] - 3))(p.pt_a(CHEST)))           # his back on the thrower's chest
+    _lock(p, pt=BELT)
+    # 6 over the top, upside down, shoulders to the mat behind the thrower's head; the thrower lands arched on his upper back
+    p.add(F(LIE(), rot=(270, 0, 4, False), root=(-4, 0)), DIVE(u0, 180, -24, **turned, root=(0, 0), expr='pain', an=band(-160, -170), af=band(-150, -165)))
+    p.place_b((32, 22), (lambda q: (q[0] - 6, 58))(p.pt_a((32, 14))))
+    _lock(p, pt=BELT, label='still locked')
+    # 7 IMPACT: he twists as he comes down and lands flat on his back; the thrower rolls over his shoulder, knees tucked
+    ra, rb = _at(p, -16, 57)
+    p.add(F(T(0), ln=p.leg('a', 'roll-n', (33, 44), (42, 46), 'toe30k', bend=-1), lf=p.leg('a', 'roll-f', (31, 44), (40, 47), 'toe30k', bend=-1),
+            an=band(-150, -170), af=band(-140, -160), expr='squint', rot=(180, 0, 0, True), root=ra),
+          F(U(6), root=(rb[0], -p.ob[1]), expr='pain')); p.ob = (p.ob[0], 0)
+    _mount_tail(p, -28, 57)
+    LAYFROM['ReverseLift'] = 8
+    return p.a, p.b, 7, 'Reverse Lift', 'Mount', {2: [('puff', (36, 62))], 6: [('dustBig', (10, 63))]}, [4]
+
+ROWS['ReverseLift'] = reverselift; INTENT['ReverseLift'] = reverselift.__doc__
+
+def lateraldrop():
+    """Lateral Drop (Greco, over-under): an underhook round his back and an overhook trapping his arm, chest to chest;
+    the thrower steps his near foot deep in past the man's feet and drops his hips under the man's hips, lifting him onto
+    the hip; then he twists and throws his whole body down with him, still chest to chest: the man is taken off his feet
+    and driven over backward in a low flat arc (no lift overhead, never upside down) onto his back, and the thrower lands
+    on top of him, chest across his chest, in Side Control"""
+    p = Pair('LateralDrop')
+    p.add(T(0), U(0, root=(0, 0)))
+    # 1 over-under, the near foot steps deep in past his feet, knees bending
+    p.add(F(T(0), **KNEE_DROP, bob=(5, 6, 5), lean=(0, 4), root=(7, 0)), F(U(0), lean=(0, 2), root=(0, 0)))
+    p.hand('a', 'an', 'b', BACKC, bend=-1, label='underhook'); p.hand('a', 'af', 'b', SLEEVE, bend=1, label='overhook')
+    # 2 hips under his hips: he is lifted onto the thrower's hip, bent back over it
+    p.add(F(T(0), **KNEE_DROP, bob=(6, 7, 6), lean=(0, 2), root=(2, 0)), F(U(0), **UPLIFT(), lean=(0, -6), root=(0, -8), expr='squint'))
+    p.place_b(BELT, (lambda q: (q[0] + 3, q[1] - 1))(p.pt_a((36, 40))))
+    p.hand('a', 'an', 'b', BACKC, bend=-1); p.hand('a', 'af', 'b', SLEEVE, bend=1)
+    # 3 the drop: the thrower twists and dives down with him, both flat in the air, chest on chest (onion)
+    p.add(F(T(0), rot=(90, 0, -14, False), ln='lying-near', root=(14, 0), expr='squint'), DIVE(U(0), 270, -6, root=(-4, 0), expr='pain', **UPLIFT()))
+    p.place_b(CHEST, (lambda q: (q[0] + 2, q[1] + 6))(p.pt_a(CHEST)))
+    p.hand('a', 'an', 'b', BACKC, bend=-1); p.hand('a', 'af', 'b', SLEEVE, bend=-1)
+    # 4 IMPACT: flat on his back, the thrower chest across his chest (Side Control)
+    ra, rb = _at(p, 30, -7)
+    p.add(F(SCTOP(0), root=ra), F(SCBOT(0), expr='pain', root=(rb[0], -p.ob[1]))); p.ob = (p.ob[0], 0)
+    for k in range(4): p.add(SCTOP(k), SCBOT(k))
+    LAYFROM['LateralDrop'] = 4
+    return p.a, p.b, 4, 'Lateral Drop', 'SideControl', {1: [('puff', (40, 62))], 4: [('dustBig', (40, 63))]}, [3]
+
+OVER['LateralDrop'] = [3]
+ROWS['LateralDrop'] = lateraldrop; INTENT['LateralDrop'] = lateraldrop.__doc__
+
 WIDE = {'size': 96}
 
 def emit(row):
