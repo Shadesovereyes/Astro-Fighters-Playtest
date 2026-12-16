@@ -178,7 +178,6 @@ def utsurigoshi():
          U(4, root=(26, 0)), U(5), U(6, root=(6, 8)), U(7, root=(2, 0)), U(8), SB(6, **ARMS_BACK), SB(7, **ARMS_BACK)] + [MBOT(k) for k in range(3)]
     return a, b, 8, 'Utsuri Goshi', 'Mount', {}, [6]
 
-LANDX = {}     # rows whose landing dust/impact lines sit elsewhere than x 18 (receiver frame)
 LAYFROM = {}   # rows whose Mount layering starts earlier than act + 3
 OVER = {'IpponSeoiNage': [3], 'MoroteSeoiNage': [3], 'ArmThrow': [3], 'OSotoGari': [2, 3, 4, 5], 'KoUchiGari': [2, 3], 'OUchiGari': [2, 3, 4, 5], 'FiremansCarry': [2], 'KataGuruma': [2]}   # thrower drawn over the man on his back (pair.throwerOverFrames)
 
@@ -984,22 +983,19 @@ def reverselift():
     p.place_b((32, 22), (lambda q: (q[0] - 6, 58))(p.pt_a((32, 14))))
     #   v1.4: the thrower does not land on his back: still in the air he goes on over, upside down, chest against the back
     #   of the man's hips, legs high, the lock tight (both inverted mid-air)
-    p.a[-1] = F(T(0), rot=(180, 0, RL_INV_DY + RL_AIR[0], False), lean=(0, 3), root=(-4 + RL_INV_X, 0), expr='squint',
+    p.a[-1] = F(T(0), rot=(180, 0, RL_INV_DY, False), lean=(0, 3), root=(-4 + RL_INV_X, 0), expr='squint',
                 ln=RL_TRAIL[0], lf=RL_TRAIL[1]); p.oa = (p.oa[0] + RL_INV_X, p.oa[1])
-    #   still in the air: neither touches the mat before the slam (Christopher 2026-12-16 "impact fx seems mis timed": with his
-    #   head already on the mat on frames 6-8 the hit read three frames before the dust)
-    rb6 = p.b[-1]['root']; p.b[-1]['root'] = (rb6[0], rb6[1] + RL_AIR[0]); p.ob = (p.ob[0], p.ob[1] + RL_AIR[0])
     _lock(p, pt=BELT, label='still locked')
     # 7 both inverted: the man stacked on his shoulders, hips up inside the lock; the thrower comes over the top of him in
     #   the air, chest down across his upturned hips, head past them, legs still trailing high: the lock never opens
     stack = dict(ln=p.leg('b', 'stack-n', (33, 44), (40, 47), 'toe30k', bend=-1), lf=p.leg('b', 'stack-f', (31, 44), (38, 48), 'toe30k', bend=-1))
     ra, _ = _at(p, RL_ROLL, 0)
-    p.add(NST(0, rot=(270, 10, RL_ROLL_DY + RL_AIR[1], False), lean=(0, 0), ln=RL_TRAIL[0], lf=RL_TRAIL[1], root=ra, expr='squint'),
-          DIVE(u0, 180, -24, **turned, root=(0, RL_AIR[1] - RL_AIR[0]), expr='pain', an=band(-160, -170), af=band(-150, -165), **stack))   # knees folded to his chest
+    p.add(NST(0, rot=(270, 10, RL_ROLL_DY, False), lean=(0, 0), ln=RL_TRAIL[0], lf=RL_TRAIL[1], root=ra, expr='squint'),
+          DIVE(u0, 180, -24, **turned, root=(0, 0), expr='pain', an=band(-160, -170), af=band(-150, -165), **stack))   # knees folded to his chest
     # 8 coming down together: his legs fold on over, the thrower's chest dropping onto his hips, knees swinging down
     ra, _ = _at(p, RL_ROLL - 3, 0)
-    p.add(NST(0, rot=(270, 10, RL_ROLL_DY // 2 + RL_AIR[2], False), lean=(0, 3), ln=RL_TRAIL[0], lf=RL_TRAIL[1], root=ra, expr='squint'),
-          DIVE(u0, 180, -24, **turned, root=(0, RL_AIR[2] - RL_AIR[1]), expr='pain', an=band(-160, -170), af=band(-150, -165), **RL_FOLD))
+    p.add(NST(0, rot=(270, 10, RL_ROLL_DY // 2, False), lean=(0, 3), ln=RL_TRAIL[0], lf=RL_TRAIL[1], root=ra, expr='squint'),
+          DIVE(u0, 180, -24, **turned, root=(0, 0), expr='pain', an=band(-160, -170), af=band(-150, -165), **RL_FOLD))
     # 9 IMPACT (the slam): his shoulders and back hit flat, hips still up in the lock, legs in the air (stacked); the thrower's
     #   chest crashes onto his, knees not yet down
     ra, rb = _at(p, RL_NS, 27 - (RL_NS + NS_DX))
@@ -1009,12 +1005,11 @@ def reverselift():
     p.add(NST(0, lean=(0, 5)), NSB(0, expr='pain'))
     # 11-14 chest pressure, the lock tight round his hips: North-South (the idle)
     for k in range(4): p.add(NST(k), NSB(k))
-    LAYFROM['ReverseLift'] = 7; LANDX['ReverseLift'] = RL_LANDX
-    return p.a, p.b, 9, 'Reverse Lift', 'NorthSouth', {2: [('puff', (36, 62))], 9: [('puff', (RL_DUST, 62))]}, [4]   # his knees hit; the big dust is the man's (receiver land fx)
+    LAYFROM['ReverseLift'] = 7
+    return p.a, p.b, 9, 'Reverse Lift', 'NorthSouth', {2: [('puff', (36, 62))], 9: [('dustBig', (RL_DUST, 63))]}, [4]
 
-RL_ROLL, RL_ROLL_DY, RL_NS, RL_DUST, RL_LANDX = -41, -12, -46, 50, 4   # tuned on the preview
+RL_ROLL, RL_ROLL_DY, RL_NS, RL_DUST = -41, -12, -46, 0   # tuned on the preview
 RL_INV_X, RL_INV_DY = -20, -18
-RL_AIR = (-20, -17, -15)   # both still airborne on frames 6-8 (cumulative px above the mat), down on the impact frame 9
 def _rl_legs():   # thrower trailing / swinging legs, receiver folded / tabletop legs (band legs solved by contact.leg_to)
     import contact as _ct
     def L(name, hip, ank, foot='toe30k', bend=1, who='a'):
@@ -1024,7 +1019,7 @@ def _rl_legs():   # thrower trailing / swinging legs, receiver folded / tabletop
     fold = dict(ln=L('rl-fold-n', (33, 44), (44, 45), 'toe30k', -1, 'b'), lf=L('rl-fold-f', (31, 44), (42, 46), 'toe30k', -1, 'b'))   # knees past his chest
     def K(name, hx, hr, kx, kr, ax, ar, foot):
         NEW_B.append({'name': name, 'construction': 'band', 'hipX': hx, 'hipRow': hr, 'kneeX': kx, 'kneeRow': kr, 'ankle': [ax, ar], 'foot': foot}); return name
-    up = dict(ln=K('rl-up-n', 32, 42, 43, 42, 47, 51, 'pointDR'), lf=K('rl-up-f', 31, 42, 42, 43, 46, 52, 'pointDR'))   # shins angled up past level, feet pointed on along the shin line (pointDL hooked the foot back = broken ankle, Christopher 2026-12-16)   # supine: thighs straight up, shins level over his chest (stacked, hips in the lock)
+    up = dict(ln=K('rl-up-n', 32, 42, 43, 42, 44, 52, 'pointDL'), lf=K('rl-up-f', 31, 42, 42, 43, 43, 53, 'pointDL'))   # supine: thighs straight up, shins level over his chest (stacked, hips in the lock)
     half = dict(ln=L('rl-half-n', (32, 42), (40, 55), 'pointDL', 1, 'b'), lf=L('rl-half-f', (31, 42), (39, 56), 'pointDL', 1, 'b'))  # coming down to knees up
     return trail, swing, fold, up, half
 RL_TRAIL, RL_SWING, RL_FOLD, RL_UP, RL_HALF = _rl_legs()
@@ -1087,7 +1082,7 @@ def emit(row):
     s.pop('approved', None); s['sheetRow'] = name_; flips(s, a); s['cell'] = WIDE; save(s, D + name + '.json')
     t = build(HB, name + 'Hit', b, newPoses=NEW_B, status=CAND.format(name_ + ', receiver'), intent=name_ + ' (receiver): ' + INTENT[row].strip(),
               pair=pair(name), clips={'rule': f'plays on the held fighter; ends {nxt[1]}', name + 'Hit': {'frames': list(range(n)), 'fps': 12, 'next': nxt[1]}},
-              fx=land_fx(act, LANDX.get(row, 18)), rmRule='per-frame step (screen px)', bobRule='per frame (see intent)')
+              fx=land_fx(act), rmRule='per-frame step (screen px)', bobRule='per frame (see intent)')
     t.pop('approved', None); flips(t, b); nolag(t, b); t['cell'] = WIDE; save(t, D + name + 'Hit.json')
     ONION[name + 'Hit'] = onion
     return name, n

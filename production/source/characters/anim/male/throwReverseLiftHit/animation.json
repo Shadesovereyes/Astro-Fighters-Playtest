@@ -120,19 +120,19 @@
       ],
       [
         19,
-        19
+        39
       ],
       [
         0,
-        3
+        0
       ],
       [
         0,
-        2
+        0
       ],
       [
         21,
-        -3
+        -18
       ],
       [
         0,
@@ -182,19 +182,19 @@
       ],
       [
         -19,
-        19
+        39
       ],
       [
         0,
-        3
+        0
       ],
       [
         0,
-        2
+        0
       ],
       [
         -21,
-        -3
+        -18
       ],
       [
         0,
@@ -297,7 +297,7 @@
         5,
         8,
         6,
-        14,
+        15,
         24,
         24,
         23,
@@ -549,15 +549,15 @@
         "male-boxing-trunks E:8": 1,
         "prajioud E:8": 0,
         "male-boxing-boots E:8": 5,
-        "male-gi E:9": 5,
-        "male-blue-armor E:9": 5,
-        "male-red-armor E:9": 5,
+        "male-gi E:9": 6,
+        "male-blue-armor E:9": 6,
+        "male-red-armor E:9": 6,
         "blue-armor-shoulders E:9": 0,
         "red-armor-shoulders E:9": 0,
-        "male-scale-coat E:9": 3,
-        "male-lamellar E:9": 3,
-        "male-studded-leather E:9": 4,
-        "male-plate-harness E:9": 3,
+        "male-scale-coat E:9": 4,
+        "male-lamellar E:9": 4,
+        "male-studded-leather E:9": 5,
+        "male-plate-harness E:9": 4,
         "scale-coat-shoulders E:9": 0,
         "lamellar-shoulders E:9": 0,
         "studded-leather-shoulders E:9": 0,
@@ -924,15 +924,15 @@
         "male-boxing-trunks W:8": 1,
         "prajioud W:8": 0,
         "male-boxing-boots W:8": 5,
-        "male-gi W:9": 5,
-        "male-blue-armor W:9": 5,
-        "male-red-armor W:9": 5,
+        "male-gi W:9": 6,
+        "male-blue-armor W:9": 6,
+        "male-red-armor W:9": 6,
         "blue-armor-shoulders W:9": 0,
         "red-armor-shoulders W:9": 0,
-        "male-scale-coat W:9": 3,
-        "male-lamellar W:9": 3,
-        "male-studded-leather W:9": 4,
-        "male-plate-harness W:9": 3,
+        "male-scale-coat W:9": 4,
+        "male-lamellar W:9": 4,
+        "male-studded-leather W:9": 5,
+        "male-plate-harness W:9": 4,
         "scale-coat-shoulders W:9": 0,
         "lamellar-shoulders W:9": 0,
         "studded-leather-shoulders W:9": 0,
