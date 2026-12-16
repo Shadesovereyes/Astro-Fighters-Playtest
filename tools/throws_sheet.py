@@ -944,17 +944,23 @@ BCT0 = load(D + 'backControlTop.json'); NEW_A += _borrow(HT0, [BCT0])
 def BCT(k, **o): d = fr(BCT0, k); d['root'] = (0, 0); d['flip'] = False; d.update(o); return d
 def BCB(k, **o): d = fr(BCB0, k); d['root'] = (0, 0); d['flip'] = True; d.update(o); return d   # faces away from the taker
 BC_DX = BCT0['pair']['partnerDx']
+NST0 = load(D + 'northSouthTop.json'); NEW_A += _borrow(HT0, [NST0]); NSB0 = load(D + 'northSouthBottom.json'); NEW_B += _borrow(HB0, [NSB0])
+def NST(k, **o): d = fr(NST0, k); d['root'] = (0, 0); d['flip'] = True; d.update(o); return d    # chest down, head the other way
+def NSB(k, **o): d = fr(NSB0, k); d['root'] = (0, 0); d['flip'] = False; d.update(o); return d
+NS_DX = NST0['pair']['partnerDx']
 
 def reverselift():
-    """Reverse Lift (Greco, from behind; RULED Christopher 2026-12-16: ends in Back Control): he turns his back to step in
-    for a hip throw; the thrower sinks in behind him, chest to his back, and locks both hands round his belly; hips thrust
-    up under his seat and lift him clear, his feet dangling; then the reverse: the thrower leans back and tips him back
-    onto his own chest, the man's legs swinging up and out in front; the thrower sits straight down behind him and brings
-    him down seated between his legs, chest to his back, and snakes both hooks in round the waist: Back Control"""
+    """Reverse Lift (Greco, from behind; v1.3, RULED Christopher 2026-12-16 11:58: a clean reverse lift ends with the
+    attacker on top chest to chest, North-South): he turns his back to step in for a hip throw; the thrower sinks in behind
+    him, chest to his back, and locks both hands round his belly; hips thrust up under his seat and lift him clear, his feet
+    dangling; then the reverse: the thrower arches backward and takes him back over his own head, the man upside down;
+    the waist lock never opens, so both invert in the air: the man is stacked on his shoulders and upper back with his
+    hips up inside the lock while the thrower rolls over the top of him; they come down together, the man flat on his
+    back, the thrower's torso stacked chest to chest over his, head over his hips, legs sprawled past his head: the slam
+    (held impact, dust) lands straight in North-South"""
     p = Pair('ReverseLift')
     t0 = T(0); u0 = U(0); turned = dict(flip=True)
     sink = dict(ln='ms-wide-lead', lf='ms-wide-rear')
-    out = dict(ln=BCB(0)['ln'], lf=BCB(0)['lf'])                                   # his legs out in front (the seated legs)
     p.add(t0, F(u0, root=(0, 0)))
     # 1 he turns in for his own hip throw, his back coming to the thrower's chest
     p.add(F(t0), F(u0, **turned, root=(8, 0), bob=(1, 2, 1), lean=(0, 3), expr=None))
@@ -965,19 +971,31 @@ def reverselift():
     p.add(F(t0, bob=(1, 0, 1), lean=(-1, -5), root=(0, 0)), F(u0, **turned, **UPLIFT(), root=(0, -12), lean=(0, -2), expr='squint'))
     p.place_b(HIPB, (lambda q: (q[0] + 2, q[1] - 2))(p.pt_a((37, 42))))           # his seat on the thrower's hips
     _lock(p, bend=1, pt=BELT)
-    # 4 the reverse: the thrower leans back and tips him back onto his chest, the man's legs swinging up and out in front (onion)
-    p.add(F(t0, bob=(1, 0, 1), lean=(-1, -9), root=(-2, 0)), F(u0, **turned, **out, root=(0, 8), lean=(0, -8), expr='pain'))
-    p.place_b(BACKC, (lambda q: (q[0] + 3, q[1]))(p.pt_a(CHEST)))
+    # 4 the reverse: the thrower throws his head back, the man tipping back over him, feet swinging up (onion)
+    p.add(F(t0, bob=(0, -2, 0), lean=(-1, -10), root=(-2, 0)), F(u0, **turned, **UPLIFT(), root=(0, -6), lean=(1, -10), expr='pain'))
     _lock(p, bend=1, pt=BELT)
-    # 5 the thrower sits straight down behind him, bringing him down onto the mat between his legs
-    p.add(BCT(0, root=(-2, 0), expr='squint'), BCB(0, root=(0, -4), expr='pain'))
-    p.place_b((32, 44), (lambda q: (q[0] + BC_DX, q[1] - 4))(p.pt_a((32, 44))))
-    _lock(p, bend=1, pt=BELT)
-    # 6 IMPACT: he hits the mat seated, slumped back into the thrower's chest; the hooks go in round his waist
-    ra, rb = _at(p, p.oa[0], 27 - (p.oa[0] + BC_DX))
-    p.add(BCT(0, root=ra), BCB(0, root=(rb[0], -p.ob[1]), expr='pain')); p.ob = (p.ob[0], 0)
-    for k in range(1, 4): p.add(BCT(k), BCB(k))
-    return p.a, p.b, 6, 'Reverse Lift', 'BackControl', {2: [('puff', (36, 62))], 6: [('dustBig', (34, 63))]}, [4]
+    # 5 airborne: the thrower horizontal, the man on his back on top of him (back to chest), head first over the head
+    p.add(F(LIE(), rot=(270, 0, -10, False), ln='lying-near', root=(-6, 0)), DIVE(u0, 90, 0, **turned, root=(0, 0), expr='pain', **UPLIFT()))
+    p.place_b(BACKC, (lambda q: (q[0] - 10, q[1] - 3))(p.pt_a(CHEST)))           # his back on the thrower's chest
+    _lock(p, pt=BELT)
+    # 6 over the top, upside down, shoulders to the mat behind the thrower's head; the thrower arched on his upper back
+    p.add(F(LIE(), rot=(270, 0, 4, False), root=(-4, 0)), DIVE(u0, 180, -24, **turned, root=(0, 0), expr='pain', an=band(-160, -170), af=band(-150, -165)))
+    p.place_b((32, 22), (lambda q: (q[0] - 6, 58))(p.pt_a((32, 14))))
+    _lock(p, pt=BELT, label='still locked')
+    # 7 both inverted: the man stacked on his shoulders, hips up inside the lock; the thrower comes over the top of him in
+    #   the air, chest down across his upturned hips, head past them, legs still trailing high: the lock never opens
+    ra, _ = _at(p, RL_ROLL, 0)
+    p.add(NST(0, rot=(270, 10, RL_ROLL_DY, False), root=ra, expr='squint'),
+          DIVE(u0, 180, -24, **turned, root=(0, 0), expr='pain', an=band(-160, -170), af=band(-150, -165),
+               ln=p.leg('b', 'stack-n', (33, 44), (40, 47), 'toe30k', bend=-1), lf=p.leg('b', 'stack-f', (31, 44), (38, 48), 'toe30k', bend=-1)))   # knees folded to his chest
+    # 8 IMPACT (the slam): both crash down together, the man flat on his back, the thrower stacked chest to chest: North-South
+    ra, rb = _at(p, RL_NS, 27 - (RL_NS + NS_DX))
+    p.add(NST(0, root=ra), NSB(0, root=(rb[0], -p.ob[1]), expr='pain')); p.ob = (p.ob[0], 0)
+    for k in range(1, 4): p.add(NST(k), NSB(k))
+    LAYFROM['ReverseLift'] = 8
+    return p.a, p.b, 8, 'Reverse Lift', 'NorthSouth', {2: [('puff', (36, 62))], 8: [('dustBig', (RL_DUST, 63))]}, [4]
+
+RL_ROLL, RL_ROLL_DY, RL_NS, RL_DUST = -41, -12, -46, 0   # tuned on the preview
 
 ROWS['ReverseLift'] = reverselift; INTENT['ReverseLift'] = reverselift.__doc__
 
@@ -1021,14 +1039,15 @@ def emit(row):
     if dy: b[-1] = F(b[-1], root=(b[-1]['root'][0], b[-1]['root'][1] - dy))
     pdx = PDX.get(row, 27)
     pair = lambda other: {'rule': COUNTER.get(row, 'paired throw from the clinch (clinchHold / clinchHeld, partnerDx 27)'), 'partner': other, 'partnerDx': pdx,
-                          'layering': LAY, 'layeringRule': 'the clinch layers until the Mount/Guard layering starts' if land in ('Mount', 'Guard', 'SideControl', 'BackControl') else 'the clinch layers throughout', 'landing': land,
+                          'layering': LAY, 'layeringRule': 'the clinch layers until the Mount/Guard layering starts' if land in ('Mount', 'Guard', 'SideControl', 'BackControl', 'NorthSouth') else 'the clinch layers throughout', 'landing': land,
                           **({'mountLayering': {'fromFrame': LAYFROM.get(row, act + 3), 'order': MLAY}} if land == 'Mount' else {}),
                           **({'mountLayering': {'fromFrame': LAYFROM.get(row, act + 2), 'order': GLAY, 'bottomOver': True}} if land == 'Guard' else {}),
                           **({'mountLayering': {'fromFrame': LAYFROM.get(row, act), 'order': SCLAY, 'bottomOver': True}} if land == 'SideControl' else {}),
+                          **({'mountLayering': {'fromFrame': LAYFROM.get(row, act), 'order': NST0['pair']['layering']}} if land == 'NorthSouth' else {}),
                           **({'legsOver': dict(BCT0['pair']['legsOver'], fromFrame=LAYFROM.get(row, act)), 'backControlLayering': BCT0['pair']['layering']} if land == 'BackControl' else {}),
                           **({'throwerOverFrames': OVER[row], 'throwerOverRule': 'on these frames the thrower (turned in, the receiver on his back) is drawn over the receiver: held far arm, holder far arm, held body, holder body, holder arms, held arms'} if row in OVER else {})}
-    nxt = {'Prone': ('guard', 'prone'), 'BothProne': ('prone', 'prone'), 'ArmbarChain': ('prone', 'prone'), 'Mount': ('mountTop', 'mountBottom'), 'Guard': ('guardTop', 'guardBottom'), 'SideControl': ('sideControlTop', 'sideControlBottom'), 'BackControl': ('backControlTop', 'backControlBottom')}[land]
-    eff = {'Prone': 'prone 1rd; breaks the hold', 'ArmbarChain': 'Arm bar chained from Yoko Wakare: Maintained Submission (frames 6-9 loop), Cripple', 'BothProne': 'both prone 1rd; breaks the hold; the thrower may chain Arm bar (throwYokoWakareArmbar)', 'Mount': 'takedown to Mount (user Mounting, target Mounted)', 'Guard': 'takedown to Guard (user Guard top, target Guard bottom)', 'SideControl': 'takedown to Side Control (user Side Control top, target Side Control bottom)', 'BackControl': 'lift to Back Control (user Back Control top, target Back Control bottom)'}[land]
+    nxt = {'Prone': ('guard', 'prone'), 'BothProne': ('prone', 'prone'), 'ArmbarChain': ('prone', 'prone'), 'Mount': ('mountTop', 'mountBottom'), 'Guard': ('guardTop', 'guardBottom'), 'SideControl': ('sideControlTop', 'sideControlBottom'), 'BackControl': ('backControlTop', 'backControlBottom'), 'NorthSouth': ('northSouthTop', 'northSouthBottom')}[land]
+    eff = {'Prone': 'prone 1rd; breaks the hold', 'ArmbarChain': 'Arm bar chained from Yoko Wakare: Maintained Submission (frames 6-9 loop), Cripple', 'BothProne': 'both prone 1rd; breaks the hold; the thrower may chain Arm bar (throwYokoWakareArmbar)', 'Mount': 'takedown to Mount (user Mounting, target Mounted)', 'Guard': 'takedown to Guard (user Guard top, target Guard bottom)', 'SideControl': 'takedown to Side Control (user Side Control top, target Side Control bottom)', 'BackControl': 'lift to Back Control (user Back Control top, target Back Control bottom)', 'NorthSouth': 'lift to North-South (user North-South top, target North-South bottom)'}[land]
     s = build(HT, name, a, newPoses=NEW_A, status=CAND.format(name_ + ', thrower'), intent=name_ + ' (thrower): ' + INTENT[row].strip(),
               pair=pair(name + 'Hit'), clips={'rule': ('plays as a counter to the shot; ' if row in COUNTER else 'plays from clinchHold; ') + f'the partner plays {name}Hit (next: {nxt[0]})', name: {'frames': list(range(n)), 'fps': 12, 'next': nxt[0]}},
               events=events(n, act, name, eff), fx=fxrec(afx, 'dust where the feet drive') if afx else None,
