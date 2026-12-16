@@ -90,7 +90,7 @@ def run(state, fr_arg=None, check=False):
                 gs = g[s]; red = red_mask(gs); belt = SASH[s]
                 if not belt.any(): continue
                 zone = near(belt, RADIUS)
-                if not check and spec['bodyRotation']['angle'][k] in (90, 270):
+                if not check and (spec.get('bodyRotation') or {'angle': [0] * n})['angle'][k] in (90, 270):
                     changed += notch_crease(gs, body[s], zone, red)
                 ex = exposed(body, cover | (g[..., 3] > 0), k, row, C) & zone
                 if not ex.any(): continue

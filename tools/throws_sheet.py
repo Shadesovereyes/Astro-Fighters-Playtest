@@ -1055,7 +1055,155 @@ def lateraldrop():
 OVER['LateralDrop'] = [3]
 ROWS['LateralDrop'] = lateraldrop; INTENT['LateralDrop'] = lateraldrop.__doc__
 
+# ======================= picks and snaps (2026-12-16): Ankle Pick, Snap Down, Arm Spin (Duck Under = approved clinchDuckUnder) =====
+# Study: /mnt/project-files/balance-sheet/picks-snaps-study-v1.md
+HEADF = (35, 14)      # the front of his face / forehead (the collar-tie hand drives it back)
+NAPE2 = (30, 19)      # the back of the neck (collar tie)
+WRIST = (44, 34)      # his near wrist, arm hanging forward in the tie
+UPARM = (36, 27)      # his upper arm (two-on-one)
+
+def anklepick():
+    """Ankle Pick (Wrestling): the collar-tie hand snaps his head down and forward, so he steps forward and his weight lands
+    on the lead foot; the attacker changes level, steps outside that foot and drops onto his near knee, the far hand cupping
+    behind the heel; the pick: the heel is pulled up toward the attacker's hip while the collar-tie hand drives the head
+    back; on one leg with his head pushed back he sits straight down and rolls onto his back, the picked leg still held;
+    the attacker comes up on his knees between the legs into the guard (Guard top)"""
+    p = Pair('AnklePick')
+    p.add(T(0), U(0, root=(0, 0)))
+    # 1 the snap: collar tie pulls his head down and forward, he steps forward onto the lead foot
+    p.add(F(T(0), lean=(1, 6), root=(-2, 0)),
+          F(U(0), lean=(0, 9), bob=(2, 3, 2), root=(4, 0), ln=p.leg('b', 'step', (32, 42), (39, 56), 'levelR', -1)))
+    p.hand('a', 'an', 'b', NAPE2, label='collar tie')
+    # 2 level change: steps outside the foot and drops onto the near knee, the far hand reaching behind the heel
+    p.add(F(T(0), ln='kneel-near', lf='sup-far', bob=(8, 9, 8), lean=(0, 6), root=(6, 0)),
+          F(U(0), lean=(0, 7), bob=(2, 3, 2), root=(0, 0), ln=p.b[-1]['ln']))
+    p.hand('a', 'an', 'b', NAPE2); p.hand('a', 'af', 'b', (38, 56), bend=-1, label='cups the heel')
+    # 3 the pick: heel pulled up to the attacker's belly, the far hand driving his knee back (pull the heel, push the
+    # knee); he hangs on the post leg, knee bent with the shin hanging from the held heel
+    reach = dict(an=band(-55, -75), af=band(-45, -60))                                # his hands grabbing at the attacker's shoulders
+    def pick(lean_b, arms_b, rx, ra):
+        p.add(F(T(0), ln='kneel-near', lf='sup-far', bob=(8, 9, 8), lean=(-1, -2), root=(ra, 0), expr='squint'),
+              F(U(0), lean=lean_b, bob=(2, 2, 2), root=(rx, 0), expr='squint', **arms_b,
+                lf=p.leg('b', 'post', (31, 44), (28, 57), 'toe30k')))
+        fb = p.b[-1]; ank = [round(v) for v in CT.to_local(fb, p.pt_a(AP_HEEL), 'B', p.ob)]
+        fb['ln'] = p.leg('b', 'picked', (32, 44), ank, 'pointFwd', -1)
+        q = next(x for x in NEW_B if x['name'] == fb['ln'])
+        p.hand('a', 'an', 'b', (ank[0], ank[1] - 2), bend=-1, label='heel pulled up')
+        kx, ky = q['kneeX'] * .3 + ank[0] * .7, q['kneeRow'] * .3 + ank[1] * .7 - 2      # the lower calf, above the heel hand
+        p.hand('a', 'af', 'b', (round(kx), round(ky)), bend=1, label='far hand under the calf')
+    pick((0, -7), reach, -1, -2)
+    # 4 held: he tips further back on the post leg, arms flung back for balance
+    pick((0, -11), dict(an=band(-80, -110), af=band(-70, -100)), -1, 0)
+    ra, rb = _at(p, 6, 15 - 6)
+    # 5 IMPACT: on one leg with the heel pulled from under him he drops flat on his back (the rig's arm cannot hold the
+    # heel of a seated man, so the pick lets go as he lands); the attacker comes up on both knees between the legs
+    p.add(F(T(0), ln='kneel-near', lf='kneel-far', bob=(10, 11, 10), lean=(0, 6), root=ra),
+          F(SB(5), root=rb, expr='pain'))
+    a, b = p.a, p.b
+    guard_end(a, b, 5)
+    return a, b, 5, 'Ankle Pick', 'Guard', {2: [('puff', (40, 62))]}, []
+
+AP_SEAT = (46, 34)   # the heel on the seated frame (he has sat down, the heel stays at the attacker's belt)
+AP_HEEL = (40, 32)   # where the attacker pulls the heel: in front of his belly (kneeling frame, pre-bob; reach 14 from the shoulder)
+ROWS['AnklePick'] = anklepick; INTENT['AnklePick'] = anklepick.__doc__
+
+# front headlock (the Snap Down's landing; engine FrontHeadlock / FrontHeadlocked): the top sprawled over him, the bottom on his knees
+FH = dict(top_bob=(7, 10, 8), top_lean=(0, 16), bot_bob=(10, 24, 18), bot_lean=(-1, 20), pdx=33)
+def FHTOP(**o):
+    """sprawled over his head: hips low and back, the rear leg long behind on the toes, the front foot planted; chest on the
+    back of his head, near arm round the neck, far hand on his far triceps"""
+    d = F(T(0), bob=FH['top_bob'], lean=FH['top_lean'], ln='fh-sprawl-n', lf='fh-sprawl-f', expr='squint'); d.update(o); return d
+def FHBOT(**o):
+    """on both knees, bent forward with the head trapped low under the top's chest, hands posting on the mat"""
+    d = F(U(0), bob=FH['bot_bob'], lean=FH['bot_lean'], ln='kneel-near', lf='kneel-far', an=band(-40, -45), af=band(-35, -40), expr='pain', root=(0, 0)); d.update(o); return d
+NEW_A += [P('fh-sprawl-n', 33, 48, 29, 53, 22, 57, 'toe30k'),    # rear leg long behind, toes on the mat
+          P('fh-sprawl-f', 31, 48, 36, 53, 34, 58, 'levelR')]    # front foot planted under the hips
+NECK_FH = (31, 18)    # the back of his neck (the top's near arm wraps here)
+TRI_FH = (34, 27)     # his triceps
+
+def snapdown():
+    """Snap Down (Wrestling): from the collar tie and the inside elbow, a sharp downward jerk: the attacker steps back and
+    throws his hips away as his hands drive the head to the mat; the man folds at the waist, his hands and knees hit the
+    mat in front of the attacker and his head ends trapped under the attacker's chest; the attacker sprawls over him, chest
+    on the back of his head, near arm round the neck: the front headlock (no throw, no flight)"""
+    p = Pair('SnapDown')
+    p.add(T(0), U(0, root=(0, 0)))
+    # 1 he pushes into the tie (posture up); the attacker's hands set: collar tie on the neck, the other hand cupping the elbow
+    p.add(F(T(0), lean=(0, 2), root=(0, 0)), F(U(0), lean=(0, 7), bob=(1, 2, 1), root=(1, 0)))
+    p.hand('a', 'an', 'b', NAPE2, label='collar tie'); p.hand('a', 'af', 'b', (38, 33), label='inside elbow')
+    # 2 IMPACT (the snap): steps back, hips thrown back, both hands yank down; his head snaps down past his own knees (held)
+    p.add(F(T(0), bob=(4, 6, 5), lean=(0, 9), ln='fh-sprawl-n', lf='fh-sprawl-f', root=(-5, 0), expr='squint'),
+          F(U(0), lean=(-1, 15), bob=(4, 10, 8), root=(-3, 0), expr='pain', an=band(-30, -40), af=band(-25, -35)))
+    p.hand('a', 'an', 'b', NECK_FH, bend=1, label='snaps the head'); p.hand('a', 'af', 'b', TRI_FH, bend=1)
+    # 3 held: his knees buckle
+    p.add(F(p.a[-1]), F(U(0), lean=(-1, 15), bob=(7, 13, 11), root=(0, 0), expr='pain', ln='half-near', lf='kneel-far', an=band(-25, -30), af=band(-20, -25)))
+    p.hand('a', 'an', 'b', NECK_FH, bend=1); p.hand('a', 'af', 'b', TRI_FH, bend=1)
+    # 4 his knees and hands hit the mat; the attacker sprawls over him, chest on his head
+    p.add(FHTOP(root=(-1, 0)), FHBOT(root=(-1, 0)))
+    p.hand('a', 'an', 'b', NECK_FH, bend=1, label='round the neck'); p.hand('a', 'af', 'b', TRI_FH, bend=1)
+    ra, rb = _at(p, FH_X, 27 - FH_X - FH['pdx'])
+    p.a[-1]['root'] = (p.a[-1]['root'][0] + ra[0], 0); p.oa = (p.oa[0] + ra[0], p.oa[1])
+    p.b[-1]['root'] = (p.b[-1]['root'][0] + rb[0], 0); p.ob = (p.ob[0] - rb[0], p.ob[1])
+    # 5-8 the front headlock (idle)
+    for k in range(4):
+        p.add(FHTOP(bob=(FH['top_bob'][0], FH['top_bob'][1] + (k % 2), FH['top_bob'][2])), FHBOT(bob=(FH['bot_bob'][0], FH['bot_bob'][1] + (k % 2), FH['bot_bob'][2])))
+        p.hand('a', 'an', 'b', NECK_FH, bend=1); p.hand('a', 'af', 'b', TRI_FH, bend=1)
+    return p.a, p.b, 2, 'Snap Down', 'FrontHeadlock', {2: [('puff', (30, 62))]}, []
+FH_X = -6
+OVER['SnapDown'] = [3, 4, 5, 6, 7, 8]
+ROWS['SnapDown'] = snapdown; INTENT['SnapDown'] = snapdown.__doc__
+
+def emit_front_headlock():
+    """frontHeadlockTop / frontHeadlockBottom: the Snap Down's last 4 frames as a paired position idle (engine FrontHeadlock /
+    FrontHeadlocked; until now the testbed drew that position with the clinch idles)"""
+    CUR[0] = 'SnapDown'
+    a, b = snapdown()[:2]
+    a, b = [F(f, root=(0, 0)) for f in a[-4:]], [F(f, root=(0, 0)) for f in b[-4:]]
+    lay = ['frontHeadlockBottom far-arm, body (on his knees, head low)', 'frontHeadlockTop far-arm, body (sprawled over him, chest on his head)',
+           'frontHeadlockBottom arms (posting on the mat)', 'frontHeadlockTop arms (round the neck, on the triceps)']
+    pair = {'rule': 'paired position idle: frontHeadlockTop (E, the controlling fighter) with frontHeadlockBottom (W); the partner pivot sits partnerDx px ahead',
+            'partnerDx': FH['pdx'], 'layering': lay, 'throwerOverFrames': [0, 1, 2, 3]}
+    cand = 'E/W candidate v1 2026-12-16 ({}), awaiting user approval'
+    out = []
+    for name, base, fr_, newp, other, who, intent in (
+            ('frontHeadlockTop', HT, a, NEW_A, 'frontHeadlockBottom', 'self', FHTOP.__doc__),
+            ('frontHeadlockBottom', HB, b, NEW_B, 'frontHeadlockTop', 'partner', FHBOT.__doc__)):
+        sp = build(base, name, fr_, newPoses=newp, status=cand.format(name), intent='Front Headlock: ' + intent.strip(),
+                   pair=dict(pair, partner=other, top=who), clips={'rule': f'position idle loop; the partner plays {other}', name: {'frames': [0, 1, 2, 3], 'fps': 6, 'loop': True}},
+                   rmRule='in place', bobRule='a slow breath')
+        sp.pop('approved', None); sp['fps'] = 6; sp['cell'] = WIDE; flips(sp, fr_)
+        if name.endswith('Bottom'): nolag(sp, fr_)
+        save(sp, D + name + '.json'); out.append(name)
+    return out
+
+def armspin():
+    """Arm Spin (Greco-Roman; the "slightly less aerial" cousin of the Arm Throw): a two-on-one on his near arm, both hands
+    clamping wrist and upper arm; the attacker turns his back in under the arm and drops straight onto both knees, torquing
+    the shoulders so the clamped arm wheels him over the attacker's shoulder in a low, tight arc close to the mat (never
+    high over the back); he turns over and lands flat on his back beyond the attacker (Prone, behind, as the Hip Toss);
+    the attacker, still on his knees and facing him, comes up into his guard"""
+    two = dict(an=band(-75, -95), af=band(-70, -90))
+    wrap = dict(an=band(-110, 60), af=band(-60, -150))
+    knees = dict(ln='kneel-near', lf='kneel-far')
+    a = [T(0), T(1, **two),
+         T(2, **wrap, root=(4, 0)),                                                                   # 2 turns in under the arm
+         T(3, **knees, **wrap, bob=(10, 11, 10), lean=(0, 7), root=(2, 0)),                           # 3 drops onto both knees
+         T(3, **knees, **wrap, bob=(10, 12, 10), lean=(0, 11)),                                        # 4 the spin: shoulders torque down
+         T(4, **knees, bob=(10, 12, 10), lean=(0, 12), an=band(-30, -10), af=band(-20, -40)),          # 5 he goes over low
+         T(5, **knees, bob=(10, 11, 10), lean=(0, 10), an=band(-20, -30), af=band(-15, -35)),          # 6 IMPACT (held)
+         T(5, **knees, bob=(10, 11, 10), lean=(0, 8), an=band(-20, -30), af=band(-15, -35))] + RISE   # 7 held, 8-11 rises facing him
+    b = [U(0), U(1, an=band(-80, -85)), U(2, root=(4, 0)),
+         U(3, rot=(90, 0, -AS_LOW[0], False), root=(6, 0)),                                            # 3 pulled over the shoulder, head down
+         U(4, rot=(180, 0, -AS_LOW[1], False), root=(30, 0)),                                          # 4 upside down, low past the attacker (onion)
+         U(5, root=(AS_FAR, 0)), U(6, root=(4, 0)), U(7, root=(0, 0)), U(8)] + [U(k) for k in range(9, 12)]  # 5 turning down, 6 IMPACT flat on his back
+    return a, b, 6, 'Arm Spin', 'Prone', {3: [('puff', (30, 62))]}, [4]
+AS_LOW = (8, 6)
+AS_FAR = 28   # his flight past the kneeling attacker: the head must land clear of the attacker's knees   # rot dy of the over-the-shoulder frames: lower than the Hip Toss (16, 17), the attacker is on his knees
+OVER['ArmSpin'] = [3, 4]
+ROWS['ArmSpin'] = armspin; INTENT['ArmSpin'] = armspin.__doc__
+
 WIDE = {'size': 96}
+LANDX = {}   # row -> receiver landing dust x (frame-local) where the default 18 misses his body
 
 def emit(row):
     CUR[0] = row
@@ -1073,8 +1221,8 @@ def emit(row):
                           **({'mountLayering': {'fromFrame': LAYFROM.get(row, act), 'order': NST0['pair']['layering']}} if land == 'NorthSouth' else {}),
                           **({'legsOver': dict(BCT0['pair']['legsOver'], fromFrame=LAYFROM.get(row, act)), 'backControlLayering': BCT0['pair']['layering']} if land == 'BackControl' else {}),
                           **({'throwerOverFrames': OVER[row], 'throwerOverRule': 'on these frames the thrower (turned in, the receiver on his back) is drawn over the receiver: held far arm, holder far arm, held body, holder body, holder arms, held arms'} if row in OVER else {})}
-    nxt = {'Prone': ('guard', 'prone'), 'BothProne': ('prone', 'prone'), 'ArmbarChain': ('prone', 'prone'), 'Mount': ('mountTop', 'mountBottom'), 'Guard': ('guardTop', 'guardBottom'), 'SideControl': ('sideControlTop', 'sideControlBottom'), 'BackControl': ('backControlTop', 'backControlBottom'), 'NorthSouth': ('northSouthTop', 'northSouthBottom')}[land]
-    eff = {'Prone': 'prone 1rd; breaks the hold', 'ArmbarChain': 'Arm bar chained from Yoko Wakare: Maintained Submission (frames 6-9 loop), Cripple', 'BothProne': 'both prone 1rd; breaks the hold; the thrower may chain Arm bar (throwYokoWakareArmbar)', 'Mount': 'takedown to Mount (user Mounting, target Mounted)', 'Guard': 'takedown to Guard (user Guard top, target Guard bottom)', 'SideControl': 'takedown to Side Control (user Side Control top, target Side Control bottom)', 'BackControl': 'lift to Back Control (user Back Control top, target Back Control bottom)', 'NorthSouth': 'lift to North-South (user North-South top, target North-South bottom)'}[land]
+    nxt = {'Prone': ('guard', 'prone'), 'BothProne': ('prone', 'prone'), 'ArmbarChain': ('prone', 'prone'), 'Mount': ('mountTop', 'mountBottom'), 'Guard': ('guardTop', 'guardBottom'), 'SideControl': ('sideControlTop', 'sideControlBottom'), 'BackControl': ('backControlTop', 'backControlBottom'), 'NorthSouth': ('northSouthTop', 'northSouthBottom'), 'FrontHeadlock': ('frontHeadlockTop', 'frontHeadlockBottom')}[land]
+    eff = {'Prone': 'prone 1rd; breaks the hold', 'ArmbarChain': 'Arm bar chained from Yoko Wakare: Maintained Submission (frames 6-9 loop), Cripple', 'BothProne': 'both prone 1rd; breaks the hold; the thrower may chain Arm bar (throwYokoWakareArmbar)', 'Mount': 'takedown to Mount (user Mounting, target Mounted)', 'Guard': 'takedown to Guard (user Guard top, target Guard bottom)', 'SideControl': 'takedown to Side Control (user Side Control top, target Side Control bottom)', 'BackControl': 'lift to Back Control (user Back Control top, target Back Control bottom)', 'NorthSouth': 'lift to North-South (user North-South top, target North-South bottom)', 'FrontHeadlock': 'snap down to the Front Headlock (user FrontHeadlock, target FrontHeadlocked)'}[land]
     s = build(HT, name, a, newPoses=NEW_A, status=CAND.format(name_ + ', thrower'), intent=name_ + ' (thrower): ' + INTENT[row].strip(),
               pair=pair(name + 'Hit'), clips={'rule': ('plays as a counter to the shot; ' if row in COUNTER else 'plays from clinchHold; ') + f'the partner plays {name}Hit (next: {nxt[0]})', name: {'frames': list(range(n)), 'fps': 12, 'next': nxt[0]}},
               events=events(n, act, name, eff), fx=fxrec(afx, 'dust where the feet drive') if afx else None,
@@ -1082,10 +1230,11 @@ def emit(row):
     s.pop('approved', None); s['sheetRow'] = name_; flips(s, a); s['cell'] = WIDE; save(s, D + name + '.json')
     t = build(HB, name + 'Hit', b, newPoses=NEW_B, status=CAND.format(name_ + ', receiver'), intent=name_ + ' (receiver): ' + INTENT[row].strip(),
               pair=pair(name), clips={'rule': f'plays on the held fighter; ends {nxt[1]}', name + 'Hit': {'frames': list(range(n)), 'fps': 12, 'next': nxt[1]}},
-              fx=land_fx(act), rmRule='per-frame step (screen px)', bobRule='per frame (see intent)')
+              fx=land_fx(act, LANDX.get(row, 18)), rmRule='per-frame step (screen px)', bobRule='per frame (see intent)')
     t.pop('approved', None); flips(t, b); nolag(t, b); t['cell'] = WIDE; save(t, D + name + 'Hit.json')
     ONION[name + 'Hit'] = onion
     return name, n
 
 if __name__ == '__main__':
+    if sys.argv[1:] == ['FrontHeadlock']: print(*emit_front_headlock()); sys.exit()
     for r in sys.argv[1:] or list(ROWS): print(*emit(r), 'onion', ONION['throw' + r + 'Hit'])
