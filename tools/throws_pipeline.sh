@@ -17,7 +17,9 @@ for r in "$@"; do
     # close any bare-skin notch at the back of the seat (kneeling/lunging frames; Christopher 2026-12-14 Harai Goshi)
     case $s in *Hit) ;; *) n=$(python3 -c "import json;print(json.load(open('production/source/characters/anim/male/$s.json'))['frames']-1)"); python3 tools/hipfill.py $s 0-$n 34 50 >/dev/null; python3 tools/seatfill.py $s 36 54 ${SEAT[$r]} >/dev/null; python3 tools/seatfill.py $s 36 54 ${SEAT[$r]} >/dev/null;; esac   # seatfill twice: a filled notch can expose a crease
   done
-  on=$(python3 -c "import sys;sys.path.insert(0,'tools');import throws_sheet as m;m.emit('$r');print(','.join(map(str,m.ONION['throw${r}Hit'])))")
+  # the ONION list comes from emit, which rewrites the specs: keep the cellfit-adjusted specs (bodyRotation dx + root
+  # compensation) or the shifted pixels are drawn without their compensation (bug found 2026-12-16, Snap Down v3)
+  on=$(python3 -c "import sys;sys.path.insert(0,'tools');import throws_sheet as m;D='production/source/characters/anim/male/';keep={s:open(D+s+'.json').read() for s in ('throw$r','throw${r}Hit')};m.emit('$r');[open(D+s+'.json','w').write(t) for s,t in keep.items()];print(','.join(map(str,m.ONION['throw${r}Hit'])))")
   [ -n "$on" ] && python3 tools/onion.py throw${r}Hit $on >/dev/null
   python3 tools/shear_check.py throw$r | grep -v "^ok"
   # seat gate: skin/holes on every frame; creases and notches on the kneeling/mount frames (all frames when none are listed)

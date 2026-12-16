@@ -1108,7 +1108,7 @@ AP_HEEL = (40, 32)   # where the attacker pulls the heel: in front of his belly 
 ROWS['AnklePick'] = anklepick; INTENT['AnklePick'] = anklepick.__doc__
 
 # front headlock (the Snap Down's landing; engine FrontHeadlock / FrontHeadlocked): the top sprawled over him, the bottom on his knees
-FH = dict(top_bob=(13, 16, 14), top_lean=(0, 11), pdx=40, bot_dx=0, bot_dy=9)
+FH = dict(top_bob=(13, 16, 14), top_lean=(0, 11), pdx=52, bot_dx=0, bot_dy=9)
 # v2 (Christopher 2026-12-16 16:54 ET "the character in the headlock looks like their torso has been deflated": v1 squashed
 # the bottom's torso with head bob 24 over hip bob 10 plus a 20 px shear): the bottom is now a quarter turn forward (rot 90)
 # on his knees, the torso full length and level like a man on all fours, no shear, no head bob
@@ -1116,6 +1116,14 @@ def FHTOP(**o):
     """sprawled over his head: hips low and back, the rear leg long behind on the toes, the front foot planted; chest on the
     back of his head, near arm round the neck, far hand on his far triceps"""
     d = F(T(0), bob=FH['top_bob'], lean=FH['top_lean'], ln='fh-sink-n', lf='fh-sink-f', expr='squint'); d.update(o); return d
+FH3 = dict(tdy=2, lean=(0, -6), pdx=54)
+def FHTOP3(**o):
+    """v3 (Christopher 2026-12-16 17:17 ET "further development needed"): sprawled out flat over him, a quarter turn forward
+    (rot 90): legs long behind on the toes, hips heavy and low, the torso rising a little to the chest (lean -6 lifts the
+    shoulders once turned), the chest on the back of his head; near arm wrapped under his neck, far hand on his far triceps"""
+    d = F(T(0), bob=(0, 0, 0), lean=FH3['lean'], ln='fht-n', lf='fht-f', expr='squint', rot=(90, 0, FH3['tdy'], False)); d.update(o); return d
+NEW_A += [P('fht-n', 33, 44, 39, 48, 45, 52, 'toe30k'),     # upright forward-down -> turned: straight leg back and down to the toes
+          P('fht-f', 31, 44, 37, 49, 43, 53, 'toe30k')]
 def FHBOT(**o):
     """on both knees, a quarter turn forward (rot 90): thighs down to the mat, shins along it, toes tucked; the torso level
     and full length like a man on all fours, the head low and trapped under the top's chest, hands posted on the mat"""
@@ -1147,19 +1155,31 @@ def snapdown():
     # 3 held: his knees buckle
     p.add(F(p.a[-1]), F(U(0), lean=(-1, 15), bob=(7, 13, 11), root=(0, 0), expr='pain', ln='half-near', lf='kneel-far', an=band(-25, -30), af=band(-20, -25)))
     p.hand('a', 'an', 'b', NECK_FH, bend=1); p.hand('a', 'af', 'b', TRI_FH, bend=1)
-    # 4 his knees and hands hit the mat; the attacker sprawls over him, chest on his head
+    # 4 his knees and hands hit the mat; the attacker drops his hips and shoots his legs back (sunk, kneeling over him)
     p.add(FHTOP(root=(-1, 0)), FHBOT(root=(-1, 0)))
     p.hand('a', 'an', 'b', NECK_FH, bend=1, label='round the neck'); p.hand('a', 'af', 'b', TRI_FH, bend=1)
     ra, rb = _at(p, FH_X, 27 - FH_X - FH['pdx'])
     p.a[-1]['root'] = (p.a[-1]['root'][0] + ra[0], 0); p.oa = (p.oa[0] + ra[0], p.oa[1])
     p.b[-1]['root'] = (p.b[-1]['root'][0] + rb[0], 0); p.ob = (p.ob[0] - rb[0], p.ob[1])
-    # 5-8 the front headlock (idle)
+    # 5-8 the front headlock (idle): sprawled flat, chest on the back of his head; he hand-fights the wrapped wrist on 6-7
     for k in range(4):
-        p.add(FHTOP(bob=(FH['top_bob'][0], FH['top_bob'][1] + (k % 2), FH['top_bob'][2])), FHBOT(bob=(0, k % 2, 0)))
-        p.hand('a', 'an', 'b', NECK_FH, bend=1); p.hand('a', 'af', 'b', TRI_FH, bend=1)
+        p.add(FHTOP3(bob=(0, 0, k % 2)), FHBOT(bob=(0, k % 2, 0)))
+        if k == 0:
+            ra, rb = _at(p, FH_X - 8, 27 - (FH_X - 8) - FH3['pdx'])
+            p.a[-1]['root'] = (p.a[-1]['root'][0] + ra[0], 0); p.oa = (p.oa[0] + ra[0], p.oa[1])
+            p.b[-1]['root'] = (p.b[-1]['root'][0] + rb[0], 0); p.ob = (p.ob[0] - rb[0], p.ob[1])
+        fh_grips(p, k)
     return p.a, p.b, 2, 'Snap Down', 'FrontHeadlock', {2: [('puff', (30, 62))]}, []
 FH_X = -6
-OVER['SnapDown'] = [3]   # v2: from the headlock on, the bottom's head is drawn over the top's body, the top's arms over it
+THROAT_FH, FARTRI_FH = (37, 20), (29, 30)   # under his chin (the wrap), his far triceps
+def fh_grips(p, k):
+    """v3 headlock contacts: near arm under the neck, far hand on the far triceps; on idle frames 1-2 his near hand comes
+    off the mat to pull at the wrapped wrist (hand fighting), frames 0 and 3 posted"""
+    p.hand('a', 'an', 'b', THROAT_FH, bend=-1, label='wrap under the neck'); p.hand('a', 'af', 'b', FARTRI_FH, bend=1, label='far triceps')
+    if k in (1, 2):
+        P = CT.to_pair(p.b[-1], THROAT_FH, 'B', p.ob); P = (P[0] + 2, P[1] + 1)
+        p.hand('b', 'an', 'a', CT.to_local(p.a[-1], P, 'A', p.oa), bend=1, label='pulls at the wrist')
+OVER['SnapDown'] = [3, 5, 6, 7, 8]   # v3: frame 4 (kneeling over him) draws his head over the top; the sprawl (5-8) lays the top's chest over his head
 ROWS['SnapDown'] = snapdown; INTENT['SnapDown'] = snapdown.__doc__
 
 def emit_front_headlock():
@@ -1171,11 +1191,11 @@ def emit_front_headlock():
     lay = ['frontHeadlockBottom far-arm, body (on his knees, head low)', 'frontHeadlockTop far-arm, body (sprawled over him, chest on his head)',
            'frontHeadlockBottom arms (posting on the mat)', 'frontHeadlockTop arms (round the neck, on the triceps)']
     pair = {'rule': 'paired position idle: frontHeadlockTop (E, the controlling fighter) with frontHeadlockBottom (W); the partner pivot sits partnerDx px ahead',
-            'partnerDx': FH['pdx'], 'layering': lay}
+            'partnerDx': FH3['pdx'], 'layering': lay, 'throwerOverFrames': [0, 1, 2, 3]}
     cand = 'E/W candidate v1 2026-12-16 ({}), awaiting user approval'
     out = []
     for name, base, fr_, newp, other, who, intent in (
-            ('frontHeadlockTop', HT, a, NEW_A, 'frontHeadlockBottom', 'self', FHTOP.__doc__),
+            ('frontHeadlockTop', HT, a, NEW_A, 'frontHeadlockBottom', 'self', FHTOP3.__doc__),
             ('frontHeadlockBottom', HB, b, NEW_B, 'frontHeadlockTop', 'partner', FHBOT.__doc__)):
         sp = build(base, name, fr_, newPoses=newp, status=cand.format(name), intent='Front Headlock: ' + intent.strip(),
                    pair=dict(pair, partner=other, top=who), clips={'rule': f'position idle loop; the partner plays {other}', name: {'frames': [0, 1, 2, 3], 'fps': 6, 'loop': True}},

@@ -192,7 +192,7 @@
         0
       ],
       [
-        0,
+        6,
         0
       ],
       [
@@ -230,7 +230,7 @@
         0
       ],
       [
-        0,
+        -6,
         0
       ],
       [
@@ -1173,18 +1173,18 @@
       },
       {
         "construction": "band",
-        "angle": -80,
+        "angle": -42,
         "elbow": {
           "at": 8,
-          "angle": -60
+          "angle": -174
         }
       },
       {
         "construction": "band",
-        "angle": -80,
+        "angle": -51,
         "elbow": {
           "at": 8,
-          "angle": -60
+          "angle": 178
         }
       },
       {
@@ -2154,7 +2154,11 @@
     "layeringRule": "the clinch layers throughout",
     "landing": "FrontHeadlock",
     "throwerOverFrames": [
-      3
+      3,
+      5,
+      6,
+      7,
+      8
     ],
     "throwerOverRule": "on these frames the thrower (turned in, the receiver on his back) is drawn over the receiver: held far arm, holder far arm, held body, holder body, holder arms, held arms"
   },
@@ -2266,11 +2270,11 @@
       0,
       0,
       0,
-      0,
-      0,
-      0,
-      0,
-      0
+      -12,
+      -12,
+      -12,
+      -12,
+      -12
     ],
     "dy": [
       0,
@@ -2413,5 +2417,20 @@
   },
   "cell": {
     "size": 96
+  },
+  "cellFit": {
+    "rule": "turned frames moved inside the 64 px cell by bodyRotation dx; the root step compensates (tools/cellfit.py)",
+    "dx": [
+      0,
+      0,
+      0,
+      0,
+      -12,
+      -12,
+      -12,
+      -12,
+      -12
+    ],
+    "start": 0
   }
 }

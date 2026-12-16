@@ -1058,18 +1058,18 @@
       },
       {
         "construction": "band",
-        "angle": -80,
+        "angle": -42,
         "elbow": {
           "at": 8,
-          "angle": -60
+          "angle": -174
         }
       },
       {
         "construction": "band",
-        "angle": -80,
+        "angle": -51,
         "elbow": {
           "at": 8,
-          "angle": -60
+          "angle": 178
         }
       },
       {
@@ -1981,12 +1981,18 @@
   },
   "pair": {
     "rule": "paired position idle: frontHeadlockTop (E, the controlling fighter) with frontHeadlockBottom (W); the partner pivot sits partnerDx px ahead",
-    "partnerDx": 40,
+    "partnerDx": 54,
     "layering": [
       "frontHeadlockBottom far-arm, body (on his knees, head low)",
       "frontHeadlockTop far-arm, body (sprawled over him, chest on his head)",
       "frontHeadlockBottom arms (posting on the mat)",
       "frontHeadlockTop arms (round the neck, on the triceps)"
+    ],
+    "throwerOverFrames": [
+      0,
+      1,
+      2,
+      3
     ],
     "partner": "frontHeadlockTop",
     "top": "partner"

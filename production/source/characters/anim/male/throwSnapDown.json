@@ -112,10 +112,10 @@
       4,
       4,
       13,
-      13,
-      13,
-      13,
-      13
+      0,
+      0,
+      0,
+      0
     ],
     "head": [
       1,
@@ -123,10 +123,10 @@
       6,
       6,
       16,
-      16,
-      17,
-      16,
-      17
+      0,
+      0,
+      0,
+      0
     ],
     "arms": [
       2,
@@ -134,10 +134,10 @@
       5,
       5,
       14,
-      14,
-      14,
-      14,
-      14
+      0,
+      1,
+      0,
+      1
     ]
   },
   "lean": {
@@ -161,10 +161,10 @@
         9,
         9,
         11,
-        11,
-        11,
-        11,
-        11
+        -6,
+        -6,
+        -6,
+        -6
       ]
     }
   },
@@ -192,7 +192,7 @@
         0
       ],
       [
-        0,
+        4,
         0
       ],
       [
@@ -230,7 +230,7 @@
         0
       ],
       [
-        0,
+        -4,
         0
       ],
       [
@@ -1338,6 +1338,32 @@
         "foot": "levelR"
       },
       {
+        "name": "fht-n",
+        "construction": "band",
+        "hipX": 33,
+        "hipRow": 44,
+        "kneeX": 39,
+        "kneeRow": 48,
+        "ankle": [
+          45,
+          52
+        ],
+        "foot": "toe30k"
+      },
+      {
+        "name": "fht-f",
+        "construction": "band",
+        "hipX": 31,
+        "hipRow": 44,
+        "kneeX": 37,
+        "kneeRow": 49,
+        "ankle": [
+          43,
+          53
+        ],
+        "foot": "toe30k"
+      },
+      {
         "name": "fh-sprawl-n",
         "construction": "band",
         "hipX": 33,
@@ -1393,24 +1419,24 @@
     "near": [
       1,
       1,
+      65,
+      65,
+      67,
       63,
       63,
-      65,
-      65,
-      65,
-      65,
-      65
+      63,
+      63
     ],
     "far": [
       0,
       0,
+      66,
+      66,
+      68,
       64,
       64,
-      66,
-      66,
-      66,
-      66,
-      66
+      64,
+      64
     ]
   },
   "arms": {
@@ -1471,34 +1497,34 @@
       },
       {
         "construction": "band",
-        "angle": -8,
+        "angle": -114,
         "elbow": {
           "at": 8,
-          "angle": -8
+          "angle": -114
         }
       },
       {
         "construction": "band",
-        "angle": -11,
+        "angle": -119,
         "elbow": {
           "at": 8,
-          "angle": -11
+          "angle": -119
         }
       },
       {
         "construction": "band",
-        "angle": -8,
+        "angle": -114,
         "elbow": {
           "at": 8,
-          "angle": -8
+          "angle": -114
         }
       },
       {
         "construction": "band",
-        "angle": -11,
+        "angle": -119,
         "elbow": {
           "at": 8,
-          "angle": -11
+          "angle": -119
         }
       }
     ],
@@ -1545,34 +1571,34 @@
       },
       {
         "construction": "band",
-        "angle": -31,
+        "angle": -151,
         "elbow": {
           "at": 8,
-          "angle": -31
+          "angle": -151
         }
       },
       {
         "construction": "band",
-        "angle": -31,
+        "angle": -152,
         "elbow": {
           "at": 8,
-          "angle": -31
+          "angle": -152
         }
       },
       {
         "construction": "band",
-        "angle": -31,
+        "angle": -151,
         "elbow": {
           "at": 8,
-          "angle": -31
+          "angle": -151
         }
       },
       {
         "construction": "band",
-        "angle": -31,
+        "angle": -152,
         "elbow": {
           "at": 8,
-          "angle": -31
+          "angle": -152
         }
       }
     ],
@@ -2460,7 +2486,11 @@
     "layeringRule": "the clinch layers throughout",
     "landing": "FrontHeadlock",
     "throwerOverFrames": [
-      3
+      3,
+      5,
+      6,
+      7,
+      8
     ],
     "throwerOverRule": "on these frames the thrower (turned in, the receiver on his back) is drawn over the receiver: held far arm, holder far arm, held body, holder body, holder arms, held arms"
   },
@@ -2654,6 +2684,57 @@
     },
     "intent": "strained: eyes squeezed under the weight"
   },
+  "bodyRotation": {
+    "rule": "quarter turns only",
+    "pivot": [
+      32,
+      44
+    ],
+    "angle": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      90,
+      90,
+      90,
+      90
+    ],
+    "dx": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      -12,
+      -12,
+      -12,
+      -12
+    ],
+    "dy": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      2,
+      2,
+      2,
+      2
+    ],
+    "groundSnap": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
   "fx": {
     "rule": "dust where the feet drive",
     "frames": [
@@ -2710,5 +2791,20 @@
   "sheetRow": "Snap Down",
   "cell": {
     "size": 96
+  },
+  "cellFit": {
+    "rule": "turned frames moved inside the 64 px cell by bodyRotation dx; the root step compensates (tools/cellfit.py)",
+    "dx": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      -12,
+      -12,
+      -12,
+      -12
+    ],
+    "start": 0
   }
 }
