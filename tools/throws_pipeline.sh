@@ -30,6 +30,7 @@ for r in "$@"; do
   # turned frames (seatfill/seat_check skip them): close the seat beside the belt (Christopher 2026-12-16 North-South "fix the seat")
   python3 tools/rotseat.py throw$r >/dev/null; python3 tools/rotseat.py --check throw$r >/dev/null || echo "ROTSEAT CHECK FAILED throw$r"
   # receivers whose turned frames show the seat (Snap Down v2 all-fours bottom); other receivers' flags are hands at the belt, left alone
+  [ $r = SnapDown ] && for i in 1 2; do python3 tools/topnotch.py throwSnapDown 5-8 31 46 62 80 >/dev/null; done   # the sprawled top's seat (as fh_pipeline)
   case " $ROTSEAT_HIT " in *" $r "*) python3 tools/rotseat.py throw${r}Hit >/dev/null; python3 tools/rotseat.py --check throw${r}Hit >/dev/null || echo "ROTSEAT CHECK FAILED throw${r}Hit";; esac
 done
 python3 tools/leg_anatomy.py >/dev/null || echo "LEG ANATOMY: see python3 tools/leg_anatomy.py"

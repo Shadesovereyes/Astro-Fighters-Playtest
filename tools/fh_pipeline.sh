@@ -12,4 +12,6 @@ for s in frontHeadlockTop frontHeadlockBottom; do
     python3 tools/seat_check.py $s 44 54 --basic && python3 tools/seat_check.py $s 44 54 || echo "SEAT CHECK FAILED $s"; }
   python3 tools/widen.py $s | tail -1
   python3 tools/rotseat.py $s >/dev/null; python3 tools/rotseat.py --check $s >/dev/null || echo "ROTSEAT CHECK FAILED $s"
+  # chest-down top: close the seat/thigh notch and crease beside the belt (Christopher 2026-12-16 v3 frame 2 "the seat of the pants")
+  [ $s = frontHeadlockTop ] && for i in 1 2; do python3 tools/topnotch.py $s 0-3 31 46 62 80 >/dev/null; done
 done
