@@ -1116,14 +1116,17 @@ def FHTOP(**o):
     """sprawled over his head: hips low and back, the rear leg long behind on the toes, the front foot planted; chest on the
     back of his head, near arm round the neck, far hand on his far triceps"""
     d = F(T(0), bob=FH['top_bob'], lean=FH['top_lean'], ln='fh-sink-n', lf='fh-sink-f', expr='squint'); d.update(o); return d
-FH3 = dict(tdy=2, lean=(0, -6), pdx=54)
+# v3.2 (Christopher 2026-12-16 "legs posture looks strange": the hips sat level with the chest, so the legs dropped steeply
+# with the knee above the hip-toe line): hips sunk 4 px, torso shear -10 rises to the chest on his head, both legs straight
+# back on the toes in one line, the far foot 2 px further back so two legs read
+FH3 = dict(tdy=6, lean=(0, -10), pdx=54)
 def FHTOP3(**o):
     """v3 (Christopher 2026-12-16 17:17 ET "further development needed"): sprawled out flat over him, a quarter turn forward
     (rot 90): legs long behind on the toes, hips heavy and low, the torso rising a little to the chest (lean -6 lifts the
     shoulders once turned), the chest on the back of his head; near arm wrapped under his neck, far hand on his far triceps"""
     d = F(T(0), bob=(0, 0, 0), lean=FH3['lean'], ln='fht-n', lf='fht-f', expr='squint', rot=(90, 0, FH3['tdy'], False)); d.update(o); return d
-NEW_A += [P('fht-n', 33, 44, 39, 48, 45, 52, 'toe30k'),     # upright forward-down -> turned: straight leg back and down to the toes
-          P('fht-f', 31, 44, 37, 49, 43, 53, 'toe30k')]
+NEW_A += [P('fht-n', 33, 44, 37, 51, 40, 58, 'levelR'),     # upright forward-down -> turned: straight leg back, toes tucked on the mat (levelR turns to a foot standing on its toes, sole back)
+          P('fht-f', 31, 44, 35, 52, 38, 60, 'levelR')]
 def FHBOT(**o):
     """on both knees, a quarter turn forward (rot 90): thighs down to the mat, shins along it, toes tucked; the torso level
     and full length like a man on all fours, the head low and trapped under the top's chest, hands posted on the mat"""

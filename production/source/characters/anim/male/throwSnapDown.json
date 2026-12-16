@@ -161,10 +161,10 @@
         9,
         9,
         11,
-        -6,
-        -6,
-        -6,
-        -6
+        -10,
+        -10,
+        -10,
+        -10
       ]
     }
   },
@@ -1342,26 +1342,26 @@
         "construction": "band",
         "hipX": 33,
         "hipRow": 44,
-        "kneeX": 39,
-        "kneeRow": 48,
+        "kneeX": 37,
+        "kneeRow": 51,
         "ankle": [
-          45,
-          52
+          40,
+          58
         ],
-        "foot": "toe30k"
+        "foot": "levelR"
       },
       {
         "name": "fht-f",
         "construction": "band",
         "hipX": 31,
         "hipRow": 44,
-        "kneeX": 37,
-        "kneeRow": 49,
+        "kneeX": 35,
+        "kneeRow": 52,
         "ankle": [
-          43,
-          53
+          38,
+          60
         ],
-        "foot": "toe30k"
+        "foot": "levelR"
       },
       {
         "name": "fh-sprawl-n",
@@ -2718,10 +2718,10 @@
       0,
       0,
       0,
-      2,
-      2,
-      2,
-      2
+      6,
+      6,
+      6,
+      6
     ],
     "groundSnap": [
       false,
