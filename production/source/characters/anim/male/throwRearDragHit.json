@@ -3,7 +3,7 @@
   "body": "male",
   "state": "throwRearDragHit",
   "status": "E/W candidate v1 2026-12-14 (Rear Drag, receiver), awaiting user approval; S/N to author",
-  "frames": 11,
+  "frames": 13,
   "fps": 12,
   "sourceDirection": "E",
   "directions": [
@@ -17,7 +17,7 @@
       "frameShift": 0
     }
   },
-  "intent": "Rear Drag (receiver): Rear Drag (rear body-lock drag-down): the holder sinks his hips under the man's and pulls the lock to his belt, chest\nup into the shoulder blades; steps back so the man's hips come back over his heels (posture broken, heels sliding);\nsteps the far foot back and out, hips turned off the line, clearing the space behind him; drags him down past the near\nhip: he goes over backwards and lands flat on his back behind where the holder stood (Prone, head away from the holder);\nthe holder lets go, arms back to guard, turns to face him and stands in his guard at the man's feet",
+  "intent": "Rear Drag (receiver): Rear Drag (rear body-lock drag-down): the holder sinks his hips under the man's and pulls the lock to his belt, chest\nup into the shoulder blades; steps back so the man's hips come back over his heels (posture broken, heels sliding);\nsteps the far foot back and out, hips turned off the line, clearing the space behind him; drags him down past the near\nhip: he goes over backwards and lands flat on his back behind where the holder stood, head away from the holder; the\nholder, already turned to him, follows him down onto his knees between the legs: Guard (holder Guard top, man Guard bottom)",
   "units": "Pixels in the 64x64 frame of the source direction. x grows toward the facing (E). Rows grow downward.",
   "palette": {
     "L": "#f6a35b",
@@ -117,6 +117,8 @@
       0,
       0,
       0,
+      0,
+      0,
       0
     ],
     "head": [
@@ -130,6 +132,8 @@
       0,
       0,
       0,
+      1,
+      1,
       0
     ],
     "arms": [
@@ -143,6 +147,8 @@
       0,
       0,
       0,
+      1,
+      1,
       0
     ]
   },
@@ -161,12 +167,16 @@
         0,
         0,
         0,
+        0,
+        0,
         0
       ],
       "head": [
         1,
         -2,
         -8,
+        0,
+        0,
         0,
         0,
         0,
@@ -224,6 +234,14 @@
       [
         0,
         0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
       ]
     ],
     "W": [
@@ -249,6 +267,14 @@
       ],
       [
         -4,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
         0
       ],
       [
@@ -1144,10 +1170,12 @@
       4,
       4,
       4,
-      4,
-      4,
-      4,
-      4
+      12,
+      12,
+      12,
+      12,
+      12,
+      12
     ],
     "far": [
       0,
@@ -1157,10 +1185,12 @@
       5,
       5,
       5,
-      5,
-      5,
-      5,
-      5
+      13,
+      13,
+      13,
+      13,
+      13,
+      13
     ]
   },
   "arms": {
@@ -1237,34 +1267,50 @@
       },
       {
         "construction": "band",
+        "angle": -30,
+        "elbow": {
+          "at": 8,
+          "angle": -110
+        }
+      },
+      {
+        "construction": "band",
         "angle": -40,
         "elbow": {
           "at": 8,
-          "angle": -120
+          "angle": -70
         }
       },
       {
         "construction": "band",
-        "angle": -70,
+        "angle": -42,
         "elbow": {
           "at": 8,
-          "angle": -150
+          "angle": -70
         }
       },
       {
         "construction": "band",
-        "angle": -70,
+        "angle": -42,
         "elbow": {
           "at": 8,
-          "angle": -150
+          "angle": -70
         }
       },
       {
         "construction": "band",
-        "angle": -70,
+        "angle": -40,
         "elbow": {
           "at": 8,
-          "angle": -150
+          "angle": -70
+        }
+      },
+      {
+        "construction": "band",
+        "angle": -40,
+        "elbow": {
+          "at": 8,
+          "angle": -70
         }
       }
     ],
@@ -1327,34 +1373,50 @@
       },
       {
         "construction": "band",
-        "angle": -30,
+        "angle": -26,
         "elbow": {
           "at": 8,
-          "angle": -110
+          "angle": -100
         }
       },
       {
         "construction": "band",
-        "angle": -60,
+        "angle": -36,
         "elbow": {
           "at": 8,
-          "angle": -140
+          "angle": -66
         }
       },
       {
         "construction": "band",
-        "angle": -60,
+        "angle": -36,
         "elbow": {
           "at": 8,
-          "angle": -140
+          "angle": -66
         }
       },
       {
         "construction": "band",
-        "angle": -60,
+        "angle": -38,
         "elbow": {
           "at": 8,
-          "angle": -140
+          "angle": -66
+        }
+      },
+      {
+        "construction": "band",
+        "angle": -38,
+        "elbow": {
+          "at": 8,
+          "angle": -66
+        }
+      },
+      {
+        "construction": "band",
+        "angle": -36,
+        "elbow": {
+          "at": 8,
+          "angle": -66
         }
       }
     ],
@@ -1458,6 +1520,8 @@
       "bandFollowsBody": true,
       "sway": {
         "E": [
+          -1,
+          -1,
           -1,
           -1,
           -1,
@@ -2241,8 +2305,19 @@
       "clinchHeld arms",
       "clinchHold arms"
     ],
-    "layeringRule": "the clinch layers throughout",
-    "landing": "Prone"
+    "layeringRule": "the clinch layers until the Mount/Guard layering starts",
+    "landing": "Guard",
+    "mountLayering": {
+      "fromFrame": 7,
+      "order": [
+        "guardBottom far-arm (gripping the far collar, behind the top fighter)",
+        "guardTop far-arm, body, clothing, hair, eyes",
+        "guardBottom body, clothing, hair, eyes (its legs wrap over the top fighter's hips)",
+        "guardTop arms",
+        "guardBottom arms"
+      ],
+      "bottomOver": true
+    }
   },
   "expressions": {
     "rule": "facial expression per frame, drawn in the eye layers (eye, lid, brow and mouth lines only, no skin): coordinates from the top-left of the frame's eye block, x toward the facing; '@dx,dy' keeps the layer's own pixel (the iris colour)",
@@ -2324,10 +2399,12 @@
         "pain",
         "pain",
         "pain",
-        "pain",
         "squint",
         "squint",
-        "squint"
+        null,
+        null,
+        null,
+        null
       ]
     },
     "intent": "eyes squeeze as they are loaded and thrown, shut on the landing (frames 5-7), squinting while lying"
@@ -2349,6 +2426,8 @@
       90,
       90,
       90,
+      90,
+      90,
       90
     ],
     "dx": [
@@ -2356,6 +2435,8 @@
       0,
       0,
       0,
+      -10,
+      -10,
       -10,
       -10,
       -10,
@@ -2375,6 +2456,8 @@
       0,
       0,
       0,
+      0,
+      0,
       0
     ],
     "groundSnap": [
@@ -2388,11 +2471,13 @@
       true,
       true,
       true,
+      true,
+      true,
       true
     ]
   },
   "clips": {
-    "rule": "plays on the held fighter; ends prone",
+    "rule": "plays on the held fighter; ends guardBottom",
     "throwRearDragHit": {
       "frames": [
         0,
@@ -2405,10 +2490,12 @@
         7,
         8,
         9,
-        10
+        10,
+        11,
+        12
       ],
       "fps": 12,
-      "next": "prone"
+      "next": "guardBottom"
     }
   },
   "fx": {
@@ -2523,6 +2610,8 @@
     true,
     true,
     true,
+    true,
+    true,
     true
   ],
   "cellFit": {
@@ -2532,6 +2621,8 @@
       0,
       0,
       0,
+      -20,
+      -20,
       -20,
       -20,
       -20,

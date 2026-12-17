@@ -29,7 +29,7 @@ sys.path.insert(0, '/home/claude/astro-fighters-playtest/tools')
 from gen import build, save, load
 sys.path.insert(0, '/home/user/astro-fighters-playtest/tools')
 from approvals import stamp
-from guardmoves import fr, F, band, poses, withx, D, GT, GB, MT, MB
+from guardmoves import fr, F, band, poses, withx, D, GT, GB, MT, MB, P
 CAND = 'E/W candidate v1 2026-11-29 ({}), awaiting user approval; S/N to author'
 BCT, BCB, G = load(D + 'backControlTop.json'), load(D + 'backControlBottom.json'), load(D + 'guard.json')
 GSS, GMO = load(D + 'guardScissorSweep.json'), load(D + 'guardMuscleOut.json')
@@ -39,6 +39,8 @@ CLH, CLD = load(D + 'clinchHold.json'), load(D + 'clinchHeld.json')
 IMPACT = 3
 LAY_B, LAY_G, LAY_M = BCT['pair']['layering'], ['guardBottom far-arm', 'guardTop far-arm, body, clothing, hair, eyes', 'guardBottom body, clothing, hair, eyes', 'guardTop arms', 'guardBottom arms'], MT['pair']['layering']
 ALLP = (poses(SCT, 'sc-near', 'sc-far') + poses(BCT, 'hook-near', 'hook-far') + poses(BCB, 'sitx-near', 'sitx-far') + poses(MT, 'kneel-near', 'kneel-far') + poses(MB, 'lying-near', 'lying-far')
+        + [P('mr-lift-n', 33, 42, 39, 46, 40, 53, 'toe30k'), P('mr-lift-f', 31, 42, 37, 47, 37, 54, 'toe30k'),     # Mat Return lifted: knees tucked up under him, legs joined at the hips (Christopher 2026-12-17: the lower half separated)
+           P('mr-swing-n', 33, 44, 38, 50, 33, 56, 'toe30k'), P('mr-swing-f', 31, 44, 37, 49, 38, 56, 'toe30k')]   # swung down, knees coming to the mat
         + poses(GB, 'cg-near', 'cg-far') + poses(G, 'guard-low-lead', 'guard-low-rear', 'stance-lead', 'stance-rear') + poses(GSS, 'sit-near', 'sit-far') + poses(GMO, 'hip-near', 'hip-far'))
 def rng(spec, n=4): return [fr(spec, k % 4) for k in range(n)]
 def base(spec):
@@ -406,9 +408,9 @@ def mat_return():
          F(bt[0], **A),                                                                                      # 7 sits in, hooks in
          bt[1], bt[2], bt[3], bt[0], bt[1], bt[2], bt[3], bt[0]]
     B = [kd[0], kd[1], kd[2],
-         F(kd[0], bob=(-1, -1, -1), ln='sit-near', lf='sit-far', an=band(-30, -70), af=band(-36, -76), expr='pain'),  # 3 IMPACT: lifted, feet off the floor (frame top limits the lift)
-         F(kd[0], bob=(-1, -1, -1), ln='sit-near', lf='sit-far', an=band(-30, -70), af=band(-36, -76), expr='pain'),
-         F(kd[0], bob=(2, 2, 2), ln='kneel-near', lf='sit-far', an=band(-40, -90), af=band(-46, -96), expr='pain'),  # 5 swung down
+         F(kd[0], bob=(-1, -1, -1), ln='mr-lift-n', lf='mr-lift-f', an=band(-30, -70), af=band(-36, -76), expr='pain'),  # 3 IMPACT: lifted, feet off the floor (frame top limits the lift)
+         F(kd[0], bob=(-1, -1, -1), ln='mr-lift-n', lf='mr-lift-f', an=band(-30, -70), af=band(-36, -76), expr='pain'),
+         F(kd[0], bob=(2, 2, 2), ln='mr-swing-n', lf='mr-swing-f', an=band(-40, -90), af=band(-46, -96), expr='pain'),  # 5 swung down (v1.1 2026-12-17: seated legs on a standing torso left the legs 8-10 px below the hips)
          F(fr(MT), rot=UPRT, bob=(12, 12, 13), an=band(-30, -80), af=band(-36, -86), root=(-1, 0), expr='pain'),  # 6 lands on the knees
          F(bb[0], expr='pain'),                                                                              # 7 pulled onto the hips
          bb[1], bb[2], bb[3], bb[0], bb[1], bb[2], bb[3], bb[0]]

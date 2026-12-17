@@ -798,6 +798,58 @@
         "foot": "flat"
       },
       {
+        "name": "mr-lift-n",
+        "construction": "band",
+        "hipX": 33,
+        "hipRow": 42,
+        "kneeX": 39,
+        "kneeRow": 46,
+        "ankle": [
+          40,
+          53
+        ],
+        "foot": "toe30k"
+      },
+      {
+        "name": "mr-lift-f",
+        "construction": "band",
+        "hipX": 31,
+        "hipRow": 42,
+        "kneeX": 37,
+        "kneeRow": 47,
+        "ankle": [
+          37,
+          54
+        ],
+        "foot": "toe30k"
+      },
+      {
+        "name": "mr-swing-n",
+        "construction": "band",
+        "hipX": 33,
+        "hipRow": 44,
+        "kneeX": 38,
+        "kneeRow": 50,
+        "ankle": [
+          33,
+          56
+        ],
+        "foot": "toe30k"
+      },
+      {
+        "name": "mr-swing-f",
+        "construction": "band",
+        "hipX": 31,
+        "hipRow": 44,
+        "kneeX": 37,
+        "kneeRow": 49,
+        "ankle": [
+          38,
+          56
+        ],
+        "foot": "toe30k"
+      },
+      {
         "name": "cg-near",
         "construction": "band",
         "hipX": 31,
@@ -880,9 +932,9 @@
       1,
       1,
       1,
+      14,
+      14,
       16,
-      16,
-      10,
       10,
       8,
       8,
@@ -898,8 +950,8 @@
       0,
       0,
       0,
-      17,
-      17,
+      15,
+      15,
       17,
       11,
       9,
@@ -2092,6 +2144,14 @@
     true,
     true
   ],
+  "approved": {
+    "by": "Christopher",
+    "at": "2026-12-02 10:40 ET (v1)",
+    "directions": [
+      "E",
+      "W"
+    ]
+  },
   "bodyRotation": {
     "rule": "quarter turns only",
     "pivot": [
@@ -2169,14 +2229,6 @@
       true,
       true,
       true
-    ]
-  },
-  "approved": {
-    "by": "Christopher",
-    "at": "2026-12-02 10:40 ET (v1)",
-    "directions": [
-      "E",
-      "W"
     ]
   }
 }

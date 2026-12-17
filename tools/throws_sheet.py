@@ -1241,7 +1241,8 @@ NEW_A += _borrow(HT0, [BKH0]); NEW_B += _borrow(HB0, [BKD0])
 def BK(k, **o): d = fr(BKH0, k); d['root'] = (0, 0); d['flip'] = False; d.update(o); return d
 def BKD(k, **o): d = fr(BKD0, k); d['root'] = (0, 0); d['flip'] = True; d.update(o); return d
 PDX['RearDrag'] = 12
-RD = dict(fall=(6, 40, 4), rdx=10)   # receiver E-row steps on frames 3-5; flipped receivers turn the other way: rot 90 = on his back, head behind him (W)
+RD = dict(fall=(6, 40, 4), rdx=10)
+GUARD_DX = 12   # guardTop / guardBottom partnerDx   # receiver E-row steps on frames 3-5; flipped receivers turn the other way: rot 90 = on his back, head behind him (W)
 BELT_RD = (31, 40)   # the front of his belt (the locked hands), his own upright frame
 B = lambda name, hx, hr, kx, kr, fx: {'name': name, 'construction': 'band', 'hipX': hx, 'hipRow': hr, 'kneeX': kx, 'kneeRow': kr, 'footX': fx, 'wrapRow': 56, 'foot': 'flat'}
 NEW_A += [B('rd-back-n', 33, 43, 30, 50, 25),     # near foot stepped back, foot flat
@@ -1252,8 +1253,8 @@ def reardrag():
     """Rear Drag (rear body-lock drag-down): the holder sinks his hips under the man's and pulls the lock to his belt, chest
     up into the shoulder blades; steps back so the man's hips come back over his heels (posture broken, heels sliding);
     steps the far foot back and out, hips turned off the line, clearing the space behind him; drags him down past the near
-    hip: he goes over backwards and lands flat on his back behind where the holder stood (Prone, head away from the holder);
-    the holder lets go, arms back to guard, turns to face him and stands in his guard at the man's feet"""
+    hip: he goes over backwards and lands flat on his back behind where the holder stood, head away from the holder; the
+    holder, already turned to him, follows him down onto his knees between the legs: Guard (holder Guard top, man Guard bottom)"""
     p = Pair('RearDrag')
     p.add(BK(0), BKD(0))
     lock = lambda: (p.hand('a', 'an', 'b', BELT_RD, label='body lock'), p.hand('a', 'af', 'b', (BELT_RD[0] - 2, BELT_RD[1] + 1)))
@@ -1273,15 +1274,22 @@ def reardrag():
     p.add(BK(0, flip=True, bob=(7, 8, 7), lean=(0, 4), root=(-16, 0), ln='rd-lunge-n', lf='rd-out-f', expr='squint'),
           F(SB(4), flip=True, rot=(90, RD['rdx'], -4, False), root=(RD['fall'][1], 0), expr='pain'))
     lock()
-    # 5 IMPACT: flat on his back (held); the holder has let go, arms coming back to guard
-    g = T(12)
-    p.add(BK(0, flip=True, bob=(6, 7, 6), lean=(0, 3), root=(6, 0), ln='rd-lunge-n', lf='rd-out-f', an=g['an'], af=g['af']),
+    # 5 IMPACT: flat on his back (held); the holder, turned to him, stays bent over him, hands following him down
+    p.add(BK(0, flip=True, bob=(7, 8, 7), lean=(0, 6), root=(2, 0), ln='rd-lunge-n', lf='rd-out-f', an=band(-15, -35), af=band(-20, -40), expr='squint'),
           F(SB(5), flip=True, rot=(90, RD['rdx'], 0, True), root=(RD['fall'][2], 0), expr='pain'))
-    p.add(F(p.a[-1]), F(SB(6), flip=True, rot=(90, RD['rdx'], 0, True)))
-    # 7-10 turns to face him and rises into the guard at his feet (Hip Toss recovery, turned)
-    for i, k in enumerate((9, 10, 11, 12)):
-        p.add(F(T(k), flip=True, root=((4, 4, 2, 0)[i], 0)), F(SB(7 + i), flip=True, rot=(90, RD['rdx'], 0, True)))
-    return p.a, p.b, 5, 'Rear Drag', 'Prone', {2: [('puff', (24, 62))]}, []
+    p.add(F(p.a[-1], root=(0, 0)), F(SB(6), flip=True, rot=(90, RD['rdx'], 0, True)))
+    # 7 v1.1 (Christopher 2026-12-17 "rear drag should end in guard"): steps in between his legs and drops a knee, his legs
+    # coming up; 8 both knees down in his guard; 9-12 the guard idle (the guard pair mirrored: flipped guardBottom = rot 90)
+    ra, _ = _at(p, p.ob[0] + GUARD_DX, PDX['RearDrag'] - p.ob[0])
+    h = (ra[0] // 2, 0)
+    p.add(F(GTOP(0), flip=True, bob=(7, 8, 8), lean=(0, 6), ln='rd-lunge-n', lf='kneel-far', root=h),
+          F(GBOT(0), flip=True, rot=(90, RD['rdx'], 0, True), an=band(-30, -110), af=band(-26, -100), expr='squint'))
+    p.add(F(GTOP(0), flip=True, bob=(10, 10, 11), lean=(0, 4), root=(ra[0] - h[0], 0)),
+          F(GBOT(0), flip=True, rot=(90, RD['rdx'], 0, True), expr='squint'))
+    for k in (1, 2, 3, 0):
+        p.add(F(GTOP(k), flip=True), F(GBOT(k), flip=True, rot=(90, RD['rdx'], 0, True)))
+    LAYFROM['RearDrag'] = 7
+    return p.a, p.b, 5, 'Rear Drag', 'Guard', {2: [('puff', (24, 62))]}, []
 ROWS['RearDrag'] = reardrag; INTENT['RearDrag'] = reardrag.__doc__
 
 WIDE = {'size': 96}

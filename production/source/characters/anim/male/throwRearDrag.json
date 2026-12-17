@@ -3,7 +3,7 @@
   "body": "male",
   "state": "throwRearDrag",
   "status": "E/W candidate v1 2026-12-14 (Rear Drag, thrower), awaiting user approval; S/N to author",
-  "frames": 11,
+  "frames": 13,
   "fps": 12,
   "sourceDirection": "E",
   "directions": [
@@ -17,7 +17,7 @@
       "frameShift": 0
     }
   },
-  "intent": "Rear Drag (thrower): Rear Drag (rear body-lock drag-down): the holder sinks his hips under the man's and pulls the lock to his belt, chest\nup into the shoulder blades; steps back so the man's hips come back over his heels (posture broken, heels sliding);\nsteps the far foot back and out, hips turned off the line, clearing the space behind him; drags him down past the near\nhip: he goes over backwards and lands flat on his back behind where the holder stood (Prone, head away from the holder);\nthe holder lets go, arms back to guard, turns to face him and stands in his guard at the man's feet",
+  "intent": "Rear Drag (thrower): Rear Drag (rear body-lock drag-down): the holder sinks his hips under the man's and pulls the lock to his belt, chest\nup into the shoulder blades; steps back so the man's hips come back over his heels (posture broken, heels sliding);\nsteps the far foot back and out, hips turned off the line, clearing the space behind him; drags him down past the near\nhip: he goes over backwards and lands flat on his back behind where the holder stood, head away from the holder; the\nholder, already turned to him, follows him down onto his knees between the legs: Guard (holder Guard top, man Guard bottom)",
   "units": "Pixels in the 64x64 frame of the source direction. x grows toward the facing (E). Rows grow downward.",
   "palette": {
     "L": "#f6a35b",
@@ -112,12 +112,14 @@
       3,
       6,
       7,
-      6,
-      6,
-      2,
-      1,
-      1,
-      1
+      7,
+      7,
+      7,
+      10,
+      10,
+      10,
+      10,
+      10
     ],
     "head": [
       3,
@@ -125,12 +127,14 @@
       3,
       7,
       8,
-      7,
-      7,
-      3,
-      2,
-      1,
-      1
+      8,
+      8,
+      8,
+      10,
+      10,
+      11,
+      10,
+      10
     ],
     "arms": [
       4,
@@ -138,12 +142,14 @@
       3,
       6,
       7,
-      6,
-      6,
-      2,
-      2,
-      1,
-      2
+      7,
+      7,
+      8,
+      11,
+      12,
+      12,
+      12,
+      11
     ]
   },
   "lean": {
@@ -161,6 +167,8 @@
         0,
         0,
         0,
+        0,
+        0,
         0
       ],
       "head": [
@@ -169,12 +177,14 @@
         -3,
         -5,
         4,
-        3,
-        3,
+        6,
+        6,
         6,
         4,
-        3,
-        2
+        1,
+        1,
+        1,
+        1
       ]
     }
   },
@@ -202,23 +212,31 @@
         0
       ],
       [
-        6,
-        0
-      ],
-      [
-        6,
-        0
-      ],
-      [
-        4,
-        0
-      ],
-      [
-        4,
-        0
-      ],
-      [
         2,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        -5,
+        0
+      ],
+      [
+        -5,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
         0
       ],
       [
@@ -248,23 +266,31 @@
         0
       ],
       [
-        -6,
-        0
-      ],
-      [
-        -6,
-        0
-      ],
-      [
-        -4,
-        0
-      ],
-      [
-        -4,
-        0
-      ],
-      [
         -2,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        5,
+        0
+      ],
+      [
+        5,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
         0
       ],
       [
@@ -1494,10 +1520,12 @@
       71,
       71,
       71,
-      3,
-      1,
-      1,
-      1
+      71,
+      18,
+      18,
+      18,
+      18,
+      18
     ],
     "far": [
       2,
@@ -1507,10 +1535,12 @@
       72,
       72,
       72,
-      2,
-      0,
-      0,
-      0
+      19,
+      19,
+      19,
+      19,
+      19,
+      19
     ]
   },
   "arms": {
@@ -1571,50 +1601,66 @@
       },
       {
         "construction": "band",
-        "angle": -20,
+        "angle": -15,
         "elbow": {
           "at": 8,
-          "angle": 212
+          "angle": -35
         }
       },
       {
         "construction": "band",
-        "angle": -20,
+        "angle": -15,
         "elbow": {
           "at": 8,
-          "angle": 212
+          "angle": -35
         }
       },
       {
         "construction": "band",
-        "angle": -22,
+        "angle": -30,
         "elbow": {
           "at": 8,
-          "angle": -60
+          "angle": -70
         }
       },
       {
         "construction": "band",
-        "angle": -24,
+        "angle": -30,
         "elbow": {
           "at": 8,
-          "angle": 230
+          "angle": -70
         }
       },
       {
         "construction": "band",
-        "angle": -20,
+        "angle": -29,
         "elbow": {
           "at": 8,
-          "angle": 212
+          "angle": -70
         }
       },
       {
         "construction": "band",
-        "angle": -20,
+        "angle": -29,
         "elbow": {
           "at": 8,
-          "angle": 212
+          "angle": -70
+        }
+      },
+      {
+        "construction": "band",
+        "angle": -30,
+        "elbow": {
+          "at": 8,
+          "angle": -70
+        }
+      },
+      {
+        "construction": "band",
+        "angle": -30,
+        "elbow": {
+          "at": 8,
+          "angle": -70
         }
       }
     ],
@@ -1661,50 +1707,66 @@
       },
       {
         "construction": "band",
-        "angle": -45,
+        "angle": -20,
         "elbow": {
           "at": 8,
-          "angle": 222
+          "angle": -40
         }
       },
       {
         "construction": "band",
-        "angle": -45,
+        "angle": -20,
         "elbow": {
           "at": 8,
-          "angle": 222
+          "angle": -40
         }
       },
       {
         "construction": "band",
-        "angle": -30,
+        "angle": -36,
         "elbow": {
           "at": 8,
-          "angle": -70
+          "angle": -76
         }
       },
       {
         "construction": "band",
-        "angle": -40,
+        "angle": -36,
         "elbow": {
           "at": 8,
-          "angle": 230
+          "angle": -76
         }
       },
       {
         "construction": "band",
-        "angle": -45,
+        "angle": -36,
         "elbow": {
           "at": 8,
-          "angle": 222
+          "angle": -76
         }
       },
       {
         "construction": "band",
-        "angle": -45,
+        "angle": -35,
         "elbow": {
           "at": 8,
-          "angle": 222
+          "angle": -76
+        }
+      },
+      {
+        "construction": "band",
+        "angle": -35,
+        "elbow": {
+          "at": 8,
+          "angle": -76
+        }
+      },
+      {
+        "construction": "band",
+        "angle": -36,
+        "elbow": {
+          "at": 8,
+          "angle": -76
         }
       }
     ],
@@ -1808,6 +1870,8 @@
       "bandFollowsBody": true,
       "sway": {
         "E": [
+          -1,
+          -1,
           -1,
           -1,
           -1,
@@ -2591,8 +2655,19 @@
       "clinchHeld arms",
       "clinchHold arms"
     ],
-    "layeringRule": "the clinch layers throughout",
-    "landing": "Prone"
+    "layeringRule": "the clinch layers until the Mount/Guard layering starts",
+    "landing": "Guard",
+    "mountLayering": {
+      "fromFrame": 7,
+      "order": [
+        "guardBottom far-arm (gripping the far collar, behind the top fighter)",
+        "guardTop far-arm, body, clothing, hair, eyes",
+        "guardBottom body, clothing, hair, eyes (its legs wrap over the top fighter's hips)",
+        "guardTop arms",
+        "guardBottom arms"
+      ],
+      "bottomOver": true
+    }
   },
   "faceFlip": [
     false,
@@ -2605,11 +2680,13 @@
     true,
     true,
     true,
+    true,
+    true,
     true
   ],
   "faceFlipRule": "frames 2-11: the holder has turned in (back to the held fighter), so the frame faces the other way; the clip ends facing the thrown fighter (the runtime facing turns with it)",
   "clips": {
-    "rule": "plays from clinchHold; the partner plays throwRearDragHit (next: guard)",
+    "rule": "plays from clinchHold; the partner plays throwRearDragHit (next: guardTop)",
     "throwRearDrag": {
       "frames": [
         0,
@@ -2622,10 +2699,12 @@
         7,
         8,
         9,
-        10
+        10,
+        11,
+        12
       ],
       "fps": 12,
-      "next": "guard"
+      "next": "guardTop"
     }
   },
   "events": {
@@ -2656,7 +2735,7 @@
         "type": "active",
         "move": "throwRearDrag",
         "damage": "throw",
-        "effect": "prone 1rd; breaks the hold"
+        "effect": "takedown to Guard (user Guard top, target Guard bottom)"
       },
       {
         "frame": 6,
@@ -2676,6 +2755,14 @@
       },
       {
         "frame": 10,
+        "type": "recovery"
+      },
+      {
+        "frame": 11,
+        "type": "recovery"
+      },
+      {
+        "frame": 12,
         "type": "recovery"
       }
     ],
@@ -2705,7 +2792,7 @@
         "type": "active",
         "move": "throwRearDrag",
         "damage": "throw",
-        "effect": "prone 1rd; breaks the hold"
+        "effect": "takedown to Guard (user Guard top, target Guard bottom)"
       },
       {
         "frame": 6,
@@ -2725,6 +2812,14 @@
       },
       {
         "frame": 10,
+        "type": "recovery"
+      },
+      {
+        "frame": 11,
+        "type": "recovery"
+      },
+      {
+        "frame": 12,
         "type": "recovery"
       }
     ]
@@ -2809,10 +2904,12 @@
         "squint",
         "squint",
         "squint",
-        null,
-        null,
-        null,
-        null
+        "squint",
+        "squint",
+        "squint",
+        "squint",
+        "squint",
+        "squint"
       ]
     },
     "intent": "strained: eyes squeezed under the weight"
