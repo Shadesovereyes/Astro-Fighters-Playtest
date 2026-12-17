@@ -1,9 +1,9 @@
 # render the balance-sheet throw pairs (tools/throws_sheet.py): spec, posed render, outline, despeckle, onion, shear check
 cd /home/user/astro-fighters-playtest
 # frames whose seat notch is closed by seatfill.py (the kneeling mount drop)
-declare -A SEAT=([HaraiGoshi]=9-14 [UtsuriGoshi]=11-15 [IpponSeoiNage]=9-14 [MoroteSeoiNage]=8-13 [ArmThrow]=6-11 [OSotoGari]=8-12 [OUchiGari]=7-11 [KoUchiGari]=5-9 [FiremansCarry]=2-5 [KataGuruma]=2-4 [GatorRoll]=6-12 [TomoeNage]=2,10-12 [TaniOtoshi]=1,7 [TawaraGaeshi]=10-11 [GrecoSuplex]=8-14 [UraNage]=8-9 [ReverseLift]=7 [AnklePick]=2-9 [SnapDown]=2-8 [ArmSpin]=3-11)
+declare -A SEAT=([HaraiGoshi]=9-14 [UtsuriGoshi]=11-15 [IpponSeoiNage]=9-14 [MoroteSeoiNage]=8-13 [ArmThrow]=6-11 [OSotoGari]=8-12 [OUchiGari]=7-11 [KoUchiGari]=5-9 [FiremansCarry]=2-5 [KataGuruma]=2-4 [GatorRoll]=6-12 [TomoeNage]=2,10-12 [TaniOtoshi]=1,7 [TawaraGaeshi]=10-11 [GrecoSuplex]=8-14 [UraNage]=8-9 [ReverseLift]=7 [AnklePick]=2-9 [SnapDown]=2-8 [ArmSpin]=3-11 [RearDrag]=1-6)
 # a chain clip that opens on another clip's last frame inherits its cell offset
-ROTSEAT_HIT='SnapDown'
+ROTSEAT_HIT='SnapDown RearDrag'
 declare -A CHAIN_FROM=([throwYokoWakareArmbar]=throwYokoWakare [throwYokoWakareArmbarHit]=throwYokoWakareHit)
 for r in "$@"; do
   python3 tools/throws_sheet.py $r > /tmp/bx/throws-$r.txt || { echo SPECFAIL $r; cat /tmp/bx/throws-$r.txt; continue; }

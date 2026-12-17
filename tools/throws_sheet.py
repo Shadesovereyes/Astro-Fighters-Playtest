@@ -1234,6 +1234,56 @@ AS_FAR = 28   # his flight past the kneeling attacker: the head must land clear 
 OVER['ArmSpin'] = [3, 4]
 ROWS['ArmSpin'] = armspin; INTENT['ArmSpin'] = armspin.__doc__
 
+# ---------------- back clinch (2026-12-17): Rear Drag (Mat Return reuses the approved backClinchMatReturn pair) ---------
+# start: backClinchHold (E) / backClinchHeld (W row, faceFlip: both look E), partnerDx 12; study balance-sheet/back-clinch-study-v1.md
+BKH0, BKD0 = load(D + 'backClinchHold.json'), load(D + 'backClinchHeld.json')
+NEW_A += _borrow(HT0, [BKH0]); NEW_B += _borrow(HB0, [BKD0])
+def BK(k, **o): d = fr(BKH0, k); d['root'] = (0, 0); d['flip'] = False; d.update(o); return d
+def BKD(k, **o): d = fr(BKD0, k); d['root'] = (0, 0); d['flip'] = True; d.update(o); return d
+PDX['RearDrag'] = 12
+RD = dict(fall=(6, 40, 4), rdx=10)   # receiver E-row steps on frames 3-5; flipped receivers turn the other way: rot 90 = on his back, head behind him (W)
+BELT_RD = (31, 40)   # the front of his belt (the locked hands), his own upright frame
+B = lambda name, hx, hr, kx, kr, fx: {'name': name, 'construction': 'band', 'hipX': hx, 'hipRow': hr, 'kneeX': kx, 'kneeRow': kr, 'footX': fx, 'wrapRow': 56, 'foot': 'flat'}
+NEW_A += [B('rd-back-n', 33, 43, 30, 50, 25),     # near foot stepped back, foot flat
+          B('rd-brace-f', 30, 43, 33, 50, 31),    # far leg bent under him, braced
+          B('rd-lunge-n', 33, 44, 38, 50, 37),    # low: near knee forward over the foot
+          B('rd-out-f', 30, 44, 25, 51, 19)]      # far foot stepped back and out, long
+def reardrag():
+    """Rear Drag (rear body-lock drag-down): the holder sinks his hips under the man's and pulls the lock to his belt, chest
+    up into the shoulder blades; steps back so the man's hips come back over his heels (posture broken, heels sliding);
+    steps the far foot back and out, hips turned off the line, clearing the space behind him; drags him down past the near
+    hip: he goes over backwards and lands flat on his back behind where the holder stood (Prone, head away from the holder);
+    the holder lets go, arms back to guard, turns to face him and stands in his guard at the man's feet"""
+    p = Pair('RearDrag')
+    p.add(BK(0), BKD(0))
+    lock = lambda: (p.hand('a', 'an', 'b', BELT_RD, label='body lock'), p.hand('a', 'af', 'b', (BELT_RD[0] - 2, BELT_RD[1] + 1)))
+    # 1 set: hips under his, lock pulled tight, chest up into his back
+    p.add(BK(1, lean=(0, 1), root=(-1, 0)), BKD(1, lean=(-1, -2), root=(1, 0), expr='squint'))
+    # 2 posture break: near foot back, he tips back over his heels, the feet sliding out in front
+    p.add(BK(2, bob=(3, 3, 3), lean=(-1, -3), root=(-4, 0), ln='rd-back-n', lf='rd-brace-f'),
+          BKD(2, bob=(3, 3, 3), lean=(-2, -8), root=(5, 0), expr='squint', ln=p.leg('b', 'slide-n', (32, 44), (37, 57), 'toe30k'), lf=p.leg('b', 'slide-f', (31, 44), (34, 57), 'toe30k'),
+              an=band(25, -95), af=band(20, -100)))   # his hands fighting the locked hands at his belly
+    lock()
+    # 3 steps out: far foot back and out, hips turned off the line, low; he is past balance, a leg kicking up
+    p.add(BK(3, bob=(6, 7, 6), lean=(-1, -5), root=(-3, 0), ln='rd-lunge-n', lf='rd-out-f'),
+          F(SB(3), flip=True, root=(RD['fall'][0], 0), expr='pain'))
+    lock()
+    # 4 the drag: down past the near hip; he goes over backwards (the quarter-turn blur frame, still in the air)
+    # the holder pivots with him (turns to face the fall), the lock still on, driving him down
+    p.add(BK(0, flip=True, bob=(7, 8, 7), lean=(0, 4), root=(-16, 0), ln='rd-lunge-n', lf='rd-out-f', expr='squint'),
+          F(SB(4), flip=True, rot=(90, RD['rdx'], -4, False), root=(RD['fall'][1], 0), expr='pain'))
+    lock()
+    # 5 IMPACT: flat on his back (held); the holder has let go, arms coming back to guard
+    g = T(12)
+    p.add(BK(0, flip=True, bob=(6, 7, 6), lean=(0, 3), root=(6, 0), ln='rd-lunge-n', lf='rd-out-f', an=g['an'], af=g['af']),
+          F(SB(5), flip=True, rot=(90, RD['rdx'], 0, True), root=(RD['fall'][2], 0), expr='pain'))
+    p.add(F(p.a[-1]), F(SB(6), flip=True, rot=(90, RD['rdx'], 0, True)))
+    # 7-10 turns to face him and rises into the guard at his feet (Hip Toss recovery, turned)
+    for i, k in enumerate((9, 10, 11, 12)):
+        p.add(F(T(k), flip=True, root=((4, 4, 2, 0)[i], 0)), F(SB(7 + i), flip=True, rot=(90, RD['rdx'], 0, True)))
+    return p.a, p.b, 5, 'Rear Drag', 'Prone', {2: [('puff', (24, 62))]}, []
+ROWS['RearDrag'] = reardrag; INTENT['RearDrag'] = reardrag.__doc__
+
 WIDE = {'size': 96}
 LANDX = {}   # row -> receiver landing dust x (frame-local) where the default 18 misses his body
 
