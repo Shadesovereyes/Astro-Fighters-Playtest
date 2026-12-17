@@ -1,0 +1,27 @@
+# render the balance-sheet submission pairs (tools/subs_sheet.py): spec, posed render, cell fit, outline, despeckle,
+# seat fills on the user's upright frames, shear + seat checks, preview, widen to the 96 px cell, rotated-seat fill/check.
+# usage: bash tools/subs_pipeline.sh <Row> [...]
+cd /home/user/astro-fighters-playtest
+mkdir -p /tmp/bx
+for r in "$@"; do
+  python3 tools/subs_sheet.py $r > /tmp/bx/subs-$r.txt || { echo SPECFAIL $r; cat /tmp/bx/subs-$r.txt; continue; }
+  read E W N <<< "$(grep -v ^FILL /tmp/bx/subs-$r.txt | tail -1)"   # E state (Pair A), W state, frames
+  for s in $E $W; do
+    node tools/character-posed.mjs male $s >/tmp/bx/$s.log 2>&1 || { echo RENDERFAIL $s; tail -3 /tmp/bx/$s.log; continue; }
+    python3 tools/cellfit.py $s >/tmp/bx/$s.fit; tail -1 /tmp/bx/$s.fit | grep -q fits || echo "CELL $(tail -1 /tmp/bx/$s.fit)"
+    python3 tools/stances.py --outline $s >/dev/null 2>&1 || echo OUTLINEFAIL $s
+    python3 tools/despeckle.py $s >/dev/null
+    # the kneeling/sitting fighter's seat (mountTop/guardTop show skin there): hip + seat fill on its upright frames, twice
+    # (a filled notch can expose a crease); runs come from subs_sheet.py (FILL lines)
+    for run in $(grep "^FILL $s " /tmp/bx/subs-$r.txt | cut -d' ' -f3-); do
+      python3 tools/hipfill.py $s $run 34 50 >/dev/null; python3 tools/seatfill.py $s 36 54 $run >/dev/null; python3 tools/seatfill.py $s 36 54 $run >/dev/null
+    done
+  done
+  for s in $(grep ^FILL /tmp/bx/subs-$r.txt | cut -d' ' -f2); do
+    python3 tools/shear_check.py $s | grep -v "^ok"
+    python3 tools/seat_check.py $s 44 54 --basic || echo "SEAT CHECK FAILED $s: fix before posting"
+  done
+  python3 -I /mnt/project-files/hex-sprites/tools/pp.py production/source/characters/anim/male $E $W /tmp/bx/sub$r --cell 128 --x0 40 >/dev/null 2>&1 || echo PREVIEWFAIL $r
+  python3 tools/widen.py $E $W >/dev/null || echo WIDENFAIL $r
+  for s in $E $W; do python3 tools/rotseat.py $s >/dev/null; python3 tools/rotseat.py --check $s >/dev/null || echo "ROTSEAT CHECK FAILED $s"; done
+done
