@@ -638,8 +638,8 @@ SUBS['TriangleChoke'] = trianglechoke; INTENT['TriangleChoke'] = trianglechoke._
 PDX['SankakuJime'] = 12
 
 
-def sankakujime():
-    """Sankaku Jime (Judo triangle with the turnover, Guard bottom, user = guardBottom, drawn W; he is guardTop, drawn E),
+def sankaku_turnover():
+    """Sankaku Jime DRAFT (Judo triangle with the turnover; not a candidate, kept for the card), Guard bottom, user = guardBottom, drawn W; he is guardTop, drawn E),
     v1: the same entry as the Triangle Choke (wrist taken and pulled in, guard open, hips up, his head pulled down, legs
     locked round his head and near arm). Then the Judo turnover (sankaku gatame): she rolls toward the trapped arm and
     he is tipped over that shoulder onto his back, his head still locked between her thighs (head E, feet W, face up).
@@ -694,6 +694,43 @@ def sankakujime():
 SJ = dict(dy=15, head=(32, 14), hx=0, seat=(31, 50), gap=9, lean=4, up=2, back=2, sq=1, cup=(28, 12),
           hipn=(33, 52), hipf=(31, 52), bend=-1, an=(2, 4), af=(3, 5),
           arm=[band(-20, -10), band(-10, 0), band(-10, 0)], strain=(40, 4))
+
+
+
+def sankakujime():
+    """Sankaku Jime (Judo triangle, Guard bottom, user = guardBottom, drawn W; he is guardTop, drawn E), v1: the
+    Triangle Choke entry and lock (wrist pulled in, guard open, hips up, head pulled down, legs locked round his head and
+    near arm), then the Judo finish: her near hand takes his trapped wrist and pulls the arm straight across past his
+    neck to her hip, so his own shoulder closes the other side of the loop. IMPACT: she pulls the arm and squeezes the
+    knees; his arm is held straight in the open in front of his face, strain beside his head. Hold loop: squeeze and
+    pull pulses."""
+    p = Pair('SankakuJime')
+    top = lambda k, db=0, dl=0, **o: F(GTOP(k), bob=tuple(v + db for v in GTOP(k)['bob']), lean=(0, GTOP(k)['lean'][1] + dl), **o)
+    bot = lambda k, lift=0, **o: F(GBOT(k), rot=(270, 10, BOT_DY - 1 - lift, False), lean=(0, -lift), **o)
+    tri_entry(p, top, bot, dict(ln='scb-near', lf='scb-far'))
+    for j, k in enumerate(TR['ft']):
+        fa = F(fr(FTH0, k), root=(0, 0), flip=False); fb = F(fr(FT0, k), root=(0, 0), flip=False, expr='squint')
+        if j == 0:
+            b0 = fa['bob']; fa['bob'] = (b0[0] - 3, b0[1] - 8, b0[2] - 3); fa['lean'] = (fa['lean'][0], fa['lean'][1] - 4)
+        if j in TR['peak']:
+            b0 = fa['bob']; fa['bob'] = (b0[0], b0[1] + 1, b0[2] + 1)
+        if j >= 4 and fa.get('expr') is None: fa['expr'] = 'pain'
+        p.add(fa, fb)
+        if j == 0:
+            d = TR['gap'] - (p.ob[0] - p.oa[0]); r = p.b[-1]['root']; p.b[-1]['root'] = (r[0] - d, r[1]); p.ob = (p.ob[0] + d, p.ob[1])
+        if j >= 2:   # the arm drag: his trapped wrist pulled across to her hip (her near hand on it)
+            pull = SK['pull'] if j in TR['peak'] else SK['hold']
+            p.hand('a', 'an', 'b', pull, bend=SK['bend'], label='arm pulled across')
+            grip(p, 'b', 'an', 'a', 'an')
+    for k in (9, 12):
+        strain(p, 'SankakuJime', TR['strain'], [k], who='a')
+    HOLD['SankakuJime'] = [10, 11, 12]
+    SPOT['SankakuJime'] = ('Guard', 'bottom', GLAY, True)
+    return p.a, p.b, 9, 'Sankaku Jime', {}
+
+
+# her frame (lying): the trapped wrist pulled to her near hip, a little further on the squeeze
+SK = dict(hold=(37, 40), pull=(36, 37), bend=1)
 
 SUBS['SankakuJime'] = sankakujime; INTENT['SankakuJime'] = sankakujime.__doc__
 
