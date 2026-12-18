@@ -1686,82 +1686,82 @@
       },
       {
         "construction": "band",
-        "angle": 15,
+        "angle": 48,
         "elbow": {
           "at": 8,
-          "angle": -57
+          "angle": -19
         }
       },
       {
         "construction": "band",
-        "angle": 29,
+        "angle": 71,
         "elbow": {
           "at": 8,
-          "angle": -80
+          "angle": -25
         }
       },
       {
         "construction": "band",
-        "angle": 30,
+        "angle": 78,
         "elbow": {
           "at": 8,
-          "angle": -89
+          "angle": -28
         }
       },
       {
         "construction": "band",
-        "angle": 27,
+        "angle": -61,
         "elbow": {
           "at": 8,
-          "angle": -111
+          "angle": -62
         }
       },
       {
         "construction": "band",
-        "angle": 30,
+        "angle": -61,
         "elbow": {
           "at": 8,
-          "angle": -99
+          "angle": -62
         }
       },
       {
         "construction": "band",
-        "angle": 15,
+        "angle": -61,
         "elbow": {
           "at": 8,
-          "angle": 162
+          "angle": -62
         }
       },
       {
         "construction": "band",
-        "angle": 11,
+        "angle": -67,
         "elbow": {
           "at": 8,
-          "angle": -144
+          "angle": 109
         }
       },
       {
         "construction": "band",
-        "angle": 15,
+        "angle": -61,
         "elbow": {
           "at": 8,
-          "angle": 162
+          "angle": -62
         }
       },
       {
         "construction": "band",
-        "angle": 21,
+        "angle": -60,
         "elbow": {
           "at": 8,
-          "angle": -126
+          "angle": -90
         }
       },
       {
         "construction": "band",
-        "angle": 30,
+        "angle": -61,
         "elbow": {
           "at": 8,
-          "angle": -99
+          "angle": -62
         }
       }
     ],
@@ -2774,7 +2774,9 @@
         "guardTop arms",
         "guardBottom arms"
       ],
-      "bottomOver": true
+      "bottomOver": true,
+      "bottomUpperOverFrom": 4,
+      "bottomUpperOverRow": 50
     },
     "position": "Guard",
     "holdFrames": [

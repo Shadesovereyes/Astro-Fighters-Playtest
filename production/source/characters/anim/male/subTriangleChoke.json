@@ -184,12 +184,12 @@
         -4,
         -5,
         -6,
-        -6,
-        -6,
         -7,
-        -6,
         -7,
-        -6
+        -8,
+        -7,
+        -8,
+        -7
       ]
     }
   },
@@ -213,7 +213,7 @@
         0
       ],
       [
-        -4,
+        3,
         0
       ],
       [
@@ -271,7 +271,7 @@
         0
       ],
       [
-        4,
+        -3,
         0
       ],
       [
@@ -1310,10 +1310,10 @@
         "hipX": 32,
         "hipRow": 42,
         "kneeX": 58,
-        "kneeRow": 48,
+        "kneeRow": 41,
         "ankle": [
           66,
-          47
+          40
         ],
         "foot": "pointUL"
       },
@@ -1323,10 +1323,10 @@
         "hipX": 32,
         "hipRow": 42,
         "kneeX": 54,
-        "kneeRow": 50,
+        "kneeRow": 43,
         "ankle": [
           52,
-          57
+          50
         ],
         "foot": "pointUL"
       },
@@ -1336,10 +1336,10 @@
         "hipX": 32,
         "hipRow": 42,
         "kneeX": 52,
-        "kneeRow": 49,
+        "kneeRow": 44,
         "ankle": [
           49,
-          56
+          51
         ],
         "foot": "pointUL"
       },
@@ -1348,11 +1348,11 @@
         "construction": "band",
         "hipX": 32,
         "hipRow": 42,
-        "kneeX": 50,
-        "kneeRow": 49,
+        "kneeX": 51,
+        "kneeRow": 44,
         "ankle": [
-          47,
-          56
+          48,
+          51
         ],
         "foot": "pointUL"
       },
@@ -1361,11 +1361,11 @@
         "construction": "band",
         "hipX": 31,
         "hipRow": 42,
-        "kneeX": 52,
-        "kneeRow": 54,
+        "kneeX": 53,
+        "kneeRow": 49,
         "ankle": [
-          45,
-          59
+          46,
+          56
         ],
         "foot": "pointDL"
       },
@@ -1375,10 +1375,10 @@
         "hipX": 32,
         "hipRow": 42,
         "kneeX": 50,
-        "kneeRow": 49,
+        "kneeRow": 44,
         "ankle": [
           47,
-          56
+          51
         ],
         "foot": "pointUL"
       },
@@ -1388,10 +1388,10 @@
         "hipX": 31,
         "hipRow": 42,
         "kneeX": 52,
-        "kneeRow": 54,
+        "kneeRow": 49,
         "ankle": [
           45,
-          59
+          56
         ],
         "foot": "pointDL"
       },
@@ -1401,10 +1401,10 @@
         "hipX": 32,
         "hipRow": 42,
         "kneeX": 51,
-        "kneeRow": 49,
+        "kneeRow": 44,
         "ankle": [
           47,
-          56
+          51
         ],
         "foot": "pointUL"
       },
@@ -1414,10 +1414,10 @@
         "hipX": 31,
         "hipRow": 42,
         "kneeX": 53,
-        "kneeRow": 54,
+        "kneeRow": 49,
         "ankle": [
           45,
-          59
+          56
         ],
         "foot": "pointDL"
       },
@@ -1427,10 +1427,10 @@
         "hipX": 32,
         "hipRow": 42,
         "kneeX": 48,
-        "kneeRow": 49,
+        "kneeRow": 44,
         "ankle": [
           46,
-          56
+          51
         ],
         "foot": "pointUL"
       },
@@ -1440,10 +1440,10 @@
         "hipX": 31,
         "hipRow": 42,
         "kneeX": 50,
-        "kneeRow": 54,
+        "kneeRow": 49,
         "ankle": [
           44,
-          59
+          56
         ],
         "foot": "pointDL"
       },
@@ -1453,10 +1453,10 @@
         "hipX": 32,
         "hipRow": 42,
         "kneeX": 50,
-        "kneeRow": 49,
+        "kneeRow": 44,
         "ankle": [
           47,
-          56
+          51
         ],
         "foot": "pointUL"
       },
@@ -1466,10 +1466,10 @@
         "hipX": 31,
         "hipRow": 42,
         "kneeX": 52,
-        "kneeRow": 54,
+        "kneeRow": 49,
         "ankle": [
           45,
-          59
+          56
         ],
         "foot": "pointDL"
       },
@@ -1479,10 +1479,10 @@
         "hipX": 32,
         "hipRow": 42,
         "kneeX": 48,
-        "kneeRow": 49,
+        "kneeRow": 44,
         "ankle": [
           46,
-          56
+          51
         ],
         "foot": "pointUL"
       },
@@ -1492,10 +1492,10 @@
         "hipX": 31,
         "hipRow": 42,
         "kneeX": 50,
-        "kneeRow": 54,
+        "kneeRow": 49,
         "ankle": [
           44,
-          59
+          56
         ],
         "foot": "pointDL"
       },
@@ -1505,10 +1505,10 @@
         "hipX": 32,
         "hipRow": 42,
         "kneeX": 50,
-        "kneeRow": 49,
+        "kneeRow": 44,
         "ankle": [
           47,
-          56
+          51
         ],
         "foot": "pointUL"
       },
@@ -1518,10 +1518,10 @@
         "hipX": 31,
         "hipRow": 42,
         "kneeX": 52,
-        "kneeRow": 54,
+        "kneeRow": 49,
         "ankle": [
           45,
-          59
+          56
         ],
         "foot": "pointDL"
       }
@@ -1617,74 +1617,74 @@
       },
       {
         "construction": "band",
-        "angle": -46,
+        "angle": -55,
         "elbow": {
           "at": 8,
-          "angle": -46
+          "angle": -55
         }
       },
       {
         "construction": "band",
-        "angle": -43,
+        "angle": -52,
         "elbow": {
           "at": 8,
-          "angle": -43
+          "angle": -52
         }
       },
       {
         "construction": "band",
-        "angle": -40,
+        "angle": -45,
         "elbow": {
           "at": 8,
-          "angle": -40
+          "angle": -109
         }
       },
       {
         "construction": "band",
-        "angle": -39,
+        "angle": -53,
         "elbow": {
           "at": 8,
-          "angle": -39
+          "angle": -101
         }
       },
       {
         "construction": "band",
-        "angle": -40,
+        "angle": -53,
         "elbow": {
           "at": 8,
-          "angle": -40
+          "angle": -101
         }
       },
       {
         "construction": "band",
-        "angle": -36,
+        "angle": -48,
         "elbow": {
           "at": 8,
-          "angle": -36
+          "angle": -48
         }
       },
       {
         "construction": "band",
-        "angle": -40,
+        "angle": -53,
         "elbow": {
           "at": 8,
-          "angle": -40
+          "angle": -101
         }
       },
       {
         "construction": "band",
-        "angle": -37,
+        "angle": -78,
         "elbow": {
           "at": 8,
-          "angle": -37
+          "angle": -78
         }
       },
       {
         "construction": "band",
-        "angle": -40,
+        "angle": -53,
         "elbow": {
           "at": 8,
-          "angle": -40
+          "angle": -101
         }
       }
     ],
@@ -1723,6 +1723,70 @@
       },
       {
         "construction": "band",
+        "angle": -57,
+        "elbow": {
+          "at": 8,
+          "angle": -57
+        }
+      },
+      {
+        "construction": "band",
+        "angle": -55,
+        "elbow": {
+          "at": 8,
+          "angle": -55
+        }
+      },
+      {
+        "construction": "band",
+        "angle": -38,
+        "elbow": {
+          "at": 8,
+          "angle": -38
+        }
+      },
+      {
+        "construction": "band",
+        "angle": -38,
+        "elbow": {
+          "at": 8,
+          "angle": -38
+        }
+      },
+      {
+        "construction": "band",
+        "angle": -49,
+        "elbow": {
+          "at": 8,
+          "angle": -49
+        }
+      },
+      {
+        "construction": "band",
+        "angle": -51,
+        "elbow": {
+          "at": 8,
+          "angle": -51
+        }
+      },
+      {
+        "construction": "band",
+        "angle": -47,
+        "elbow": {
+          "at": 8,
+          "angle": -47
+        }
+      },
+      {
+        "construction": "band",
+        "angle": -51,
+        "elbow": {
+          "at": 8,
+          "angle": -51
+        }
+      },
+      {
+        "construction": "band",
         "angle": -48,
         "elbow": {
           "at": 8,
@@ -1731,74 +1795,10 @@
       },
       {
         "construction": "band",
-        "angle": -46,
+        "angle": -51,
         "elbow": {
           "at": 8,
-          "angle": -46
-        }
-      },
-      {
-        "construction": "band",
-        "angle": -34,
-        "elbow": {
-          "at": 8,
-          "angle": -34
-        }
-      },
-      {
-        "construction": "band",
-        "angle": -32,
-        "elbow": {
-          "at": 8,
-          "angle": -32
-        }
-      },
-      {
-        "construction": "band",
-        "angle": -39,
-        "elbow": {
-          "at": 8,
-          "angle": -39
-        }
-      },
-      {
-        "construction": "band",
-        "angle": -40,
-        "elbow": {
-          "at": 8,
-          "angle": -40
-        }
-      },
-      {
-        "construction": "band",
-        "angle": -36,
-        "elbow": {
-          "at": 8,
-          "angle": -36
-        }
-      },
-      {
-        "construction": "band",
-        "angle": -40,
-        "elbow": {
-          "at": 8,
-          "angle": -40
-        }
-      },
-      {
-        "construction": "band",
-        "angle": -37,
-        "elbow": {
-          "at": 8,
-          "angle": -37
-        }
-      },
-      {
-        "construction": "band",
-        "angle": -40,
-        "elbow": {
-          "at": 8,
-          "angle": -40
+          "angle": -51
         }
       }
     ],
@@ -2697,7 +2697,9 @@
         "guardTop arms",
         "guardBottom arms"
       ],
-      "bottomOver": true
+      "bottomOver": true,
+      "bottomUpperOverFrom": 4,
+      "bottomUpperOverRow": 50
     },
     "position": "Guard",
     "holdFrames": [
@@ -2844,7 +2846,7 @@
       11,
       10,
       9,
-      7,
+      8,
       7,
       7,
       6,
