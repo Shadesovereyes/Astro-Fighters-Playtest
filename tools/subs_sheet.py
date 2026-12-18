@@ -632,7 +632,164 @@ TR = dict(bow=(6, 9), lift=6, slide=-6, cx=-3, dx=-4, dy=6, gap=21, ft=[9, 9, 10
           nk=(-2, 6), na=(3, -3), fk=(5, 3), fa=(-1, -4), nfoot='pointUL', ffoot='pointUL', sq=1,
           arm=band(170, 150), post=band(-40, -20), strain=(39, 5))
 
-SUBS['TriangleChoke'] = trianglechoke; INTENT['TriangleChoke'] = trianglechoke.__doc__
+
+
+def trianglechoke2():
+    """Triangle Choke (Guard bottom, user = guardBottom, drawn W; he is guardTop, drawn E), v2 (Christopher 2026-12-18:
+    "needs much more development"): staged on the anatomy instead of reusing the Flying Triangle hold. His near hand
+    is posted on her belly (idle). 1 two-on-one on that wrist. 2 she strips it and pins it to the mat by her hip (the
+    near arm OUT of the loop; the far arm stays IN), the guard opens. 3 her far hand takes a collar tie behind his head
+    and her near leg shoots straight up past his near shoulder, high in the air. 4 the leg chops down over the back of
+    his neck and the collar tie drags him forward: his posture breaks, hips up on his knees, chest sloping down. 5-6 she
+    shrimps her hips back out from under him so his head comes down between her thighs at her crotch (the angle); the
+    far hand pulls her own near ankle down. 7 her far knee comes up and its knee pit closes over that ankle on top of his
+    neck: the figure-four sits above his back against open space. 8 hips up, both hands on his head. 9 the squeeze
+    winds up (knees open). 10 IMPACT: knees clamp down and the head is pulled into the loop; strain above the knot,
+    his face in pain. 11-13 hold: squeeze pulses."""
+    p = Pair('TriangleChoke')
+    top = lambda k, db=0, dl=0, **o: F(GTOP(k), bob=tuple(v + db for v in GTOP(k)['bob']), lean=(0, GTOP(k)['lean'][1] + dl), **o)
+    bot = lambda k, lift=0, **o: F(GBOT(k), rot=(270, 10, BOT_DY - 1 - lift, False), lean=(0, -lift), **o)
+    down = lambda k, sl, **o: F(GTOP(k), **{**dict(bob=(0, 0, 0), lean=(0, sl), ln='fhb-near', lf='fhb-far', af=T2['in'],
+                                                   rot=(90, 0, T2['dy'], False)), **o})
+    opn = dict(ln='scb-near', lf='scb-far')
+    his = lambda q: p.pt_a(lp(p.a[-1], q))
+    her = lambda P: CT.to_local(p.b[-1], P, 'B', p.ob)
+    def lock(near, far, sq=0):
+        """legs from pair-space targets around the back of his neck: near (knee, ankle), far (knee, ankle) offsets"""
+        n = his(T2['neck'])
+        pt = lambda d: her((n[0] + d[0], n[1] + d[1] + sq))
+        out = {}
+        if near: out['ln'] = xleg(p, 'b', 'tc2n', (32, 42), pt(near[0]), pt(near[1]), near[2])
+        if far: out['lf'] = xleg(p, 'b', 'tc2f', (31, 42), pt(far[0]), pt(far[1]), far[2])
+        p.b[-1].update(out)
+    def crotch():   # slide her so her crotch sits just under his crown
+        c = his(T2['crown']); q = p.pt_b(lp(p.b[-1], T2['crotch'])); d = round(c[0] + T2['cx'] - q[0])
+        r = p.b[-1].get('root', (0, 0)); p.b[-1]['root'] = (r[0] - d, r[1]); p.ob = (p.ob[0] + d, p.ob[1])
+    p.add(top(0), bot(0))
+    # 1 two-on-one on his posted wrist
+    p.add(top(1), bot(1, expr='squint'))
+    p.hand('a', 'an', 'b', KIM['post'], label='post'); grip(p, 'b', 'an', 'a', 'an'); grip(p, 'b', 'af', 'a', 'an', off=(1, 2))
+    # 2 stripped and pinned to the mat by her hip (arm out); guard open
+    p.add(top(2, *KIM['brk']), bot(0, expr='squint', **opn))
+    p.hand('a', 'an', 'b', lp(p.b[-1], KIM['mat']), label='pinned'); grip(p, 'b', 'an', 'a', 'an')
+    # 3 collar tie, the near leg shoots straight up past his near shoulder
+    p.add(top(3, *T2['bow']), bot(1, 2, expr='squint', lf='scb-far', ln=p.leg('b', 'tc2-up', (32, 42), T2['up'], 'pointUL', 1)))
+    p.hand('a', 'an', 'b', lp(p.b[-1], KIM['mat']), label='pinned'); grip(p, 'b', 'an', 'a', 'an')
+    p.hand('b', 'af', 'a', lp(p.a[-1], T2['tie']), label='collar tie')
+    # 4 the leg chops down over the back of his neck, posture broken: hips up, chest sloping down
+    p.add(down(0, T2['slope'] - 3, an=T2['out'], expr='pain'), bot(0, 2, expr='squint', lf='scb-far'))
+    crotch(); r = p.b[-1]['root']; p.b[-1]['root'] = (r[0] + T2['lag'], r[1]); p.ob = (p.ob[0] - T2['lag'], p.ob[1])
+    lock((T2['chop'][0], T2['chop'][1], 'pointUL'), None)
+    p.hand('b', 'af', 'a', T2['tie'], label='collar tie'); p.hand('b', 'an', 'a', T2['tie'], label='collar tie 2')
+    # 5 hips back out from under him: his head comes down between her thighs; 6 the far hand pulls her near ankle down
+    for j in range(2):
+        p.add(down(1 + j, T2['slope'] - 1 + j, an=T2['out'], expr='pain'), bot(j, 3, expr='squint', lf='scb-far')); crotch()
+        lock((T2['nk'], T2['na'], 'pointUL'), None)
+        p.hand('b', 'an', 'a', T2['tie'], label='head')
+        if j: own_arm(p, 'b', 'af', p.b[-1]['ln'] and tuple(next(q for q in NEW_B if q['name'] == p.b[-1]['ln'])['ankle']), bend=1)
+        else: p.hand('b', 'af', 'a', T2['tie'], label='head 2')
+    # 7 the far knee closes over the ankle (figure-four); 8 hips up, both hands on the head; 9 wind-up;
+    # 10 IMPACT clamp; 11-13 hold
+    for j, (sq, lift, sl, ex) in enumerate([(0, 3, 0, 'pain'), (0, 4, 0, 'pain'), (-1, 4, 0, 'pain'), (T2['sq'], 5, 1, 'pain'),
+                                            (0, 4, 0, 'pain'), (T2['sq'], 5, 1, 'pain'), (0, 4, 0, 'pain')]):
+        p.add(down((3 + j) % 4, T2['slope'] + sl, an=T2['out'], expr=ex), bot(j % 2, lift, expr='squint')); crotch()
+        lock((T2['nk'], T2['na'], 'pointUL'), (T2['fk'], T2['fa'], 'pointDL'), sq)
+        for arm in ('an', 'af'): p.hand('b', arm, 'a', T2['tie'], label='head')
+    for k in (10, 12):
+        n = his(T2['neck']); x, y = CT.to_local(p.a[k], (n[0] + T2['strain'][0], n[1] + T2['strain'][1]), 'A', (0, 0))
+        BFX.setdefault('TriangleChoke', {}).setdefault(k, [])
+    HOLD['TriangleChoke'] = [11, 12, 13]
+    SPOT['TriangleChoke'] = ('Guard', 'bottom', GLAY, True)
+    return p.a, p.b, 10, 'Triangle Choke', {}
+
+
+# his local (upright) points: crown, back of the neck, collar-tie point; offsets (pair space) of her leg joints from the
+# back of his neck: near knee / ankle (the choking leg over his near shoulder), far knee / ankle (its knee pit over the ankle)
+T2 = dict(bow=(4, 6), up=(46, 43), tie=(28, 12), crown=(33, 12), crotch=(36, 42), cx=0, lag=4, dy=4, slope=8,
+          neck=(28, 19), chop=((0, -9), (-5, -5)), nk=(0, -7), na=(-6, -3), fk=(-4, -8), fa=(-9, -2), sq=1,
+          out=band(-20, -10), **{'in': band(-150, -170)}, strain=(-6, -12))
+
+
+
+def trianglechoke3():
+    """Triangle Choke (Guard bottom, user = guardBottom, drawn W; he is guardTop, drawn E), v2 (Christopher 2026-12-18:
+    "needs much more development"): every stage of the entry gets its own key, and the lock is built from the anatomy
+    of the triangle (neck and one arm inside the loop, the head pulled down, her hips up). 0 Guard idle (his near hand
+    posted on her belly). 1 two-on-one: both her hands on that wrist. 2 she strips it and pins it to the mat by her hip:
+    the near arm is OUT of the loop, the far arm stays IN; the guard opens, his posture starts to break. 3 her far hand
+    takes a collar tie and her near leg shoots straight up past his near shoulder. 4 the leg chops down over the back of
+    his neck; the collar tie drags his head down. 5 the angle: her hips slide out and up so his head comes down to her
+    crotch; her far hand pulls her own near shin down. 6 her far knee comes up and its knee pit closes over the near
+    ankle on top of his neck: the figure-four sits on top of his shoulders, his face (in pain) just out of the loop.
+    7 both hands pull his head down, hips up. 8 wind-up: the knees open a touch, his free hand pushes her knee.
+    9 IMPACT: knees clamp down, hips up, his head pulled into the loop; strain above the knot in open space.
+    10-12 hold: rest (pushing her knee), squeeze (strain), rest (tapping her leg)."""
+    p = Pair('TriangleChoke')
+    top = lambda k, db=0, bh=0, ba=0, dl=0, **o: F(GTOP(k), bob=(GTOP(k)['bob'][0] + db, GTOP(k)['bob'][1] + bh, GTOP(k)['bob'][2] + ba),
+                                                  lean=(0, GTOP(k)['lean'][1] + dl), **o)
+    bot = lambda k, lift=0, **o: F(GBOT(k), rot=(270, 10, BOT_DY - 1 - lift, False), lean=(0, -lift), **o)
+    opn = dict(ln='scb-near', lf='scb-far')
+    his = lambda q: p.pt_a(lp(p.a[-1], q))
+    her = lambda P: CT.to_local(p.b[-1], P, 'B', p.ob)
+    def legs(near, far=None, sq=0):
+        """her legs from pair-space offsets around the nape of his neck: (knee, ankle, foot)"""
+        n = his(T3['base']); pt = lambda d, s=0: her((n[0] + d[0], n[1] + d[1] + s))
+        out = {'ln': xleg(p, 'b', 'tc3n', (32, 42), pt(near[0], sq), pt(near[1]), near[2])}
+        if far: out['lf'] = xleg(p, 'b', 'tc3f', (31, 42), pt(far[0], sq), pt(far[1]), far[2])
+        p.b[-1].update(out)
+    def under():   # her hip under his face (her root along x only)
+        c = his(T3['base']); q = p.pt_b(lp(p.b[-1], (32, 42))); d = round(c[0] + T3['hx'] - q[0])
+        r = p.b[-1].get('root', (0, 0)); p.b[-1]['root'] = (r[0] - d, r[1]); p.ob = (p.ob[0] + d, p.ob[1])
+    mat = lambda: p.hand('a', 'an', 'b', lp(p.b[-1], KIM['mat']), label='pinned')
+    p.add(top(0), bot(0))
+    # 1 two-on-one on the posted wrist
+    p.add(top(1), bot(1, expr='squint'))
+    p.hand('a', 'an', 'b', KIM['post'], label='post'); grip(p, 'b', 'an', 'a', 'an'); grip(p, 'b', 'af', 'a', 'an', off=(1, 2))
+    # 2 stripped and pinned to the mat by her hip (arm out); guard open
+    p.add(top(2, *T3['k2']), bot(0, expr='squint', **opn)); mat(); grip(p, 'b', 'an', 'a', 'an')
+    # 3 collar tie: his head is pulled down, her hips start out from under him
+    p.add(top(3, *T3['k3']), bot(1, 2, root=(T3['slide'], 0), expr='squint', **opn))
+    mat(); grip(p, 'b', 'an', 'a', 'an'); p.hand('b', 'af', 'a', lp(p.a[-1], T3['tie']), label='collar tie')
+    # 4 the near leg shoots up over his near shoulder, high above his back
+    p.add(top(0, *T3['k4']), bot(0, 3, expr='squint', lf='scb-far')); under(); mat()
+    legs(T3['kick']); p.hand('b', 'af', 'a', lp(p.a[-1], T3['tie']), label='collar tie'); grip(p, 'b', 'an', 'a', 'an')
+    # 5 chop: the leg comes down over the back of his neck, the head dragged lower
+    p.add(top(1, *T3['k45'], expr='pain'), bot(1, 4, expr='squint', lf='scb-far')); under(); mat()
+    legs(T3['chop']); p.hand('b', 'af', 'a', lp(p.a[-1], T3['tie']), label='collar tie'); p.hand('b', 'an', 'a', lp(p.a[-1], T3['tie']), label='tie 2')
+    # 5 the angle: hips out and up, head down to her crotch; far hand pulls her own near shin
+    p.add(top(2, *T3['k5'], expr='pain'), bot(0, 5, expr='squint', lf='scb-far')); under(); mat()
+    legs(T3['near']); p.hand('b', 'an', 'a', lp(p.a[-1], T3['tie']), label='head')
+    q = next(x for x in NEW_B if x['name'] == p.b[-1]['ln']); own_arm(p, 'b', 'af', tuple(q['ankle']))
+    # 6 lock; 7 both hands; 8 wind-up; 9 IMPACT; 10-12 hold
+    seq = [('k6', 6, 0, 'grip'), ('k7', 7, 0, 'mat'), ('k8', 7, -1, 'push'), ('k9', 8, T3['sq'], 'mat'),
+           ('k8', 7, 0, 'push'), ('k9', 8, T3['sq'], 'mat'), ('k8', 7, 0, 'mat')]
+    for j, (key, lift, sq, hand) in enumerate(seq):
+        p.add(top((3 + j) % 4 if j < 6 else 3, *T3[key], expr='pain'), bot((j + 1) % 2, lift, expr='squint')); under()
+        legs(T3['near'], T3['far'], sq)
+        if hand == 'mat': mat()
+        elif hand == 'push': p.hand('a', 'an', 'b', T3['knee_b'], bend=-1, label='pushes her knee')
+        elif hand == 'tap': p.hand('a', 'an', 'b', T3['tap_b'], bend=-1, label='taps')
+        else: mat()
+        if hand == 'grip' and j == 0:
+            q = next(x for x in NEW_B if x['name'] == p.b[-1]['ln']); own_arm(p, 'b', 'af', tuple(q['ankle'])); p.hand('b', 'an', 'a', lp(p.a[-1], T3['tie']), label='head')
+        else:
+            for arm in ('an', 'af'): p.hand('b', arm, 'a', lp(p.a[-1], T3['tie']), label='head')
+    for k in (10, 12):
+        strain(p, 'TriangleChoke', (T3['nape'][0] + T3['strain'][0], T3['nape'][1] + T3['strain'][1]), [k], who='a')
+    HOLD['TriangleChoke'] = [11, 12, 13]
+    SPOT['TriangleChoke'] = ('Guard', 'bottom', GLAY, True)
+    return p.a, p.b, 10, 'Triangle Choke', {}
+
+
+# his bow per key (body bob, head bob, arms bob, head lean); her legs as pair offsets from the nape of his neck
+T3 = dict(k2=(1, 2, 1, 3), k3=(2, 6, 3, 7), k4=(2, 9, 4, 9), k45=(2, 12, 5, 10), k5=(2, 14, 5, 11),
+          k6=(2, 16, 5, 12), k7=(2, 17, 5, 12),
+          k8=(2, 16, 4, 12), k9=(2, 18, 6, 12), slide=-8, upk=(39, 41), up=(46, 39), tie=(30, 10), face=(37, 14), nape=(28, 20), hx=2, sq=1,
+          base=(27, 24), kick=((4, -7), (5, -15), 'pointUL'),
+          chop=((2, -4), (-5, -2), 'pointUL'), near=((1, -3), (-6, 0), 'pointUL'), far=((-4, -5), (-11, 2), 'pointDL'),
+          knee_b=(42, 50), tap_b=(40, 53), strain=(-2, -16))
+
+SUBS['TriangleChoke'] = trianglechoke3; INTENT['TriangleChoke'] = trianglechoke3.__doc__
 
 
 PDX['SankakuJime'] = 12

@@ -3,7 +3,7 @@
   "body": "male",
   "state": "subTriangleChoke",
   "status": "E/W candidate v1 2026-12-17 (Triangle Choke, user), awaiting user approval; S/N to author",
-  "frames": 13,
+  "frames": 14,
   "fps": 12,
   "sourceDirection": "E",
   "directions": [
@@ -17,7 +17,7 @@
       "frameShift": 0
     }
   },
-  "intent": "Triangle Choke (user): Triangle Choke (Guard bottom, user = guardBottom, drawn W; he is guardTop, drawn E), v1: his near hand is posted on\nthe user's belly (idle). She takes that wrist and pulls it in across her chest (one arm in, the far arm out), opens\nthe guard with a foot on his hip, pulls his head down and swings her hips back and up (shoulders stay on the mat):\nhe is bowed forward over her raised hips, chest over her pelvis. Her far leg goes over his far shoulder and its shin\nacross the back of his neck; her near leg comes up beside his trapped arm and its knee pit closes over that ankle\n(the figure-four): the knot sits on top of his neck, against open space, his face down between her thighs. IMPACT:\nshe pulls his head down and her knees toward her chest, hips up (the loop shrinks, the choke bites); strain beside\nhis head on the open side, his free hand posts on the mat. Hold loop: squeeze pulses.",
+  "intent": "Triangle Choke (user): Triangle Choke (Guard bottom, user = guardBottom, drawn W; he is guardTop, drawn E), v2 (Christopher 2026-12-18:\n\"needs much more development\"): every stage of the entry gets its own key, and the lock is built from the anatomy\nof the triangle (neck and one arm inside the loop, the head pulled down, her hips up). 0 Guard idle (his near hand\nposted on her belly). 1 two-on-one: both her hands on that wrist. 2 she strips it and pins it to the mat by her hip:\nthe near arm is OUT of the loop, the far arm stays IN; the guard opens, his posture starts to break. 3 her far hand\ntakes a collar tie and her near leg shoots straight up past his near shoulder. 4 the leg chops down over the back of\nhis neck; the collar tie drags his head down. 5 the angle: her hips slide out and up so his head comes down to her\ncrotch; her far hand pulls her own near shin down. 6 her far knee comes up and its knee pit closes over the near\nankle on top of his neck: the figure-four sits on top of his shoulders, his face (in pain) just out of the loop.\n7 both hands pull his head down, hips up. 8 wind-up: the knees open a touch, his free hand pushes her knee.\n9 IMPACT: knees clamp down, hips up, his head pulled into the loop; strain above the knot in open space.\n10-12 hold: rest (pushing her knee), squeeze (strain), rest (tapping her leg).",
   "units": "Pixels in the 64x64 frame of the source direction. x grows toward the facing (E). Rows grow downward.",
   "palette": {
     "L": "#f6a35b",
@@ -119,6 +119,7 @@
       0,
       0,
       0,
+      0,
       0
     ],
     "head": [
@@ -134,9 +135,11 @@
       0,
       0,
       0,
+      0,
       0
     ],
     "arms": [
+      0,
       0,
       0,
       0,
@@ -169,22 +172,24 @@
         0,
         0,
         0,
+        0,
         0
       ],
       "head": [
         0,
         0,
         0,
+        -2,
         -3,
-        5,
-        5,
-        5,
-        5,
-        5,
-        6,
-        5,
-        5,
-        6
+        -4,
+        -5,
+        -6,
+        -7,
+        -7,
+        -8,
+        -7,
+        -8,
+        -7
       ]
     }
   },
@@ -204,19 +209,23 @@
         0
       ],
       [
-        -6,
+        -8,
         0
       ],
       [
-        -3,
-        0
-      ],
-      [
-        0,
+        4,
         0
       ],
       [
         0,
+        0
+      ],
+      [
+        -1,
+        0
+      ],
+      [
+        -1,
         0
       ],
       [
@@ -258,19 +267,23 @@
         0
       ],
       [
-        6,
+        8,
         0
       ],
       [
-        3,
-        0
-      ],
-      [
-        0,
+        -4,
         0
       ],
       [
         0,
+        0
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        1,
         0
       ],
       [
@@ -1292,48 +1305,258 @@
         "foot": "pointDL"
       },
       {
-        "name": "v2-TriangleChoke-b-3-tr-up",
+        "name": "v2-TriangleChoke-b-5-tc3n",
         "construction": "band",
         "hipX": 32,
         "hipRow": 42,
-        "kneeX": 39,
+        "kneeX": 58,
+        "kneeRow": 40,
+        "ankle": [
+          66,
+          39
+        ],
+        "foot": "pointUL"
+      },
+      {
+        "name": "v2-TriangleChoke-b-6-tc3n",
+        "construction": "band",
+        "hipX": 32,
+        "hipRow": 42,
+        "kneeX": 54,
+        "kneeRow": 42,
+        "ankle": [
+          52,
+          49
+        ],
+        "foot": "pointUL"
+      },
+      {
+        "name": "v2-TriangleChoke-b-7-tc3n",
+        "construction": "band",
+        "hipX": 32,
+        "hipRow": 42,
+        "kneeX": 52,
+        "kneeRow": 43,
+        "ankle": [
+          49,
+          50
+        ],
+        "foot": "pointUL"
+      },
+      {
+        "name": "v2-TriangleChoke-b-8-tc3n",
+        "construction": "band",
+        "hipX": 32,
+        "hipRow": 42,
+        "kneeX": 51,
+        "kneeRow": 43,
+        "ankle": [
+          48,
+          50
+        ],
+        "foot": "pointUL"
+      },
+      {
+        "name": "v2-TriangleChoke-b-8-tc3f",
+        "construction": "band",
+        "hipX": 31,
+        "hipRow": 42,
+        "kneeX": 53,
+        "kneeRow": 48,
+        "ankle": [
+          46,
+          55
+        ],
+        "foot": "pointDL"
+      },
+      {
+        "name": "v2-TriangleChoke-b-9-tc3n",
+        "construction": "band",
+        "hipX": 32,
+        "hipRow": 42,
+        "kneeX": 50,
+        "kneeRow": 43,
+        "ankle": [
+          47,
+          50
+        ],
+        "foot": "pointUL"
+      },
+      {
+        "name": "v2-TriangleChoke-b-9-tc3f",
+        "construction": "band",
+        "hipX": 31,
+        "hipRow": 42,
+        "kneeX": 52,
+        "kneeRow": 48,
+        "ankle": [
+          45,
+          55
+        ],
+        "foot": "pointDL"
+      },
+      {
+        "name": "v2-TriangleChoke-b-10-tc3n",
+        "construction": "band",
+        "hipX": 32,
+        "hipRow": 42,
+        "kneeX": 51,
+        "kneeRow": 43,
+        "ankle": [
+          47,
+          50
+        ],
+        "foot": "pointUL"
+      },
+      {
+        "name": "v2-TriangleChoke-b-10-tc3f",
+        "construction": "band",
+        "hipX": 31,
+        "hipRow": 42,
+        "kneeX": 53,
+        "kneeRow": 48,
+        "ankle": [
+          45,
+          55
+        ],
+        "foot": "pointDL"
+      },
+      {
+        "name": "v2-TriangleChoke-b-11-tc3n",
+        "construction": "band",
+        "hipX": 32,
+        "hipRow": 42,
+        "kneeX": 48,
         "kneeRow": 43,
         "ankle": [
           46,
-          44
+          50
         ],
         "foot": "pointUL"
+      },
+      {
+        "name": "v2-TriangleChoke-b-11-tc3f",
+        "construction": "band",
+        "hipX": 31,
+        "hipRow": 42,
+        "kneeX": 50,
+        "kneeRow": 48,
+        "ankle": [
+          44,
+          55
+        ],
+        "foot": "pointDL"
+      },
+      {
+        "name": "v2-TriangleChoke-b-12-tc3n",
+        "construction": "band",
+        "hipX": 32,
+        "hipRow": 42,
+        "kneeX": 50,
+        "kneeRow": 43,
+        "ankle": [
+          47,
+          50
+        ],
+        "foot": "pointUL"
+      },
+      {
+        "name": "v2-TriangleChoke-b-12-tc3f",
+        "construction": "band",
+        "hipX": 31,
+        "hipRow": 42,
+        "kneeX": 52,
+        "kneeRow": 48,
+        "ankle": [
+          45,
+          55
+        ],
+        "foot": "pointDL"
+      },
+      {
+        "name": "v2-TriangleChoke-b-13-tc3n",
+        "construction": "band",
+        "hipX": 32,
+        "hipRow": 42,
+        "kneeX": 48,
+        "kneeRow": 43,
+        "ankle": [
+          46,
+          50
+        ],
+        "foot": "pointUL"
+      },
+      {
+        "name": "v2-TriangleChoke-b-13-tc3f",
+        "construction": "band",
+        "hipX": 31,
+        "hipRow": 42,
+        "kneeX": 50,
+        "kneeRow": 48,
+        "ankle": [
+          44,
+          55
+        ],
+        "foot": "pointDL"
+      },
+      {
+        "name": "v2-TriangleChoke-b-14-tc3n",
+        "construction": "band",
+        "hipX": 32,
+        "hipRow": 42,
+        "kneeX": 50,
+        "kneeRow": 43,
+        "ankle": [
+          47,
+          50
+        ],
+        "foot": "pointUL"
+      },
+      {
+        "name": "v2-TriangleChoke-b-14-tc3f",
+        "construction": "band",
+        "hipX": 31,
+        "hipRow": 42,
+        "kneeX": 52,
+        "kneeRow": 48,
+        "ankle": [
+          45,
+          55
+        ],
+        "foot": "pointDL"
       }
     ],
     "near": [
       12,
       12,
       20,
+      20,
       55,
-      49,
-      49,
-      49,
-      49,
-      49,
-      49,
-      49,
-      49,
-      49
+      56,
+      57,
+      58,
+      60,
+      62,
+      64,
+      66,
+      68,
+      70
     ],
     "far": [
       13,
       13,
       21,
       21,
-      50,
-      50,
-      50,
-      50,
-      50,
-      50,
-      50,
-      50,
-      50
+      21,
+      21,
+      21,
+      59,
+      61,
+      63,
+      65,
+      67,
+      69,
+      71
     ]
   },
   "arms": {
@@ -1370,90 +1593,98 @@
       },
       {
         "construction": "band",
-        "angle": -5,
+        "angle": -22,
         "elbow": {
           "at": 8,
-          "angle": -69
+          "angle": -22
         }
       },
       {
         "construction": "band",
-        "angle": -58,
+        "angle": -21,
         "elbow": {
           "at": 8,
-          "angle": -58
+          "angle": -21
         }
       },
       {
         "construction": "band",
-        "angle": -18,
+        "angle": -23,
         "elbow": {
           "at": 8,
-          "angle": -70
+          "angle": -23
         }
       },
       {
         "construction": "band",
-        "angle": -18,
+        "angle": -57,
         "elbow": {
           "at": 8,
-          "angle": -70
+          "angle": -57
         }
       },
       {
         "construction": "band",
-        "angle": -18,
+        "angle": -54,
         "elbow": {
           "at": 8,
-          "angle": -70
+          "angle": -54
         }
       },
       {
         "construction": "band",
-        "angle": -18,
+        "angle": -52,
         "elbow": {
           "at": 8,
-          "angle": -74
+          "angle": -52
         }
       },
       {
         "construction": "band",
-        "angle": -18,
+        "angle": -51,
         "elbow": {
           "at": 8,
-          "angle": -70
+          "angle": -51
         }
       },
       {
         "construction": "band",
-        "angle": -18,
+        "angle": -52,
         "elbow": {
           "at": 8,
-          "angle": -78
+          "angle": -52
         }
       },
       {
         "construction": "band",
-        "angle": -18,
+        "angle": -48,
         "elbow": {
           "at": 8,
-          "angle": -70
+          "angle": -48
         }
       },
       {
         "construction": "band",
-        "angle": -18,
+        "angle": -52,
         "elbow": {
           "at": 8,
-          "angle": -74
+          "angle": -52
         }
       },
       {
         "construction": "band",
-        "angle": -18,
+        "angle": -50,
         "elbow": {
           "at": 8,
-          "angle": -78
+          "angle": -50
+        }
+      },
+      {
+        "construction": "band",
+        "angle": -52,
+        "elbow": {
+          "at": 8,
+          "angle": -52
         }
       }
     ],
@@ -1468,10 +1699,10 @@
       },
       {
         "construction": "band",
-        "angle": -36,
+        "angle": -48,
         "elbow": {
           "at": 8,
-          "angle": -66
+          "angle": -48
         }
       },
       {
@@ -1480,6 +1711,14 @@
         "elbow": {
           "at": 8,
           "angle": -66
+        }
+      },
+      {
+        "construction": "band",
+        "angle": -53,
+        "elbow": {
+          "at": 8,
+          "angle": -53
         }
       },
       {
@@ -1492,74 +1731,74 @@
       },
       {
         "construction": "band",
-        "angle": -14,
+        "angle": -57,
         "elbow": {
           "at": 8,
-          "angle": -60
+          "angle": -57
         }
       },
       {
         "construction": "band",
-        "angle": -14,
+        "angle": -39,
         "elbow": {
           "at": 8,
-          "angle": -60
+          "angle": -39
         }
       },
       {
         "construction": "band",
-        "angle": -14,
+        "angle": -39,
         "elbow": {
           "at": 8,
-          "angle": -60
+          "angle": -39
         }
       },
       {
         "construction": "band",
-        "angle": -14,
+        "angle": -51,
         "elbow": {
           "at": 8,
-          "angle": -64
+          "angle": -51
         }
       },
       {
         "construction": "band",
-        "angle": -14,
+        "angle": -52,
         "elbow": {
           "at": 8,
-          "angle": -60
+          "angle": -52
         }
       },
       {
         "construction": "band",
-        "angle": -14,
+        "angle": -48,
         "elbow": {
           "at": 8,
-          "angle": -68
+          "angle": -48
         }
       },
       {
         "construction": "band",
-        "angle": -14,
+        "angle": -52,
         "elbow": {
           "at": 8,
-          "angle": -60
+          "angle": -52
         }
       },
       {
         "construction": "band",
-        "angle": -14,
+        "angle": -50,
         "elbow": {
           "at": 8,
-          "angle": -64
+          "angle": -50
         }
       },
       {
         "construction": "band",
-        "angle": -14,
+        "angle": -52,
         "elbow": {
           "at": 8,
-          "angle": -68
+          "angle": -52
         }
       }
     ],
@@ -1663,6 +1902,7 @@
       "bandFollowsBody": true,
       "sway": {
         "E": [
+          -1,
           -1,
           -1,
           -1,
@@ -2461,9 +2701,9 @@
     },
     "position": "Guard",
     "holdFrames": [
-      10,
       11,
-      12
+      12,
+      13
     ],
     "holdRule": "frames looped while the Maintained Submission stands"
   },
@@ -2552,6 +2792,7 @@
         "squint",
         "squint",
         "squint",
+        "squint",
         "squint"
       ]
     },
@@ -2564,6 +2805,7 @@
       44
     ],
     "angle": [
+      270,
       270,
       270,
       270,
@@ -2591,37 +2833,40 @@
       10,
       10,
       10,
+      10,
       10
     ],
     "dy": [
       14,
       14,
       14,
+      12,
       11,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0
+      10,
+      9,
+      8,
+      7,
+      7,
+      6,
+      7,
+      6,
+      7
     ],
     "groundSnap": [
       false,
       false,
       false,
       false,
-      true,
-      true,
-      true,
-      true,
-      true,
-      true,
-      true,
-      true,
-      true
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
     ]
   },
   "clips": {
@@ -2640,16 +2885,17 @@
         9,
         10,
         11,
-        12
+        12,
+        13
       ],
       "fps": 10,
       "next": "hold"
     },
     "hold": {
       "frames": [
-        10,
         11,
-        12
+        12,
+        13
       ],
       "fps": 6,
       "loop": true
@@ -2699,14 +2945,14 @@
       },
       {
         "frame": 9,
+        "type": "startup"
+      },
+      {
+        "frame": 10,
         "type": "active",
         "move": "subTriangleChoke",
         "damage": "throw",
         "effect": "Triangle Choke: Maintained Submission from Guard (hold frames loop)"
-      },
-      {
-        "frame": 10,
-        "type": "recovery"
       },
       {
         "frame": 11,
@@ -2714,6 +2960,10 @@
       },
       {
         "frame": 12,
+        "type": "recovery"
+      },
+      {
+        "frame": 13,
         "type": "recovery"
       }
     ],
@@ -2756,14 +3006,14 @@
       },
       {
         "frame": 9,
+        "type": "startup"
+      },
+      {
+        "frame": 10,
         "type": "active",
         "move": "subTriangleChoke",
         "damage": "throw",
         "effect": "Triangle Choke: Maintained Submission from Guard (hold frames loop)"
-      },
-      {
-        "frame": 10,
-        "type": "recovery"
       },
       {
         "frame": 11,
@@ -2771,6 +3021,10 @@
       },
       {
         "frame": 12,
+        "type": "recovery"
+      },
+      {
+        "frame": 13,
         "type": "recovery"
       }
     ]
