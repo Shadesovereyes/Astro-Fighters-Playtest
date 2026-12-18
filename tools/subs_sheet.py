@@ -546,5 +546,88 @@ TH = dict(back=-12, knee=(44, 48), kneeup=(45, 43), lift=(43, 49), lock=(44, 50)
 SUBS['ToeHold'] = toehold; INTENT['ToeHold'] = toehold.__doc__
 
 
+
+# ------------------------------------------------ triangles -----------------------------------------------------------
+from guardmoves import fr
+from gen import load
+FT0, FTH0 = load(D + 'clinchFlyingTriangle.json'), load(D + 'clinchFlyingTriangleHit.json')   # approved triangle lock
+NEW_A += TS._borrow({'legs': {'poses': list(NEW_A)}}, [FTH0]); NEW_B += TS._borrow({'legs': {'poses': list(NEW_B)}}, [FT0])
+PDX['TriangleChoke'] = 12   # guardTop / guardBottom partnerDx
+
+
+def xleg(p, who, tag, hip, knee, ankle, foot='pointDL'):
+    """an explicit leg pose (hip, knee, ankle in the fighter's own upright frame): lying legs folded past 90 at the hip,
+    where leg_to's two-link solve picks the wrong knee side"""
+    q = {'name': p.pose_name(who, tag), 'construction': 'band', 'hipX': round(hip[0]), 'hipRow': round(hip[1]), 'kneeX': round(knee[0]),
+         'kneeRow': round(knee[1]), 'ankle': [round(ankle[0]), round(ankle[1])], 'foot': foot}
+    (NEW_A if who == 'a' else NEW_B).append(q); return q['name']
+
+
+def trianglechoke():
+    """Triangle Choke (Guard bottom, user = guardBottom, drawn W; he is guardTop, drawn E), v1: his near hand is posted on
+    the user's belly (idle). She takes that wrist and pulls it in across her chest (one arm in, the far arm out), opens
+    the guard with a foot on his hip, pulls his head down and swings her hips back and up (shoulders stay on the mat):
+    he is bowed forward over her raised hips, chest over her pelvis. Her far leg goes over his far shoulder and its shin
+    across the back of his neck; her near leg comes up beside his trapped arm and its knee pit closes over that ankle
+    (the figure-four): the knot sits on top of his neck, against open space, his face down between her thighs. IMPACT:
+    she pulls his head down and her knees toward her chest, hips up (the loop shrinks, the choke bites); strain beside
+    his head on the open side, his free hand posts on the mat. Hold loop: squeeze pulses."""
+    p = Pair('TriangleChoke')
+    top = lambda k, db=0, dl=0, **o: F(GTOP(k), bob=tuple(v + db for v in GTOP(k)['bob']), lean=(0, GTOP(k)['lean'][1] + dl), **o)
+    bot = lambda k, lift=0, **o: F(GBOT(k), rot=(270, 10, BOT_DY - 1 - lift, False), lean=(0, -lift), **o)
+    opn = dict(ln='scb-near', lf='scb-far')
+    def her(pt):   # a pair-space point in her own (lying) frame
+        return CT.to_local(p.b[-1], pt, 'B', p.ob)
+    def his(pt):   # one of his body points in pair space (upright frames: lean applied)
+        return p.pt_a(pt if p.a[-1].get('rot') else lp(p.a[-1], pt))
+    def wrap(tag, sq=0):
+        nb = his(TR['neck']); hp = p.pt_b(lp(p.b[-1], (32, 42)))
+        kn = her((nb[0] + TR['nk'][0], nb[1] + TR['nk'][1] + sq)); an = her((nb[0] + TR['na'][0], nb[1] + TR['na'][1] + sq))
+        fk = her((nb[0] + TR['fk'][0], nb[1] + TR['fk'][1] + sq)); fa = her((nb[0] + TR['fa'][0], nb[1] + TR['fa'][1] + sq))
+        return xleg(p, 'b', tag + 'n', (32, 42), kn, an, TR['nfoot']), xleg(p, 'b', tag + 'f', (31, 42), fk, fa, TR['ffoot'])
+    def seat():   # the back of his neck just above / behind her raised hip
+        h = p.pt_b(lp(p.b[-1], (32, 42))); p.place_a(TR['neck'], (h[0] + TR['cx'], 0))
+    down = lambda k, **o: F(GTOP(k), **{**dict(bob=(0, 0, 0), lean=(0, 0), ln='fhb-near', lf='fhb-far',
+                                               rot=(90, TR['dx'], TR['dy'], False)), **o})
+    p.add(top(0), bot(0))
+    # 1 she takes his posted wrist
+    p.add(top(1), bot(1, expr='squint'))
+    p.hand('a', 'an', 'b', KIM['post'], label='post'); grip(p, 'b', 'an', 'a', 'an')
+    # 2 pulls it in across her chest, guard open, near foot on his hip; his posture breaks forward
+    p.add(top(2, *KIM['brk']), bot(0, expr='squint', **opn))
+    p.hand('a', 'an', 'b', TR['chest_in'], bend=-1, label='arm in'); grip(p, 'b', 'an', 'a', 'an')
+    # 3 head pulled down, hips back and up, the near leg swings up past his head
+    p.add(top(3, *TR['bow']), bot(1, TR['lift'] // 2, root=(TR['slide'], 0), expr='squint', lf='scb-far',
+                                  ln=p.leg('b', 'tr-up', (32, 42), TR['up'], 'pointUL', 1)))
+    p.hand('a', 'an', 'b', TR['chest_in'], bend=-1, label='arm in')
+    for arm in ('an', 'af'): p.hand('b', arm, 'a', lp(p.a[-1], TR['head']), label='back of the head')
+    # 4 on: the approved Flying Triangle lock (clinchFlyingTriangle frames 9-13, mirrored roles): her legs locked up round
+    # his head and near arm, he is on his knees with the head pulled down below his shoulders; spacing as there (21 px
+    # between the pair origins). 4 = pulled down (in-between), 5 = the legs closed, 6-8 = the squeeze builds,
+    # 9 IMPACT = the squeeze peak (head pulled deeper), 10-12 hold (rest, squeeze, peak)
+    for j, k in enumerate(TR['ft']):
+        fa = F(fr(FTH0, k), root=(0, 0), flip=False); fb = F(fr(FT0, k), root=(0, 0), flip=False, expr='squint')
+        if j == 0:   # in-between: being pulled down, the head not yet under his shoulders
+            b0 = fa['bob']; fa['bob'] = (b0[0] - 3, b0[1] - 8, b0[2] - 3); fa['lean'] = (fa['lean'][0], fa['lean'][1] - 4)
+        if j in TR['peak']:   # the squeeze: head pulled a little deeper
+            b0 = fa['bob']; fa['bob'] = (b0[0], b0[1] + 1, b0[2] + 1)
+        if j >= 4 and fa.get('expr') is None: fa['expr'] = 'pain'
+        p.add(fa, fb)
+        if j == 0:
+            d = TR['gap'] - (p.ob[0] - p.oa[0]); r = p.b[-1]['root']; p.b[-1]['root'] = (r[0] - d, r[1]); p.ob = (p.ob[0] + d, p.ob[1])
+    for k in (9, 12):
+        strain(p, 'TriangleChoke', TR['strain'], [k], who='a')
+    HOLD['TriangleChoke'] = [10, 11, 12]
+    SPOT['TriangleChoke'] = ('Guard', 'bottom', GLAY, True)
+    return p.a, p.b, 9, 'Triangle Choke', {}
+
+
+# his frame (upright kneeling, bowed: the Kimura bow); targets for her legs relative to the back of his neck (pair space)
+TR = dict(bow=(6, 9), lift=6, slide=-6, cx=-3, dx=-4, dy=6, gap=21, ft=[9, 9, 10, 11, 10, 12, 13, 11, 12], peak=(5, 8), chest=(34, 30), chest_in=(36, 32), up=(46, 44), neck=(29, 20), head=(31, 12),
+          nk=(-2, 6), na=(3, -3), fk=(5, 3), fa=(-1, -4), nfoot='pointUL', ffoot='pointUL', sq=1,
+          arm=band(170, 150), post=band(-40, -20), strain=(39, 5))
+
+SUBS['TriangleChoke'] = trianglechoke; INTENT['TriangleChoke'] = trianglechoke.__doc__
+
 if __name__ == '__main__':
     for r in sys.argv[1:] or list(SUBS): print(*emit(r))
