@@ -21,7 +21,7 @@ for r in "$@"; do
     python3 tools/shear_check.py $s | grep -v "^ok"
     python3 tools/seat_check.py $s 44 54 --basic || echo "SEAT CHECK FAILED $s: fix before posting"
   done
-  python3 -I /mnt/project-files/hex-sprites/tools/pp.py production/source/characters/anim/male $E $W /tmp/bx/sub$r --cell 128 --x0 40 >/dev/null 2>&1 || echo PREVIEWFAIL $r
+  python3 -I /mnt/project-files/hex-sprites/tools/pp.py production/source/characters/anim/male $E $W /tmp/bx/sub$r --cell 150 --x0 62 --top 16 >/dev/null 2>&1 || echo PREVIEWFAIL $r
   python3 tools/widen.py $E $W >/dev/null || echo WIDENFAIL $r
   for s in $E $W; do python3 tools/rotseat.py $s >/dev/null; python3 tools/rotseat.py --check $s >/dev/null || echo "ROTSEAT CHECK FAILED $s"; done
 done

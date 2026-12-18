@@ -3,7 +3,7 @@
   "body": "male",
   "state": "subKimuraHit",
   "status": "E/W candidate v1 2026-12-17 (Kimura, receiver), awaiting user approval; S/N to author",
-  "frames": 9,
+  "frames": 12,
   "fps": 12,
   "sourceDirection": "E",
   "directions": [
@@ -17,7 +17,7 @@
       "frameShift": 0
     }
   },
-  "intent": "Kimura (receiver): Kimura (Guard bottom, user = guardBottom, drawn W; he is guardTop, drawn E): he posts a hand on the user's hip;\nthe user's near hand takes the wrist and pulls, breaking his posture; the user shrimps the hips out toward him and\nthe far arm goes over his upper arm to grip the user's own wrist (figure-four); the lock (chicken wing): his elbow is\nforced up past his ear and the hand cranked down behind his shoulder toward his back, head driven down onto the user.\nHold loop: crank pulses 1 px, he strains with the free hand posted. (Quarter turns only: the user's sit-up is drawn\nas the hip-out shift, the body stays on the mat.)",
+  "intent": "Kimura (receiver): Kimura (Guard bottom, user = guardBottom, drawn W; he is guardTop, drawn E), study v2: his near hand is posted on\nthe user's belly (idle). The user's near hand takes that wrist and drives it to the mat beside her hip; the guard\nopens (knees up) and his posture breaks forward. Side crunch: the user's shoulders come up off the mat (lean on the\nlying body) and the hips escape out (root), the far arm reaching over his near shoulder; the far arm wraps over his\ntriceps and grips the user's own wrist (figure-four), his upper arm trapped against her chest, his elbow bent 90,\nhand pointing at the mat. The legs close again (scissor over his back). The user falls back and cranks: he is\npulled down and forward chest-first (quarter turn, on his knees), the arm turned up behind his back (upper arm along\nhis back, forearm up to the shoulder blade), free hand posted on the mat. Hold loop: crank pulses 1 px.",
   "units": "Pixels in the 64x64 frame of the source direction. x grows toward the facing (E). Rows grow downward.",
   "palette": {
     "L": "#f6a35b",
@@ -108,9 +108,12 @@
     "rule": "per frame (see intent)",
     "dy": [
       10,
-      11,
-      13,
+      10,
+      14,
       15,
+      13,
+      14,
+      17,
       0,
       0,
       0,
@@ -119,9 +122,12 @@
     ],
     "head": [
       10,
-      11,
-      14,
+      10,
       15,
+      15,
+      13,
+      14,
+      18,
       0,
       0,
       0,
@@ -130,9 +136,12 @@
     ],
     "arms": [
       11,
-      13,
-      15,
+      12,
+      16,
       17,
+      14,
+      16,
+      19,
       0,
       0,
       0,
@@ -153,13 +162,19 @@
         0,
         0,
         0,
+        0,
+        0,
+        0,
         0
       ],
       "head": [
         1,
-        2,
-        3,
+        1,
+        6,
+        6,
         4,
+        4,
+        10,
         0,
         0,
         0,
@@ -206,9 +221,33 @@
       [
         0,
         0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
       ]
     ],
     "W": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
       [
         0,
         0
@@ -1491,6 +1530,9 @@
       18,
       18,
       18,
+      18,
+      18,
+      18,
       73,
       73,
       73,
@@ -1498,6 +1540,9 @@
       73
     ],
     "far": [
+      19,
+      19,
+      19,
       19,
       19,
       19,
@@ -1535,18 +1580,10 @@
       },
       {
         "construction": "band",
-        "angle": -10,
+        "angle": -24,
         "elbow": {
           "at": 8,
-          "angle": -10
-        }
-      },
-      {
-        "construction": "band",
-        "angle": -8,
-        "elbow": {
-          "at": 8,
-          "angle": -8
+          "angle": -74
         }
       },
       {
@@ -1554,15 +1591,47 @@
         "angle": 26,
         "elbow": {
           "at": 8,
-          "angle": -15
+          "angle": 14
         }
       },
       {
         "construction": "band",
-        "angle": 20,
+        "angle": 37,
         "elbow": {
           "at": 8,
-          "angle": 175
+          "angle": 37
+        }
+      },
+      {
+        "construction": "band",
+        "angle": -53,
+        "elbow": {
+          "at": 8,
+          "angle": 35
+        }
+      },
+      {
+        "construction": "band",
+        "angle": -56,
+        "elbow": {
+          "at": 8,
+          "angle": 38
+        }
+      },
+      {
+        "construction": "band",
+        "angle": -22,
+        "elbow": {
+          "at": 8,
+          "angle": 89
+        }
+      },
+      {
+        "construction": "band",
+        "angle": 40,
+        "elbow": {
+          "at": 8,
+          "angle": 150
         }
       },
       {
@@ -1618,6 +1687,30 @@
       {
         "construction": "band",
         "angle": -35,
+        "elbow": {
+          "at": 8,
+          "angle": -76
+        }
+      },
+      {
+        "construction": "band",
+        "angle": -35,
+        "elbow": {
+          "at": 8,
+          "angle": -76
+        }
+      },
+      {
+        "construction": "band",
+        "angle": -36,
+        "elbow": {
+          "at": 8,
+          "angle": -76
+        }
+      },
+      {
+        "construction": "band",
+        "angle": -36,
         "elbow": {
           "at": 8,
           "angle": -76
@@ -1772,6 +1865,9 @@
       "bandFollowsBody": true,
       "sway": {
         "E": [
+          -1,
+          -1,
+          -1,
           -1,
           -1,
           -1,
@@ -2563,13 +2659,13 @@
         "guardBottom arms"
       ],
       "bottomOver": true,
-      "bottomArmsOverFrom": 4
+      "bottomArmsOverFrom": 7
     },
     "position": "Guard",
     "holdFrames": [
-      6,
-      7,
-      8
+      9,
+      10,
+      11
     ],
     "holdRule": "frames looped while the Maintained Submission stands"
   },
@@ -2586,16 +2682,19 @@
         5,
         6,
         7,
-        8
+        8,
+        9,
+        10,
+        11
       ],
       "fps": 10,
       "next": "hold"
     },
     "hold": {
       "frames": [
-        6,
-        7,
-        8
+        9,
+        10,
+        11
       ],
       "fps": 6,
       "loop": true
@@ -2678,6 +2777,9 @@
         "squint",
         "squint",
         "squint",
+        "squint",
+        "squint",
+        "pain",
         "pain",
         "pain",
         "pain",
@@ -2698,6 +2800,9 @@
       0,
       0,
       0,
+      0,
+      0,
+      0,
       90,
       90,
       90,
@@ -2709,6 +2814,9 @@
       0,
       0,
       0,
+      0,
+      0,
+      0,
       -12,
       -12,
       -12,
@@ -2716,6 +2824,9 @@
       -12
     ],
     "dy": [
+      0,
+      0,
+      0,
       0,
       0,
       0,
@@ -2735,6 +2846,9 @@
       false,
       false,
       false,
+      false,
+      false,
+      false,
       false
     ]
   },
@@ -2742,7 +2856,7 @@
     "rule": "strain marks at the locked joint (the approved mountArmbarHit pattern) on the lock and hold frames",
     "frames": [
       {
-        "frame": 4,
+        "frame": 8,
         "splash": [
           {
             "pattern": "strain",
@@ -2754,7 +2868,7 @@
         ]
       },
       {
-        "frame": 5,
+        "frame": 9,
         "splash": [
           {
             "pattern": "strain",
@@ -2766,7 +2880,7 @@
         ]
       },
       {
-        "frame": 7,
+        "frame": 11,
         "splash": [
           {
             "pattern": "strain",

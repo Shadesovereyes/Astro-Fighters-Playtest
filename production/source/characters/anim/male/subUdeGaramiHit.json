@@ -3,7 +3,7 @@
   "body": "male",
   "state": "subUdeGaramiHit",
   "status": "E/W candidate v1 2026-12-17 (Ude Garami, receiver), awaiting user approval; S/N to author",
-  "frames": 9,
+  "frames": 10,
   "fps": 12,
   "sourceDirection": "E",
   "directions": [
@@ -17,7 +17,7 @@
       "frameShift": 0
     }
   },
-  "intent": "Ude Garami (receiver): Ude Garami (reverse keylock, Side Control top, user = sideControlTop): his near arm frames on the user's neck;\nthe user's near hand catches the wrist and drives it down past his hip to the mat; the user's far arm threads under\nhis upper arm and grips the user's own wrist (reverse figure-four), chest staying heavy across him; the lock: the\nuser lifts his elbow off the mat and keeps the hand down by his hip, turning it behind his back, his shoulder\nrolling. Hold loop: crank pulses, his hips bridge 1 px. (Americana = hand up by his head; this one = hand down by\nhis hip, elbow up.)",
+  "intent": "Ude Garami (receiver): Ude Garami (downward bent-arm lock / near-side reverse keylock, Side Control top, user = sideControlTop), study v2:\nhis near arm is framing on the user's neck (idle). The user's near hand catches that wrist and drives it down along\nhis body, elbow bent 90, until the hand is pinned on the mat beside his hip, far from his chest; the user's chest\nstays heavy across him. The user's far arm slides under his upper arm and grips the user's own wrist (reverse\nfigure-four). The lock: the user lifts his elbow off the mat while the hand stays low by his hip (turned behind his\nback); his shoulder rolls up off the mat, pain. Hold loop: crank pulses 1 px, his hips bridge 1 px. (Americana =\nhand up by the head; this one = hand down by the hip, elbow up.)",
   "units": "Pixels in the 64x64 frame of the source direction. x grows toward the facing (E). Rows grow downward.",
   "palette": {
     "L": "#f6a35b",
@@ -115,6 +115,7 @@
       0,
       0,
       0,
+      0,
       0
     ],
     "head": [
@@ -126,9 +127,11 @@
       1,
       0,
       1,
-      0
+      0,
+      1
     ],
     "arms": [
+      0,
       0,
       0,
       0,
@@ -153,6 +156,7 @@
         0,
         0,
         0,
+        0,
         0
       ],
       "head": [
@@ -162,9 +166,10 @@
         0,
         0,
         0,
-        0,
-        0,
-        0
+        3,
+        2,
+        3,
+        2
       ]
     }
   },
@@ -206,9 +211,17 @@
       [
         0,
         0
+      ],
+      [
+        0,
+        0
       ]
     ],
     "W": [
+      [
+        0,
+        0
+      ],
       [
         0,
         0
@@ -1093,9 +1106,11 @@
       20,
       20,
       20,
+      20,
       20
     ],
     "far": [
+      21,
       21,
       21,
       21,
@@ -1141,62 +1156,78 @@
       },
       {
         "construction": "band",
-        "angle": -60,
+        "angle": -35,
         "elbow": {
           "at": 8,
-          "angle": -30
+          "angle": 55
         }
       },
       {
         "construction": "band",
-        "angle": -25,
+        "angle": -8,
         "elbow": {
           "at": 8,
-          "angle": 20
+          "angle": 72
         }
       },
       {
         "construction": "band",
-        "angle": -100,
+        "angle": -8,
         "elbow": {
           "at": 8,
-          "angle": 40
+          "angle": 72
         }
       },
       {
         "construction": "band",
-        "angle": -100,
+        "angle": -8,
         "elbow": {
           "at": 8,
-          "angle": 40
+          "angle": 72
         }
       },
       {
         "construction": "band",
-        "angle": -95,
+        "angle": -50,
         "elbow": {
           "at": 8,
-          "angle": 35
+          "angle": 60
         }
       },
       {
         "construction": "band",
-        "angle": -106,
+        "angle": -45,
         "elbow": {
           "at": 8,
-          "angle": 46
+          "angle": 55
         }
       },
       {
         "construction": "band",
-        "angle": -95,
+        "angle": -56,
         "elbow": {
           "at": 8,
-          "angle": 35
+          "angle": 66
+        }
+      },
+      {
+        "construction": "band",
+        "angle": -45,
+        "elbow": {
+          "at": 8,
+          "angle": 55
         }
       }
     ],
     "far": [
+      {
+        "construction": "band",
+        "angle": -45,
+        "elbow": {
+          "at": 8,
+          "angle": -100
+        }
+      },
       {
         "construction": "band",
         "angle": -45,
@@ -1370,6 +1401,7 @@
       "bandFollowsBody": true,
       "sway": {
         "E": [
+          -1,
           -1,
           -1,
           -1,
@@ -2152,9 +2184,9 @@
     ],
     "position": "SideControl",
     "holdFrames": [
-      6,
       7,
-      8
+      8,
+      9
     ],
     "holdRule": "frames looped while the Maintained Submission stands"
   },
@@ -2235,6 +2267,7 @@
         "squint",
         "squint",
         "squint",
+        "squint",
         "pain",
         "pain",
         "pain",
@@ -2259,9 +2292,11 @@
       270,
       270,
       270,
+      270,
       270
     ],
     "dx": [
+      10,
       10,
       10,
       10,
@@ -2280,10 +2315,12 @@
       15,
       15,
       15,
+      15,
       14,
       15
     ],
     "groundSnap": [
+      false,
       false,
       false,
       false,
@@ -2307,16 +2344,17 @@
         5,
         6,
         7,
-        8
+        8,
+        9
       ],
       "fps": 10,
       "next": "hold"
     },
     "hold": {
       "frames": [
-        6,
         7,
-        8
+        8,
+        9
       ],
       "fps": 6,
       "loop": true
@@ -2326,19 +2364,7 @@
     "rule": "strain marks at the locked joint (the approved mountArmbarHit pattern) on the lock and hold frames",
     "frames": [
       {
-        "frame": 4,
-        "splash": [
-          {
-            "pattern": "strain",
-            "at": [
-              20,
-              58
-            ]
-          }
-        ]
-      },
-      {
-        "frame": 5,
+        "frame": 6,
         "splash": [
           {
             "pattern": "strain",
@@ -2356,7 +2382,19 @@
             "pattern": "strain",
             "at": [
               20,
-              57
+              58
+            ]
+          }
+        ]
+      },
+      {
+        "frame": 9,
+        "splash": [
+          {
+            "pattern": "strain",
+            "at": [
+              20,
+              58
             ]
           }
         ]

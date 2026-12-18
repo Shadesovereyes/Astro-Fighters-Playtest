@@ -3,7 +3,7 @@
   "body": "male",
   "state": "subKimura",
   "status": "E/W candidate v1 2026-12-17 (Kimura, user), awaiting user approval; S/N to author",
-  "frames": 9,
+  "frames": 12,
   "fps": 12,
   "sourceDirection": "E",
   "directions": [
@@ -17,7 +17,7 @@
       "frameShift": 0
     }
   },
-  "intent": "Kimura (user): Kimura (Guard bottom, user = guardBottom, drawn W; he is guardTop, drawn E): he posts a hand on the user's hip;\nthe user's near hand takes the wrist and pulls, breaking his posture; the user shrimps the hips out toward him and\nthe far arm goes over his upper arm to grip the user's own wrist (figure-four); the lock (chicken wing): his elbow is\nforced up past his ear and the hand cranked down behind his shoulder toward his back, head driven down onto the user.\nHold loop: crank pulses 1 px, he strains with the free hand posted. (Quarter turns only: the user's sit-up is drawn\nas the hip-out shift, the body stays on the mat.)",
+  "intent": "Kimura (user): Kimura (Guard bottom, user = guardBottom, drawn W; he is guardTop, drawn E), study v2: his near hand is posted on\nthe user's belly (idle). The user's near hand takes that wrist and drives it to the mat beside her hip; the guard\nopens (knees up) and his posture breaks forward. Side crunch: the user's shoulders come up off the mat (lean on the\nlying body) and the hips escape out (root), the far arm reaching over his near shoulder; the far arm wraps over his\ntriceps and grips the user's own wrist (figure-four), his upper arm trapped against her chest, his elbow bent 90,\nhand pointing at the mat. The legs close again (scissor over his back). The user falls back and cranks: he is\npulled down and forward chest-first (quarter turn, on his knees), the arm turned up behind his back (upper arm along\nhis back, forearm up to the shoulder blade), free hand posted on the mat. Hold loop: crank pulses 1 px.",
   "units": "Pixels in the 64x64 frame of the source direction. x grows toward the facing (E). Rows grow downward.",
   "palette": {
     "L": "#f6a35b",
@@ -115,6 +115,9 @@
       0,
       0,
       0,
+      0,
+      0,
+      0,
       0
     ],
     "head": [
@@ -126,9 +129,15 @@
       0,
       0,
       0,
+      0,
+      0,
+      0,
       0
     ],
     "arms": [
+      0,
+      0,
+      0,
       0,
       0,
       0,
@@ -153,13 +162,19 @@
         0,
         0,
         0,
+        0,
+        0,
+        0,
         0
       ],
       "head": [
         0,
         0,
         0,
-        0,
+        9,
+        9,
+        6,
+        3,
         0,
         0,
         0,
@@ -184,11 +199,23 @@
         0
       ],
       [
-        6,
+        4,
         0
       ],
       [
-        2,
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
         0
       ],
       [
@@ -222,11 +249,23 @@
         0
       ],
       [
-        -6,
+        -4,
         0
       ],
       [
-        -2,
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
         0
       ],
       [
@@ -1087,6 +1126,9 @@
     "near": [
       12,
       12,
+      20,
+      20,
+      20,
       12,
       12,
       12,
@@ -1098,6 +1140,9 @@
     "far": [
       13,
       13,
+      21,
+      21,
+      21,
       13,
       13,
       13,
@@ -1133,66 +1178,90 @@
       },
       {
         "construction": "band",
-        "angle": -42,
+        "angle": -50,
         "elbow": {
           "at": 8,
-          "angle": -70
+          "angle": -50
         }
       },
       {
         "construction": "band",
-        "angle": -20,
+        "angle": -16,
         "elbow": {
           "at": 8,
-          "angle": -20
+          "angle": -16
         }
       },
       {
         "construction": "band",
-        "angle": -20,
+        "angle": 6,
         "elbow": {
           "at": 8,
-          "angle": -20
+          "angle": 6
         }
       },
       {
         "construction": "band",
-        "angle": -64,
+        "angle": 19,
         "elbow": {
           "at": 8,
-          "angle": -64
+          "angle": -54
         }
       },
       {
         "construction": "band",
-        "angle": -64,
+        "angle": 9,
         "elbow": {
           "at": 8,
-          "angle": -64
+          "angle": -58
         }
       },
       {
         "construction": "band",
-        "angle": -65,
+        "angle": -2,
         "elbow": {
           "at": 8,
-          "angle": -65
+          "angle": -60
         }
       },
       {
         "construction": "band",
-        "angle": -63,
+        "angle": -61,
         "elbow": {
           "at": 8,
-          "angle": -63
+          "angle": -61
         }
       },
       {
         "construction": "band",
-        "angle": -65,
+        "angle": -52,
         "elbow": {
           "at": 8,
-          "angle": -65
+          "angle": -52
+        }
+      },
+      {
+        "construction": "band",
+        "angle": -53,
+        "elbow": {
+          "at": 8,
+          "angle": -53
+        }
+      },
+      {
+        "construction": "band",
+        "angle": -51,
+        "elbow": {
+          "at": 8,
+          "angle": -51
+        }
+      },
+      {
+        "construction": "band",
+        "angle": -53,
+        "elbow": {
+          "at": 8,
+          "angle": -53
         }
       }
     ],
@@ -1215,58 +1284,82 @@
       },
       {
         "construction": "band",
-        "angle": -41,
+        "angle": -36,
         "elbow": {
           "at": 8,
-          "angle": -41
+          "angle": -66
         }
       },
       {
         "construction": "band",
-        "angle": -21,
+        "angle": -9,
         "elbow": {
           "at": 8,
-          "angle": -21
+          "angle": -9
         }
       },
       {
         "construction": "band",
-        "angle": -59,
+        "angle": -27,
         "elbow": {
           "at": 8,
-          "angle": -59
+          "angle": 4
         }
       },
       {
         "construction": "band",
-        "angle": -59,
+        "angle": -24,
         "elbow": {
           "at": 8,
-          "angle": -59
+          "angle": -15
         }
       },
       {
         "construction": "band",
-        "angle": -60,
+        "angle": -26,
         "elbow": {
           "at": 8,
-          "angle": -60
+          "angle": -26
         }
       },
       {
         "construction": "band",
-        "angle": -58,
+        "angle": -56,
         "elbow": {
           "at": 8,
-          "angle": -58
+          "angle": -56
         }
       },
       {
         "construction": "band",
-        "angle": -60,
+        "angle": -49,
         "elbow": {
           "at": 8,
-          "angle": -60
+          "angle": -49
+        }
+      },
+      {
+        "construction": "band",
+        "angle": -49,
+        "elbow": {
+          "at": 8,
+          "angle": -49
+        }
+      },
+      {
+        "construction": "band",
+        "angle": -48,
+        "elbow": {
+          "at": 8,
+          "angle": -48
+        }
+      },
+      {
+        "construction": "band",
+        "angle": -49,
+        "elbow": {
+          "at": 8,
+          "angle": -49
         }
       }
     ],
@@ -1370,6 +1463,9 @@
       "bandFollowsBody": true,
       "sway": {
         "E": [
+          -1,
+          -1,
+          -1,
           -1,
           -1,
           -1,
@@ -2161,13 +2257,13 @@
         "guardBottom arms"
       ],
       "bottomOver": true,
-      "bottomArmsOverFrom": 4
+      "bottomArmsOverFrom": 7
     },
     "position": "Guard",
     "holdFrames": [
-      6,
-      7,
-      8
+      9,
+      10,
+      11
     ],
     "holdRule": "frames looped while the Maintained Submission stands"
   },
@@ -2245,7 +2341,10 @@
     "frames": {
       "E": [
         null,
-        null,
+        "squint",
+        "squint",
+        "squint",
+        "squint",
         "squint",
         "squint",
         "squint",
@@ -2272,9 +2371,15 @@
       270,
       270,
       270,
+      270,
+      270,
+      270,
       270
     ],
     "dx": [
+      10,
+      10,
+      10,
       10,
       10,
       10,
@@ -2294,9 +2399,15 @@
       14,
       14,
       14,
+      14,
+      14,
+      14,
       14
     ],
     "groundSnap": [
+      false,
+      false,
+      false,
       false,
       false,
       false,
@@ -2320,16 +2431,19 @@
         5,
         6,
         7,
-        8
+        8,
+        9,
+        10,
+        11
       ],
       "fps": 10,
       "next": "hold"
     },
     "hold": {
       "frames": [
-        6,
-        7,
-        8
+        9,
+        10,
+        11
       ],
       "fps": 6,
       "loop": true
@@ -2359,25 +2473,37 @@
       },
       {
         "frame": 4,
+        "type": "startup"
+      },
+      {
+        "frame": 5,
+        "type": "startup"
+      },
+      {
+        "frame": 6,
+        "type": "startup"
+      },
+      {
+        "frame": 7,
+        "type": "startup"
+      },
+      {
+        "frame": 8,
         "type": "active",
         "move": "subKimura",
         "damage": "throw",
         "effect": "Kimura: Maintained Submission from Guard (hold frames loop)"
       },
       {
-        "frame": 5,
+        "frame": 9,
         "type": "recovery"
       },
       {
-        "frame": 6,
+        "frame": 10,
         "type": "recovery"
       },
       {
-        "frame": 7,
-        "type": "recovery"
-      },
-      {
-        "frame": 8,
+        "frame": 11,
         "type": "recovery"
       }
     ],
@@ -2400,25 +2526,37 @@
       },
       {
         "frame": 4,
+        "type": "startup"
+      },
+      {
+        "frame": 5,
+        "type": "startup"
+      },
+      {
+        "frame": 6,
+        "type": "startup"
+      },
+      {
+        "frame": 7,
+        "type": "startup"
+      },
+      {
+        "frame": 8,
         "type": "active",
         "move": "subKimura",
         "damage": "throw",
         "effect": "Kimura: Maintained Submission from Guard (hold frames loop)"
       },
       {
-        "frame": 5,
+        "frame": 9,
         "type": "recovery"
       },
       {
-        "frame": 6,
+        "frame": 10,
         "type": "recovery"
       },
       {
-        "frame": 7,
-        "type": "recovery"
-      },
-      {
-        "frame": 8,
+        "frame": 11,
         "type": "recovery"
       }
     ]
