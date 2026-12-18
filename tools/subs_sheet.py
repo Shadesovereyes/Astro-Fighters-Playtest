@@ -131,7 +131,7 @@ def americana():
         p.add(up(k % 4, *L[4]), bot(k % 2, bdy, expr='pain', an=arm))
         grip(p, 'a', 'an', 'b', 'an', label='wrist'); grip(p, 'a', 'af', 'a', 'an', off=(1, 2), bend=-1, label='figure-four')
         p.hand('b', 'af', 'a', (36, 48), label='push knee')
-    strain(p, 'Americana', (32, 23), [8, 9, 11])
+    strain(p, 'Americana', (46, 13), [8, 9, 11])
     HOLD['Americana'] = [9, 10, 11]
     SPOT['Americana'] = ('Mount', 'top', MLAY, None)
     return p.a, p.b, 8, 'Americana', {}
@@ -239,7 +239,7 @@ def udegarami():
     for k, (arm, dy, roll) in enumerate([(A[3], 0, 2), (A[4], 0, 1), (A[5], -1, 2), (A[4], 0, 1)]):
         p.add(up(k % 4, *L[4]), bot(k % 2, dy, roll, an=arm, expr='pain'))
         grip(p, 'a', 'an', 'b', 'an'); ff()
-    strain(p, 'UdeGarami', (32, 23), [8, 9, 11])
+    strain(p, 'UdeGarami', (44, 19), [8, 9, 11])
     HOLD['UdeGarami'] = [9, 10, 11]
     # before the post-up as the Side Control idle pair; from frame 2 the user's arms over everything (grips on his wrist)
     SPOT['UdeGarami'] = ('SideControl', 'top', SCLAY, {'fromFrame': 99, 'aArmsLastFrom': 2})
