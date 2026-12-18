@@ -444,5 +444,107 @@ OM = dict(dx=-8, dy=4, fdy=12, aside=-6, legrow=47, hipout=4, swing=(43, 31), ch
 SUBS['Omoplata'] = omoplata; INTENT['Omoplata'] = omoplata.__doc__
 
 
+# ------------------------------------------------ leg locks -----------------------------------------------------------
+PDX['StraightAnkleLock'] = 12   # guardTop / guardBottom partnerDx
+PDX['ToeHold'] = 12
+
+
+def legpt(fr, leg):
+    """the ankle point of a lying fighter's leg pose (its own frame)"""
+    return tuple(next(q for q in NEW_B + NEW_A if q['name'] == leg)['ankle']) if isinstance(leg, str) else tuple(leg['ankle'])
+
+
+def straightanklelock():
+    """Straight Ankle Lock (Guard top, user = guardTop, drawn E), v1: the user posts both hands on her hips and opens
+    the closed guard; her near leg comes up and the user scoops it, the near arm wrapping under the Achilles so her foot
+    sits in the user's near armpit. The user falls back to sit, the near foot on her hip, and locks a figure-four (near
+    hand on his own far wrist) under her heel. Her leg is straight from her hip to the user's armpit, in open space
+    between them. IMPACT: the user arches back, the forearm blade drives up into the Achilles: the foot is cranked
+    (plantar flexion); strain beside her ankle, her free foot pushes on the user's knee. Hold loop: arch pulses."""
+    p = Pair('StraightAnkleLock')
+    top = lambda k, db=0, dl=0, **o: F(GTOP(k), bob=tuple(v + db for v in GTOP(k)['bob']), lean=(0, GTOP(k)['lean'][1] + dl), **o)
+    bot = lambda k, dy=0, **o: F(GBOT(k), rot=(270, 10, BOT_DY - 1 + dy, False), **o)
+    sit = lambda k, dl=0, **o: F(BCT(k), lean=(0, SA['lean'] + dl), lf='sitx-far',
+                                 ln=p.leg('a', 'sa-hip', SA['hipn'], SA['foot'], 'levelR', -1), **o)
+    opn = dict(ln='scb-near', lf='scb-far')
+    up = lambda tag, ank: p.leg('b', tag, (32, 42), ank, 'toe30k', 1)
+    p.add(top(0), bot(0))
+    # 1 both hands on her hips, the guard breaking open
+    p.add(top(1, 1, 1), bot(1, expr='squint'))
+    p.hand('a', 'an', 'b', SA['hips'], label='hips'); p.hand('a', 'af', 'b', SA['hips'], label='hips 2')
+    # 2 guard open, her near leg comes up; the near arm scoops it
+    lg = up('sa-rise', SA['rise'])
+    p.add(top(2, 1, 2), bot(0, expr='squint', ln=lg, lf='scb-far'))
+    p.hand('a', 'an', 'b', SA['rise'], label='under the heel'); p.hand('a', 'af', 'b', SA['hips'], label='hips')
+    # 3 falls back to sit, her foot in his armpit: the leg straight up to him, her hips lifting
+    for k, (lean, ank, ex, bdy) in enumerate([(-1, SA['lock'], 'squint', -1), (0, SA['lock'], 'squint', -1), (1, SA['lock'], 'squint', -1),
+                                               (SA['arch'], SA['crank'], 'pain', -2), (SA['arch'] + 1, SA['lock'], 'pain', -1),
+                                               (SA['arch'], SA['crank'], 'pain', -2), (SA['arch'] + 1, SA['lock'], 'pain', -1)]):
+        lg = up('sa-leg', ank)
+        p.add(sit(k % 4, lean, root=(SA['back'], 0) if k == 0 else (0, 0), expr='squint' if k < 3 else 'pain'),
+              bot(k % 2, bdy, expr=ex, ln=lg, lf='scb-far', af=band(-40, -60)))
+        if k == 0: place_bx(p, (32, 42), p.pt_a((33, 52))[0] + SA['gap'])
+        p.hand('a', 'an', 'b', ank, bend=-1, label='blade under the Achilles')
+        if k >= 1: grip(p, 'a', 'af', 'a', 'an', off=(1, 1), bend=-1, label='figure-four')
+        else: p.hand('a', 'af', 'b', ank, label='heel')
+    for k in (6, 8):
+        q = p.pt_b(SA['crank']); x, y = CT.to_local(p.b[k], (q[0], q[1]), 'B', p.ob) if False else SA['crank']
+        strain(p, 'StraightAnkleLock', (x + SA['strain'][0], y + SA['strain'][1]), [k])
+    HOLD['StraightAnkleLock'] = [7, 8, 9]
+    SPOT['StraightAnkleLock'] = ('Guard', 'top', GLAY, True)
+    return p.a, p.b, 6, 'Straight Ankle Lock', {}
+
+
+# the user (E, upright / seated); her near leg while lying (local: +x = the sky, +y = toward her feet = toward the user)
+SA = dict(hips=(30, 44), rise=(42, 50), lock=(44, 47), crank=(45, 46), back=-6, gap=12, lean=-3, arch=-6, hipn=(33, 52), foot=(45, 47),
+          strain=(9, -2))
+
+SUBS['StraightAnkleLock'] = straightanklelock; INTENT['StraightAnkleLock'] = straightanklelock.__doc__
+
+
+def toehold():
+    """Toe Hold (Guard top, user = guardTop, drawn E), v1: the user opens the closed guard with both hands on her knees;
+    her near foot drops beside the user's hip. The user's far hand takes the top of that foot (toes), the knee folds up
+    and the foot is lifted to the user's chest; the near arm threads under her ankle and grips the user's own far wrist
+    (figure-four on the foot, like a Kimura on the ankle). Her bent leg stands in open space in front of the user's
+    chest. IMPACT: the user turns the shoulders away and drives the toes down and in toward her seat (plantar flexion and
+    inversion: the foot twists); strain beside the ankle, her far foot pushes the user's hip. Hold loop: twist pulses."""
+    p = Pair('ToeHold')
+    top = lambda k, db=0, dl=0, **o: F(GTOP(k), bob=tuple(v + db for v in GTOP(k)['bob']), lean=(0, GTOP(k)['lean'][1] + dl), **o)
+    bot = lambda k, dy=0, **o: F(GBOT(k), rot=(270, 10, BOT_DY - 1 + dy, False), **o)
+    def fold(tag, ank):   # the scb-near thigh (knee up toward the sky), the shin out level toward the user, foot in his hands
+        q = {'name': p.pose_name('b', tag), 'construction': 'band', 'hipX': 32, 'hipRow': 42, 'kneeX': TH['kneeup'][0], 'kneeRow': TH['kneeup'][1],
+             'ankle': list(ank), 'foot': 'pointDL'}
+        NEW_B.append(q); return q['name']
+    p.add(top(0), bot(0))
+    # 1 both hands on her knees, opening the guard
+    p.add(top(1, 0, 1), bot(1, expr='squint'))
+    p.hand('a', 'an', 'b', TH['knee'], label='knee'); p.hand('a', 'af', 'b', TH['knee'], label='knee 2')
+    # 2 guard open: her near foot drops by the user's hip; the far hand reaches for the toes
+    p.add(top(2, 0, 2, root=(TH['back'], 0)), bot(0, expr='squint', ln='scb-near', lf='scb-far'))
+    p.hand('a', 'af', 'b', legpt(None, 'scb-near'), label='toes')
+    # 3 the knee folds up, the foot lifted; 4 near arm under the ankle onto the own wrist; 5 anticipation
+    for k, (ank, dl, ex) in enumerate([(TH['lift'], 2, 'squint'), (TH['lock'], 1, 'squint'), (TH['lock'], 2, 'squint')]):
+        lg = fold('th-leg', ank)
+        p.add(top((k + 3) % 4, 0, dl), bot(k % 2, expr=ex, ln=lg, lf='scb-far'))
+        p.hand('a', 'af', 'b', (ank[0] + 1, ank[1] + 2), label='toes')
+        if k: grip(p, 'a', 'an', 'a', 'af', off=(-1, 1), bend=-1, label='figure-four')
+    # 6 IMPACT: shoulders turned away, the toes driven down toward her seat (the foot twists); 7-9 hold
+    for k, (ank, dl, bdy) in enumerate([(TH['crank'], TH['twist'], -1), (TH['lock'], TH['twist'] - 1, 0), (TH['crank'], TH['twist'], -1), (TH['lock'], TH['twist'] - 1, 0)]):
+        lg = fold('th-leg', ank)
+        p.add(top(k % 4, 0, dl), bot(k % 2, bdy, expr='pain', ln=lg, lf='scb-far', af=band(-60, -40)))
+        p.hand('a', 'af', 'b', (ank[0] + 1, ank[1] + 2), label='toes'); grip(p, 'a', 'an', 'a', 'af', off=(-1, 1), bend=-1, label='figure-four')
+    for k in (6, 8):
+        strain(p, 'ToeHold', (TH['crank'][0] + TH['strain'][0], TH['crank'][1] + TH['strain'][1]), [k])
+    HOLD['ToeHold'] = [7, 8, 9]
+    SPOT['ToeHold'] = ('Guard', 'top', GLAY, True)
+    return p.a, p.b, 6, 'Toe Hold', {}
+
+
+TH = dict(back=-12, knee=(44, 48), kneeup=(45, 43), lift=(43, 49), lock=(44, 50), crank=(42, 51), twist=4, bend=1, strain=(8, -14))
+
+SUBS['ToeHold'] = toehold; INTENT['ToeHold'] = toehold.__doc__
+
+
 if __name__ == '__main__':
     for r in sys.argv[1:] or list(SUBS): print(*emit(r))
