@@ -33,15 +33,15 @@ def strain(p, row, local, frames, who='b'):
 def hand_pt(fr, arm):
     """frame-local point of a band arm's hand (shoulder + 8 px upper arm + ~6 px forearm to the grip)."""
     sx, sy = CT.shoulder(fr)
-    a = math.radians(arm['angle']); e = math.radians(arm['elbow']['angle'])
-    ex, ey = sx - math.sin(a) * 8, sy + math.cos(a) * 8
+    a = math.radians(arm['angle']); e = math.radians(arm['elbow']['angle']); u = arm['elbow']['at']
+    ex, ey = sx - math.sin(a) * u, sy + math.cos(a) * u
     return ex - math.sin(e) * 6, ey + math.cos(e) * 6
 
 
 def elbow_pt(fr, arm):
     sx, sy = CT.shoulder(fr)
-    a = math.radians(arm['angle'])
-    return sx - math.sin(a) * 8, sy + math.cos(a) * 8
+    a = math.radians(arm['angle']); u = arm['elbow']['at']
+    return sx - math.sin(a) * u, sy + math.cos(a) * u
 
 
 def grip(p, who, arm, tgt_who, tgt_arm, off=(0, 0), bend=1, label=''):
@@ -74,6 +74,13 @@ def lp(fr, pt):
     return (pt[0] + l * max(0.0, min(1.0, (44 - pt[1]) / 21)), pt[1])
 
 
+def fs(a, e, at=3):
+    """foreshortened arm (v3 readability): the upper arm points at the camera (out to the side, abducted 90), drawn only
+    `at` px long; the forearm keeps its full length in the picture plane, so shoulder rotation reads as the forearm
+    turning about the elbow (external rotation: toward the head; internal: toward the hips / behind the back)"""
+    return {'construction': 'band', 'angle': a, 'elbow': {'at': at, 'angle': e}, 'band': {'length': at + 8, 'wrapFrom': at + 3, 'handFrom': at + 6}}
+
+
 def own_arm(p, who, arm, local, bend=1):
     """pose a fighter's own arm to a point in its own frame (render coords), e.g. his pinned hand on the mat"""
     fr = (p.a if who == 'a' else p.b)[-1]; fr[arm] = CT.arm_to(fr, local, bend)
@@ -87,52 +94,53 @@ def grip_elbow(p, who, arm, tgt_who, tgt_arm, bend=1, label='elbow'):
 
 
 def americana():
-    """Americana (keylock, Mount top, user = mountTop), study v2: his near arm is already pushing on the user's chest
-    (idle). The user takes the wrist (near hand) and the elbow (far hand), straightens the arms and drives the arm back
-    past his head, then drops the chest onto his chest (quarter turn forward, knees staying on the mat by his hips): the
-    wrist pinned on the mat beside his head, the user's near elbow framing on the mat by his neck, head down by the
-    wrist. The far arm threads under his upper arm to the user's own wrist (figure-four, drawn behind his arm). The lock
-    (paintbrush): his hand slides along the mat toward his shoulder while the elbow lifts off it; his shoulder lifts,
-    free hand pushing the user's hip. Hold loop: paintbrush pulses, hips bridge 1 px. (Side view: his arm out to the side
-    at 90 is drawn projected, elbow beside his head and hand on the mat past it.)"""
+    """Americana (keylock, Mount top, user = mountTop), v3 (readability, staged in the air like the approved Mount
+    Armbar): the user stays kneeling upright and the lock happens above his face, against open space. His near arm is
+    pushing on the user's chest (idle). The user takes the wrist and peels the arm off the chest: his upper arm stands
+    straight up from the shoulder, the elbow bends 90 and the forearm is turned over toward his head (keylock L, external
+    rotation). The far arm threads behind his upper arm and grips the user's own wrist (figure-four around his arm). The
+    lock: the user drives the hand down toward the mat beyond his head while the figure-four holds the elbow up, so
+    the forearm levers past level (shoulder cranked); his shoulder strains, his free hand pushes the user's knee, his
+    hips bridge. Hold loop: lever pulses, bridge 1 px."""
     p = Pair('Americana')
     up = lambda k, db=0, dl=0, **o: F(MTOP(k), bob=tuple(v + db for v in MTOP(k)['bob']), lean=(0, MTOP(k)['lean'][1] + dl), **o)
-    down = lambda k, dy, lean, **o: F(MTOP(k), bob=(0, 0, 0), lean=(0, lean), ln='fhb-near', lf='fhb-far', rot=(90, AM['dx'], dy, False), **o)
     bot = lambda k, dy=0, **o: F(MBOT(k), rot=(270, 10, BOT_DY + dy, False), **o)
+    L = AM['lean']; A = AM['arm']
     p.add(up(0), bot(0))
-    # 1 he pushes on the user's chest (arm straight); the user sinks onto it: near hand the wrist, far hand the elbow
-    p.add(up(1, 2, 2), bot(1, expr='squint'))
-    p.hand('b', 'an', 'a', (37, 30), label='push'); grip(p, 'a', 'an', 'b', 'an'); grip_elbow(p, 'a', 'af', 'b', 'an')
-    # 2 the user's weight comes forward over the arm (kneeling-over lean, as the approved Snap Down top), his arm bending back
-    p.add(up(2, 3, 6), bot(0, expr='squint'))
-    own_arm(p, 'b', 'an', (40, 21), bend=1); grip(p, 'a', 'an', 'b', 'an'); grip_elbow(p, 'a', 'af', 'b', 'an')
-    # 3 the user tips forward over the arm (quarter turn, torso steep), still holding wrist and elbow
-    p.add(down(2, AM['dy'] + AM['tipdy'], AM['tip']), bot(0, expr='squint'))
-    own_arm(p, 'b', 'an', AM['tiparm'], bend=1); grip(p, 'a', 'an', 'b', 'an'); grip_elbow(p, 'a', 'af', 'b', 'an')
-    # 4 onto straight arms: his arm driven back past his face
-    p.add(down(3, AM['dy'] - 4, AM['slope'][0]), bot(1, expr='squint'))
-    own_arm(p, 'b', 'an', (34, 10), bend=1); grip(p, 'a', 'an', 'b', 'an'); grip_elbow(p, 'a', 'af', 'b', 'an')
-    # 5 the chest comes down; the wrist lands on the mat beside his head, elbow bent
-    p.add(down(0, AM['dy'] - 1, AM['slope'][1]), bot(0, expr='squint'))
-    own_arm(p, 'b', 'an', AM['pin'], bend=1); grip(p, 'a', 'an', 'b', 'an'); grip_elbow(p, 'a', 'af', 'b', 'an')
-    # 6-7 chest on his chest (head kept up, so his face stays in view); near hand pins the wrist; far arm under his upper arm onto the
-    # user's own wrist (figure-four); his free hand comes up to push the user's hip
-    for k, dy, ex in ((6, 0, 'squint'), (7, 1, 'pain')):
-        p.add(down(k % 4, AM['dy'] + dy, AM['lock']), bot(k % 2, expr=ex))
-        own_arm(p, 'b', 'an', AM['pin'], bend=1); grip(p, 'a', 'an', 'b', 'an', bend=AM['frame'])
-        grip(p, 'a', 'af', 'a', 'an', off=(1, 2), bend=-1, label='figure-four'); p.hand('b', 'af', 'a', (33, 42), label='push')
-    # 8 IMPACT: paintbrush: the hand slides toward his shoulder on the mat, the elbow lifts; 9-11 hold (10 bridges 1 px)
-    for k, (hp, bdy) in enumerate([(AM['brush'][0], 0), (AM['brush'][1], 0), (AM['brush'][2], -1), (AM['brush'][1], 0)]):
-        p.add(down(k % 4, AM['dy'] + 1, AM['lock']), bot(k % 2, bdy, expr='pain'))
-        p.b[-1]['an'] = hp; grip(p, 'a', 'an', 'b', 'an', bend=AM['frame'])
-        grip(p, 'a', 'af', 'a', 'an', off=(1, 2), bend=-1, label='figure-four'); p.hand('b', 'af', 'a', (33, 42), label='push')
+    # 1 he pushes on the user's chest; the user's near hand takes the wrist
+    p.add(up(1, *L[0]), bot(1, expr='squint'))
+    p.hand('b', 'an', 'a', (37, 30), label='push'); grip(p, 'a', 'an', 'b', 'an')
+    # 2 the arm peeled off the chest, elbow bending; 3 keylock L: upper arm straight up, forearm toward his head
+    for k, (arm, l) in ((2, (A[0], L[1])), (3, (A[1], L[2]))):
+        p.add(up(k, *l), bot(k % 2, expr='squint', an=arm))
+        grip(p, 'a', 'an', 'b', 'an', label='wrist'); grip(p, 'a', 'af', 'b', 'an', off=(-1, 1), label='wrist 2')
+    # 4 the far hand leaves the wrist and threads behind his upper arm; 5 figure-four on the user's own wrist
+    p.add(up(0, *L[2]), bot(0, expr='squint', an=A[1]))
+    grip(p, 'a', 'an', 'b', 'an', label='wrist'); grip_elbow(p, 'a', 'af', 'b', 'an', label='behind the elbow')
+    for k, (arm, l, ex) in ((1, (A[1], L[2], 'squint')), (2, (A[2], L[3], 'pain'))):
+        # 6 (k=2) the user settles the weight forward, the lever starts; his free hand pushes the user's knee
+        p.add(up(k, *l), bot(k % 2, expr=ex, an=arm))
+        grip(p, 'a', 'an', 'b', 'an', label='wrist'); grip(p, 'a', 'af', 'a', 'an', off=(1, 2), bend=-1, label='figure-four')
+        if k == 2: p.hand('b', 'af', 'a', (36, 48), label='push knee')
+    # 7 anticipation: the user's shoulders rise over the wrist
+    p.add(up(3, *L[2]), bot(1, expr='pain', an=A[2]))
+    grip(p, 'a', 'an', 'b', 'an', label='wrist'); grip(p, 'a', 'af', 'a', 'an', off=(1, 2), bend=-1, label='figure-four')
+    p.hand('b', 'af', 'a', (36, 48), label='push knee')
+    # 8 IMPACT: the hand driven down beyond his head, forearm past level; 9-11 hold (10 bridges 1 px)
+    for k, (arm, bdy) in enumerate([(A[3], 0), (A[4], 0), (A[5], -1), (A[4], 0)]):
+        p.add(up(k % 4, *L[4]), bot(k % 2, bdy, expr='pain', an=arm))
+        grip(p, 'a', 'an', 'b', 'an', label='wrist'); grip(p, 'a', 'af', 'a', 'an', off=(1, 2), bend=-1, label='figure-four')
+        p.hand('b', 'af', 'a', (36, 48), label='push knee')
     strain(p, 'Americana', (32, 23), [8, 9, 11])
     HOLD['Americana'] = [9, 10, 11]
-    SPOT['Americana'] = ('Mount', 'top', MLAY, {'bottomArmsOverFrom': 6})   # his locked arm (raised elbow) over the user's arms
+    SPOT['Americana'] = ('Mount', 'top', MLAY, None)
     return p.a, p.b, 8, 'Americana', {}
 
 
-AM = dict(dx=-3, dy=9, tip=-11, tipdy=-2, tiparm=(38, 15), lock=-6, slope=(-6, -6), pin=(30, 12), brush=[band(-150, 120), band(-145, 114), band(-156, 126)], frame=1)
+# his near arm (lying, local: -90 = sky, 180 = toward his head, 90 = the mat)
+AM = dict(lean=[(1, 1), (1, 3), (2, 5), (2, 6), (3, 8)],
+          arm=[band(-80, -120), band(-90, -150), band(-92, -165), band(-97, 168), band(-95, 174), band(-99, 162)])
+
 NEW_A += [q for q in TS.NEW_B if q['name'] in ('fhb-near', 'fhb-far')]
 
 
@@ -142,58 +150,53 @@ PDX['Kimura'] = 12   # guardTop / guardBottom partnerDx
 
 
 def kimura():
-    """Kimura (Guard bottom, user = guardBottom, drawn W; he is guardTop, drawn E), study v2: his near hand is posted on
-    the user's belly (idle). The user's near hand takes that wrist and drives it to the mat beside her hip; the guard
-    opens (knees up) and his posture breaks forward. Side crunch: the user's shoulders come up off the mat (lean on the
-    lying body) and the hips escape out (root), the far arm reaching over his near shoulder; the far arm wraps over his
-    triceps and grips the user's own wrist (figure-four), his upper arm trapped against her chest, his elbow bent 90,
-    hand pointing at the mat. The legs close again (scissor over his back). The user falls back and cranks: he is
-    pulled down and forward chest-first (quarter turn, on his knees), the arm turned up behind his back (upper arm along
-    his back, forearm up to the shoulder blade), free hand posted on the mat. Hold loop: crank pulses 1 px."""
+    """Kimura (Guard bottom, user = guardBottom, drawn W; he is guardTop, drawn E), v3 (readability): he stays up on his
+    knees and the lock is drawn against open space behind his back (a hammerlock V), like the approved Mount Armbar
+    keeps its arm in the air. His near hand is posted on the user's belly (idle). The user's near hand takes that wrist
+    and drives it to the mat beside her hip; the guard opens and his posture breaks forward. Side crunch: her shoulders
+    come up off the mat, the far arm reaching over his near shoulder onto the triceps; the far hand grips her own wrist
+    (figure-four), his elbow bent 90 at her chest. The crank: she turns his forearm back past his hip and up behind his
+    back (internal rotation), the hand rising above his back line; he bows forward. IMPACT: the hand pushed on toward
+    his head, forearm over his back, shoulder strained. Hold loop: crank pulses."""
     p = Pair('Kimura')
     top = lambda k, db=0, dl=0, **o: F(GTOP(k), bob=tuple(v + db for v in GTOP(k)['bob']), lean=(0, GTOP(k)['lean'][1] + dl), **o)
-    down = lambda k, **o: F(GTOP(k), bob=(0, 0, 0), lean=(0, KIM['lean']), ln='fhb-near', lf='fhb-far', af=band(-80, -60),
-                            rot=(90, KIM['dx'], KIM['dy'], False), **o)
     bot = lambda k, crunch=0, **o: F(GBOT(k), rot=(270, 10, BOT_DY - 1, False), lean=(0, crunch), **o)
+    down = lambda k, **o: F(GTOP(k), bob=(0, 0, 0), lean=(0, 0), ln='fhb-near', lf='fhb-far', af=band(-80, -60),
+                            rot=(90, KIM['dx'], KIM['dy'], False), **o)
     opn = dict(ln='scb-near', lf='scb-far')      # guard opened: knees up, feet on the mat
-    post, mat = KIM['post'], KIM['mat']          # his posted hand on her belly (idle) / driven down onto her hip (her local frame)
+    post, mat, C = KIM['post'], KIM['mat'], KIM['crunch']
+    ff = lambda: grip(p, 'b', 'af', 'b', 'an', off=(1, 2), bend=-1, label='figure-four')
     p.add(top(0), bot(0))
     # 1 the user's near hand takes his posted wrist
     p.add(top(1), bot(1, expr='squint'))
     p.hand('a', 'an', 'b', post, label='post'); grip(p, 'b', 'an', 'a', 'an')
     # 2 she drives the wrist to the mat beside her hip and opens the guard; his posture breaks forward
-    p.add(top(2, KIM['brk'][0], KIM['brk'][1]), bot(0, expr='squint', **opn))
+    p.add(top(2, *KIM['brk']), bot(0, expr='squint', **opn))
     p.hand('a', 'an', 'b', lp(p.b[-1], mat), label='pinned'); grip(p, 'b', 'an', 'a', 'an')
-    # 3 side crunch + hips out: shoulders up, far arm reaching over his near shoulder
-    p.add(top(3, KIM['brk'][0] + 1, KIM['brk'][1]), bot(1, KIM['crunch'], root=(KIM['hipout'], 0), expr='squint', **opn))
+    # 3 side crunch: shoulders up, far arm reaching over his near shoulder onto the triceps
+    p.add(top(3, KIM['brk'][0] + 1, KIM['brk'][1]), bot(1, C, root=(KIM['hipout'], 0), expr='squint', **opn))
     p.hand('a', 'an', 'b', lp(p.b[-1], mat), label='pinned'); grip(p, 'b', 'an', 'a', 'an'); grip_elbow(p, 'b', 'af', 'a', 'an', label='over the triceps')
-    # 4 figure-four: far arm over his triceps onto her own wrist; his arm off the mat, elbow 90 at her chest, hand down
-    p.add(top(0, 3, 3), bot(0, KIM['crunch'], expr='squint', **opn))
-    p.hand('a', 'an', 'b', lp(p.b[-1], KIM['trap']), bend=KIM['trapbend'], label='trapped'); grip(p, 'b', 'an', 'a', 'an')
-    grip(p, 'b', 'af', 'b', 'an', off=(1, 2), bend=-1, label='figure-four')
-    # 5 the legs close over his back (scissor), she starts back down
-    p.add(top(1, 4, 3, expr='squint'), bot(1, KIM['crunch'] - 3, expr='squint'))
-    p.hand('a', 'an', 'b', lp(p.b[-1], KIM['trap']), bend=KIM['trapbend'], label='trapped'); grip(p, 'b', 'an', 'a', 'an')
-    grip(p, 'b', 'af', 'b', 'an', off=(1, 2), bend=-1, label='figure-four')
-    # 6 she falls back toward the mat, the crank starts: he is yanked forward over her (kneeling-over lean)
-    p.add(top(2, 7, 9, expr='pain'), bot(0, 3, expr='squint'))
-    p.hand('a', 'an', 'b', lp(p.b[-1], KIM['trap']), bend=KIM['trapbend'], label='trapped'); grip(p, 'b', 'an', 'a', 'an')
-    grip(p, 'b', 'af', 'b', 'an', off=(1, 2), bend=-1, label='figure-four')
-    # 7 her back on the mat: he is pulled down chest-first, the arm turning behind his back
-    p.add(down(3, an=KIM['crank'][3], expr='pain'), bot(1, expr='squint'))
-    grip(p, 'b', 'an', 'a', 'an'); grip(p, 'b', 'af', 'b', 'an', off=(1, 2), bend=-1, label='figure-four')
-    # 8 IMPACT: hammerlock (upper arm along his back, forearm up to the shoulder blade), free hand posted; 9-11 hold
-    for k, ck in enumerate([KIM['crank'][0], KIM['crank'][1], KIM['crank'][2], KIM['crank'][1]]):
-        p.add(down(k % 4, an=ck, expr='pain'), bot(k % 2, expr='squint'))
-        grip(p, 'b', 'an', 'a', 'an'); grip(p, 'b', 'af', 'b', 'an', off=(1, 2), bend=-1, label='figure-four')
-    strain(p, 'Kimura', (32, 23), [8, 9, 11], who='a')   # his shoulder rolled forward
+    # 4 figure-four: far hand on her own wrist; his arm off the mat, elbow 90 at her chest
+    p.add(top(0, 3, 3), bot(0, C, expr='squint', **opn))
+    p.hand('a', 'an', 'b', lp(p.b[-1], KIM['trap']), bend=KIM['trapbend'], label='trapped'); grip(p, 'b', 'an', 'a', 'an'); ff()
+    # 5 the crank starts: forearm turned back past his hip; she starts back down, he is yanked forward (kneeling over)
+    p.add(top(1, *KIM['bow'], an=KIM['crank'][0], expr='squint'), bot(1, C - 2, expr='squint', **opn))
+    grip(p, 'b', 'an', 'a', 'an'); ff()
+    # 6 he is pulled down chest-first (quarter turn), the arm behind his back; legs close over his back
+    # 7 forearm up off his back into the air; 8 IMPACT: the hand pushed on toward his head; 9-11 hold
+    for j, (k, arm, ex, cr) in enumerate([(2, 1, 'pain', 6), (3, 2, 'pain', 9), (0, 3, 'pain', 9), (1, 4, 'pain', 8), (2, 5, 'pain', 9), (3, 4, 'pain', 8)]):
+        p.add(down(k, an=KIM['crank'][arm], expr=ex, root=(KIM['aside'], 0) if j == 0 else (0, 0)), bot(j % 2, cr, expr='squint'))
+        grip(p, 'b', 'an', 'a', 'an'); ff()
+    strain(p, 'Kimura', (32, 23), [8, 9, 11], who='a')
     HOLD['Kimura'] = [9, 10, 11]
-    SPOT['Kimura'] = ('Guard', 'bottom', GLAY, {'bottomOver': True, 'bottomArmsOverFrom': 7})
+    SPOT['Kimura'] = ('Guard', 'bottom', GLAY, {'bottomOver': True, 'bottomArmsOverFrom': 4})
     return p.a, p.b, 8, 'Kimura', {}
 
 
-KIM = dict(dx=-12, dy=4, lean=0, crunch=9, hipout=4, trap=(39, 34), trapbend=-1, post=(46, 35), mat=(38, 44), brk=(4, 5),
-           crank=[band(20, 175), band(24, 178), band(16, 172), band(40, 150)])
+# his near arm (E fighter, upright: negative = forward toward her, positive = back)
+KIM = dict(crunch=9, hipout=4, trap=(39, 34), trapbend=-1, post=(46, 35), mat=(38, 44), brk=(4, 5), bow=(6, 9), dx=-8, dy=4, aside=-8,
+           # 5 upright: past his hip; 6-11 turned chest-down (local back = the sky): along his back, up into the air, toward his head
+           crank=[band(20, 70), band(25, 150), band(30, 100), band(30, 122), band(28, 128), band(32, 116)])
 
 
 SUBS['Kimura'] = kimura; INTENT['Kimura'] = kimura.__doc__
@@ -203,42 +206,49 @@ SC_DY = 15             # the bottom unsnapped (same rows as the snapped idle)
 
 
 def udegarami():
-    """Ude Garami (downward bent-arm lock / near-side reverse keylock, Side Control top, user = sideControlTop), study v2:
-    his near arm is framing on the user's neck (idle). The user's near hand catches that wrist and drives it down along
-    his body, elbow bent 90, until the hand is pinned on the mat beside his hip, far from his chest; the user's chest
-    stays heavy across him. The user's far arm slides under his upper arm and grips the user's own wrist (reverse
-    figure-four). The lock: the user lifts his elbow off the mat while the hand stays low by his hip (turned behind his
-    back); his shoulder rolls up off the mat, pain. Hold loop: crank pulses 1 px, his hips bridge 1 px. (Americana =
-    hand up by the head; this one = hand down by the hip, elbow up.)"""
+    """Ude Garami (reverse keylock / Kimura grip from Side Control top, user = sideControlTop), v3 (readability, staged
+    in the air like the approved Mount Armbar): his near arm is framing on the user's neck (idle). The user's near hand
+    catches that wrist and the user posts up off his chest onto the knees (kneeling beside him, torso up), peeling the
+    arm off the neck: his upper arm stands straight up from the shoulder, elbow bent 90, forearm turned toward his hips
+    (the mirror of the Americana: internal rotation). The far arm threads behind his upper arm onto the user's own
+    wrist (figure-four). The lock: the user drives his hand down toward the mat beside his hip while the figure-four
+    lifts the elbow; his shoulder strains and rolls up, his hips bridge. Hold loop: lever pulses, bridge 1 px."""
     p = Pair('UdeGarami')
-    top = lambda k, **o: F(SCTOP(k), **o)
+    flat = lambda k, **o: F(SCTOP(k), **o)
+    up = lambda k, db=0, dl=0, **o: F(SCTOP(k), rot=(0, 0, 0, False), ln='kneel-near', lf='kneel-far', bob=(10 + db, 10 + db, 11 + db),
+                                      lean=(0, 4 + dl), root=UG['post'] if k == -1 else (0, 0), **o)
     bot = lambda k, dy=0, roll=0, **o: F(SCBOT(k), rot=(270, 10, SC_DY + dy, False), lean=(0, roll), **o)
-    neck = (33, 19)
-    p.add(top(0), bot(0))
+    A, L = UG['arm'], UG['lean']
+    ff = lambda: grip(p, 'a', 'af', 'a', 'an', off=(1, 2), bend=-1, label='figure-four')
+    p.add(flat(0), bot(0))
     # 1 he pushes on the user's neck; the user's near hand catches the wrist
-    p.add(top(1), bot(1, expr='squint'))
-    p.hand('b', 'an', 'a', neck, label='frame'); grip(p, 'a', 'an', 'b', 'an')
-    # 2 the wrist driven down along his body, elbow bent 90
-    p.add(top(2), bot(0, an=UG['sweep'], expr='squint'))
+    p.add(flat(1), bot(1, expr='squint'))
+    p.hand('b', 'an', 'a', (33, 19), label='frame'); grip(p, 'a', 'an', 'b', 'an')
+    # 2 the user posts up onto the knees (quarter turn up), peeling the arm off the neck; 3 the inverted L
+    p.add(up(-1, *L[0], af=band(-45, -100)), bot(0, expr='squint', an=A[0]))
     grip(p, 'a', 'an', 'b', 'an')
-    # 3 the hand pinned on the mat beside his hip, far from his chest
-    p.add(top(3), bot(1, an=UG['pin'], expr='squint'))
-    grip(p, 'a', 'an', 'b', 'an')
-    # 4 the far arm slides under his upper arm onto the user's own wrist (reverse figure-four); 5 grip set, hips sink 1
-    for k, ex in ((0, 'squint'), (1, 'pain')):
-        p.add(top(k, bob=(k, k, k)), bot(k, an=UG['pin'], expr=ex))
-        grip(p, 'a', 'an', 'b', 'an'); grip(p, 'a', 'af', 'a', 'an', off=(1, 2), bend=-1, label='figure-four')
-    # 6 IMPACT: the elbow lifts off the mat, the hand stays low by his hip; his shoulder rolls up; 7-9 hold (8 bridges)
-    for k, (lk, dy, roll) in enumerate([(UG['lock'][0], 0, 3), (UG['lock'][1], 0, 2), (UG['lock'][2], -1, 3), (UG['lock'][1], 0, 2)]):
-        p.add(top(k % 4, bob=(1, 1, 1)), bot(k % 2, dy, roll, an=lk, expr='pain'))
-        grip(p, 'a', 'an', 'b', 'an'); grip(p, 'a', 'af', 'a', 'an', off=(1, 2), bend=-1, label='figure-four')
-    strain(p, 'UdeGarami', (32, 23), [6, 7, 9])
-    HOLD['UdeGarami'] = [7, 8, 9]
-    SPOT['UdeGarami'] = ('SideControl', 'top', SCLAY, 'plain')   # as the Side Control idle pair (pp: top body, bottom body, bottom arms, top arms)
-    return p.a, p.b, 6, 'Ude Garami', {}
+    p.add(up(2, *L[1]), bot(1, expr='squint', an=A[1]))
+    grip(p, 'a', 'an', 'b', 'an'); grip(p, 'a', 'af', 'b', 'an', off=(1, 1), label='wrist 2')
+    # 4 the far hand threads behind his upper arm; 5 figure-four; 6 settle, lever starts; 7 anticipation
+    p.add(up(3, *L[1]), bot(0, expr='squint', an=A[1]))
+    grip(p, 'a', 'an', 'b', 'an'); grip_elbow(p, 'a', 'af', 'b', 'an', label='behind the elbow')
+    for k, arm, l, ex in ((0, A[1], L[1], 'squint'), (1, A[2], L[2], 'pain'), (2, A[2], L[3], 'pain')):
+        p.add(up(k, *l), bot(k % 2, expr=ex, an=arm))
+        grip(p, 'a', 'an', 'b', 'an'); ff()
+    # 8 IMPACT: his hand driven down toward the mat by his hip, elbow levered up, shoulder rolling; 9-11 hold (10 bridges)
+    for k, (arm, dy, roll) in enumerate([(A[3], 0, 2), (A[4], 0, 1), (A[5], -1, 2), (A[4], 0, 1)]):
+        p.add(up(k % 4, *L[4]), bot(k % 2, dy, roll, an=arm, expr='pain'))
+        grip(p, 'a', 'an', 'b', 'an'); ff()
+    strain(p, 'UdeGarami', (32, 23), [8, 9, 11])
+    HOLD['UdeGarami'] = [9, 10, 11]
+    # before the post-up as the Side Control idle pair; from frame 2 the user's arms over everything (grips on his wrist)
+    SPOT['UdeGarami'] = ('SideControl', 'top', SCLAY, {'fromFrame': 99, 'aArmsLastFrom': 2})
+    return p.a, p.b, 8, 'Ude Garami', {}
 
 
-UG = dict(sweep=band(-35, 55), pin=band(-8, 72), lock=[band(-50, 60), band(-45, 55), band(-56, 66)])
+# his near arm (lying, local: -90 = sky, 0 = toward his hips, 90 = the mat)
+UG = dict(post=(-6, 0), lean=[(3, 2), (1, 3), (2, 5), (2, 6), (3, 7)],
+          arm=[band(-80, -60), band(-90, -30), band(-88, -12), band(-84, 10), band(-86, 4), band(-82, 16)])
 
 
 SUBS['UdeGarami'] = udegarami; INTENT['UdeGarami'] = udegarami.__doc__

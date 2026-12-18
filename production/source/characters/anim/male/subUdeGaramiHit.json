@@ -3,7 +3,7 @@
   "body": "male",
   "state": "subUdeGaramiHit",
   "status": "E/W candidate v1 2026-12-17 (Ude Garami, receiver), awaiting user approval; S/N to author",
-  "frames": 10,
+  "frames": 12,
   "fps": 12,
   "sourceDirection": "E",
   "directions": [
@@ -17,7 +17,7 @@
       "frameShift": 0
     }
   },
-  "intent": "Ude Garami (receiver): Ude Garami (downward bent-arm lock / near-side reverse keylock, Side Control top, user = sideControlTop), study v2:\nhis near arm is framing on the user's neck (idle). The user's near hand catches that wrist and drives it down along\nhis body, elbow bent 90, until the hand is pinned on the mat beside his hip, far from his chest; the user's chest\nstays heavy across him. The user's far arm slides under his upper arm and grips the user's own wrist (reverse\nfigure-four). The lock: the user lifts his elbow off the mat while the hand stays low by his hip (turned behind his\nback); his shoulder rolls up off the mat, pain. Hold loop: crank pulses 1 px, his hips bridge 1 px. (Americana =\nhand up by the head; this one = hand down by the hip, elbow up.)",
+  "intent": "Ude Garami (receiver): Ude Garami (reverse keylock / Kimura grip from Side Control top, user = sideControlTop), v3 (readability, staged\nin the air like the approved Mount Armbar): his near arm is framing on the user's neck (idle). The user's near hand\ncatches that wrist and the user posts up off his chest onto the knees (kneeling beside him, torso up), peeling the\narm off the neck: his upper arm stands straight up from the shoulder, elbow bent 90, forearm turned toward his hips\n(the mirror of the Americana: internal rotation). The far arm threads behind his upper arm onto the user's own\nwrist (figure-four). The lock: the user drives his hand down toward the mat beside his hip while the figure-four\nlifts the elbow; his shoulder strains and rolls up, his hips bridge. Hold loop: lever pulses, bridge 1 px.",
   "units": "Pixels in the 64x64 frame of the source direction. x grows toward the facing (E). Rows grow downward.",
   "palette": {
     "L": "#f6a35b",
@@ -116,6 +116,8 @@
       0,
       0,
       0,
+      0,
+      0,
       0
     ],
     "head": [
@@ -124,13 +126,17 @@
       0,
       1,
       0,
+      0,
       1,
+      0,
       0,
       1,
       0,
       1
     ],
     "arms": [
+      0,
+      0,
       0,
       0,
       0,
@@ -157,6 +163,8 @@
         0,
         0,
         0,
+        0,
+        0,
         0
       ],
       "head": [
@@ -166,10 +174,12 @@
         0,
         0,
         0,
-        3,
+        0,
+        0,
         2,
-        3,
-        2
+        1,
+        2,
+        1
       ]
     }
   },
@@ -215,9 +225,25 @@
       [
         0,
         0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
       ]
     ],
     "W": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
       [
         0,
         0
@@ -1107,9 +1133,13 @@
       20,
       20,
       20,
+      20,
+      20,
       20
     ],
     "far": [
+      21,
+      21,
       21,
       21,
       21,
@@ -1156,70 +1186,102 @@
       },
       {
         "construction": "band",
-        "angle": -35,
+        "angle": -80,
         "elbow": {
           "at": 8,
-          "angle": 55
+          "angle": -60
         }
       },
       {
         "construction": "band",
-        "angle": -8,
+        "angle": -90,
         "elbow": {
           "at": 8,
-          "angle": 72
+          "angle": -30
         }
       },
       {
         "construction": "band",
-        "angle": -8,
+        "angle": -90,
         "elbow": {
           "at": 8,
-          "angle": 72
+          "angle": -30
         }
       },
       {
         "construction": "band",
-        "angle": -8,
+        "angle": -90,
         "elbow": {
           "at": 8,
-          "angle": 72
+          "angle": -30
         }
       },
       {
         "construction": "band",
-        "angle": -50,
+        "angle": -88,
         "elbow": {
           "at": 8,
-          "angle": 60
+          "angle": -12
         }
       },
       {
         "construction": "band",
-        "angle": -45,
+        "angle": -88,
         "elbow": {
           "at": 8,
-          "angle": 55
+          "angle": -12
         }
       },
       {
         "construction": "band",
-        "angle": -56,
+        "angle": -84,
         "elbow": {
           "at": 8,
-          "angle": 66
+          "angle": 10
         }
       },
       {
         "construction": "band",
-        "angle": -45,
+        "angle": -86,
         "elbow": {
           "at": 8,
-          "angle": 55
+          "angle": 4
+        }
+      },
+      {
+        "construction": "band",
+        "angle": -82,
+        "elbow": {
+          "at": 8,
+          "angle": 16
+        }
+      },
+      {
+        "construction": "band",
+        "angle": -86,
+        "elbow": {
+          "at": 8,
+          "angle": 4
         }
       }
     ],
     "far": [
+      {
+        "construction": "band",
+        "angle": -45,
+        "elbow": {
+          "at": 8,
+          "angle": -100
+        }
+      },
+      {
+        "construction": "band",
+        "angle": -45,
+        "elbow": {
+          "at": 8,
+          "angle": -100
+        }
+      },
       {
         "construction": "band",
         "angle": -45,
@@ -1401,6 +1463,8 @@
       "bandFollowsBody": true,
       "sway": {
         "E": [
+          -1,
+          -1,
           -1,
           -1,
           -1,
@@ -2182,11 +2246,21 @@
       "sideControlBottom far-arm, body, clothing, hair, eyes (its bent knees in front of the top fighter's hips)",
       "sideControlBottom arms (the near arm wrapped over the top fighter's shoulder)"
     ],
+    "mountLayering": {
+      "fromFrame": 99,
+      "order": [
+        "sideControlTop far-arm, body, clothing, hair, eyes (on the far side of the bottom fighter)",
+        "sideControlTop arms (crossface and underhook, behind the bottom fighter)",
+        "sideControlBottom far-arm, body, clothing, hair, eyes (its bent knees in front of the top fighter's hips)",
+        "sideControlBottom arms (the near arm wrapped over the top fighter's shoulder)"
+      ],
+      "aArmsLastFrom": 2
+    },
     "position": "SideControl",
     "holdFrames": [
-      7,
-      8,
-      9
+      9,
+      10,
+      11
     ],
     "holdRule": "frames looped while the Maintained Submission stands"
   },
@@ -2268,6 +2342,8 @@
         "squint",
         "squint",
         "squint",
+        "squint",
+        "pain",
         "pain",
         "pain",
         "pain",
@@ -2293,9 +2369,13 @@
       270,
       270,
       270,
+      270,
+      270,
       270
     ],
     "dx": [
+      10,
+      10,
       10,
       10,
       10,
@@ -2316,10 +2396,14 @@
       15,
       15,
       15,
+      15,
+      15,
       14,
       15
     ],
     "groundSnap": [
+      false,
+      false,
       false,
       false,
       false,
@@ -2345,16 +2429,18 @@
         6,
         7,
         8,
-        9
+        9,
+        10,
+        11
       ],
       "fps": 10,
       "next": "hold"
     },
     "hold": {
       "frames": [
-        7,
-        8,
-        9
+        9,
+        10,
+        11
       ],
       "fps": 6,
       "loop": true
@@ -2364,19 +2450,7 @@
     "rule": "strain marks at the locked joint (the approved mountArmbarHit pattern) on the lock and hold frames",
     "frames": [
       {
-        "frame": 6,
-        "splash": [
-          {
-            "pattern": "strain",
-            "at": [
-              20,
-              58
-            ]
-          }
-        ]
-      },
-      {
-        "frame": 7,
+        "frame": 8,
         "splash": [
           {
             "pattern": "strain",
@@ -2389,6 +2463,18 @@
       },
       {
         "frame": 9,
+        "splash": [
+          {
+            "pattern": "strain",
+            "at": [
+              20,
+              58
+            ]
+          }
+        ]
+      },
+      {
+        "frame": 11,
         "splash": [
           {
             "pattern": "strain",

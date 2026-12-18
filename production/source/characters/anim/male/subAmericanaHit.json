@@ -17,7 +17,7 @@
       "frameShift": 0
     }
   },
-  "intent": "Americana (receiver): Americana (keylock, Mount top, user = mountTop), study v2: his near arm is already pushing on the user's chest\n(idle). The user takes the wrist (near hand) and the elbow (far hand), straightens the arms and drives the arm back\npast his head, then drops the chest onto his chest (quarter turn forward, knees staying on the mat by his hips): the\nwrist pinned on the mat beside his head, the user's near elbow framing on the mat by his neck, head down by the\nwrist. The far arm threads under his upper arm to the user's own wrist (figure-four, drawn behind his arm). The lock\n(paintbrush): his hand slides along the mat toward his shoulder while the elbow lifts off it; his shoulder lifts,\nfree hand pushing the user's hip. Hold loop: paintbrush pulses, hips bridge 1 px. (Side view: his arm out to the side\nat 90 is drawn projected, elbow beside his head and hand on the mat past it.)",
+  "intent": "Americana (receiver): Americana (keylock, Mount top, user = mountTop), v3 (readability, staged in the air like the approved Mount\nArmbar): the user stays kneeling upright and the lock happens above his face, against open space. His near arm is\npushing on the user's chest (idle). The user takes the wrist and peels the arm off the chest: his upper arm stands\nstraight up from the shoulder, the elbow bends 90 and the forearm is turned over toward his head (keylock L, external\nrotation). The far arm threads behind his upper arm and grips the user's own wrist (figure-four around his arm). The\nlock: the user drives the hand down toward the mat beyond his head while the figure-four holds the elbow up, so\nthe forearm levers past level (shoulder cranked); his shoulder strains, his free hand pushes the user's knee, his\nhips bridge. Hold loop: lever pulses, bridge 1 px.",
   "units": "Pixels in the 64x64 frame of the source direction. x grows toward the facing (E). Rows grow downward.",
   "palette": {
     "L": "#f6a35b",
@@ -1178,90 +1178,90 @@
       },
       {
         "construction": "band",
-        "angle": -68,
+        "angle": -69,
         "elbow": {
           "at": 8,
-          "angle": -68
+          "angle": -69
         }
       },
       {
         "construction": "band",
-        "angle": -61,
+        "angle": -80,
         "elbow": {
           "at": 8,
-          "angle": -170
+          "angle": -120
         }
       },
       {
         "construction": "band",
-        "angle": -106,
+        "angle": -90,
         "elbow": {
           "at": 8,
-          "angle": 164
+          "angle": -150
         }
       },
       {
         "construction": "band",
-        "angle": -154,
+        "angle": -90,
         "elbow": {
           "at": 8,
-          "angle": 165
+          "angle": -150
         }
       },
       {
         "construction": "band",
-        "angle": 201,
+        "angle": -90,
         "elbow": {
           "at": 8,
-          "angle": 126
+          "angle": -150
         }
       },
       {
         "construction": "band",
-        "angle": 201,
+        "angle": -92,
         "elbow": {
           "at": 8,
-          "angle": 126
+          "angle": -165
         }
       },
       {
         "construction": "band",
-        "angle": 201,
+        "angle": -92,
         "elbow": {
           "at": 8,
-          "angle": 126
+          "angle": -165
         }
       },
       {
         "construction": "band",
-        "angle": -150,
+        "angle": -97,
         "elbow": {
           "at": 8,
-          "angle": 120
+          "angle": 168
         }
       },
       {
         "construction": "band",
-        "angle": -145,
+        "angle": -95,
         "elbow": {
           "at": 8,
-          "angle": 114
+          "angle": 174
         }
       },
       {
         "construction": "band",
-        "angle": -156,
+        "angle": -99,
         "elbow": {
           "at": 8,
-          "angle": 126
+          "angle": 162
         }
       },
       {
         "construction": "band",
-        "angle": -145,
+        "angle": -95,
         "elbow": {
           "at": 8,
-          "angle": 114
+          "angle": 174
         }
       }
     ],
@@ -1316,50 +1316,50 @@
       },
       {
         "construction": "band",
-        "angle": -16,
+        "angle": 57,
         "elbow": {
           "at": 8,
-          "angle": -28
+          "angle": -52
         }
       },
       {
         "construction": "band",
-        "angle": -5,
+        "angle": 57,
         "elbow": {
           "at": 8,
-          "angle": -33
+          "angle": -52
         }
       },
       {
         "construction": "band",
-        "angle": -5,
+        "angle": 57,
         "elbow": {
           "at": 8,
-          "angle": -33
+          "angle": -52
         }
       },
       {
         "construction": "band",
-        "angle": -5,
+        "angle": 57,
         "elbow": {
           "at": 8,
-          "angle": -33
+          "angle": -52
         }
       },
       {
         "construction": "band",
-        "angle": 2,
+        "angle": 68,
         "elbow": {
           "at": 8,
-          "angle": -33
+          "angle": -34
         }
       },
       {
         "construction": "band",
-        "angle": -5,
+        "angle": 63,
         "elbow": {
           "at": 8,
-          "angle": -33
+          "angle": -43
         }
       }
     ],
@@ -2253,8 +2253,7 @@
         "mountTop body, clothing, hair, eyes, far arm",
         "mountBottom arms",
         "mountTop arms"
-      ],
-      "bottomArmsOverFrom": 6
+      ]
     },
     "position": "Mount",
     "holdFrames": [
@@ -2343,7 +2342,7 @@
         "squint",
         "squint",
         "squint",
-        "squint",
+        "pain",
         "pain",
         "pain",
         "pain",

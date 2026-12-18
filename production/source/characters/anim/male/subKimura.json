@@ -17,7 +17,7 @@
       "frameShift": 0
     }
   },
-  "intent": "Kimura (user): Kimura (Guard bottom, user = guardBottom, drawn W; he is guardTop, drawn E), study v2: his near hand is posted on\nthe user's belly (idle). The user's near hand takes that wrist and drives it to the mat beside her hip; the guard\nopens (knees up) and his posture breaks forward. Side crunch: the user's shoulders come up off the mat (lean on the\nlying body) and the hips escape out (root), the far arm reaching over his near shoulder; the far arm wraps over his\ntriceps and grips the user's own wrist (figure-four), his upper arm trapped against her chest, his elbow bent 90,\nhand pointing at the mat. The legs close again (scissor over his back). The user falls back and cranks: he is\npulled down and forward chest-first (quarter turn, on his knees), the arm turned up behind his back (upper arm along\nhis back, forearm up to the shoulder blade), free hand posted on the mat. Hold loop: crank pulses 1 px.",
+  "intent": "Kimura (user): Kimura (Guard bottom, user = guardBottom, drawn W; he is guardTop, drawn E), v3 (readability): he stays up on his\nknees and the lock is drawn against open space behind his back (a hammerlock V), like the approved Mount Armbar\nkeeps its arm in the air. His near hand is posted on the user's belly (idle). The user's near hand takes that wrist\nand drives it to the mat beside her hip; the guard opens and his posture breaks forward. Side crunch: her shoulders\ncome up off the mat, the far arm reaching over his near shoulder onto the triceps; the far hand grips her own wrist\n(figure-four), his elbow bent 90 at her chest. The crank: she turns his forearm back past his hip and up behind his\nback (internal rotation), the hand rising above his back line; he bows forward. IMPACT: the hand pushed on toward\nhis head, forearm over his back, shoulder strained. Hold loop: crank pulses.",
   "units": "Pixels in the 64x64 frame of the source direction. x grows toward the facing (E). Rows grow downward.",
   "palette": {
     "L": "#f6a35b",
@@ -173,13 +173,13 @@
         0,
         9,
         9,
+        7,
         6,
-        3,
-        0,
-        0,
-        0,
-        0,
-        0
+        9,
+        9,
+        8,
+        9,
+        8
       ]
     }
   },
@@ -1129,7 +1129,7 @@
       20,
       20,
       20,
-      12,
+      20,
       12,
       12,
       12,
@@ -1143,7 +1143,7 @@
       21,
       21,
       21,
-      13,
+      21,
       13,
       13,
       13,
@@ -1210,58 +1210,58 @@
       },
       {
         "construction": "band",
-        "angle": 9,
-        "elbow": {
-          "at": 8,
-          "angle": -58
-        }
-      },
-      {
-        "construction": "band",
         "angle": -2,
         "elbow": {
           "at": 8,
-          "angle": -60
+          "angle": -2
         }
       },
       {
         "construction": "band",
-        "angle": -61,
+        "angle": -35,
         "elbow": {
           "at": 8,
-          "angle": -61
+          "angle": -35
         }
       },
       {
         "construction": "band",
-        "angle": -52,
+        "angle": -30,
         "elbow": {
           "at": 8,
-          "angle": -52
+          "angle": -30
         }
       },
       {
         "construction": "band",
-        "angle": -53,
+        "angle": -31,
         "elbow": {
           "at": 8,
-          "angle": -53
+          "angle": -31
         }
       },
       {
         "construction": "band",
-        "angle": -51,
+        "angle": -33,
         "elbow": {
           "at": 8,
-          "angle": -51
+          "angle": -33
         }
       },
       {
         "construction": "band",
-        "angle": -53,
+        "angle": -32,
         "elbow": {
           "at": 8,
-          "angle": -53
+          "angle": -32
+        }
+      },
+      {
+        "construction": "band",
+        "angle": -33,
+        "elbow": {
+          "at": 8,
+          "angle": -33
         }
       }
     ],
@@ -1308,58 +1308,58 @@
       },
       {
         "construction": "band",
-        "angle": -24,
+        "angle": -5,
         "elbow": {
           "at": 8,
-          "angle": -15
+          "angle": -5
         }
       },
       {
         "construction": "band",
-        "angle": -26,
+        "angle": -34,
         "elbow": {
           "at": 8,
-          "angle": -26
+          "angle": -34
         }
       },
       {
         "construction": "band",
-        "angle": -56,
+        "angle": -30,
         "elbow": {
           "at": 8,
-          "angle": -56
+          "angle": -30
         }
       },
       {
         "construction": "band",
-        "angle": -49,
+        "angle": -30,
         "elbow": {
           "at": 8,
-          "angle": -49
+          "angle": -30
         }
       },
       {
         "construction": "band",
-        "angle": -49,
+        "angle": -32,
         "elbow": {
           "at": 8,
-          "angle": -49
+          "angle": -32
         }
       },
       {
         "construction": "band",
-        "angle": -48,
+        "angle": -31,
         "elbow": {
           "at": 8,
-          "angle": -48
+          "angle": -31
         }
       },
       {
         "construction": "band",
-        "angle": -49,
+        "angle": -32,
         "elbow": {
           "at": 8,
-          "angle": -49
+          "angle": -32
         }
       }
     ],
@@ -2257,7 +2257,7 @@
         "guardBottom arms"
       ],
       "bottomOver": true,
-      "bottomArmsOverFrom": 7
+      "bottomArmsOverFrom": 4
     },
     "position": "Guard",
     "holdFrames": [

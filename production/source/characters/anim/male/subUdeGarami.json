@@ -3,7 +3,7 @@
   "body": "male",
   "state": "subUdeGarami",
   "status": "E/W candidate v1 2026-12-17 (Ude Garami, user), awaiting user approval; S/N to author",
-  "frames": 10,
+  "frames": 12,
   "fps": 12,
   "sourceDirection": "E",
   "directions": [
@@ -17,7 +17,7 @@
       "frameShift": 0
     }
   },
-  "intent": "Ude Garami (user): Ude Garami (downward bent-arm lock / near-side reverse keylock, Side Control top, user = sideControlTop), study v2:\nhis near arm is framing on the user's neck (idle). The user's near hand catches that wrist and drives it down along\nhis body, elbow bent 90, until the hand is pinned on the mat beside his hip, far from his chest; the user's chest\nstays heavy across him. The user's far arm slides under his upper arm and grips the user's own wrist (reverse\nfigure-four). The lock: the user lifts his elbow off the mat while the hand stays low by his hip (turned behind his\nback); his shoulder rolls up off the mat, pain. Hold loop: crank pulses 1 px, his hips bridge 1 px. (Americana =\nhand up by the head; this one = hand down by the hip, elbow up.)",
+  "intent": "Ude Garami (user): Ude Garami (reverse keylock / Kimura grip from Side Control top, user = sideControlTop), v3 (readability, staged\nin the air like the approved Mount Armbar): his near arm is framing on the user's neck (idle). The user's near hand\ncatches that wrist and the user posts up off his chest onto the knees (kneeling beside him, torso up), peeling the\narm off the neck: his upper arm stands straight up from the shoulder, elbow bent 90, forearm turned toward his hips\n(the mirror of the Americana: internal rotation). The far arm threads behind his upper arm onto the user's own\nwrist (figure-four). The lock: the user drives his hand down toward the mat beside his hip while the figure-four\nlifts the elbow; his shoulder strains and rolls up, his hips bridge. Hold loop: lever pulses, bridge 1 px.",
   "units": "Pixels in the 64x64 frame of the source direction. x grows toward the facing (E). Rows grow downward.",
   "palette": {
     "L": "#f6a35b",
@@ -109,38 +109,44 @@
     "dy": [
       0,
       0,
-      0,
-      0,
-      0,
-      1,
-      1,
-      1,
-      1,
-      1
+      13,
+      11,
+      11,
+      11,
+      12,
+      12,
+      13,
+      13,
+      13,
+      13
     ],
     "head": [
       0,
       0,
-      0,
-      0,
-      0,
-      1,
-      1,
-      1,
-      1,
-      1
+      13,
+      11,
+      11,
+      11,
+      12,
+      12,
+      13,
+      13,
+      13,
+      13
     ],
     "arms": [
       0,
       0,
-      1,
-      1,
-      0,
-      1,
-      1,
-      1,
-      1,
-      1
+      14,
+      12,
+      12,
+      12,
+      13,
+      13,
+      14,
+      14,
+      14,
+      14
     ]
   },
   "lean": {
@@ -157,19 +163,23 @@
         0,
         0,
         0,
+        0,
+        0,
         0
       ],
       "head": [
         3,
         3,
-        3,
-        3,
-        3,
-        3,
-        3,
-        3,
-        3,
-        3
+        6,
+        7,
+        7,
+        7,
+        9,
+        10,
+        11,
+        11,
+        11,
+        11
       ]
     }
   },
@@ -178,6 +188,14 @@
     "E": [
       [
         0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        -6,
         0
       ],
       [
@@ -220,6 +238,14 @@
     "W": [
       [
         0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        6,
         0
       ],
       [
@@ -1502,26 +1528,30 @@
     "near": [
       37,
       37,
-      37,
-      37,
-      37,
-      37,
-      37,
-      37,
-      37,
-      37
+      18,
+      18,
+      18,
+      18,
+      18,
+      18,
+      18,
+      18,
+      18,
+      18
     ],
     "far": [
       38,
       38,
-      38,
-      38,
-      38,
-      38,
-      38,
-      38,
-      38,
-      38
+      19,
+      19,
+      19,
+      19,
+      19,
+      19,
+      19,
+      19,
+      19,
+      19
     ]
   },
   "arms": {
@@ -1558,66 +1588,82 @@
       },
       {
         "construction": "band",
-        "angle": -42,
+        "angle": -29,
         "elbow": {
           "at": 8,
-          "angle": -90
+          "angle": -71
         }
       },
       {
         "construction": "band",
-        "angle": -70,
+        "angle": -31,
         "elbow": {
           "at": 8,
-          "angle": -70
+          "angle": -31
         }
       },
       {
         "construction": "band",
-        "angle": -67,
+        "angle": -31,
         "elbow": {
           "at": 8,
-          "angle": -67
+          "angle": -31
         }
       },
       {
         "construction": "band",
-        "angle": -70,
+        "angle": -31,
         "elbow": {
           "at": 8,
-          "angle": -70
+          "angle": -31
         }
       },
       {
         "construction": "band",
-        "angle": -17,
+        "angle": -19,
         "elbow": {
           "at": 8,
-          "angle": -126
+          "angle": -19
         }
       },
       {
         "construction": "band",
-        "angle": -20,
+        "angle": -16,
         "elbow": {
           "at": 8,
-          "angle": -114
+          "angle": -16
         }
       },
       {
         "construction": "band",
-        "angle": -17,
+        "angle": 6,
         "elbow": {
           "at": 8,
-          "angle": -143
+          "angle": -31
         }
       },
       {
         "construction": "band",
-        "angle": -20,
+        "angle": 1,
         "elbow": {
           "at": 8,
-          "angle": -114
+          "angle": -25
+        }
+      },
+      {
+        "construction": "band",
+        "angle": 11,
+        "elbow": {
+          "at": 8,
+          "angle": -36
+        }
+      },
+      {
+        "construction": "band",
+        "angle": 1,
+        "elbow": {
+          "at": 8,
+          "angle": -25
         }
       }
     ],
@@ -1640,66 +1686,82 @@
       },
       {
         "construction": "band",
-        "angle": -95,
+        "angle": -45,
         "elbow": {
           "at": 8,
-          "angle": -170
+          "angle": -100
         }
       },
       {
         "construction": "band",
-        "angle": -95,
+        "angle": -22,
         "elbow": {
           "at": 8,
-          "angle": -170
+          "angle": -40
         }
       },
       {
         "construction": "band",
-        "angle": -62,
+        "angle": -39,
         "elbow": {
           "at": 8,
-          "angle": -62
+          "angle": -39
         }
       },
       {
         "construction": "band",
-        "angle": -64,
+        "angle": -30,
         "elbow": {
           "at": 8,
-          "angle": -64
+          "angle": -30
         }
       },
       {
         "construction": "band",
-        "angle": -89,
+        "angle": -20,
         "elbow": {
           "at": 8,
-          "angle": -2
+          "angle": -20
         }
       },
       {
         "construction": "band",
-        "angle": -81,
+        "angle": -17,
         "elbow": {
           "at": 8,
-          "angle": -13
+          "angle": -17
         }
       },
       {
         "construction": "band",
-        "angle": -98,
+        "angle": -12,
         "elbow": {
           "at": 8,
-          "angle": 9
+          "angle": -12
         }
       },
       {
         "construction": "band",
-        "angle": -81,
+        "angle": -12,
         "elbow": {
           "at": 8,
-          "angle": -13
+          "angle": -12
+        }
+      },
+      {
+        "construction": "band",
+        "angle": -12,
+        "elbow": {
+          "at": 8,
+          "angle": -12
+        }
+      },
+      {
+        "construction": "band",
+        "angle": -12,
+        "elbow": {
+          "at": 8,
+          "angle": -12
         }
       }
     ],
@@ -1803,6 +1865,8 @@
       "bandFollowsBody": true,
       "sway": {
         "E": [
+          -1,
+          -1,
           -1,
           -1,
           -1,
@@ -2584,11 +2648,21 @@
       "sideControlBottom far-arm, body, clothing, hair, eyes (its bent knees in front of the top fighter's hips)",
       "sideControlBottom arms (the near arm wrapped over the top fighter's shoulder)"
     ],
+    "mountLayering": {
+      "fromFrame": 99,
+      "order": [
+        "sideControlTop far-arm, body, clothing, hair, eyes (on the far side of the bottom fighter)",
+        "sideControlTop arms (crossface and underhook, behind the bottom fighter)",
+        "sideControlBottom far-arm, body, clothing, hair, eyes (its bent knees in front of the top fighter's hips)",
+        "sideControlBottom arms (the near arm wrapped over the top fighter's shoulder)"
+      ],
+      "aArmsLastFrom": 2
+    },
     "position": "SideControl",
     "holdFrames": [
-      7,
-      8,
-      9
+      9,
+      10,
+      11
     ],
     "holdRule": "frames looped while the Maintained Submission stands"
   },
@@ -2606,16 +2680,18 @@
         6,
         7,
         8,
-        9
+        9,
+        10,
+        11
       ],
       "fps": 10,
       "next": "hold"
     },
     "hold": {
       "frames": [
-        7,
-        8,
-        9
+        9,
+        10,
+        11
       ],
       "fps": 6,
       "loop": true
@@ -2650,21 +2726,29 @@
       },
       {
         "frame": 6,
+        "type": "startup"
+      },
+      {
+        "frame": 7,
+        "type": "startup"
+      },
+      {
+        "frame": 8,
         "type": "active",
         "move": "subUdeGarami",
         "damage": "throw",
         "effect": "Ude Garami: Maintained Submission from SideControl (hold frames loop)"
       },
       {
-        "frame": 7,
-        "type": "recovery"
-      },
-      {
-        "frame": 8,
-        "type": "recovery"
-      },
-      {
         "frame": 9,
+        "type": "recovery"
+      },
+      {
+        "frame": 10,
+        "type": "recovery"
+      },
+      {
+        "frame": 11,
         "type": "recovery"
       }
     ],
@@ -2695,21 +2779,29 @@
       },
       {
         "frame": 6,
+        "type": "startup"
+      },
+      {
+        "frame": 7,
+        "type": "startup"
+      },
+      {
+        "frame": 8,
         "type": "active",
         "move": "subUdeGarami",
         "damage": "throw",
         "effect": "Ude Garami: Maintained Submission from SideControl (hold frames loop)"
       },
       {
-        "frame": 7,
-        "type": "recovery"
-      },
-      {
-        "frame": 8,
-        "type": "recovery"
-      },
-      {
         "frame": 9,
+        "type": "recovery"
+      },
+      {
+        "frame": 10,
+        "type": "recovery"
+      },
+      {
+        "frame": 11,
         "type": "recovery"
       }
     ]
@@ -2796,6 +2888,8 @@
         "squint",
         "squint",
         "squint",
+        "squint",
+        "squint",
         "squint"
       ]
     },
@@ -2810,40 +2904,48 @@
     "angle": [
       90,
       90,
-      90,
-      90,
-      90,
-      90,
-      90,
-      90,
-      90,
-      90
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
     ],
     "dx": [
       -10,
       -10,
-      -10,
-      -10,
-      -10,
-      -10,
-      -10,
-      -10,
-      -10,
-      -10
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
     ],
     "dy": [
       1,
       1,
-      1,
-      1,
-      1,
-      1,
-      1,
-      1,
-      1,
-      1
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
     ],
     "groundSnap": [
+      false,
+      false,
       false,
       false,
       false,

@@ -17,7 +17,7 @@
       "frameShift": 0
     }
   },
-  "intent": "Kimura (receiver): Kimura (Guard bottom, user = guardBottom, drawn W; he is guardTop, drawn E), study v2: his near hand is posted on\nthe user's belly (idle). The user's near hand takes that wrist and drives it to the mat beside her hip; the guard\nopens (knees up) and his posture breaks forward. Side crunch: the user's shoulders come up off the mat (lean on the\nlying body) and the hips escape out (root), the far arm reaching over his near shoulder; the far arm wraps over his\ntriceps and grips the user's own wrist (figure-four), his upper arm trapped against her chest, his elbow bent 90,\nhand pointing at the mat. The legs close again (scissor over his back). The user falls back and cranks: he is\npulled down and forward chest-first (quarter turn, on his knees), the arm turned up behind his back (upper arm along\nhis back, forearm up to the shoulder blade), free hand posted on the mat. Hold loop: crank pulses 1 px.",
+  "intent": "Kimura (receiver): Kimura (Guard bottom, user = guardBottom, drawn W; he is guardTop, drawn E), v3 (readability): he stays up on his\nknees and the lock is drawn against open space behind his back (a hammerlock V), like the approved Mount Armbar\nkeeps its arm in the air. His near hand is posted on the user's belly (idle). The user's near hand takes that wrist\nand drives it to the mat beside her hip; the guard opens and his posture breaks forward. Side crunch: her shoulders\ncome up off the mat, the far arm reaching over his near shoulder onto the triceps; the far hand grips her own wrist\n(figure-four), his elbow bent 90 at her chest. The crank: she turns his forearm back past his hip and up behind his\nback (internal rotation), the hand rising above his back line; he bows forward. IMPACT: the hand pushed on toward\nhis head, forearm over his back, shoulder strained. Hold loop: crank pulses.",
   "units": "Pixels in the 64x64 frame of the source direction. x grows toward the facing (E). Rows grow downward.",
   "palette": {
     "L": "#f6a35b",
@@ -112,8 +112,8 @@
       14,
       15,
       13,
-      14,
-      17,
+      16,
+      0,
       0,
       0,
       0,
@@ -126,8 +126,8 @@
       15,
       15,
       13,
-      14,
-      18,
+      16,
+      0,
       0,
       0,
       0,
@@ -140,8 +140,8 @@
       16,
       17,
       14,
-      16,
-      19,
+      18,
+      0,
       0,
       0,
       0,
@@ -173,8 +173,8 @@
         6,
         6,
         4,
-        4,
         10,
+        0,
         0,
         0,
         0,
@@ -211,7 +211,7 @@
         0
       ],
       [
-        0,
+        -4,
         0
       ],
       [
@@ -261,7 +261,7 @@
         0
       ],
       [
-        0,
+        4,
         0
       ],
       [
@@ -1532,7 +1532,7 @@
       18,
       18,
       18,
-      18,
+      73,
       73,
       73,
       73,
@@ -1546,7 +1546,7 @@
       19,
       19,
       19,
-      19,
+      74,
       74,
       74,
       74,
@@ -1612,23 +1612,15 @@
       },
       {
         "construction": "band",
-        "angle": -56,
+        "angle": 20,
         "elbow": {
           "at": 8,
-          "angle": 38
+          "angle": 70
         }
       },
       {
         "construction": "band",
-        "angle": -22,
-        "elbow": {
-          "at": 8,
-          "angle": 89
-        }
-      },
-      {
-        "construction": "band",
-        "angle": 40,
+        "angle": 25,
         "elbow": {
           "at": 8,
           "angle": 150
@@ -1636,34 +1628,42 @@
       },
       {
         "construction": "band",
-        "angle": 20,
+        "angle": 30,
         "elbow": {
           "at": 8,
-          "angle": 175
+          "angle": 100
         }
       },
       {
         "construction": "band",
-        "angle": 24,
+        "angle": 30,
         "elbow": {
           "at": 8,
-          "angle": 178
+          "angle": 122
         }
       },
       {
         "construction": "band",
-        "angle": 16,
+        "angle": 28,
         "elbow": {
           "at": 8,
-          "angle": 172
+          "angle": 128
         }
       },
       {
         "construction": "band",
-        "angle": 24,
+        "angle": 32,
         "elbow": {
           "at": 8,
-          "angle": 178
+          "angle": 116
+        }
+      },
+      {
+        "construction": "band",
+        "angle": 28,
+        "elbow": {
+          "at": 8,
+          "angle": 128
         }
       }
     ],
@@ -1718,10 +1718,10 @@
       },
       {
         "construction": "band",
-        "angle": -35,
+        "angle": -80,
         "elbow": {
           "at": 8,
-          "angle": -76
+          "angle": -60
         }
       },
       {
@@ -2659,7 +2659,7 @@
         "guardBottom arms"
       ],
       "bottomOver": true,
-      "bottomArmsOverFrom": 7
+      "bottomArmsOverFrom": 4
     },
     "position": "Guard",
     "holdFrames": [
@@ -2802,7 +2802,7 @@
       0,
       0,
       0,
-      0,
+      90,
       90,
       90,
       90,
@@ -2816,7 +2816,7 @@
       0,
       0,
       0,
-      0,
+      -12,
       -12,
       -12,
       -12,
@@ -2830,7 +2830,7 @@
       0,
       0,
       0,
-      0,
+      4,
       4,
       4,
       4,
@@ -2861,7 +2861,7 @@
           {
             "pattern": "strain",
             "at": [
-              40,
+              44,
               47
             ]
           }
@@ -2873,7 +2873,7 @@
           {
             "pattern": "strain",
             "at": [
-              40,
+              44,
               47
             ]
           }
@@ -2885,7 +2885,7 @@
           {
             "pattern": "strain",
             "at": [
-              40,
+              44,
               47
             ]
           }
@@ -2937,5 +2937,23 @@
   },
   "cell": {
     "size": 96
+  },
+  "cellFit": {
+    "rule": "turned frames moved inside the 64 px cell by bodyRotation dx; the root step compensates (tools/cellfit.py)",
+    "dx": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      -4,
+      -4,
+      -4,
+      -4,
+      -4,
+      -4
+    ],
+    "start": 0
   }
 }
