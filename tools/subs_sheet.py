@@ -563,6 +563,22 @@ def xleg(p, who, tag, hip, knee, ankle, foot='pointDL'):
     (NEW_A if who == 'a' else NEW_B).append(q); return q['name']
 
 
+def tri_entry(p, top, bot, opn):
+    """Guard idle to the hips-up moment (frames 0-3), shared by the triangles"""
+    p.add(top(0), bot(0))
+    # 1 she takes his posted wrist
+    p.add(top(1), bot(1, expr='squint'))
+    p.hand('a', 'an', 'b', KIM['post'], label='post'); grip(p, 'b', 'an', 'a', 'an')
+    # 2 pulls it in across her chest, guard open, near foot on his hip; his posture breaks forward
+    p.add(top(2, *KIM['brk']), bot(0, expr='squint', **opn))
+    p.hand('a', 'an', 'b', TR['chest_in'], bend=-1, label='arm in'); grip(p, 'b', 'an', 'a', 'an')
+    # 3 head pulled down, hips back and up, the near leg swings up past his head
+    p.add(top(3, *TR['bow']), bot(1, TR['lift'] // 2, root=(TR['slide'], 0), expr='squint', lf='scb-far',
+                                  ln=p.leg('b', 'tr-up', (32, 42), TR['up'], 'pointUL', 1)))
+    p.hand('a', 'an', 'b', TR['chest_in'], bend=-1, label='arm in')
+    for arm in ('an', 'af'): p.hand('b', arm, 'a', lp(p.a[-1], TR['head']), label='back of the head')
+
+
 def trianglechoke():
     """Triangle Choke (Guard bottom, user = guardBottom, drawn W; he is guardTop, drawn E), v1: his near hand is posted on
     the user's belly (idle). She takes that wrist and pulls it in across her chest (one arm in, the far arm out), opens
@@ -589,18 +605,7 @@ def trianglechoke():
         h = p.pt_b(lp(p.b[-1], (32, 42))); p.place_a(TR['neck'], (h[0] + TR['cx'], 0))
     down = lambda k, **o: F(GTOP(k), **{**dict(bob=(0, 0, 0), lean=(0, 0), ln='fhb-near', lf='fhb-far',
                                                rot=(90, TR['dx'], TR['dy'], False)), **o})
-    p.add(top(0), bot(0))
-    # 1 she takes his posted wrist
-    p.add(top(1), bot(1, expr='squint'))
-    p.hand('a', 'an', 'b', KIM['post'], label='post'); grip(p, 'b', 'an', 'a', 'an')
-    # 2 pulls it in across her chest, guard open, near foot on his hip; his posture breaks forward
-    p.add(top(2, *KIM['brk']), bot(0, expr='squint', **opn))
-    p.hand('a', 'an', 'b', TR['chest_in'], bend=-1, label='arm in'); grip(p, 'b', 'an', 'a', 'an')
-    # 3 head pulled down, hips back and up, the near leg swings up past his head
-    p.add(top(3, *TR['bow']), bot(1, TR['lift'] // 2, root=(TR['slide'], 0), expr='squint', lf='scb-far',
-                                  ln=p.leg('b', 'tr-up', (32, 42), TR['up'], 'pointUL', 1)))
-    p.hand('a', 'an', 'b', TR['chest_in'], bend=-1, label='arm in')
-    for arm in ('an', 'af'): p.hand('b', arm, 'a', lp(p.a[-1], TR['head']), label='back of the head')
+    tri_entry(p, top, bot, opn)
     # 4 on: the approved Flying Triangle lock (clinchFlyingTriangle frames 9-13, mirrored roles): her legs locked up round
     # his head and near arm, he is on his knees with the head pulled down below his shoulders; spacing as there (21 px
     # between the pair origins). 4 = pulled down (in-between), 5 = the legs closed, 6-8 = the squeeze builds,
@@ -628,6 +633,69 @@ TR = dict(bow=(6, 9), lift=6, slide=-6, cx=-3, dx=-4, dy=6, gap=21, ft=[9, 9, 10
           arm=band(170, 150), post=band(-40, -20), strain=(39, 5))
 
 SUBS['TriangleChoke'] = trianglechoke; INTENT['TriangleChoke'] = trianglechoke.__doc__
+
+
+PDX['SankakuJime'] = 12
+
+
+def sankakujime():
+    """Sankaku Jime (Judo triangle with the turnover, Guard bottom, user = guardBottom, drawn W; he is guardTop, drawn E),
+    v1: the same entry as the Triangle Choke (wrist taken and pulled in, guard open, hips up, his head pulled down, legs
+    locked round his head and near arm). Then the Judo turnover (sankaku gatame): she rolls toward the trapped arm and
+    he is tipped over that shoulder onto his back, his head still locked between her thighs (head E, feet W, face up).
+    She comes up with him and sits at his head facing his feet, her legs over his chest with the knees up (the
+    triangle), and takes his trapped arm straight up in both hands. IMPACT: she sits back and squeezes the knees down,
+    pulling the arm (the choke bites); strain above his head in open space. Hold loop: squeeze pulses."""
+    p = Pair('SankakuJime')
+    top = lambda k, db=0, dl=0, **o: F(GTOP(k), bob=tuple(v + db for v in GTOP(k)['bob']), lean=(0, GTOP(k)['lean'][1] + dl), **o)
+    bot = lambda k, lift=0, **o: F(GBOT(k), rot=(270, 10, BOT_DY - 1 - lift, False), lean=(0, -lift), **o)
+    tri_entry(p, top, bot, dict(ln='scb-near', lf='scb-far'))
+    # 4-5 the lock (approved Flying Triangle frames, as the Triangle Choke)
+    for j, k in enumerate([9, 9]):
+        fa = F(fr(FTH0, k), root=(0, 0), flip=False); fb = F(fr(FT0, k), root=(0, 0), flip=False, expr='squint')
+        if j == 0: b0 = fa['bob']; fa['bob'] = (b0[0] - 3, b0[1] - 8, b0[2] - 3); fa['lean'] = (fa['lean'][0], fa['lean'][1] - 4)
+        p.add(fa, fb)
+        if j == 0:
+            d = TR['gap'] - (p.ob[0] - p.oa[0]); r = p.b[-1]['root']; p.b[-1]['root'] = (r[0] - d, r[1]); p.ob = (p.ob[0] + d, p.ob[1])
+    head = p.pt_a(lp(p.a[-1], (32, 14)))   # where his locked head is
+    lie = lambda k, **o: F(MBOT(k), **{**dict(flip=True, rot=(90, 0, SJ['dy'], False)), **o})
+    sit = lambda k, lean=0, **o: F(BCT(k), **{**dict(lean=(0, SJ['lean'] + lean), flip=True), **o})
+    def legs(sq=0):   # mounted triangle: knees up beside his head, shins down past it to the mat (targets from his head)
+        hd = p.pt_a(SJ['head']); bob = p.b[-1]['bob'][0]
+        her = lambda d: (lambda q: (q[0], q[1] - bob))(CT.to_local(p.b[-1], (hd[0] + d[0], hd[1] + d[1]), 'B', p.ob))   # to_local keeps the bob
+        return dict(ln=p.leg('b', 'sj-n', SJ['hipn'], her((SJ['an'][0], SJ['an'][1] + sq)), 'levelR', SJ['bend']),
+                    lf=p.leg('b', 'sj-f', SJ['hipf'], her((SJ['af'][0], SJ['af'][1] + sq)), 'levelR', SJ['bend']))
+    def place():   # his head stays where it was locked; she sits on his chest facing his head
+        p.place_a(SJ['head'], (head[0] + SJ['hx'], 0)); h = p.pt_a(SJ['head'])
+        place_bx(p, SJ['seat'], h[0] - SJ['gap'])
+    # 6 she rolls toward the trapped arm: he tips over the trapped shoulder (head down, hips rising), her hips turning
+    fa = F(fr(FTH0, 10), root=(0, 0), flip=False, expr='pain'); b0 = fa['bob']; fa['bob'] = (b0[0] - 2, b0[1] + 2, b0[2]); fa['lean'] = (fa['lean'][0], fa['lean'][1] + 3)
+    p.add(fa, F(fr(FT0, 10), root=(0, 0), flip=False, expr='squint', rot=(270, 10, -2, True)))
+    # 7 over onto his back, head still locked; she is coming up with him (seated, leaning forward)
+    p.add(lie(0, expr='pain', an=SJ['arm'][0]), sit(0, SJ['up'], expr='squint')); place(); p.b[-1].update(legs(1))
+    # 8 sitting at his head, both hands on the trapped arm, arm straight up
+    p.add(lie(1, expr='pain', an=SJ['arm'][1]), sit(1, 0, expr='squint')); place(); p.b[-1].update(legs())
+    for arm in ('an', 'af'): p.hand('b', arm, 'a', SJ['cup'], label='back of the head')
+    # 9 IMPACT: sits back, knees squeezed down, the arm pulled; 10-12 hold
+    for j in range(4):
+        pk = j % 2 == 0
+        p.add(lie(j % 2, expr='pain', an=SJ['arm'][2 if pk else 1]), sit(j % 4, SJ['back'] if pk else SJ['back'] + 1, expr='squint')); place()
+        p.b[-1].update(legs(SJ['sq'] if pk else 0))
+        for arm in ('an', 'af'): p.hand('b', arm, 'a', SJ['cup'], label='back of the head')
+    for k in (9, 11):
+        strain(p, 'SankakuJime', SJ['strain'], [k], who='a')
+    HOLD['SankakuJime'] = [10, 11, 12]
+    SPOT['SankakuJime'] = ('Guard', 'bottom', GLAY, True)
+    return p.a, p.b, 9, 'Sankaku Jime', {}
+
+
+# him lying on his back head E (A frames: MBOT flipped, quarter turn 90); her seated (BCT, facing W) at his head,
+# her legs over his chest with the knees up (her frame: +x forward = toward his feet)
+SJ = dict(dy=15, head=(32, 14), hx=0, seat=(31, 50), gap=9, lean=4, up=2, back=2, sq=1, cup=(28, 12),
+          hipn=(33, 52), hipf=(31, 52), bend=-1, an=(2, 4), af=(3, 5),
+          arm=[band(-20, -10), band(-10, 0), band(-10, 0)], strain=(40, 4))
+
+SUBS['SankakuJime'] = sankakujime; INTENT['SankakuJime'] = sankakujime.__doc__
 
 if __name__ == '__main__':
     for r in sys.argv[1:] or list(SUBS): print(*emit(r))
