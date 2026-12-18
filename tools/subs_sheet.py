@@ -10,13 +10,14 @@ import math, sys
 sys.path.insert(0, '/home/user/astro-fighters-playtest/tools')
 import throws_sheet as TS
 from throws_sheet import (Pair, F, band, build, save, D, HT, HB, NEW_A, NEW_B, MTOP, MBOT, GTOP, GBOT, SCTOP, SCBOT,
-                          MLAY, GLAY, SCLAY, PDX, flips, nolag, events, fxrec, WIDE, CT)
+                          MLAY, GLAY, SCLAY, PDX, flips, nolag, events, fxrec, WIDE, CT, BCT, BCB, BCT0, SEATED)
 
 CAND = 'E/W candidate v1 2026-12-17 ({}), awaiting user approval; S/N to author'
 SUBS = {}      # row -> builder
 INTENT = {}
 HOLD = {}      # row -> hold loop frames
 SPOT = {}      # row -> (position, user side, layering order, bottomOver)
+XPAIR = {}     # row -> extra pair keys (Back Control: legsOver for the idle frames)
 BFX = {}       # row -> {frame: [(pattern, (x, y) receiver E-frame)]}: strain marks at the locked joint (as the approved mountArmbarHit)
 STRAIN = ['#.#', '...', '#.#']
 CT_LOG = []
@@ -262,7 +263,8 @@ def bfx(row):
     return r
 
 
-NEXT = {'Mount': ('mountTop', 'mountBottom'), 'Guard': ('guardTop', 'guardBottom'), 'SideControl': ('sideControlTop', 'sideControlBottom')}
+NEXT = {'Mount': ('mountTop', 'mountBottom'), 'Guard': ('guardTop', 'guardBottom'), 'SideControl': ('sideControlTop', 'sideControlBottom'),
+        'BackControl': ('backControlTop', 'backControlBottom')}
 
 
 def emit(row):
@@ -281,7 +283,8 @@ def emit(row):
     pair = lambda other, top: {'rule': f'paired submission from {pos} (user {side}); starts on the {pos} idle pair', 'partner': other, 'partnerDx': PDX[row],
                                'top': top, 'layering': order,
                                **({} if bover == 'plain' else {'mountLayering': {'fromFrame': 0, 'order': order, **({'bottomOver': True} if bover is True else (bover or {}))}}),
-                               'position': pos, 'holdFrames': hold, 'holdRule': 'frames looped while the Maintained Submission stands'}
+                               'position': pos, 'holdFrames': hold, 'holdRule': 'frames looped while the Maintained Submission stands',
+                               **XPAIR.get(row, {})}
     nxt = NEXT[pos]
     role = lambda st: ('user' if st == name else 'receiver')
     for lst, st, other, tpl, newp, idle in ((a, na, nb, HT, NEW_A, nxt[0]), (b, nb, na, HB, NEW_B, nxt[1])):
@@ -308,6 +311,137 @@ def emit(row):
             else: runs.append([k, k])
         if runs: print('FILL', st, *['%d-%d' % tuple(r) for r in runs])
     return na, nb, n
+
+
+# ------------------------------------------------ arm bars ------------------------------------------------------------
+PDX['BackArmBar'] = BCT0['pair']['partnerDx']   # backControlTop / backControlBottom partnerDx (14)
+
+
+def place_bx(p, local_pt, x):
+    """move the receiver along x only so his local point sits on pair-space x"""
+    fb = p.b[-1]; P = CT.to_pair(fb, local_pt, 'B', p.ob); ddx = round(x - P[0])
+    r = fb.get('root', (0, 0)); fb['root'] = (r[0] - ddx, r[1]); p.ob = (p.ob[0] + ddx, p.ob[1])
+
+
+def backarmbar():
+    """Back Arm Bar (juji gatame from Back Control, user = backControlTop), v1: from the seat belt the user strips his
+    near wrist off the chest with both hands (two-on-one, thumbs up) and lifts it across his face; the user's hips slide
+    out from behind him and he falls back, his head and shoulders dropping into the user's lap. The user's near leg kicks
+    up high and comes down over his face, the far leg over his chest; the user stays sitting up, knees pinched, his arm
+    straight up between the thighs with the wrist hugged to the user's chest (thumb up). IMPACT: the user leans back and
+    lifts the hips into the elbow (the arm in open space above him, like the approved Mount Armbar); strain beside the
+    elbow, his free hand grabs at the user's shin, his heels dig. Hold loop: lean and hip lift pulse."""
+    p = Pair('BackArmBar')
+    sit = lambda k, db=0, dl=0, **o: F(BCT(k), bob=tuple(v + db for v in BCT(k)['bob']), lean=(0, BCT(k)['lean'][1] + dl), **o)
+    lie = lambda k, **o: F(MBOT(k), flip=True, rot=(90, 0, BA['dy'], False), **o)
+    # the legs arch over his head (knees up), heels down on his chest either side of the arm: his face shows under the arch
+    legs = lambda raise_=False: dict(ln=p.leg('a', 'ba-up', BA['hipn'], BA['kick'], 'pointDR', 1) if raise_ else 'hook-near', lf='hook-far')
+    two = lambda: (grip(p, 'a', 'an', 'b', 'an', label='wrist'), grip(p, 'a', 'af', 'b', 'an', off=(-1, 2), label='wrist 2'))
+    p.add(sit(0), BCB(0))
+    # 1 both hands strip his near wrist off the seat belt (two-on-one)
+    p.add(sit(1), BCB(1, expr='squint'))
+    two()
+    # 2 the wrist lifted across his face; the user's hips slide out (root back), he starts to tip back
+    p.add(sit(2, 0, -2, root=(BA['slide'], 0), ln='sitx-near', lf='hook-far'), BCB(2, expr='squint', lean=(-2, -6), an=BA['arm'][0]))
+    two()
+    # 3 he falls back, head and shoulders into the user's lap; the arm comes up straight
+    p.add(sit(3, 1, -1, ln='sitx-near', lf='hook-far'), lie(0, expr='pain', an=BA['arm'][1]))
+    place_bx(p, BA['sh'], p.pt_a(BA['hipn'])[0] + BA['shx'])
+    two()
+    # 4 the near leg kicks up high over his face
+    f = sit(0, 1, 0); f.update(legs(True)); p.add(f, lie(1, expr='pain', an=BA['arm'][1]))
+    two()
+    # 5 the leg chops down over his face, the far leg over his chest, knees pinched on the arm
+    f = sit(1, 1, 1); f.update(legs()); p.add(f, lie(0, expr='pain', an=BA['arm'][1]))
+    two()
+    # 6 anticipation: hugging the wrist to the chest
+    f = sit(2, 1, 2); f.update(legs()); p.add(f, lie(1, expr='pain', an=BA['arm'][1]))
+    two()
+    # 7 IMPACT: leans back, hips up into the elbow; 8-10 hold (lean and hip pulse)
+    for j, (dl, hy) in enumerate([(BA['back'], -BA['lift']), (BA['back'] + 1, 0), (BA['back'], -BA['lift']), (BA['back'] + 1, 0)]):
+        f = sit(j % 4, 1, 0); f['lean'] = (0, dl); f['root'] = (0, hy - (p.a[-1]['root'][1] if j else 0)); f.update(legs())
+        p.add(f, lie(j % 2, expr='pain', an=BA['arm'][2 + j % 2], af=BA['free']))
+        two()
+    for k in (7, 9):   # beside the elbow, on the side of his hips (open space above his chest)
+        e = elbow_pt(p.b[k], p.b[k]['an']); strain(p, 'BackArmBar', (e[0] + BA['strain'][0], e[1] + BA['strain'][1]), [k])
+    HOLD['BackArmBar'] = [8, 9, 10]
+    # the Back Control idle layering (hooks over his waist) until he lies back; from frame 3 the Mount order
+    # (his body, the user's body and legs over him, his arms, the user's arms)
+    SPOT['BackArmBar'] = ('BackControl', 'top', MLAY, {'fromFrame': 3})
+    XPAIR['BackArmBar'] = {'legsOver': dict(BCT0['pair']['legsOver'], fromFrame=0)}
+    return p.a, p.b, 7, 'Back Arm Bar', {}
+
+
+# taker seated upright (local +x = forward/E); his near arm while lying: -90 = the sky
+BA = dict(slide=-4, dy=16, sh=(32, 23), shx=19, hipn=(33, 52), kick=(46, 45),
+          back=-3, lift=0, arm=[band(-150, -170), band(-100, -100), band(-106, -106), band(-102, -102)], free=band(-60, -20), strain=(3, 19))
+
+SUBS['BackArmBar'] = backarmbar; INTENT['BackArmBar'] = backarmbar.__doc__
+
+PDX['Omoplata'] = 12   # guardTop / guardBottom partnerDx
+
+
+def omoplata():
+    """Omoplata (Guard bottom, user = guardBottom, drawn W; he is guardTop, drawn E), v1: his near hand is posted on
+    the user's belly (idle). She takes the wrist and pins it to the mat by her hip, opens the guard and hip-escapes out
+    to that side; her near leg swings up over his near shoulder and chops down, so he is driven chest-down onto the mat
+    with the arm trapped under her leg. She sits up beside his hips facing the way he faces, legs over his shoulder
+    toward his head, her near arm across his back holding his far hip so he can't roll. His trapped arm is bent at the
+    elbow: the upper arm stands up off his shoulder, the forearm runs back toward her hip (internal rotation, the
+    Kimura line), an inverted L above his back in open space. IMPACT: she leans forward toward his head and her legs
+    drive the elbow forward while the hand stays at her hip: the shoulder cranks; strain beside the shoulder, his free
+    hand posts. Hold loop: lean pulses."""
+    p = Pair('Omoplata')
+    top = lambda k, db=0, dl=0, **o: F(GTOP(k), bob=tuple(v + db for v in GTOP(k)['bob']), lean=(0, GTOP(k)['lean'][1] + dl), **o)
+    bot = lambda k, **o: F(GBOT(k), rot=(270, 10, BOT_DY - 1, False), **o)
+    down = lambda k, **o: F(GTOP(k), **{**dict(bob=(0, 0, 0), lean=(0, 0), ln='fhb-near', lf='fhb-far', af=band(-80, -60),
+                                               rot=(90, OM['dx'], OM['dy'], False)), **o})
+    # flattened out: chest on the mat, legs straight back (the quarter turn of the standing legs)
+    flat = lambda k, **o: down(k, **{**dict(ln='lying-near', lf='lying-far', rot=(90, OM['dx'], OM['fdy'], False)), **o})
+    sit = lambda k, dl=0, **o: F(BCB(k), lean=(-1, OM['lean'] + dl), ln=p.leg('b', 'om-n', OM['hipn'], OM['legn'], 'levelR', 1),
+                                 lf=p.leg('b', 'om-f', OM['hipf'], OM['legf'], 'levelR', -1), **o)
+    opn = dict(ln='scb-near', lf='scb-far')
+    A = OM['arm']
+    p.add(top(0), bot(0))
+    # 1 she takes his posted wrist
+    p.add(top(1), bot(1, expr='squint'))
+    p.hand('a', 'an', 'b', KIM['post'], label='post'); grip(p, 'b', 'an', 'a', 'an')
+    # 2 pins it to the mat by her hip, the guard opens, his posture breaks forward
+    p.add(top(2, *KIM['brk']), bot(0, expr='squint', **opn))
+    p.hand('a', 'an', 'b', lp(p.b[-1], KIM['mat']), label='pinned'); grip(p, 'b', 'an', 'a', 'an')
+    # 3 hip escape out to the side, the near leg swings up over his near shoulder
+    p.add(top(3, KIM['brk'][0] + 1, KIM['brk'][1] + 1), bot(1, root=(OM['hipout'], 0), expr='squint', lf='scb-far',
+                                                          ln=p.leg('b', 'om-swing', (31, 40), OM['swing'], 'toe30k', 1)))
+    p.hand('a', 'an', 'b', lp(p.b[-1], KIM['mat']), label='pinned'); grip(p, 'b', 'an', 'a', 'an')
+    # 4 the leg chops down: he is driven chest-down, the arm folded under her leg (upper arm up, forearm back)
+    p.add(down(0, an=A[0], expr='pain', root=(OM['aside'], 0)), bot(0, expr='squint', lf='scb-far',
+                                                                    ln=p.leg('b', 'om-chop', (31, 40), OM['chop'], 'toe30k', 1)))
+    # 5 she sits up beside his hips facing his head, legs over his shoulder
+    p.add(flat(1, an=A[1], expr='pain'), sit(0, -2, expr='squint'))
+    place_bx(p, OM['seat'], p.pt_a(OM['his_sh'])[0] - OM['gap'])
+    # 6 her near hand across his back to the far hip; anticipation
+    p.add(flat(2, an=A[1], expr='pain'), sit(1, 0, expr='squint'))
+    p.hand('b', 'an', 'a', OM['back'], label='far hip')
+    # 7 IMPACT: she leans toward his head, the elbow driven forward, the hand stays at her hip; 8-10 hold
+    for j in range(4):
+        p.add(flat(j % 4, an=A[2 + j % 2], af=OM['post'], expr='pain'), sit(j % 4, OM['crank'] - (j % 2), expr='squint'))
+        p.hand('b', 'an', 'a', OM['back'], label='far hip')
+    for k in (7, 9):   # beside the elbow, on the head side (open space over his shoulder)
+        e = elbow_pt(p.a[k], p.a[k]['an']); strain(p, 'Omoplata', (e[0] + OM['strain'][0], e[1] + OM['strain'][1]), [k], who='a')
+    HOLD['Omoplata'] = [8, 9, 10]
+    # guard idle order (her legs over him) until she sits up; from 5: her body, his body, her hips and legs again over
+    # him (rows >= legrow: sitting beside him on the camera side, legs across his shoulder), her arms (across his back),
+    # his arms last (the bent arm in the air)
+    SPOT['Omoplata'] = ('Guard', 'bottom', GLAY, {'bottomOver': True, 'bottomOverUntil': 5, 'bottomLegsOverFrom': 5, 'bottomLegsOverRow': OM['legrow']})
+    return p.a, p.b, 7, 'Omoplata', {}
+
+
+# he is chest-down (local: 0 = toward his hips, 90 = the sky, 180 = toward his head); she sits upright facing E
+OM = dict(dx=-8, dy=4, fdy=12, aside=-6, legrow=47, hipout=4, swing=(43, 31), chop=(45, 40), lean=3, crank=6,
+          seat=(31, 50), his_sh=(32, 23), gap=10, hipn=(33, 52), hipf=(31, 52), legn=(45, 44), legf=(46, 46), back=(26, 36),
+          arm=[band(110, 60), band(140, 95), band(158, 100), band(162, 96)], post=band(-60, -90), strain=(1, -6))
+
+SUBS['Omoplata'] = omoplata; INTENT['Omoplata'] = omoplata.__doc__
 
 
 if __name__ == '__main__':
