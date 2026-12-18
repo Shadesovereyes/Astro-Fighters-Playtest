@@ -727,7 +727,7 @@ def trianglechoke3():
     p = Pair('TriangleChoke')
     top = lambda k, db=0, bh=0, ba=0, dl=0, **o: F(GTOP(k), bob=(GTOP(k)['bob'][0] + db, GTOP(k)['bob'][1] + bh, GTOP(k)['bob'][2] + ba),
                                                   lean=(0, GTOP(k)['lean'][1] + dl), **o)
-    bot = lambda k, lift=0, **o: F(GBOT(k), rot=(270, 10, BOT_DY - 1 - lift, False), lean=(0, -lift), **o)
+    bot = lambda k, lift=0, ry=0, **o: F(GBOT(k), rot=(270, 10, BOT_DY - 1 - lift - ry, False), lean=(0, -lift), **o)
     opn = dict(ln='scb-near', lf='scb-far')
     his = lambda q: p.pt_a(lp(p.a[-1], q))
     her = lambda P: CT.to_local(p.b[-1], P, 'B', p.ob)
@@ -761,10 +761,10 @@ def trianglechoke3():
     legs(T3['near']); p.hand('b', 'an', 'a', lp(p.a[-1], T3['tie']), label='head')
     q = next(x for x in NEW_B if x['name'] == p.b[-1]['ln']); own_arm(p, 'b', 'af', tuple(q['ankle']))
     # 6 lock; 7 both hands; 8 wind-up; 9 IMPACT; 10-12 hold
-    seq = [('k6', 6, 0, 'grip'), ('k7', 7, 0, 'mat'), ('k8', 7, -1, 'push'), ('k9', 8, T3['sq'], 'mat'),
-           ('k8', 7, 0, 'push'), ('k9', 8, T3['sq'], 'mat'), ('k8', 7, 0, 'mat')]
+    seq = [('k6', 6, 0, 'grip'), ('k7', 6, 0, 'mat'), ('k8', 6, -1, 'push'), ('k9', 7, T3['sq'], 'mat'),
+           ('k8', 6, 0, 'push'), ('k9', 7, T3['sq'], 'mat'), ('k8', 6, 0, 'mat')]
     for j, (key, lift, sq, hand) in enumerate(seq):
-        p.add(top((3 + j) % 4 if j < 6 else 3, *T3[key], expr='pain'), bot((j + 1) % 2, lift, expr='squint')); under()
+        p.add(top((3 + j) % 4 if j < 6 else 3, *T3[key], expr='pain'), bot((j + 1) % 2, lift, ry=T3['ry'], expr='squint')); under()
         legs(T3['near'], T3['far'], sq)
         if hand == 'mat': mat()
         elif hand == 'push': p.hand('a', 'an', 'b', T3['knee_b'], bend=-1, label='pushes her knee')
@@ -784,9 +784,9 @@ def trianglechoke3():
 # his bow per key (body bob, head bob, arms bob, head lean); her legs as pair offsets from the nape of his neck
 T3 = dict(k2=(1, 2, 1, 3), k3=(2, 6, 3, 7), k4=(2, 9, 4, 9), k45=(2, 12, 5, 10), k5=(2, 14, 5, 11),
           k6=(2, 16, 5, 12), k7=(2, 17, 5, 12),
-          k8=(2, 16, 4, 12), k9=(2, 18, 6, 12), slide=-8, upk=(39, 41), up=(46, 39), tie=(30, 10), face=(37, 14), nape=(28, 20), hx=2, sq=1,
+          k8=(2, 16, 4, 12), k9=(2, 18, 6, 12), slide=-8, upk=(39, 41), up=(46, 39), tie=(30, 10), face=(37, 14), nape=(28, 20), hx=10, ry=1, sq=1,
           base=(27, 24), kick=((4, -7), (5, -15), 'pointUL'),
-          chop=((2, -4), (-5, -2), 'pointUL'), near=((1, -3), (-6, 0), 'pointUL'), far=((-4, -5), (-11, 2), 'pointDL'),
+          chop=((2, -4), (-5, -2), 'pointUL'), near=((3, -3), (-4, 0), 'pointUL'), far=((-2, -5), (-7, 2), 'pointDL'),
           knee_b=(42, 50), tap_b=(40, 53), strain=(-2, -16))
 
 SUBS['TriangleChoke'] = trianglechoke3; INTENT['TriangleChoke'] = trianglechoke3.__doc__
