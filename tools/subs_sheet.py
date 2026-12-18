@@ -187,7 +187,7 @@ def kimura():
     for j, (k, arm, ex, cr) in enumerate([(2, 1, 'pain', 6), (3, 2, 'pain', 9), (0, 3, 'pain', 9), (1, 4, 'pain', 8), (2, 5, 'pain', 9), (3, 4, 'pain', 8)]):
         p.add(down(k, an=KIM['crank'][arm], expr=ex, root=(KIM['aside'], 0) if j == 0 else (0, 0)), bot(j % 2, cr, expr='squint'))
         grip(p, 'b', 'an', 'a', 'an'); ff()
-    strain(p, 'Kimura', (32, 23), [8, 9, 11], who='a')
+    strain(p, 'Kimura', (22, 37), [8, 9, 11], who='a')
     HOLD['Kimura'] = [9, 10, 11]
     SPOT['Kimura'] = ('Guard', 'bottom', GLAY, {'bottomOver': True, 'bottomArmsOverFrom': 4})
     return p.a, p.b, 8, 'Kimura', {}
