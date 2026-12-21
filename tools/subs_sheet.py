@@ -1095,5 +1095,118 @@ AN = dict(deep=(32, 22), under=(36, 30), neck=(36, 20), sit=4, ldy=15, hx=8, che
 SUBS['Anaconda'] = anaconda; INTENT['Anaconda'] = anaconda.__doc__
 
 
+
+# ------------------------------------------------ rear chokes (2026-12-21) ----------------------------------------------
+# Study: /mnt/project-files/balance-sheet/rear-chokes-study-v1.md. Rear Choke and Mata Leao start on the approved Back
+# Control idle (backControlTop = the user, seated behind with hooks in; backControlBottom = the receiver seated in front,
+# faceFlip: both look E, partnerDx 14). Standing Rear Choke starts on the approved Back Clinch idle (backClinchHold /
+# backClinchHeld, partnerDx 12). The user is Pair A, the receiver Pair B; B's local +x is his facing (E).
+from throws_sheet import BK, BKD, BKH0
+NEXT['BackClinch'] = ('backClinchHold', 'backClinchHeld')
+PDX['RearChoke'] = PDX['MataLeao'] = BCT0['pair']['partnerDx']
+PDX['StandingRearChoke'] = BKH0['pair']['partnerDx']
+BCLAY = ['backControlTop far-arm, body (behind)', 'receiver far-arm, body', 'top legs again rows >= 42 (hooks)', 'receiver arms (on the choking wrist)', 'top arms (the choking arm across his throat)']
+BKLAY = ['backClinchHold far-arm, body (behind)', 'receiver far-arm, body', 'receiver arms (on the choking wrist)', 'holder arms (the choking arm across his throat)']
+
+
+def rc_bar(p, sq=0):
+    """the base choke: the near forearm a bar across his throat (hand just past the far side of his neck), the far hand
+    clasped on it (palm to palm behind his neck)"""
+    p.hand('a', 'an', 'b', lp(p.b[-1], (RC['throat'][0] + RC['past'], RC['throat'][1] + sq)), bend=1, label='forearm across the throat')
+    clasp_far(p, RC['clasp'])
+
+
+def rc_fig4(p, sq=0):
+    """Mata Leao: the near arm's elbow under his chin (the V of the arm round the neck), the near hand back on the far
+    biceps behind his head, the far hand on the back of his head (figure-four)"""
+    fa, fb = p.a[-1], p.b[-1]
+    S = CT.to_pair(dict(fa, bob=(0, 0, 0)), CT.shoulder(fa), 'A', p.oa)
+    E = p.pt_b(lp(fb, (RC['chin'][0], RC['chin'][1] + sq))); H = p.pt_b(lp(fb, RC['nape']))
+    fa['an'] = {'construction': 'band', 'angle': CT._ang(E[0] - S[0], E[1] - S[1]), 'elbow': {'at': 8, 'angle': CT._ang(H[0] - E[0], H[1] - E[1])}}
+    # the far arm up past his head (elbow high), the hand coming down on the top-back of his skull
+    T = p.pt_b(lp(fb, RC['skull'])); ua = math.radians(RC['far_up'])
+    Ef = (S[0] - math.sin(ua) * 8, S[1] + math.cos(ua) * 8)
+    fa['af'] = {'construction': 'band', 'angle': RC['far_up'], 'elbow': {'at': 8, 'angle': CT._ang(T[0] - Ef[0], T[1] - Ef[1])}}
+
+
+def his_pull(p, fig4=False):
+    """both his hands on the choking forearm, pulling down (Mata Leao: on the arm under his chin, the near hand being
+    back behind his neck)"""
+    o = RC['pull4'] if fig4 else RC['pull']
+    grip(p, 'b', 'an', 'a', 'an', off=o[0], label='pulls the forearm'); grip(p, 'b', 'af', 'a', 'an', off=o[1], label='pulls the forearm 2')
+
+
+def rearchoke_build(row, name, top, bot, fig4=False, standing=False):
+    p = Pair(row)
+    K = RCS[row]
+    ftop = lambda k, db=0, dl=0, **o: F(top(k), bob=tuple(v + db for v in top(k)['bob']), lean=(0, top(k)['lean'][1] + dl), **o)
+    fbot = lambda k, db=0, dl=0, **o: F(bot(k), bob=tuple(v + db for v in bot(k)['bob']), lean=(bot(k)['lean'][0], bot(k)['lean'][1] + dl), **o)
+    p.add(ftop(0), fbot(0))                                                   # 0 the idle (seat belt / waist lock)
+    # 1 the near hand climbs over his shoulder to his far collarbone
+    p.add(ftop(1, 0, 1), fbot(1)); p.hand('a', 'an', 'b', RC['collar'], bend=1, label='hand to the collarbone')
+    # 2 the forearm slides under his chin across the throat; he tucks the chin, his hands come up
+    p.add(ftop(2, 0, 2), fbot(2, 1, 0, expr='squint')); rc_bar(p) if not fig4 else rc_fig4(p)
+    if fig4: p.a[-1]['af'] = top(2)['af']
+    for j, (db, dl, bdl, hold) in enumerate(K['seq']):
+        k = 3 + j
+        p.add(ftop(k % 4, db, dl), fbot(k % 4, 1, bdl, expr='pain' if j >= K['pain'] else 'squint'))
+        if fig4: rc_fig4(p, RC['sq'] if hold else 0)
+        else: rc_bar(p, RC['sq'] if hold else 0)
+        if j >= K['hands']: his_pull(p, fig4)
+    for k in K['strain_k']:
+        strain(p, row, RC['strain'], [k])
+    HOLD[row] = K['hold']
+    if standing:
+        SPOT[row] = ('BackClinch', 'top', BKLAY, 'plain')
+    else:
+        SPOT[row] = ('BackControl', 'top', BCLAY, 'plain')
+        XPAIR[row] = {'legsOver': dict(BCT0['pair']['legsOver'], fromFrame=0)}
+    if fig4: XPAIR[row]['topFarOverFrom'] = K['farover']
+    return p.a, p.b, K['act'], name, {}
+
+
+def rearchoke():
+    """Rear Choke (Universal, the base forearm choke from Back Control; user = backControlTop), v1: from the seat belt the
+    near hand climbs over his shoulder to the far collarbone, the forearm slides under his chin as a bar across the
+    throat and the far hand clasps it behind his neck (palm to palm); the user's head tucks in beside his. His hands go
+    to the forearm. IMPACT: the user leans back and pulls the bar in (shoulders back), his head pulled back into the
+    user's chest; strain in open space in front of his face. Hold: squeeze pulses, his hands pulling at the forearm."""
+    return rearchoke_build('RearChoke', 'Rear Choke', BCT, BCB)
+
+
+def mataleao():
+    """Mata Leao (Jiu-Jitsu, Finalizador L2; the finished rear naked choke from Back Control), v1: the near arm wraps
+    the neck with the elbow under his chin, the near hand grabs the far biceps and the far hand goes behind his head
+    (figure-four); the user's head tight beside his. His hands pull at the choking wrist. IMPACT: elbows squeeze, chest
+    expands, the back hand drives his head forward into the V while the user leans back; strain in front of his face.
+    Hold: squeeze pulses."""
+    return rearchoke_build('MataLeao', 'Mata Leao', BCT, BCB, fig4=True)
+
+
+def standingrearchoke():
+    """Standing Rear Choke (Universal, the standing base choke from the Back Clinch; user = backClinchHold), v1: from
+    the waist lock the near arm comes up over his shoulder and across the throat as a bar, the far hand clasps it; he
+    grabs the forearm. IMPACT: the user sits the hips back and leans back, pulling him back off balance onto his heels;
+    strain in front of his face. Hold: squeeze pulses, the user's weight back."""
+    return rearchoke_build('StandingRearChoke', 'Standing Rear Choke', BK, BKD, standing=True)
+
+
+# receiver points (his upright local frame, facing +x): throat, chin, nape, the back of the skull, the far collarbone
+RC = dict(throat=(36, 21), past=0, clasp=6, chin=(38, 20), nape=(29, 19), skull=(33, 8), far_up=-160, collar=(35, 25), sq=-1,
+          pull=((-6, 3), (-9, 3)), pull4=((6, 3), (3, 3)), strain=(45, 15))
+# per row: seq of (user bob, user lean, his lean, squeeze) for frames 3.., his expression turns to pain from seq index,
+# his hands on the forearm from seq index, impact, hold loop, strain frames
+RCS = dict(
+    RearChoke=dict(seq=[(0, 3, 0, 0), (-1, 3, 0, 0), (0, -3, -4, 1), (0, -2, -3, 0), (0, -3, -4, 1), (0, -2, -3, 0)], pain=2, hands=0,
+                   act=5, hold=[6, 7, 8], strain_k=[5, 7]),
+    MataLeao=dict(seq=[(0, 3, 0, 0), (0, 3, 0, 0), (-1, 3, 0, 0), (0, -3, -4, 1), (0, -2, -3, 0), (0, -3, -4, 1), (0, -2, -3, 0)], pain=3, hands=1,
+                  act=6, hold=[7, 8, 9], strain_k=[6, 8], farover=2),
+    StandingRearChoke=dict(seq=[(0, 2, 0, 0), (-1, 2, 0, 0), (2, -4, -6, 1), (2, -3, -5, 0), (2, -4, -6, 1), (2, -3, -5, 0)], pain=2, hands=0,
+                           act=5, hold=[6, 7, 8], strain_k=[5, 7]))
+SUBS['RearChoke'] = rearchoke; INTENT['RearChoke'] = rearchoke.__doc__
+SUBS['MataLeao'] = mataleao; INTENT['MataLeao'] = mataleao.__doc__
+SUBS['StandingRearChoke'] = standingrearchoke; INTENT['StandingRearChoke'] = standingrearchoke.__doc__
+
+
 if __name__ == '__main__':
     for r in sys.argv[1:] or list(SUBS): print(*emit(r))
