@@ -6,7 +6,7 @@ Maintained Submission stands (spec pair.holdFrames). States sub<Row> (the user, 
 Built on the throws_sheet.py pair machinery (Pair, contact solving, position frame helpers).
 
 usage: python3 subs_sheet.py <Row> [...]"""
-import math, sys
+import math, sys, copy
 sys.path.insert(0, '/home/user/astro-fighters-playtest/tools')
 import throws_sheet as TS
 from throws_sheet import (Pair, F, band, build, save, D, HT, HB, NEW_A, NEW_B, MTOP, MBOT, GTOP, GBOT, SCTOP, SCBOT,
@@ -890,6 +890,188 @@ def sankakujime():
 SK = dict(hold=(37, 40), pull=(36, 37), bend=1)
 
 SUBS['SankakuJime'] = sankakujime; INTENT['SankakuJime'] = sankakujime.__doc__
+
+# ------------------------------------------------ front chokes (2026-12-21) ----------------------------------------
+# Study: /mnt/project-files/balance-sheet/front-chokes-study-v1.md. All three start on the approved Front Headlock idle
+# (frontHeadlockTop E = the user, sprawled over him; frontHeadlockBottom W = the receiver on his knees, head trapped under
+# the user's chest). The user is Pair A (top), the receiver Pair B.
+from throws_sheet import FHTOP3, FHBOT, FHTOP, FH3, fh_grips, THROAT_FH, FARTRI_FH, SEATED, LIE, DIVE, U
+NEXT['FrontHeadlock'] = ('frontHeadlockTop', 'frontHeadlockBottom')
+FHLAY = ['frontHeadlock top far-arm, receiver far-arm', 'top body (sprawled frames: over the receiver)', 'receiver body (kneeling frames: his head in front of the top chest)',
+         'receiver arms (on the wrist)', 'top arms (the wrap round the neck)']
+
+
+def fhl_start(p):
+    """frame 0: the Front Headlock idle frame 0 (sprawled, near arm under his neck, far hand on his far triceps)"""
+    p.add(FHTOP3(), FHBOT()); fh_grips(p, 0)
+
+
+def wrap(p, throat, clasp=(0, 0), bend=-1):
+    """the user's near forearm under his throat, the far hand clasping the near hand (gable grip)"""
+    fb = p.b[-1]; bob = fb.get('bob') or (0, 0, 0)
+    if not (fb.get('rot') and fb['rot'][0]): throat = lp(fb, (throat[0], throat[1] + bob[1] - bob[0]))   # head bob: the head drops past the body
+    p.hand('a', 'an', 'b', throat, bend=bend, label='forearm under the throat')
+    clasp_far(p)
+
+
+def clasp_far(p, da=6):
+    """the far hand clasped on the near hand (gable grip): the far arm copies the near arm, a few degrees behind it (an
+    own-wrist solve through hand_pt sent the far arm up across the face on turned / flipped frames)"""
+    fa = p.a[-1]; an = copy.deepcopy(fa['an'])
+    an['angle'] += da; an['elbow']['angle'] += da; fa['af'] = an
+
+
+def his_hands(p, off=(0, 0)):
+    """both his hands on the user's wrapped wrist (hand fighting)"""
+    grip(p, 'b', 'an', 'a', 'an', off=off, label='pulls at the wrist'); grip(p, 'b', 'af', 'a', 'an', off=(off[0] + 1, off[1] + 1), label='pulls at the wrist 2')
+
+
+PDX['FrontChoke'] = FH3['pdx']
+
+
+def frontchoke():
+    """Front Choke (Universal, the base arm-around-the-neck; user = frontHeadlockTop E, receiver W), v1: from the
+    sprawl the user walks his hips in and comes up onto his knees, his near forearm sliding under the throat; the far
+    hand clasps it (gable grip under the chin). He sits up tall and pulls: the man's head and chest are dragged up off
+    the mat into the user's chest, his hands clawing at the wrist. IMPACT: the user sits back on his heels and cranks
+    the forearm up into the throat (shoulders back, elbows in); strain in open space above the man's neck. Hold: squeeze
+    pulses, the man pulling at the wrist."""
+    p = Pair('FrontChoke')
+    up = lambda k, dl=0, db=0, **o: F(GTOP(k), lean=(0, FC['lean'] + dl), bob=tuple(v + db for v in GTOP(k)['bob']), **o)
+    bow = lambda k, key, **o: F(GTOP(k), bob=tuple(a + b for a, b in zip(GTOP(k)['bob'], FC[key][:3])), lean=(0, FC[key][3]), expr='pain', **o)
+    fhl_start(p)
+    # 1 walks the hips in off the sprawl: kneeling over him (the Snap Down kneel), wrap sliding under the throat
+    p.add(FHTOP(root=(FC['in'], 0)), FHBOT()); wrap(p, THROAT_FH)
+    # 2 up on his knees, pulls the head up: he is bent over on his knees, head at the user's chest
+    for j, (key, dl, db, hands) in enumerate(FC['seq']):
+        p.add(up(j % 4, dl, db), bow(j % 4, key)); f = p.pt_b(lp(p.b[-1], FC['face'])); p.place_a(lp(p.a[-1], FC['chest']), (f[0] - FC['fx'], 0))
+        wrap(p, FC['throat']); 
+        if hands: his_hands(p)
+    for k in FC['strain_k']:
+        strain(p, 'FrontChoke', FC['strain'], [k])
+    HOLD['FrontChoke'] = FC['hold']
+    SPOT['FrontChoke'] = ('FrontHeadlock', 'top', FHLAY, 'plain')
+    XPAIR['FrontChoke'] = {'throwerOverFrames': [0, 1]}
+    return p.a, p.b, FC['act'], 'Front Choke', {}
+
+
+# his bow per frame (body bob, head bob, arms bob, lean); user: kneeling lean; his face placed at the user's chest
+FC = dict(lean=1, **{'in': 8}, chest=(36, 31), face=(38, 16), fx=4, fy=0, throat=(37, 21),
+          seq=[('b1', 10, 4, False), ('b2', 0, 0, False), ('b3', -1, 0, True), ('b4', -2, -3, True), ('b3', -1, -1, True), ('b4', -2, -3, True), ('b3', -1, -1, True)],
+          b1=(2, 22, 8, 14), b2=(2, 18, 6, 13), b3=(2, 11, 4, 9), b4=(2, 7, 3, 7), act=5, hold=[6, 7, 8], strain_k=[5, 7], strain=(30, 10))
+SUBS['FrontChoke'] = frontchoke; INTENT['FrontChoke'] = frontchoke.__doc__
+
+
+PDX['Guillotine'] = FH3['pdx']
+
+
+def guillotine():
+    """Guillotine (Jiu-Jitsu, Finalizador; the Front Choke's finished child; user = frontHeadlockTop E, receiver W), v1:
+    the same entry as the Front Choke (walks in off the sprawl, kneels up, the near forearm under his throat, far hand
+    clasping) but the user then sits down to his seat with the head clamped in his armpit and falls back, pulling guard:
+    the man is dragged forward onto his knees, bowed over the user, his head trapped at the user's chest. The user's legs
+    close round his waist (closed guard). IMPACT: the user arches, hips up into his belly, and pulls the forearm up into
+    the throat (elbows to the ribs): the man's spine is stretched long and his head pinned; strain in open space above
+    the back of his neck. Hold: arch pulses, he pushes on the user's hips."""
+    p = Pair('Guillotine')
+    up = lambda k, dl=0, db=0, **o: F(GTOP(k), lean=(0, FC['lean'] + dl), bob=tuple(v + db for v in GTOP(k)['bob']), **o)
+    bow = lambda k, key, src=FC, **o: F(GTOP(k), bob=tuple(a + b for a, b in zip(GTOP(k)['bob'], src[key][:3])), lean=(0, src[key][3]), expr='pain', **o)
+    lie = lambda k, lift=0, **o: F(GBOT(k), rot=(270, 10, BOT_DY - 1 - lift, False), lean=(0, -lift), **o)
+    fhl_start(p)
+    p.add(FHTOP(root=(FC['in'], 0)), FHBOT()); wrap(p, THROAT_FH)
+    # 2-3 the Front Choke's kneel-up and wrap
+    for j, (key, dl, db) in enumerate([('b1', 10, 4), ('b2', 0, 0)]):
+        p.add(up(j % 4, dl, db), bow(j % 4, key))
+        f = p.pt_b(lp(p.b[-1], FC['face'])); p.place_a(lp(p.a[-1], FC['chest']), (f[0] - FC['fx'], 0)); wrap(p, FC['throat'])
+    # 4 sits down to his seat, head clamped: he is dragged forward and down, bowed deep
+    p.add(SEATED(expr='squint'), bow(0, 'b1'))
+    f = p.pt_b(lp(p.b[-1], FC['face'])); p.place_a(GU['seatchest'], (f[0] - GU['sx'], 0)); wrap(p, FC['throat'])
+    # 5 falls back (pulls guard), legs open round his hips; 6 closes the guard; 7 IMPACT arch; 8-10 hold
+    for j, (key, lift, sq) in enumerate(GU['seq']):
+        # he is dragged down onto his hands and knees over the user (the headlock bottom pose, torso level), the
+        # throat at the user's chest
+        p.add(lie(j % 2, lift, expr='squint'), FHBOT(rot=(90, 0, GU['dy'] - GU[key], False), lean=(0, GU['lean']), ln=GU['ln'], lf=GU['lf']))
+        c = p.pt_a(GU['chest']); place_bx(p, THROAT_FH, c[0] + GU['cx'])
+        wrap(p, (THROAT_FH[0], THROAT_FH[1] + sq))
+        # closed guard: his legs wrap his waist, the near knee at the man's ribs, the ankles crossed over the small of his back
+        hb = p.pt_b((32, 42)); me = lambda d: CT.to_local(p.a[-1], (hb[0] + d[0], hb[1] + d[1]), 'A', p.oa)
+        op = j == 0
+        p.a[-1]['ln'] = xleg(p, 'a', 'gun', (32, 42), me(GU['nk']), me(GU['na_open'] if op else GU['na']), 'pointUL')
+        p.a[-1]['lf'] = xleg(p, 'a', 'guf', (31, 42), me(GU['fk']), me(GU['fa_open'] if op else GU['fa']), 'pointUL')
+    for k in GU['strain_k']:   # above the back of his neck, in open space
+        x, y = CT.to_pair(p.b[k], GU['nape'], 'A', (0, 0))
+        BFX.setdefault('Guillotine', {}).setdefault(k, []).append(('strain', (round(x) + GU['strain'][0] - 1, round(y) + GU['strain'][1] - 1)))
+    HOLD['Guillotine'] = GU['hold']
+    SPOT['Guillotine'] = ('FrontHeadlock', 'top', FHLAY, {'fromFrame': 4, 'bottomOver': True, 'topLegsOverFrom': 5, 'topLegsOverCol': GU['legcol']})
+    XPAIR['Guillotine'] = {'throwerOverFrames': [0, 1]}
+    return p.a, p.b, GU['act'], 'Guillotine', {}
+
+
+GU = dict(seatchest=(36, 30), sx=4, chest=(36, 30), cx=2, seq=[('g1', 2, 0), ('g2', 3, 0), ('g3', 6, -1), ('g2', 4, 0), ('g3', 6, -1), ('g2', 4, 0)],
+          g1=0, g2=0, g3=1, legcol=36, dy=3, nk=(-5, -6), na=(6, -5), na_open=(-1, -14), fk=(-3, -8), fa=(7, -7), fa_open=(1, -16), lean=0, ln='gu-knee-n', lf='gu-knee-f', act=7, hold=[8, 9, 10], strain_k=[7, 9], nape=(29, 20), strain=(0, -7))
+NEW_B += [TS.P('gu-knee-n', 33, 42, 46, 43, 47, 54, 'levelR'), TS.P('gu-knee-f', 31, 42, 44, 44, 45, 55, 'levelR')]   # hips raised on his knees (long thigh to the mat)
+SUBS['Guillotine'] = guillotine; INTENT['Guillotine'] = guillotine.__doc__
+
+
+PDX['Anaconda'] = FH3['pdx']
+
+
+def anaconda():
+    """Anaconda (Jiu-Jitsu, Finalizador; the Gator Roll's finish; user = frontHeadlockTop E, receiver W), v1: from the
+    headlock the user shoots his near arm deep under the neck and out through the far armpit, so the man's near arm is
+    caught up beside his own head inside the loop (arm-in); the far hand comes under and the hands lock. The user sits
+    through onto his hip and rolls (the gator roll): the man is dragged flat, his legs whip up and over in a low arc and
+    he lands on his back on the far side, head and arm still clamped at the user's chest. The user comes up onto his
+    knees at the man's head, facing him, and sinks his chest down onto the trapped arm. IMPACT: the user drops his hips
+    and squeezes, the trapped arm crushed up across the man's neck against open space; strain above the arm. Hold:
+    squeeze pulses, the man's free hand pushing at the user's hip, legs kicking."""
+    p = Pair('Anaconda')
+    armin = dict(an=band(-175, -175))   # his near arm caught up beside his head (upright: straight up; turned: along the head)
+    fhl_start(p)
+    # 1 arm-in: the near arm deeper, out through the far armpit; his near arm forced up by his head
+    p.add(FHTOP3(bob=(0, 0, 1)), FHBOT(**armin)); p.hand('a', 'an', 'b', AN['deep'], bend=-1, label='through the far armpit')
+    p.hand('a', 'af', 'b', AN['under'], bend=1, label='far hand under')
+    # 2 the lock: hands clasped under him, the user's hips swing round toward the roll
+    p.add(FHTOP3(bob=(1, 1, 2), lean=(0, -12)), FHBOT(**armin)); p.hand('a', 'an', 'b', AN['deep'], bend=-1); clasp_far(p)
+    # 3 sits through onto the hip: he is dragged flat, belly down, head at the user's chest
+    p.add(SEATED(root=(AN['sit'], 0), expr='squint'), DIVE(U(0), 90, 0, root=(0, 0), expr='pain', **armin))
+    p.place_b((36, 14), (lambda q: (q[0] + 4, q[1] - 2))(p.pt_a((36, 32))))
+    p.hand('a', 'an', 'b', AN['neck'], bend=-1); clasp_far(p)
+    p.b[-1]['ln'] = p.leg('b', 'drag-n', (32, 42), (25, 55), 'toe30k', bend=-1); p.b[-1]['lf'] = p.leg('b', 'drag-f', (31, 42), (23, 56), 'toe30k', bend=-1)
+    # 4 rolls onto his back: the man's legs whip up and over, low (upside down), the head never leaves the clamp
+    p.add(LIE(ln='lying-near', root=(6, 0)), DIVE(U(0), 180, -30, root=(0, 0), expr='pain', **armin))
+    p.place_b((34, 9), (lambda q: (q[0] - 4, q[1] - 3))(p.pt_a((37, 30))))
+    p.hand('a', 'an', 'b', AN['neck'], bend=-1); clasp_far(p)
+    p.b[-1]['ln'] = p.leg('b', 'whip-n', (32, 42), (39, 50), 'toe30k', bend=-1); p.b[-1]['lf'] = p.leg('b', 'whip-f', (31, 42), (38, 51), 'toe30k', bend=-1)
+    # 5 he lands flat on his back on the far side (head toward the user), arm still trapped up
+    p.add(LIE(ln='lying-near'), F(MBOT(0), rot=(270, 10, AN['ldy'], False), expr='pain', an=AN['up']))
+    c = p.pt_a((37, 30)); place_bx(p, (34, 12), c[0] - AN['hx'])
+    p.hand('a', 'an', 'b', AN['neck'], bend=-1); clasp_far(p)
+    # 6 the user rolls up onto his knees at the man's head, facing him (turned round), bowing over the trapped arm;
+    # 7 sinks; 8 IMPACT squeeze; 9-11 hold
+    for j, (key, ex) in enumerate(AN['seq']):
+        bw = AN[key]
+        p.add(F(GTOP(j % 4), flip=True, bob=tuple(a + b for a, b in zip(GTOP(j % 4)['bob'], bw[:3])), lean=(0, bw[3]), expr='squint'),
+              F(MBOT(j % 2), rot=(270, 10, AN['ldy'], False), expr=ex, an=AN['up'] if bw[4] else AN['up2']))
+        if j == 0:
+            h = p.pt_b((34, 12)); p.place_a(lp(p.a[-1], AN['chest']), (h[0] + AN['kx'], 0))
+        p.hand('a', 'an', 'b', AN['neck'], bend=-1, label='round head and arm'); clasp_far(p)
+        if j >= 2: grip_pt(p, 'b', 'af', 'a', lambda fr: lp(fr, (31, 44)), label='pushes the hip')
+    for k in AN['strain_k']:   # above his trapped fist, in open space (fx never on a body)
+        fb = p.b[k]; h = hand_pt(fb, fb['an']); x, y = CT.to_pair(fb, h, 'A', (0, 0))
+        BFX.setdefault('Anaconda', {}).setdefault(k, []).append(('strain', (round(x) + AN['strain'][0] - 1, round(y) + AN['strain'][1] - 1)))
+    HOLD['Anaconda'] = AN['hold']
+    SPOT['Anaconda'] = ('FrontHeadlock', 'top', FHLAY, 'plain')
+    XPAIR['Anaconda'] = {'throwerOverFrames': [0, 1, 2]}
+    return p.a, p.b, AN['act'], 'Anaconda', {3: [('puff', (24, 62))]}
+
+
+AN = dict(deep=(32, 22), under=(36, 30), neck=(36, 20), sit=4, ldy=15, hx=8, chest=(37, 30), kx=7,
+          up=band(-100, -125), up2=band(-95, -120),
+          seq=[('a1', 'pain'), ('a2', 'pain'), ('a3', 'pain'), ('a2', 'pain'), ('a3', 'pain'), ('a2', 'pain')],
+          a1=(4, 6, 6, 9, True), a2=(5, 8, 7, 11, True), a3=(6, 10, 8, 13, False), act=8, hold=[9, 10, 11], strain_k=[8, 10], strain=(0, -6))
+SUBS['Anaconda'] = anaconda; INTENT['Anaconda'] = anaconda.__doc__
+
 
 if __name__ == '__main__':
     for r in sys.argv[1:] or list(SUBS): print(*emit(r))

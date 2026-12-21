@@ -24,4 +24,6 @@ for r in "$@"; do
   python3 -I /mnt/project-files/hex-sprites/tools/pp.py production/source/characters/anim/male $E $W /tmp/bx/sub$r --cell 150 --x0 62 --top 16 >/dev/null 2>&1 || echo PREVIEWFAIL $r
   python3 tools/widen.py $E $W >/dev/null || echo WIDENFAIL $r
   for s in $E $W; do python3 tools/rotseat.py $s >/dev/null; python3 tools/rotseat.py --check $s >/dev/null || echo "ROTSEAT CHECK FAILED $s"; done
+  # front chokes (2026-12-21): gi cloth painted over the user's face on some lowered-head frames
+  case $r in FrontChoke|Guillotine|Anaconda) python3 tools/giface_clear.py $E >/dev/null;; esac
 done
