@@ -2776,7 +2776,8 @@
       ],
       "bottomOver": true,
       "bottomUpperOverFrom": 4,
-      "bottomUpperOverRow": 50
+      "bottomUpperOverRow": 50,
+      "bottomUpperOverCol": 13
     },
     "position": "Guard",
     "holdFrames": [

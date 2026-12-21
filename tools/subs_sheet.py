@@ -623,7 +623,7 @@ def trianglechoke():
     for k in (9, 12):
         strain(p, 'TriangleChoke', TR['strain'], [k], who='a')
     HOLD['TriangleChoke'] = [10, 11, 12]
-    SPOT['TriangleChoke'] = ('Guard', 'bottom', GLAY, {'bottomOver': True, 'bottomUpperOverFrom': 4, 'bottomUpperOverRow': T3['urow']})
+    SPOT['TriangleChoke'] = ('Guard', 'bottom', GLAY, {'bottomOver': True, 'bottomUpperOverFrom': 4, 'bottomUpperOverRow': T3['urow'], 'bottomUpperOverCol': T3['ucol']})
     return p.a, p.b, 9, 'Triangle Choke', {}
 
 
@@ -699,7 +699,7 @@ def trianglechoke2():
         n = his(T2['neck']); x, y = CT.to_local(p.a[k], (n[0] + T2['strain'][0], n[1] + T2['strain'][1]), 'A', (0, 0))
         BFX.setdefault('TriangleChoke', {}).setdefault(k, [])
     HOLD['TriangleChoke'] = [11, 12, 13]
-    SPOT['TriangleChoke'] = ('Guard', 'bottom', GLAY, {'bottomOver': True, 'bottomUpperOverFrom': 4, 'bottomUpperOverRow': T3['urow']})
+    SPOT['TriangleChoke'] = ('Guard', 'bottom', GLAY, {'bottomOver': True, 'bottomUpperOverFrom': 4, 'bottomUpperOverRow': T3['urow'], 'bottomUpperOverCol': T3['ucol']})
     return p.a, p.b, 10, 'Triangle Choke', {}
 
 
@@ -777,14 +777,14 @@ def trianglechoke3():
     for k in (10, 12):
         strain(p, 'TriangleChoke', (T3['nape'][0] + T3['strain'][0], T3['nape'][1] + T3['strain'][1]), [k], who='a')
     HOLD['TriangleChoke'] = [11, 12, 13]
-    SPOT['TriangleChoke'] = ('Guard', 'bottom', GLAY, {'bottomOver': True, 'bottomUpperOverFrom': 4, 'bottomUpperOverRow': T3['urow']})
+    SPOT['TriangleChoke'] = ('Guard', 'bottom', GLAY, {'bottomOver': True, 'bottomUpperOverFrom': 4, 'bottomUpperOverRow': T3['urow'], 'bottomUpperOverCol': T3['ucol']})
     return p.a, p.b, 10, 'Triangle Choke', {}
 
 
 # his bow per key (body bob, head bob, arms bob, head lean); her legs as pair offsets from the nape of his neck
 T3 = dict(k2=(1, 2, 1, 3), k3=(2, 6, 3, 7), k4=(2, 9, 4, 9), k45=(2, 12, 5, 10), k5=(2, 14, 5, 11),
           k6=(2, 16, 5, 12), k7=(2, 17, 5, 12),
-          k8=(2, 16, 4, 12), k9=(2, 18, 6, 12), slide=-8, upk=(39, 41), up=(46, 39), tie=(30, 10), face=(37, 14), nape=(28, 20), hx=3, ry=0, sq=1, hold=(38, 28), pull=(38, 32), abend=0, urow=50,
+          k8=(2, 16, 4, 12), k9=(2, 18, 6, 12), slide=-8, upk=(39, 41), up=(46, 39), tie=(30, 10), face=(37, 14), nape=(28, 20), hx=3, ry=0, sq=1, hold=(38, 28), pull=(38, 32), abend=0, urow=50, ucol=13,
           base=(27, 24), kick=((4, -7), (5, -15), 'pointUL'),
           chop=((2, -4), (-5, -2), 'pointUL'), near=((1, -3), (-6, 0), 'pointUL'), far=((-4, -5), (-11, 2), 'pointDL'),
           knee_b=(42, 50), tap_b=(40, 53), strain=(-2, -16))
