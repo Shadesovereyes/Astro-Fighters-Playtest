@@ -926,6 +926,26 @@ def his_hands(p, off=(0, 0)):
     grip(p, 'b', 'an', 'a', 'an', off=off, label='pulls at the wrist'); grip(p, 'b', 'af', 'a', 'an', off=(off[0] + 1, off[1] + 1), label='pulls at the wrist 2')
 
 
+def headlock(p, nk):
+    """v1.1 (Christopher 2026-12-21 17:37 ET: "rework front choke so that the head is captured in the choke"): his head
+    clamped under the user's near armpit, face buried in the user's chest; the near arm wraps over the top of his head
+    (elbow at the back of his skull) and the forearm hooks down behind his head to the back of the neck; the far hand
+    comes under his chin to clasp it (head and neck inside the arm). nk = (dx, dy) of the back of his skull from the user's
+    shoulder (pair space)."""
+    fa, fb = p.a[-1], p.b[-1]
+    sh = lambda: CT.to_pair(dict(fa, bob=(0, 0, 0)), CT.shoulder(fa), 'A', p.oa)
+    crown = lambda: p.pt_b(lp(fb, FC['crown']))
+    b = list(fb['bob']); b[1] += round(sh()[1] + nk[1] - crown()[1]); fb['bob'] = tuple(b)   # his head height under the armpit
+    p.place_a(CT.shoulder(fa), (crown()[0] - nk[0], 0))
+    S, C = sh(), crown()
+    hb = fb['bob'][1] - fb['bob'][0]
+    N = p.pt_b(lp(fb, FC['nape'])); N = (N[0], N[1] + (hb if FC['nape'][1] >= 21 else 0))
+    E = (C[0] + FC['elb'][0], C[1] + FC['elb'][1])
+    fa['an'] = {'construction': 'band', 'angle': CT._ang(E[0] - S[0], E[1] - S[1]), 'elbow': {'at': 8, 'angle': CT._ang(N[0] - E[0], N[1] - E[1])}}
+    T = p.pt_b(lp(fb, FC['throat'])); T = (T[0], T[1] + hb)
+    p.hand('a', 'af', 'b', CT.to_local(fb, (T[0], T[1]), 'B', p.ob), bend=1, label='far hand under the chin')
+
+
 PDX['FrontChoke'] = FH3['pdx']
 
 
@@ -935,7 +955,10 @@ def frontchoke():
     hand clasps it (gable grip under the chin). He sits up tall and pulls: the man's head and chest are dragged up off
     the mat into the user's chest, his hands clawing at the wrist. IMPACT: the user sits back on his heels and cranks
     the forearm up into the throat (shoulders back, elbows in); strain in open space above the man's neck. Hold: squeeze
-    pulses, the man pulling at the wrist."""
+    pulses, the man pulling at the wrist.
+    v1.1 (Christopher 2026-12-21 17:37 ET "rework front choke so that the head is captured in the choke"): from frame 2
+    headlock(): his head clamped under the near armpit, face into the user's chest, the near arm over the top of his
+    head and the forearm down behind it to the back of his neck, the far hand under his chin; his hands off the wrist."""
     p = Pair('FrontChoke')
     up = lambda k, dl=0, db=0, **o: F(GTOP(k), lean=(0, FC['lean'] + dl), bob=tuple(v + db for v in GTOP(k)['bob']), **o)
     bow = lambda k, key, **o: F(GTOP(k), bob=tuple(a + b for a, b in zip(GTOP(k)['bob'], FC[key][:3])), lean=(0, FC[key][3]), expr='pain', **o)
@@ -944,9 +967,7 @@ def frontchoke():
     p.add(FHTOP(root=(FC['in'], 0)), FHBOT()); wrap(p, THROAT_FH)
     # 2 up on his knees, pulls the head up: he is bent over on his knees, head at the user's chest
     for j, (key, dl, db, hands) in enumerate(FC['seq']):
-        p.add(up(j % 4, dl, db), bow(j % 4, key)); f = p.pt_b(lp(p.b[-1], FC['face'])); p.place_a(lp(p.a[-1], FC['chest']), (f[0] - FC['fx'], 0))
-        wrap(p, FC['throat']); 
-        if hands: his_hands(p)
+        p.add(up(j % 4, dl, db), bow(j % 4, key)); headlock(p, FC['nk'][key])
     for k in FC['strain_k']:
         strain(p, 'FrontChoke', FC['strain'], [k])
     HOLD['FrontChoke'] = FC['hold']
@@ -956,9 +977,10 @@ def frontchoke():
 
 
 # his bow per frame (body bob, head bob, arms bob, lean); user: kneeling lean; his face placed at the user's chest
-FC = dict(lean=1, **{'in': 8}, chest=(36, 31), face=(38, 16), fx=4, fy=0, throat=(37, 21),
+FC = dict(lean=1, **{'in': 8}, chest=(36, 31), face=(38, 16), fx=-4, fy=0, throat=(37, 21),
           seq=[('b1', 10, 4, False), ('b2', 0, 0, False), ('b3', -1, 0, True), ('b4', -2, -3, True), ('b3', -1, -1, True), ('b4', -2, -3, True), ('b3', -1, -1, True)],
-          b1=(2, 22, 8, 14), b2=(2, 18, 6, 13), b3=(2, 11, 4, 9), b4=(2, 7, 3, 7), act=5, hold=[6, 7, 8], strain_k=[5, 7], strain=(30, 10))
+          b1=(2, 22, 8, 14), b2=(2, 18, 6, 13), b3=(2, 11, 4, 9), b4=(2, 7, 3, 7), act=5, crown=(30, 9), nape=(30, 19), elb=(0, -1),
+          nk=dict(b1=(9, 4), b2=(9, 4), b3=(8, 4), b4=(8, 3)), hold=[6, 7, 8], strain_k=[5, 7], strain=(30, 10))
 SUBS['FrontChoke'] = frontchoke; INTENT['FrontChoke'] = frontchoke.__doc__
 
 

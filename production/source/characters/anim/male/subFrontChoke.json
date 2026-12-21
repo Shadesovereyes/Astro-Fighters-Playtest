@@ -180,15 +180,15 @@
         0
       ],
       [
-        10,
+        13,
         0
       ],
       [
-        7,
+        11,
         0
       ],
       [
-        5,
+        6,
         0
       ],
       [
@@ -218,15 +218,15 @@
         0
       ],
       [
-        -10,
+        -13,
         0
       ],
       [
-        -7,
+        -11,
         0
       ],
       [
-        -5,
+        -6,
         0
       ],
       [
@@ -1595,58 +1595,58 @@
       },
       {
         "construction": "band",
-        "angle": -49,
+        "angle": -72,
         "elbow": {
           "at": 8,
-          "angle": -49
+          "angle": 0
         }
       },
       {
         "construction": "band",
-        "angle": -52,
+        "angle": -72,
         "elbow": {
           "at": 8,
-          "angle": -52
+          "angle": 0
         }
       },
       {
         "construction": "band",
-        "angle": -57,
+        "angle": -69,
         "elbow": {
           "at": 8,
-          "angle": -57
+          "angle": 0
         }
       },
       {
         "construction": "band",
-        "angle": -87,
+        "angle": -76,
         "elbow": {
           "at": 8,
-          "angle": -20
+          "angle": 0
         }
       },
       {
         "construction": "band",
-        "angle": -53,
+        "angle": -69,
         "elbow": {
           "at": 8,
-          "angle": -53
+          "angle": 0
         }
       },
       {
         "construction": "band",
-        "angle": -87,
+        "angle": -76,
         "elbow": {
           "at": 8,
-          "angle": -20
+          "angle": 0
         }
       },
       {
         "construction": "band",
-        "angle": -54,
+        "angle": -69,
         "elbow": {
           "at": 8,
-          "angle": -54
+          "angle": 0
         }
       }
     ],
@@ -1669,58 +1669,58 @@
       },
       {
         "construction": "band",
-        "angle": -43,
+        "angle": -4,
         "elbow": {
           "at": 8,
-          "angle": -43
+          "angle": -4
         }
       },
       {
         "construction": "band",
-        "angle": -46,
+        "angle": -4,
         "elbow": {
           "at": 8,
-          "angle": -46
+          "angle": -4
         }
       },
       {
         "construction": "band",
-        "angle": -51,
+        "angle": -2,
         "elbow": {
           "at": 8,
-          "angle": -51
+          "angle": -2
         }
       },
       {
         "construction": "band",
-        "angle": -81,
+        "angle": -2,
         "elbow": {
           "at": 8,
-          "angle": -14
+          "angle": -2
         }
       },
       {
         "construction": "band",
-        "angle": -47,
+        "angle": -2,
         "elbow": {
           "at": 8,
-          "angle": -47
+          "angle": -2
         }
       },
       {
         "construction": "band",
-        "angle": -81,
+        "angle": -2,
         "elbow": {
           "at": 8,
-          "angle": -14
+          "angle": -2
         }
       },
       {
         "construction": "band",
-        "angle": -48,
+        "angle": -2,
         "elbow": {
           "at": 8,
-          "angle": -48
+          "angle": -2
         }
       }
     ],
