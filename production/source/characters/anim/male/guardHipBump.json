@@ -903,26 +903,26 @@
       },
       {
         "construction": "band",
-        "angle": -85,
+        "angle": -60,
         "elbow": {
           "at": 8,
-          "angle": -30
+          "angle": -110
         }
       },
       {
         "construction": "band",
-        "angle": -85,
+        "angle": -60,
         "elbow": {
           "at": 8,
-          "angle": -30
+          "angle": -110
         }
       },
       {
         "construction": "band",
-        "angle": -85,
+        "angle": -60,
         "elbow": {
           "at": 8,
-          "angle": -30
+          "angle": -110
         }
       },
       {

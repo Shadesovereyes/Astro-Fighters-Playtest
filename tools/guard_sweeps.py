@@ -24,10 +24,10 @@ def HipBump():
     (impact 4): the top is knocked back over his heels, tips onto his back and the sweeper follows him over into Mount."""
     T, B, sw = tail(); t0, b0 = T[0], B[0]; mt = fr(MT)
     post = band(40, 20)            # far hand posted behind him on the mat (straight arm)
-    over = band(-85, -30)        # near arm reaching over the top's near shoulder
+    over = band(-60, -110)        # near arm reaching over the top's near shoulder
     sit = lambda **k: seat(**k)
     knee = lambda **k: F(mt, **{**dict(rot=(0, 0, 0, True), ln='kneel-near', lf='kneel-far'), **k})
-    hit = F(t0, lean=(-5, -6), an=band(-40, -20), af=band(60, 30), expr='pain')   # whole body tipped back from the knees   # knocked back, arms flung
+    hit = F(t0, lean=(-5, -6), an=band(-40, -70), af=band(60, 30), expr='pain')   # whole body tipped back from the knees   # knocked back, arms flung
     TT = [t0] * 4 + [hit, hit] + T[4:]
     BB = [b0,
           F(b0, ln='shield-near', lf='lying-far', af=band(30, 10), an=band(-60, -90), root=(-1, 0), expr='squint'),  # 1 opens, elbow down
@@ -102,6 +102,14 @@ def run(name):
     if not getattr(ROWS[name], 'mirrored', False):
         tot = sum(b['root'][0] for b in B); B[-4] = F(B[-4], root=(B[-4]['root'][0] + 9 - tot, 0))   # end on the Mount spot (scissor net 9 px)
     n = len(T); assert n == len(B), (n, len(B))
+    # elbow check: a band's forearm may only fold toward the front of the arm (elbow angle <= shoulder angle in band
+    # degrees); a larger elbow angle bends the elbow backwards
+    for who, L in (('top', T), ('sweeper', B)):
+        for k, f in enumerate(L):
+            for side in ('an', 'af'):
+                a = f[side]
+                if isinstance(a, dict) and a.get('construction') == 'band' and a['elbow']['angle'] > a['angle']:
+                    print(f'ELBOW {name} {who} frame {k} {side}: band({a["angle"]}, {a["elbow"]["angle"]}) bends backwards', file=sys.stderr)
     e = [{'frame': i, 'type': 'startup' if i < IMPACT else 'active' if i == IMPACT else 'recovery'} for i in range(n)]
     e[IMPACT].update({'move': label, 'damage': 'none', 'effect': 'sweep: the guard player ends Mounting (top), the swept fighter Mounted (bottom)', 'impactHold': 2})
     ev = {'rule': f'per-frame gameplay data per facing; frame {IMPACT} is the impact, held on frame {IMPACT + 1}', 'E': e, 'W': copy.deepcopy(e)}
