@@ -50,33 +50,32 @@ def seat(**k):
 
 @row
 def Butterfly():
-    """Butterfly Sweep: opens the guard and sits up with both feet hooked inside the top's thighs, underhooks the near
-    arm, falls back to his side and lifts the hook (impact 5): the top's hips go up, he dives over the sweeper's head
-    (quarter turns: pitched forward, inverted) and lands on his back beyond it; the sweeper turns after him and comes up
-    astride, so the pair ends in Mount facing the other way (mirrored: the testbed re-faces the pair after the clip)."""
-    T, B, sw = tail(); t0, b0 = T[0], B[0]; mb, mt = fr(MB), fr(MT)
-    lift = F(t0, lean=(5, 9), an=band(-15, -30), af=band(-10, -25), expr='pain')       # hips up on the hook, pitched over
+    """Butterfly Sweep: sits up with both feet hooked inside the top's thighs (1), underhooks the near arm with the head
+    on his chest (2), falls back to his side pulling him forward (3), lifts the near hook (impact 4): the top's knee and
+    hips come off the mat, he dives over the sweeper's head (quarter turns: pitched forward, inverted) and lands on his
+    back beyond it; the sweeper sits up facing him and comes up astride, so the pair ends in Mount facing the other way
+    (mirrored: the testbed re-faces the pair after the clip)."""
+    T, B, sw = tail(); t0, b0 = T[0], B[0]
+    dive = F(t0, rot=(90, 2, 2, False), an=band(-30, -60), af=band(-20, -50), expr='pain')   # hips hooked up: pitched over, hands reaching to post
     land = lambda k, **o: F(fr(MB, k), **{**dict(rot=(90, 0, 15, False), flip=True), **o})
-    TT = [t0] * 5 + [lift, lift,
-          F(t0, rot=(90, 2, 4, False), an=band(-160, -170), af=band(-150, -160), root=(8, 0), expr='pain'),   # 7 dives over the hook
-          F(t0, rot=(180, 0, 2, False), an=band(-170, -175), af=band(-160, -170), root=(10, 0), expr='pain'),  # 8 inverted over his head
-          land(0, an=band(-120, -150), af=band(-110, -140), root=(8, 0), expr='pain'),                         # 9 lands on his back, head E
-          land(0, an=band(-90, -150), af=band(-80, -140), expr='pain'), land(0), land(0), land(1), land(2)]
-    hook = lambda **k: seat(**k)
+    TT = [t0] * 4 + [F(dive, root=(4, 0)), dive,
+          F(t0, rot=(180, 0, 2, False), an=band(-170, -175), af=band(-160, -170), root=(10, 0), expr='pain'),  # 6 inverted over his head
+          land(0, an=band(-120, -150), af=band(-110, -140), root=(10, 0), expr='pain'),                        # 7 lands on his back, head E
+          land(0, an=band(-90, -150), af=band(-80, -140), expr='pain'), land(0), land(0), land(0), land(0), land(1), land(2)]
     up = lambda k, **o: F(fr(MT, k), **{**dict(flip=True), **o})
     BB = [b0,
-          F(b0, ln='shield-near', lf='lying-far', root=(-1, 0), expr='squint'),                                  # 1 opens the guard
-          hook(lean=(1, 2), an=band(-95, -120), af=band(-80, -100), root=(-6, 0), expr='squint'),              # 2 sits up: hooks in, underhook
-          hook(lean=(2, 4), an=band(-100, -130), af=band(-85, -110), expr='squint'),                           # 3 chest to chest
-          F(b0, ln='hook-near', lf='lying-far', an=band(-50, -80), af=band(-40, -70), root=(7, 0), expr='squint'),   # 4 falls back to his side
-          F(b0, ln='kick-near', lf='flat-near', an=band(-20, -40), af=band(-14, -30), expr='squint'),            # 5 IMPACT: hook lifts
-          F(b0, ln='kick-near', lf='flat-near', an=band(-20, -40), af=band(-14, -30), expr='squint'),            # 6 held
-          F(b0, ln='kick-near', lf='swing-far', an=band(-60, -100), af=band(-50, -90), expr='squint'),           # 7 hook throws him over
-          F(b0, ln='lying-near', lf='lying-far', an=band(-90, -140), af=band(-80, -130)),                        # 8 watches him go over
-          up(0, bob=(10, 10, 10), lean=(2, 4), root=(-12, 0), expr='squint'),                                   # 9 turns after him onto the knees
-          up(0, root=(-8, 0)), up(0), up(0), up(1), up(2)]
-    return TT, BB, 5, sw, 'Butterfly Sweep'
-Butterfly.mirrored = True; Butterfly.swap = 9; Butterfly.star = (22, 40)
+          seat(lean=(1, 2), an=band(-80, -110), af=band(-70, -100), root=(-6, 0), expr='squint'),              # 1 sits up, hooks in
+          seat(lean=(3, 5), an=band(-60, -110), af=band(-80, -110), expr='squint'),                            # 2 underhook, head on his chest
+          F(b0, ln='hook-near', lf='lying-far', an=band(-50, -80), af=band(-40, -70), root=(6, 0), expr='squint'),   # 3 falls back, pulls him in
+          F(b0, ln='kick-near', lf='flat-near', an=band(-20, -40), af=band(-14, -30), expr='squint'),            # 4 IMPACT: hook lifts his hips
+          F(b0, ln='kick-near', lf='flat-near', an=band(-20, -40), af=band(-14, -30), expr='squint'),            # 5 held
+          F(b0, ln='kick-near', lf='swing-far', an=band(-60, -100), af=band(-50, -90), expr='squint'),           # 6 hook throws him over
+          F(b0, ln='lying-near', lf='lying-far', an=band(-90, -140), af=band(-80, -130)),                        # 7 he lands beyond the head
+          seat(flip=True, lean=(2, 3), an=band(-80, -110), af=band(-70, -100), root=(-12, 0), expr='squint'),  # 8 sits up facing him
+          up(0, bob=(8, 8, 8), lean=(2, 4), root=(-8, 0), expr='squint'),                                       # 9 comes up onto the knees
+          up(0), up(0), up(0), up(1), up(2)]
+    return TT, BB, 4, sw, 'Butterfly Sweep'
+Butterfly.mirrored = True; Butterfly.swap = 7; Butterfly.star = (44, 58)
 
 @row
 def Flower():
@@ -118,7 +117,7 @@ def run(name):
     lay2 = ['swept (now bottom) far-arm, body, clothing, hair, eyes', 'sweeper (now top) far-arm, body, clothing, hair, eyes', 'swept arms', 'sweeper arms']
     pair = {'rule': f'paired Guard sweep ({label}): the guard player (W) sweeps the fighter in the guard (E); from frame {swap} the roles swap and the pair ends in Mount with the sweeper on top',
             'partnerDx': 12, 'layering': lay, 'mountLayering': {'fromFrame': 0, 'order': lay, 'bottomOver': True, 'topSwapFrom': swap, 'orderFromSwap': lay2}}
-    BT = withx(GT); BT['legs']['poses'] += poses(MB, 'lying-near', 'lying-far')
+    BT = withx(GT); BT['legs']['poses'] += poses(MB, 'lying-near', 'lying-far') + [P('lifted-near', 33, 50, 42, 47, 36, 55, 'levelL')]
     BB = withx(GB); BB['legs']['poses'] += poses(MT, 'kneel-near', 'kneel-far') + sw
     st, hit = 'guard' + name, 'guard' + name + 'Hit'
     # fx follow the top's own frames: star on the impact + hold, speed lines while he turns, dust on the frame he lands
