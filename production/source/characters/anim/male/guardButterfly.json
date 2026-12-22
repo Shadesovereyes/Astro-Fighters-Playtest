@@ -17,7 +17,7 @@
       "frameShift": 0
     }
   },
-  "intent": "Butterfly Sweep: opens the guard and sits up with both feet hooked inside the top's thighs, underhooks the near arm and grips the far sleeve, falls to his side and lifts the hook (impact 5): the top's hips go up and he is thrown over, a quarter turn onto his back; the sweeper follows him over into Mount.",
+  "intent": "Butterfly Sweep: opens the guard and sits up with both feet hooked inside the top's thighs, underhooks the near arm, falls back to his side and lifts the hook (impact 5): the top's hips go up, he dives over the sweeper's head (quarter turns: pitched forward, inverted) and lands on his back beyond it; the sweeper turns after him and comes up astride, so the pair ends in Mount facing the other way (mirrored: the testbed re-faces the pair after the clip).",
   "units": "Pixels in the 64x64 frame of the source direction. x grows toward the facing (E). Rows grow downward.",
   "palette": {
     "L": "#f6a35b",
@@ -100,7 +100,15 @@
       "brown-eyes",
       "purple-eyes"
     ],
-    "pending": []
+    "pending": [],
+    "noLagFrames": [
+      2,
+      3,
+      4,
+      5,
+      9,
+      10
+    ]
   },
   "bob": {
     "rule": "a slow breath",
@@ -114,8 +122,8 @@
       0,
       0,
       0,
-      12,
-      11,
+      10,
+      10,
       10,
       10,
       10,
@@ -131,8 +139,8 @@
       0,
       0,
       0,
-      12,
-      11,
+      10,
+      10,
       10,
       10,
       10,
@@ -148,8 +156,8 @@
       0,
       0,
       0,
-      12,
-      12,
+      10,
+      11,
       11,
       11,
       10,
@@ -170,7 +178,7 @@
         0,
         0,
         0,
-        -1,
+        2,
         0,
         0,
         0,
@@ -187,7 +195,7 @@
         0,
         0,
         0,
-        2,
+        4,
         4,
         4,
         4,
@@ -216,7 +224,7 @@
         0
       ],
       [
-        6,
+        7,
         0
       ],
       [
@@ -236,15 +244,15 @@
         0
       ],
       [
-        3,
+        -12,
         0
       ],
       [
-        4,
+        -8,
         0
       ],
       [
-        3,
+        0,
         0
       ],
       [
@@ -278,7 +286,7 @@
         0
       ],
       [
-        -6,
+        -7,
         0
       ],
       [
@@ -298,15 +306,15 @@
         0
       ],
       [
-        -3,
+        12,
         0
       ],
       [
-        -4,
+        8,
         0
       ],
       [
-        -3,
+        0,
         0
       ],
       [
@@ -803,10 +811,10 @@
         "hipX": 30,
         "hipRow": 40,
         "kneeX": 40,
-        "kneeRow": 42,
+        "kneeRow": 40,
         "ankle": [
-          51,
-          45
+          50,
+          37
         ],
         "foot": "pointDR"
       },
@@ -846,8 +854,8 @@
       12,
       12,
       12,
-      12,
-      13,
+      4,
+      8,
       8,
       8,
       8,
@@ -862,9 +870,9 @@
       5,
       17,
       17,
+      15,
       5,
-      5,
-      14,
+      9,
       9,
       9,
       9,
@@ -949,31 +957,31 @@
         "angle": -60,
         "elbow": {
           "at": 8,
-          "angle": -110
+          "angle": -100
         }
       },
       {
         "construction": "band",
-        "angle": -60,
+        "angle": -90,
         "elbow": {
           "at": 8,
-          "angle": -110
+          "angle": -140
         }
       },
       {
         "construction": "band",
-        "angle": -60,
+        "angle": -15,
         "elbow": {
           "at": 8,
-          "angle": -90
+          "angle": -150
         }
       },
       {
         "construction": "band",
-        "angle": -40,
+        "angle": -15,
         "elbow": {
           "at": 8,
-          "angle": -120
+          "angle": -150
         }
       },
       {
@@ -1068,34 +1076,34 @@
       },
       {
         "construction": "band",
-        "angle": -54,
-        "elbow": {
-          "at": 8,
-          "angle": -100
-        }
-      },
-      {
-        "construction": "band",
-        "angle": -54,
-        "elbow": {
-          "at": 8,
-          "angle": -100
-        }
-      },
-      {
-        "construction": "band",
-        "angle": -54,
-        "elbow": {
-          "at": 8,
-          "angle": -84
-        }
-      },
-      {
-        "construction": "band",
         "angle": -50,
         "elbow": {
           "at": 8,
           "angle": -90
+        }
+      },
+      {
+        "construction": "band",
+        "angle": -80,
+        "elbow": {
+          "at": 8,
+          "angle": -130
+        }
+      },
+      {
+        "construction": "band",
+        "angle": -40,
+        "elbow": {
+          "at": 8,
+          "angle": -25
+        }
+      },
+      {
+        "construction": "band",
+        "angle": -40,
+        "elbow": {
+          "at": 8,
+          "angle": -25
         }
       },
       {
@@ -1950,7 +1958,7 @@
       true,
       true,
       true,
-      true,
+      false,
       false,
       false,
       false,
@@ -1983,7 +1991,7 @@
     }
   },
   "pair": {
-    "rule": "paired Guard sweep (Butterfly Sweep): the guard player (W) sweeps the fighter in the guard (E); from frame 8 the roles swap and the pair ends in Mount with the sweeper on top",
+    "rule": "paired Guard sweep (Butterfly Sweep): the guard player (W) sweeps the fighter in the guard (E); from frame 9 the roles swap and the pair ends in Mount with the sweeper on top",
     "partnerDx": 12,
     "layering": [
       "guardBottom far-arm",
@@ -2002,7 +2010,7 @@
         "guardBottom arms"
       ],
       "bottomOver": true,
-      "topSwapFrom": 8,
+      "topSwapFrom": 9,
       "orderFromSwap": [
         "swept (now bottom) far-arm, body, clothing, hair, eyes",
         "sweeper (now top) far-arm, body, clothing, hair, eyes",
@@ -2096,9 +2104,9 @@
         "squint",
         "squint",
         "squint",
+        "squint",
         null,
-        null,
-        null,
+        "squint",
         null,
         null,
         null,
@@ -2342,5 +2350,22 @@
         "type": "recovery"
       }
     ]
-  }
+  },
+  "faceFlip": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+  ]
 }

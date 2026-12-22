@@ -100,7 +100,11 @@
       "brown-eyes",
       "purple-eyes"
     ],
-    "pending": []
+    "pending": [],
+    "noLagFrames": [
+      9,
+      10
+    ]
   },
   "bob": {
     "rule": "a slow breath",
@@ -803,10 +807,10 @@
         "hipX": 30,
         "hipRow": 40,
         "kneeX": 40,
-        "kneeRow": 42,
+        "kneeRow": 40,
         "ankle": [
-          51,
-          45
+          50,
+          37
         ],
         "foot": "pointDR"
       },

@@ -100,7 +100,11 @@
       "brown-eyes",
       "purple-eyes"
     ],
-    "pending": []
+    "pending": [],
+    "noLagFrames": [
+      6,
+      7
+    ]
   },
   "bob": {
     "rule": "a slow breath",
@@ -158,8 +162,8 @@
         0,
         0,
         0,
-        -1,
-        -1,
+        -2,
+        -2,
         -2,
         0,
         0,
@@ -173,8 +177,8 @@
         1,
         1,
         1,
-        -4,
-        -4,
+        -6,
+        -6,
         -7,
         0,
         0,
@@ -754,18 +758,18 @@
       },
       {
         "construction": "band",
-        "angle": -70,
+        "angle": -100,
         "elbow": {
           "at": 8,
-          "angle": -100
+          "angle": -130
         }
       },
       {
         "construction": "band",
-        "angle": -70,
+        "angle": -100,
         "elbow": {
           "at": 8,
-          "angle": -100
+          "angle": -130
         }
       },
       {
@@ -860,18 +864,18 @@
       },
       {
         "construction": "band",
-        "angle": -66,
+        "angle": -96,
         "elbow": {
           "at": 8,
-          "angle": -96
+          "angle": -126
         }
       },
       {
         "construction": "band",
-        "angle": -66,
+        "angle": -96,
         "elbow": {
           "at": 8,
-          "angle": -96
+          "angle": -126
         }
       },
       {

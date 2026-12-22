@@ -7,6 +7,7 @@ import sys, copy
 sys.path.insert(0, '/home/user/astro-fighters-playtest/tools')
 from guardmoves import *
 from guardmoves import scissor
+from throws_sheet import flips
 
 ROWS = {}
 def row(f): ROWS[f.__name__] = f; return f
@@ -22,7 +23,7 @@ def HipBump():
     bumps the hips into his chest (impact 3); he tips back over his heels, the sweeper follows him over into Mount."""
     T, B, sw = tail(); t0, b0 = T[0], B[0]; mt = fr(MT)
     post = band(40, 20)            # far hand posted behind him on the mat (straight arm)
-    over = band(-125, -160)        # near arm reaching over the top's near shoulder
+    over = band(-110, -140)        # near arm reaching over the top's near shoulder
     sit = lambda **k: F(mt, rot=(0, 0, 0, True), bob=(12, 12, 12), ln='sit-near', lf='sit-far', **k)
     TT = [t0, t0, t0,
           F(t0, lean=(-2, -6), an=band(-100, -130), af=band(-96, -126), expr='pain'),   # 3 IMPACT: hips bumped into his chest
@@ -30,14 +31,14 @@ def HipBump():
     BB = [b0,
           F(b0, ln='shield-near', lf='lying-far', af=band(30, 10), an=band(-60, -90), root=(-1, 0), expr='squint'),  # 1 opens, posts
           sit(lean=(-3, -3), an=over, af=post, root=(-6, 0), expr='squint'),                                         # 2 sits up on the post
-          sit(lean=(2, 3), an=band(-135, -175), af=post, root=(0, 0), expr='squint'),                                # 3 IMPACT: hips up into him
-          sit(lean=(2, 3), an=band(-135, -175), af=post, expr='squint'),                                             # 4 held
+          sit(lean=(2, 3), an=band(-115, -145), af=post, root=(0, 0), expr='squint'),                                # 3 IMPACT: hips up into him
+          sit(lean=(2, 3), an=band(-115, -145), af=post, expr='squint'),                                             # 4 held
           sit(lean=(3, 5), an=band(-120, -150), af=band(-40, -60), root=(3, 0)),                                     # 5 drives over after him
           sit(lean=(4, 6), an=band(-100, -140), af=band(-60, -90), root=(3, 0)),                                     # 6 follows the fall
           ] + B[6:]
     return TT, BB, 3, sw, 'Hip Bump Sweep'
 
-SW = [P('swing-far', 30, 40, 40, 42, 51, 45, 'pointDR'),          # flower: far leg swung high (lying frame: +x = sky)
+SW = [P('swing-far', 30, 40, 40, 40, 50, 37, 'pointDR'),          # flower: far leg swung high (lying frame: +x = sky)
       P('hook-near', 31, 40, 44, 46, 46, 52, 'pointDR'),          # butterfly: near hook up under his thigh
       P('flat-near', 31, 40, 36, 47, 37, 56, 'pointDL')]
 
@@ -47,20 +48,32 @@ def seat(**k):
 @row
 def Butterfly():
     """Butterfly Sweep: opens the guard and sits up with both feet hooked inside the top's thighs, underhooks the near
-    arm and grips the far sleeve, falls to his side and lifts the hook (impact 5): the top's hips go up and he is thrown
-    over, a quarter turn onto his back; the sweeper follows him over into Mount."""
-    T, B, sw = tail(); t0, b0 = T[0], B[0]
-    lift = F(t0, lean=(4, 8), an=band(-20, -40), af=band(-16, -36), expr='pain')
-    TT = [t0] * 5 + [lift, lift, F(lift, lean=(5, 10))] + T[5:]
-    hook = lambda **k: seat(ln='sit-near', lf='sit-far', **k)
+    arm, falls back to his side and lifts the hook (impact 5): the top's hips go up, he dives over the sweeper's head
+    (quarter turns: pitched forward, inverted) and lands on his back beyond it; the sweeper turns after him and comes up
+    astride, so the pair ends in Mount facing the other way (mirrored: the testbed re-faces the pair after the clip)."""
+    T, B, sw = tail(); t0, b0 = T[0], B[0]; mb, mt = fr(MB), fr(MT)
+    lift = F(t0, lean=(5, 9), an=band(-15, -30), af=band(-10, -25), expr='pain')       # hips up on the hook, pitched over
+    land = lambda k, **o: F(fr(MB, k), **{**dict(rot=(90, 0, 15, False), flip=True), **o})
+    TT = [t0] * 5 + [lift, lift,
+          F(t0, rot=(90, 2, 4, False), an=band(-160, -170), af=band(-150, -160), root=(8, 0), expr='pain'),   # 7 dives over the hook
+          F(t0, rot=(180, 0, 2, False), an=band(-170, -175), af=band(-160, -170), root=(10, 0), expr='pain'),  # 8 inverted over his head
+          land(0, an=band(-120, -150), af=band(-110, -140), root=(8, 0), expr='pain'),                         # 9 lands on his back, head E
+          land(0, an=band(-90, -150), af=band(-80, -140), expr='pain'), land(0), land(0), land(1), land(2)]
+    hook = lambda **k: seat(**k)
+    up = lambda k, **o: F(fr(MT, k), **{**dict(flip=True), **o})
     BB = [b0,
-          F(b0, ln='shield-near', lf='lying-far', root=(-1, 0), expr='squint'),                                 # 1 opens the guard
-          hook(lean=(1, 2), an=band(-95, -120), af=band(-80, -100), root=(-6, 0), expr='squint'),             # 2 sits up: hooks in, underhook
-          hook(lean=(2, 4), an=band(-100, -130), af=band(-85, -110), expr='squint'),                          # 3 chest to chest
-          F(b0, ln='hook-near', lf='lying-far', an=band(-50, -80), af=band(-40, -70), root=(6, 0), expr='squint'),  # 4 falls to his side
-          F(b0, ln='kick-near', lf='flat-near', an=band(-20, -40), af=band(-14, -30), expr='squint'),           # 5 IMPACT: hook lifts
-          F(b0, ln='kick-near', lf='flat-near', an=band(-20, -40), af=band(-14, -30), expr='squint')] + B[5:]
+          F(b0, ln='shield-near', lf='lying-far', root=(-1, 0), expr='squint'),                                  # 1 opens the guard
+          hook(lean=(1, 2), an=band(-95, -120), af=band(-80, -100), root=(-6, 0), expr='squint'),              # 2 sits up: hooks in, underhook
+          hook(lean=(2, 4), an=band(-100, -130), af=band(-85, -110), expr='squint'),                           # 3 chest to chest
+          F(b0, ln='hook-near', lf='lying-far', an=band(-50, -80), af=band(-40, -70), root=(7, 0), expr='squint'),   # 4 falls back to his side
+          F(b0, ln='kick-near', lf='flat-near', an=band(-20, -40), af=band(-14, -30), expr='squint'),            # 5 IMPACT: hook lifts
+          F(b0, ln='kick-near', lf='flat-near', an=band(-20, -40), af=band(-14, -30), expr='squint'),            # 6 held
+          F(b0, ln='kick-near', lf='swing-far', an=band(-60, -100), af=band(-50, -90), expr='squint'),           # 7 hook throws him over
+          F(b0, ln='lying-near', lf='lying-far', an=band(-90, -140), af=band(-80, -130)),                        # 8 watches him go over
+          up(0, bob=(10, 10, 10), lean=(2, 4), root=(-12, 0), expr='squint'),                                   # 9 turns after him onto the knees
+          up(0, root=(-8, 0)), up(0), up(0), up(1), up(2)]
     return TT, BB, 5, sw, 'Butterfly Sweep'
+Butterfly.mirrored = True; Butterfly.swap = 9
 
 @row
 def Flower():
@@ -83,12 +96,13 @@ def run(name):
     T, B, IMPACT, sw, label = ROWS[name]()
     sw = sw + SW
     while len(B) < len(T): B.insert(IMPACT + 2, copy.deepcopy(B[IMPACT + 2]))
-    tot = sum(b['root'][0] for b in B); B[-4] = F(B[-4], root=(B[-4]['root'][0] + 9 - tot, 0))   # end on the Mount spot (scissor net 9 px)
+    if not getattr(ROWS[name], 'mirrored', False):
+        tot = sum(b['root'][0] for b in B); B[-4] = F(B[-4], root=(B[-4]['root'][0] + 9 - tot, 0))   # end on the Mount spot (scissor net 9 px)
     n = len(T); assert n == len(B), (n, len(B))
     e = [{'frame': i, 'type': 'startup' if i < IMPACT else 'active' if i == IMPACT else 'recovery'} for i in range(n)]
     e[IMPACT].update({'move': label, 'damage': 'none', 'effect': 'sweep: the guard player ends Mounting (top), the swept fighter Mounted (bottom)', 'impactHold': 2})
     ev = {'rule': f'per-frame gameplay data per facing; frame {IMPACT} is the impact, held on frame {IMPACT + 1}', 'E': e, 'W': copy.deepcopy(e)}
-    swap = IMPACT + 3
+    swap = getattr(ROWS[name], 'swap', IMPACT + 3)
     lay = ['guardBottom far-arm', 'guardTop far-arm, body, clothing, hair, eyes', 'guardBottom body, clothing, hair, eyes', 'guardTop arms', 'guardBottom arms']
     lay2 = ['swept (now bottom) far-arm, body, clothing, hair, eyes', 'sweeper (now top) far-arm, body, clothing, hair, eyes', 'swept arms', 'sweeper arms']
     pair = {'rule': f'paired Guard sweep ({label}): the guard player (W) sweeps the fighter in the guard (E); from frame {swap} the roles swap and the pair ends in Mount with the sweeper on top',
@@ -108,6 +122,11 @@ def run(name):
               events=ev, rmRule='per-frame step (screen px): slides toward the swept fighter as it sits up', rotRule='quarter turns only',
               fx=fxrec(fxB, 'effort strain in open space behind the sweeper on the impact'))
     for s in (t, b): s.pop('approved', None)
+    # hair falls follow with no lag on frames after a body turn (a lying frame's bob would leave them detached)
+    for sp, L in ((t, T), (b, B)):
+        nl = [k for k in range(1, n) if any(L[k]['rot'][0] != L[j]['rot'][0] for j in (k - 1, max(0, k - 2)))]
+        sp.setdefault('overlays', {})['noLagFrames'] = nl
+        flips(sp, L)
     save(t, D + hit + '.json'); save(b, D + st + '.json')
     print(hit, st, n)
 

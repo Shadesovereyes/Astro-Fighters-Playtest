@@ -100,7 +100,13 @@
       "brown-eyes",
       "purple-eyes"
     ],
-    "pending": []
+    "pending": [],
+    "noLagFrames": [
+      7,
+      8,
+      9,
+      10
+    ]
   },
   "bob": {
     "rule": "a slow breath",
@@ -113,7 +119,7 @@
       10,
       10,
       10,
-      0,
+      10,
       0,
       0,
       0,
@@ -130,7 +136,7 @@
       10,
       10,
       10,
-      0,
+      10,
       0,
       0,
       0,
@@ -147,7 +153,7 @@
       11,
       11,
       11,
-      0,
+      11,
       0,
       0,
       0,
@@ -166,9 +172,9 @@
         0,
         0,
         0,
-        4,
-        4,
         5,
+        5,
+        0,
         0,
         0,
         0,
@@ -183,10 +189,10 @@
         1,
         1,
         1,
-        8,
-        8,
-        10,
-        0,
+        9,
+        9,
+        1,
+        1,
         0,
         0,
         0,
@@ -228,15 +234,15 @@
         0
       ],
       [
-        0,
-        0
-      ],
-      [
-        -6,
+        12,
         0
       ],
       [
         6,
+        0
+      ],
+      [
+        20,
         0
       ],
       [
@@ -290,15 +296,15 @@
         0
       ],
       [
-        0,
-        0
-      ],
-      [
-        6,
+        -12,
         0
       ],
       [
         -6,
+        0
+      ],
+      [
+        -20,
         0
       ],
       [
@@ -716,7 +722,7 @@
       4,
       4,
       4,
-      6,
+      4,
       6,
       6,
       6,
@@ -733,7 +739,7 @@
       5,
       5,
       5,
-      7,
+      5,
       7,
       7,
       7,
@@ -800,39 +806,39 @@
       },
       {
         "construction": "band",
-        "angle": -20,
+        "angle": -15,
         "elbow": {
           "at": 8,
-          "angle": -40
+          "angle": -30
         }
       },
       {
         "construction": "band",
-        "angle": -20,
+        "angle": -15,
         "elbow": {
           "at": 8,
-          "angle": -40
+          "angle": -30
         }
       },
       {
         "construction": "band",
-        "angle": -20,
+        "angle": -160,
         "elbow": {
           "at": 8,
-          "angle": -40
+          "angle": -170
         }
       },
       {
         "construction": "band",
-        "angle": -150,
+        "angle": -170,
         "elbow": {
           "at": 8,
-          "angle": -160
+          "angle": -175
         }
       },
       {
         "construction": "band",
-        "angle": -110,
+        "angle": -120,
         "elbow": {
           "at": 8,
           "angle": -150
@@ -848,7 +854,7 @@
       },
       {
         "construction": "band",
-        "angle": -74,
+        "angle": -70,
         "elbow": {
           "at": 8,
           "angle": -150
@@ -922,39 +928,39 @@
       },
       {
         "construction": "band",
-        "angle": -16,
+        "angle": -10,
         "elbow": {
           "at": 8,
-          "angle": -36
+          "angle": -25
         }
       },
       {
         "construction": "band",
-        "angle": -16,
+        "angle": -10,
         "elbow": {
           "at": 8,
-          "angle": -36
+          "angle": -25
         }
       },
       {
         "construction": "band",
-        "angle": -16,
+        "angle": -150,
         "elbow": {
           "at": 8,
-          "angle": -36
+          "angle": -160
         }
       },
       {
         "construction": "band",
-        "angle": -140,
+        "angle": -160,
         "elbow": {
           "at": 8,
-          "angle": -150
+          "angle": -170
         }
       },
       {
         "construction": "band",
-        "angle": -100,
+        "angle": -110,
         "elbow": {
           "at": 8,
           "angle": -140
@@ -970,7 +976,7 @@
       },
       {
         "construction": "band",
-        "angle": -64,
+        "angle": -60,
         "elbow": {
           "at": 8,
           "angle": -140
@@ -1779,7 +1785,7 @@
     }
   },
   "pair": {
-    "rule": "paired Guard sweep (Butterfly Sweep): the guard player (W) sweeps the fighter in the guard (E); from frame 8 the roles swap and the pair ends in Mount with the sweeper on top",
+    "rule": "paired Guard sweep (Butterfly Sweep): the guard player (W) sweeps the fighter in the guard (E); from frame 9 the roles swap and the pair ends in Mount with the sweeper on top",
     "partnerDx": 12,
     "layering": [
       "guardBottom far-arm",
@@ -1798,7 +1804,7 @@
         "guardBottom arms"
       ],
       "bottomOver": true,
-      "topSwapFrom": 8,
+      "topSwapFrom": 9,
       "orderFromSwap": [
         "swept (now bottom) far-arm, body, clothing, hair, eyes",
         "sweeper (now top) far-arm, body, clothing, hair, eyes",
@@ -1892,7 +1898,7 @@
         "pain",
         "pain",
         "pain",
-        "squint",
+        "pain",
         "squint",
         "squint",
         "squint",
@@ -1915,14 +1921,14 @@
       0,
       0,
       0,
-      0,
-      270,
-      270,
-      270,
-      270,
-      270,
-      270,
-      270
+      90,
+      180,
+      90,
+      90,
+      90,
+      90,
+      90,
+      90
     ],
     "dx": [
       0,
@@ -1932,14 +1938,14 @@
       0,
       0,
       0,
+      -2,
       0,
-      10,
-      10,
-      10,
-      10,
-      10,
-      10,
-      10
+      -12,
+      -12,
+      -12,
+      -12,
+      -12,
+      -12
     ],
     "dy": [
       0,
@@ -1949,14 +1955,14 @@
       0,
       0,
       0,
-      0,
-      6,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0
+      4,
+      2,
+      15,
+      15,
+      15,
+      15,
+      15,
+      15
     ],
     "groundSnap": [
       false,
@@ -1968,12 +1974,12 @@
       false,
       false,
       false,
-      true,
-      true,
-      true,
-      true,
-      true,
-      true
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
     ]
   },
   "fx": {
@@ -2108,6 +2114,23 @@
     },
     "top": true
   },
+  "faceFlip": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+  ],
   "cellFit": {
     "rule": "turned frames moved inside the 64 px cell by bodyRotation dx; the root step compensates (tools/cellfit.py)",
     "dx": [
@@ -2118,14 +2141,14 @@
       0,
       0,
       0,
+      -4,
       0,
-      6,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0
+      -12,
+      -12,
+      -12,
+      -12,
+      -12,
+      -12
     ],
     "start": 0
   }
