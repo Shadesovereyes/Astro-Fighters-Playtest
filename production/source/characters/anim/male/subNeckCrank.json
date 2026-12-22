@@ -192,15 +192,15 @@
         0
       ],
       [
-        1,
+        -5,
         0
       ],
       [
-        2,
+        0,
         0
       ],
       [
-        -2,
+        6,
         0
       ],
       [
@@ -230,15 +230,15 @@
         0
       ],
       [
-        -1,
+        5,
         0
       ],
       [
-        -2,
+        0,
         0
       ],
       [
-        2,
+        -6,
         0
       ],
       [
@@ -1619,7 +1619,7 @@
       },
       {
         "construction": "band",
-        "angle": -101,
+        "angle": -90,
         "elbow": {
           "at": 8,
           "angle": 0
@@ -1627,7 +1627,7 @@
       },
       {
         "construction": "band",
-        "angle": -105,
+        "angle": -86,
         "elbow": {
           "at": 8,
           "angle": 0
@@ -1693,18 +1693,18 @@
       },
       {
         "construction": "band",
-        "angle": -69,
+        "angle": -93,
         "elbow": {
           "at": 8,
-          "angle": -131
+          "angle": -93
         }
       },
       {
         "construction": "band",
-        "angle": -58,
+        "angle": -90,
         "elbow": {
           "at": 8,
-          "angle": -135
+          "angle": -90
         }
       },
       {

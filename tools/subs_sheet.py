@@ -1432,13 +1432,13 @@ def neckcrank():
 # (v1.1 stood him upright, so his knees ran into the user's and his arms reached through the user's chest); only the
 # head rises out of the armpit and kinks back at the neck; his hands grab the cranking wrist at his chin
 NC = dict(b1=FC['b1'], b2=FC['b2'], b3=FC['b3'], c1=(2, 8, 4, 9), c2=(2, 7, 4, 9), hands=((-2, 1), (-1, 2)),
-          nk=dict(b1=(9, 4), b2=(9, 4), b3=(8, 4), c1=(15, -2), c2=(15, -3)), chin=(39, 22),
+          nk=dict(b1=(9, 4), b2=(9, 4), b3=(8, 4), c1=(15, 1), c2=(15, 2)), chin=(39, 22),
           # frames 2..: (his key, user lean, user bob, his expr)
           seq=[('b1', 10, 4, 'squint'), ('b2', 0, 0, 'squint'), ('b3', 1, 0, 'squint'), ('c1', -4, 0, 'pain'), ('c2', -5, 0, 'pain'),
                ('b3', 0, 0, 'pain'), ('b2', 0, 0, 'pain')],
-          # v1.1 (Christopher 2026-12-22 13:14 ET "show the neck actually being bent slightly"): on the crank frames the
+          # v1.3 (Christopher 2026-12-22 13:31 ET: head read as tilted up): the crank bends the neck FORWARD (chin to chest, lean.neck +), on the crank frames the
           # head kinks back at the neck (lean.neck, his local -x = toward his back) instead of riding the torso
-          neck=dict(c1=-3, c2=-4),
+          neck=dict(c1=3, c2=4),
           act=5, hold=[5, 6], strain_k=[5, 6], strain=(46, 18))
 SUBS['NeckCrank'] = neckcrank; INTENT['NeckCrank'] = neckcrank.__doc__
 

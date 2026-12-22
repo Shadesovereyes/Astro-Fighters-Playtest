@@ -127,8 +127,8 @@
       33,
       30,
       30,
-      24,
-      22,
+      27,
+      27,
       30,
       30
     ],
@@ -177,8 +177,8 @@
       0,
       0,
       0,
-      -3,
-      -4,
+      3,
+      4,
       0,
       0
     ]
@@ -1362,18 +1362,18 @@
       },
       {
         "construction": "band",
-        "angle": -133,
+        "angle": -84,
         "elbow": {
           "at": 8,
-          "angle": 76
+          "angle": 139
         }
       },
       {
         "construction": "band",
-        "angle": 219,
+        "angle": -73,
         "elbow": {
           "at": 8,
-          "angle": 57
+          "angle": 154
         }
       },
       {
@@ -1436,18 +1436,18 @@
       },
       {
         "construction": "band",
-        "angle": 204,
+        "angle": -85,
         "elbow": {
           "at": 8,
-          "angle": 45
+          "angle": 125
         }
       },
       {
         "construction": "band",
-        "angle": 176,
+        "angle": -69,
         "elbow": {
           "at": 8,
-          "angle": 5
+          "angle": 144
         }
       },
       {
@@ -2536,7 +2536,7 @@
             "pattern": "strain",
             "at": [
               45,
-              41
+              44
             ]
           }
         ]
@@ -2548,7 +2548,7 @@
             "pattern": "strain",
             "at": [
               45,
-              39
+              44
             ]
           }
         ]
