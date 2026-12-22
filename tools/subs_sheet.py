@@ -1418,21 +1418,27 @@ def neckcrank():
         p.add(up(j % 4, dl, db), bow(j % 4, key, ex)); headlock(p, K['nk'][key])
         if key.startswith('c'):
             p.hand('a', 'af', 'b', K['chin'], bend=1, label='drives the chin round')
+            # v1.2: his hands on the cranking hand at his chin (not reaching past the user)
+            grip(p, 'b', 'an', 'a', 'af', off=K['hands'][0], label='grabs the cranking wrist')
+            grip(p, 'b', 'af', 'a', 'af', off=K['hands'][1], label='grabs the cranking wrist 2')
     for k in K['strain_k']: strain(p, row, K['strain'], [k])
     HOLD[row] = K['hold']
     SPOT[row] = ('FrontHeadlock', 'top', FHLAY, 'plain')
-    XPAIR[row] = {'throwerOverFrames': [0, 1]}
+    XPAIR[row] = {'throwerOverFrames': [0, 1], 'partnerOverFrames': [2 + j for j, q in enumerate(K['seq']) if q[0].startswith('c')]}
     return p.a, p.b, K['act'], 'Neck Crank', {}
 
 
-NC = dict(b1=FC['b1'], b2=FC['b2'], b3=FC['b3'], c1=(2, 4, 3, 6), c2=(2, 3, 3, 5),
-          nk=dict(b1=(9, 4), b2=(9, 4), b3=(8, 4), c1=(12, -6), c2=(12, -7)), chin=(39, 22),
+# v1.2 (Christopher 2026-12-22 13:26 ET "review anatomical composition"): the crank keys keep his torso bowed as b3
+# (v1.1 stood him upright, so his knees ran into the user's and his arms reached through the user's chest); only the
+# head rises out of the armpit and kinks back at the neck; his hands grab the cranking wrist at his chin
+NC = dict(b1=FC['b1'], b2=FC['b2'], b3=FC['b3'], c1=(2, 8, 4, 9), c2=(2, 7, 4, 9), hands=((-2, 1), (-1, 2)),
+          nk=dict(b1=(9, 4), b2=(9, 4), b3=(8, 4), c1=(15, -2), c2=(15, -3)), chin=(39, 22),
           # frames 2..: (his key, user lean, user bob, his expr)
           seq=[('b1', 10, 4, 'squint'), ('b2', 0, 0, 'squint'), ('b3', 1, 0, 'squint'), ('c1', -4, 0, 'pain'), ('c2', -5, 0, 'pain'),
                ('b3', 0, 0, 'pain'), ('b2', 0, 0, 'pain')],
           # v1.1 (Christopher 2026-12-22 13:14 ET "show the neck actually being bent slightly"): on the crank frames the
           # head kinks back at the neck (lean.neck, his local -x = toward his back) instead of riding the torso
-          neck=dict(c1=-4, c2=-5),
+          neck=dict(c1=-3, c2=-4),
           act=5, hold=[5, 6], strain_k=[5, 6], strain=(46, 18))
 SUBS['NeckCrank'] = neckcrank; INTENT['NeckCrank'] = neckcrank.__doc__
 
