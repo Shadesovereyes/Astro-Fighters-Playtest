@@ -395,7 +395,12 @@ const leanGroup = (part, y) => {
   return null;
 };
 const leanVal = (group, k) => { const v = group && LEAN?.[group]; return Array.isArray(v) ? v[k] : (v || 0); };
+// lean.neck (2026-12-22, Neck Crank "show the neck actually being bent"): an extra per-frame dx for the head group alone
+// (head, hair, eyes) on top of lean.dx.head, so the head kinks at the neck instead of riding the torso shear
+const NECK = spec.lean?.neck;
+const neckOf = (k) => (Array.isArray(NECK) ? NECK[k] || 0 : 0);
 const leanOf = (group, k, y) => {
+  if (group === 'head') return leanVal('head', k) + neckOf(k);
   if (group !== 'torso' || !TORSO_SHEAR) return leanVal(group, k);
   const lo = R.torsoMaxRow + 1, hi = AR.shoulder - 1, yy = Math.max(hi, Math.min(lo, y ?? AR.shoulder));
   return roundHalfEven(leanVal('pelvis', k) + (leanVal('head', k) - leanVal('pelvis', k)) * (lo - yy) / (lo - hi));

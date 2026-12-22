@@ -72,7 +72,8 @@ BOT_DY = 15  # the lying bottom, not ground-snapped (contacts need its real plac
 def lp(fr, pt):
     """a body point moved by the frame's lean (shear): rows above the hip shift by lean[1] in proportion up to the shoulder"""
     l = (fr.get('lean') or (0, 0))[1]
-    return (pt[0] + l * max(0.0, min(1.0, (44 - pt[1]) / 21)), pt[1])
+    nk = fr.get('neck', 0) if pt[1] <= 22 else 0          # the head kinked at the neck (lean.neck): head points only
+    return (pt[0] + l * max(0.0, min(1.0, (44 - pt[1]) / 21)) + nk, pt[1])
 
 
 def fs(a, e, at=3):
@@ -301,6 +302,8 @@ def emit(row):
         if r == 'user': s['sheetRow'] = name_
         flips(s, lst)
         if lst is b: nolag(s, lst)
+        if any(f.get('neck') for f in lst):     # head kinked at the neck (character-posed lean.neck)
+            s['lean'] = dict(s.get('lean') or {}, neck=[f.get('neck', 0) for f in lst])
         s['cell'] = WIDE; save(s, D + st + '.json')
     # upright runs per state (the kneeling/sitting fighter's seat gets hipfill + seatfill there)
     for lst, st in ((a, na), (b, nb)):
@@ -1407,7 +1410,8 @@ def neckcrank():
     Crank pulse, then the user lets go and he drops back down."""
     row = 'NeckCrank'; p = Pair(row); K = NC
     up = lambda k, dl=0, db=0, **o: F(GTOP(k), lean=(0, FC['lean'] + dl), bob=tuple(v + db for v in GTOP(k)['bob']), **o)
-    bow = lambda k, key, ex='pain', **o: F(GTOP(k), bob=tuple(a + b for a, b in zip(GTOP(k)['bob'], K[key][:3])), lean=(0, K[key][3]), expr=ex, **o)
+    bow = lambda k, key, ex='pain', **o: F(GTOP(k), bob=tuple(a + b for a, b in zip(GTOP(k)['bob'], K[key][:3])), lean=(0, K[key][3]), expr=ex,
+                                           **({'neck': K['neck'][key]} if key in K['neck'] else {}), **o)
     fhl_start(p)
     p.add(FHTOP(root=(FC['in'], 0)), FHBOT()); wrap(p, THROAT_FH)
     for j, (key, dl, db, ex) in enumerate(K['seq']):
@@ -1426,6 +1430,9 @@ NC = dict(b1=FC['b1'], b2=FC['b2'], b3=FC['b3'], c1=(2, 4, 3, 6), c2=(2, 3, 3, 5
           # frames 2..: (his key, user lean, user bob, his expr)
           seq=[('b1', 10, 4, 'squint'), ('b2', 0, 0, 'squint'), ('b3', 1, 0, 'squint'), ('c1', -4, 0, 'pain'), ('c2', -5, 0, 'pain'),
                ('b3', 0, 0, 'pain'), ('b2', 0, 0, 'pain')],
+          # v1.1 (Christopher 2026-12-22 13:14 ET "show the neck actually being bent slightly"): on the crank frames the
+          # head kinks back at the neck (lean.neck, his local -x = toward his back) instead of riding the torso
+          neck=dict(c1=-4, c2=-5),
           act=5, hold=[5, 6], strain_k=[5, 6], strain=(46, 18))
 SUBS['NeckCrank'] = neckcrank; INTENT['NeckCrank'] = neckcrank.__doc__
 

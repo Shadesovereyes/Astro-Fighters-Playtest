@@ -170,7 +170,18 @@
         9,
         13
       ]
-    }
+    },
+    "neck": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      -4,
+      -5,
+      0,
+      0
+    ]
   },
   "rootMotion": {
     "rule": "per-frame step (screen px)",
