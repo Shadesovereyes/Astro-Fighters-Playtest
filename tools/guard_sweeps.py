@@ -155,17 +155,17 @@ def Berimbolo():
     back = lambda k, **o: F(fr(BCT, k), **{**dict(flip=True), **o})  # the taker behind him, facing E (flipped in her W row)
     TT = [t0] * 4 + [F(t0, lean=(-3, -6), an=band(-40, -70), af=band(30, 10), expr='pain'),           # 4 IMPACT: knee kicked out, pulled over
                      F(t0, lean=(-3, -6), an=band(-40, -70), af=band(30, 10), expr='pain'),           # 5 held
-                     seat_(0, bob=(4, 4, 4), expr='pain'), seat_(0, expr='pain'),                     # 6 drops onto his seat, 7 sits
+                     seat_(0, bob=(4, 4, 4), root=(8, 0), expr='pain'), seat_(0, root=(5, 0), expr='pain'),   # 6 pulled forward onto his seat, 7 sits (net +13: the pair keeps its midpoint)
                      seat_(1), seat_(2), seat_(3), seat_(0), seat_(1), seat_(2), seat_(3)]
     inv = lambda **o: F(b0, **{**dict(rot=(180, 0, 6, False), ln='bhook-near', lf='lying-far'), **o})
     BB = [b0,
           F(b0, ln='bhook-near', lf='cg-far', an=band(-40, -80), af=band(-36, -76), expr='squint'),     # 1 De la Riva hook on his near leg
           F(b0, ln='bhook-near', lf='cg-far', an=band(-100, -130), af=band(-90, -120), expr='squint'),  # 2 grips his belt
-          inv(an=band(-120, -150), af=band(-110, -140), root=(4, 0), expr='squint'),                    # 3 inverts onto the shoulders
+          inv(an=band(-120, -150), af=band(-110, -140), root=(2, 0), expr='squint'),                    # 3 inverts onto the shoulders
           inv(ln='kick-near', an=band(-120, -150), af=band(-110, -140), expr='squint'),                 # 4 IMPACT: hook kicks the knee out
           inv(ln='kick-near', an=band(-120, -150), af=band(-110, -140), expr='squint'),                 # 5 held
-          F(b0, rot=(90, 0, 10, False), ln='lying-near', lf='lying-far', an=band(-60, -90), af=band(-50, -80), root=(12, 0)),   # 6 rolls under him
-          back(0, root=(10, 0), expr='squint'), back(1), back(2), back(3), back(0), back(1), back(2), back(3)]   # 7 behind him, hooks in
+          F(b0, rot=(90, 0, 10, False), ln='lying-near', lf='lying-far', an=band(-60, -90), af=band(-50, -80), root=(6, 0)),   # 6 rolls under him
+          back(0, root=(5, 0), expr='squint'), back(1), back(2), back(3), back(0), back(1), back(2), back(3)]   # 7 behind him, hooks in
     return TT, BB, 4, sw, 'Berimbolo'
 Berimbolo.mirrored = True; Berimbolo.swap = 6; Berimbolo.star = (8, 30); Berimbolo.poses = (BCB, BCT)
 
