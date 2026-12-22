@@ -19,31 +19,34 @@ def tail():
 
 @row
 def HipBump():
-    """Hip Bump Sweep: opens the guard, posts the far hand and sits up, reaches the near arm over the top's shoulder and
-    bumps the hips into his chest (impact 3); he tips back over his heels, the sweeper follows him over into Mount."""
+    """Hip Bump Sweep: opens the guard and comes up on the far elbow and posted hand (reclined), sits up and reaches the
+    near arm over the top's near shoulder, then drives the hips up off the mat onto the knees and bumps his chest
+    (impact 4): the top is knocked back over his heels, tips onto his back and the sweeper follows him over into Mount."""
     T, B, sw = tail(); t0, b0 = T[0], B[0]; mt = fr(MT)
     post = band(40, 20)            # far hand posted behind him on the mat (straight arm)
     over = band(-110, -140)        # near arm reaching over the top's near shoulder
-    sit = lambda **k: F(mt, rot=(0, 0, 0, True), bob=(12, 12, 12), ln='sit-near', lf='sit-far', **k)
-    TT = [t0, t0, t0,
-          F(t0, lean=(-2, -6), an=band(-100, -130), af=band(-96, -126), expr='pain'),   # 3 IMPACT: hips bumped into his chest
-          F(t0, lean=(-2, -6), an=band(-100, -130), af=band(-96, -126), expr='pain')] + T[4:]
+    sit = lambda **k: seat(**k)
+    knee = lambda **k: F(mt, **{**dict(rot=(0, 0, 0, True), ln='kneel-near', lf='kneel-far'), **k})
+    hit = F(t0, lean=(-3, -9), an=band(110, 70), af=band(100, 60), expr='pain')   # knocked back, arms flung
+    TT = [t0] * 4 + [hit, hit] + T[4:]
     BB = [b0,
-          F(b0, ln='shield-near', lf='lying-far', af=band(30, 10), an=band(-60, -90), root=(-1, 0), expr='squint'),  # 1 opens, posts
-          sit(lean=(-3, -3), an=over, af=post, root=(-6, 0), expr='squint'),                                         # 2 sits up on the post
-          sit(lean=(2, 3), an=band(-115, -145), af=post, root=(0, 0), expr='squint'),                                # 3 IMPACT: hips up into him
-          sit(lean=(2, 3), an=band(-115, -145), af=post, expr='squint'),                                             # 4 held
-          sit(lean=(3, 5), an=band(-120, -150), af=band(-40, -60), root=(3, 0)),                                     # 5 drives over after him
-          sit(lean=(4, 6), an=band(-100, -140), af=band(-60, -90), root=(3, 0)),                                     # 6 follows the fall
+          F(b0, ln='shield-near', lf='lying-far', af=band(30, 10), an=band(-60, -90), root=(-1, 0), expr='squint'),  # 1 opens, elbow down
+          sit(lean=(-6, -10), an=band(-70, -100), af=post, root=(-8, 0), expr='squint'),                            # 2 up on the posted hand
+          sit(lean=(0, 1), an=over, af=post, root=(1, 0), expr='squint'),                                           # 3 sits up, arm over the shoulder
+          sit(bob=(8, 8, 8), lean=(4, 7), an=band(-115, -145), af=band(-50, -80), root=(3, 0), expr='squint'),     # 4 IMPACT: hips up, chest bump
+          sit(bob=(8, 8, 8), lean=(4, 7), an=band(-115, -145), af=band(-50, -80), expr='squint'),                  # 5 held
+          sit(lean=(3, 5), an=band(-120, -150), af=band(-40, -60), root=(3, 0)),                                     # 6 drives over after him
+          sit(lean=(4, 6), an=band(-100, -140), af=band(-60, -90), root=(3, 0)),                                     # 7 follows the fall
           ] + B[6:]
-    return TT, BB, 3, sw, 'Hip Bump Sweep'
+    return TT, BB, 4, sw, 'Hip Bump Sweep'
+HipBump.star = (44, 14)
 
 SW = [P('swing-far', 30, 40, 40, 40, 50, 37, 'pointDR'),          # flower: far leg swung high (lying frame: +x = sky)
       P('hook-near', 31, 40, 44, 46, 46, 52, 'pointDR'),          # butterfly: near hook up under his thigh
       P('flat-near', 31, 40, 36, 47, 37, 56, 'pointDL')]
 
 def seat(**k):
-    mt = fr(MT); k = dict(dict(ln='sit-near', lf='sit-far'), **k); return F(mt, rot=(0, 0, 0, True), bob=(12, 12, 12), **k)
+    mt = fr(MT); k = dict(dict(ln='sit-near', lf='sit-far', rot=(0, 0, 0, True), bob=(12, 12, 12)), **k); return F(mt, **k)
 
 @row
 def Butterfly():
@@ -73,7 +76,7 @@ def Butterfly():
           up(0, bob=(10, 10, 10), lean=(2, 4), root=(-12, 0), expr='squint'),                                   # 9 turns after him onto the knees
           up(0, root=(-8, 0)), up(0), up(0), up(1), up(2)]
     return TT, BB, 5, sw, 'Butterfly Sweep'
-Butterfly.mirrored = True; Butterfly.swap = 9
+Butterfly.mirrored = True; Butterfly.swap = 9; Butterfly.star = (22, 40)
 
 @row
 def Flower():
@@ -110,8 +113,13 @@ def run(name):
     BT = withx(GT); BT['legs']['poses'] += poses(MB, 'lying-near', 'lying-far')
     BB = withx(GB); BB['legs']['poses'] += poses(MT, 'kneel-near', 'kneel-far') + sw
     st, hit = 'guard' + name, 'guard' + name + 'Hit'
+    # fx follow the top's own frames: star on the impact + hold, speed lines while he turns, dust on the frame he lands
+    fall = next(k for k in range(IMPACT + 1, n) if T[k]['rot'][0] != T[IMPACT]['rot'][0])
+    land = next(k for k in range(fall, n - 1) if T[k]['rot'] == T[k + 1]['rot'])
+    star = list(getattr(ROWS[name], 'star', (46, 16)))
     fxB = {IMPACT: [('strain', [6, 40])], IMPACT + 1: [('strain', [6, 40])]}
-    fxT = {IMPACT: [('hitStar', [48, 30])], IMPACT + 1: [('hitStar', [48, 30])], IMPACT + 2: [('lines', [16, 34])], IMPACT + 4: [('dustBig', [28, 62]), ('puff', [50, 62])]}
+    fxT = {IMPACT: [('hitStar', star)], IMPACT + 1: [('hitStar', star)], fall - 1: [('lines', [16, 34])], land: [('dustBig', [28, 62]), ('puff', [50, 62])]}
+    if land - fall > 1: fxT[fall] = [('lines', [16, 34])]
     CA = 'candidate (not yet approved): E/W candidate v1 2026-12-22 ({}), awaiting user approval; S/N to author'
     t = build(BT, hit, T, status=CA.format('swept: Guard top -> Mount bottom'), intent=f'The fighter in the guard, swept by the {label}: holds the guardTop idle until the impact frame {IMPACT}, tips backward, a quarter turn onto the back and settles into the mountBottom idle.',
               pair=dict(pair, partner=st, top='self'), clips={'rule': 'plays from guardTop; ends Mounted (next: mountBottom)', hit: {'frames': list(range(n)), 'fps': 10, 'next': 'mountBottom'}},

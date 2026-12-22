@@ -3,7 +3,7 @@
   "body": "male",
   "state": "guardHipBump",
   "status": "candidate (not yet approved): E/W candidate v1 2026-12-22 (Jiu-Jitsu Hip Bump Sweep: Guard bottom -> Mount top), awaiting user approval; S/N to author",
-  "frames": 13,
+  "frames": 14,
   "fps": 6,
   "sourceDirection": "E",
   "directions": [
@@ -17,7 +17,7 @@
       "frameShift": 0
     }
   },
-  "intent": "Hip Bump Sweep: opens the guard, posts the far hand and sits up, reaches the near arm over the top's shoulder and bumps the hips into his chest (impact 3); he tips back over his heels, the sweeper follows him over into Mount.",
+  "intent": "Hip Bump Sweep: opens the guard and comes up on the far elbow and posted hand (reclined), sits up and reaches the near arm over the top's near shoulder, then drives the hips up off the mat onto the knees and bumps his chest (impact 4): the top is knocked back over his heels, tips onto his back and the sweeper follows him over into Mount.",
   "units": "Pixels in the 64x64 frame of the source direction. x grows toward the facing (E). Rows grow downward.",
   "palette": {
     "L": "#f6a35b",
@@ -113,7 +113,8 @@
       0,
       12,
       12,
-      12,
+      8,
+      8,
       12,
       12,
       12,
@@ -128,7 +129,8 @@
       0,
       12,
       12,
-      12,
+      8,
+      8,
       12,
       12,
       12,
@@ -143,7 +145,8 @@
       0,
       12,
       12,
-      12,
+      8,
+      8,
       12,
       12,
       12,
@@ -161,9 +164,10 @@
       "pelvis": [
         0,
         0,
-        -3,
-        2,
-        2,
+        -6,
+        0,
+        4,
+        4,
         3,
         4,
         -1,
@@ -176,9 +180,10 @@
       "head": [
         0,
         0,
-        -3,
-        3,
-        3,
+        -10,
+        1,
+        7,
+        7,
         5,
         6,
         2,
@@ -202,11 +207,15 @@
         0
       ],
       [
-        -6,
+        -8,
         0
       ],
       [
-        0,
+        1,
+        0
+      ],
+      [
+        3,
         0
       ],
       [
@@ -230,7 +239,7 @@
         0
       ],
       [
-        3,
+        1,
         0
       ],
       [
@@ -256,11 +265,15 @@
         0
       ],
       [
-        6,
+        8,
         0
       ],
       [
-        0,
+        -1,
+        0
+      ],
+      [
+        -3,
         0
       ],
       [
@@ -284,7 +297,7 @@
         0
       ],
       [
-        -3,
+        -1,
         0
       ],
       [
@@ -781,10 +794,10 @@
         "hipX": 30,
         "hipRow": 40,
         "kneeX": 40,
-        "kneeRow": 42,
+        "kneeRow": 40,
         "ankle": [
-          51,
-          45
+          50,
+          37
         ],
         "foot": "pointDR"
       },
@@ -824,6 +837,7 @@
       13,
       13,
       13,
+      13,
       8,
       8,
       8,
@@ -833,6 +847,7 @@
     "far": [
       7,
       5,
+      14,
       14,
       14,
       14,
@@ -876,6 +891,14 @@
         "elbow": {
           "at": 8,
           "angle": -90
+        }
+      },
+      {
+        "construction": "band",
+        "angle": -70,
+        "elbow": {
+          "at": 8,
+          "angle": -100
         }
       },
       {
@@ -1002,10 +1025,18 @@
       },
       {
         "construction": "band",
-        "angle": 40,
+        "angle": -50,
         "elbow": {
           "at": 8,
-          "angle": 20
+          "angle": -80
+        }
+      },
+      {
+        "construction": "band",
+        "angle": -50,
+        "elbow": {
+          "at": 8,
+          "angle": -80
         }
       },
       {
@@ -1168,6 +1199,7 @@
       "bandFollowsBody": true,
       "sway": {
         "E": [
+          -1,
           -1,
           -1,
           -1,
@@ -1842,11 +1874,13 @@
       0,
       0,
       0,
+      0,
       0
     ],
     "dx": [
       10,
       10,
+      0,
       0,
       0,
       0,
@@ -1872,9 +1906,11 @@
       0,
       0,
       0,
+      0,
       0
     ],
     "groundSnap": [
+      true,
       true,
       true,
       true,
@@ -1906,14 +1942,15 @@
         9,
         10,
         11,
-        12
+        12,
+        13
       ],
       "fps": 10,
       "next": "mountTop"
     }
   },
   "pair": {
-    "rule": "paired Guard sweep (Hip Bump Sweep): the guard player (W) sweeps the fighter in the guard (E); from frame 6 the roles swap and the pair ends in Mount with the sweeper on top",
+    "rule": "paired Guard sweep (Hip Bump Sweep): the guard player (W) sweeps the fighter in the guard (E); from frame 7 the roles swap and the pair ends in Mount with the sweeper on top",
     "partnerDx": 12,
     "layering": [
       "guardBottom far-arm",
@@ -1932,7 +1969,7 @@
         "guardBottom arms"
       ],
       "bottomOver": true,
-      "topSwapFrom": 6,
+      "topSwapFrom": 7,
       "orderFromSwap": [
         "swept (now bottom) far-arm, body, clothing, hair, eyes",
         "sweeper (now top) far-arm, body, clothing, hair, eyes",
@@ -2024,6 +2061,7 @@
         "squint",
         "squint",
         "squint",
+        "squint",
         null,
         null,
         null,
@@ -2040,7 +2078,7 @@
     "rule": "effort strain in open space behind the sweeper on the impact",
     "frames": [
       {
-        "frame": 3,
+        "frame": 4,
         "splash": [
           {
             "pattern": "strain",
@@ -2052,7 +2090,7 @@
         ]
       },
       {
-        "frame": 4,
+        "frame": 5,
         "splash": [
           {
             "pattern": "strain",
@@ -2137,7 +2175,7 @@
     }
   },
   "events": {
-    "rule": "per-frame gameplay data per facing; frame 3 is the impact, held on frame 4",
+    "rule": "per-frame gameplay data per facing; frame 4 is the impact, held on frame 5",
     "E": [
       {
         "frame": 0,
@@ -2153,15 +2191,15 @@
       },
       {
         "frame": 3,
+        "type": "startup"
+      },
+      {
+        "frame": 4,
         "type": "active",
         "move": "Hip Bump Sweep",
         "damage": "none",
         "effect": "sweep: the guard player ends Mounting (top), the swept fighter Mounted (bottom)",
         "impactHold": 2
-      },
-      {
-        "frame": 4,
-        "type": "recovery"
       },
       {
         "frame": 5,
@@ -2193,6 +2231,10 @@
       },
       {
         "frame": 12,
+        "type": "recovery"
+      },
+      {
+        "frame": 13,
         "type": "recovery"
       }
     ],
@@ -2211,15 +2253,15 @@
       },
       {
         "frame": 3,
+        "type": "startup"
+      },
+      {
+        "frame": 4,
         "type": "active",
         "move": "Hip Bump Sweep",
         "damage": "none",
         "effect": "sweep: the guard player ends Mounting (top), the swept fighter Mounted (bottom)",
         "impactHold": 2
-      },
-      {
-        "frame": 4,
-        "type": "recovery"
       },
       {
         "frame": 5,
@@ -2251,6 +2293,10 @@
       },
       {
         "frame": 12,
+        "type": "recovery"
+      },
+      {
+        "frame": 13,
         "type": "recovery"
       }
     ]

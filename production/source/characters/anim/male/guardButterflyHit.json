@@ -1991,8 +1991,8 @@
           {
             "pattern": "hitStar",
             "at": [
-              48,
-              30
+              22,
+              40
             ]
           }
         ]
@@ -2001,10 +2001,10 @@
         "frame": 6,
         "splash": [
           {
-            "pattern": "hitStar",
+            "pattern": "lines",
             "at": [
-              48,
-              30
+              16,
+              34
             ]
           }
         ]

@@ -3,7 +3,7 @@
   "body": "male",
   "state": "guardHipBumpHit",
   "status": "candidate (not yet approved): E/W candidate v1 2026-12-22 (swept: Guard top -> Mount bottom), awaiting user approval; S/N to author",
-  "frames": 13,
+  "frames": 14,
   "fps": 6,
   "sourceDirection": "E",
   "directions": [
@@ -17,7 +17,7 @@
       "frameShift": 0
     }
   },
-  "intent": "The fighter in the guard, swept by the Hip Bump Sweep: holds the guardTop idle until the impact frame 3, tips backward, a quarter turn onto the back and settles into the mountBottom idle.",
+  "intent": "The fighter in the guard, swept by the Hip Bump Sweep: holds the guardTop idle until the impact frame 4, tips backward, a quarter turn onto the back and settles into the mountBottom idle.",
   "units": "Pixels in the 64x64 frame of the source direction. x grows toward the facing (E). Rows grow downward.",
   "palette": {
     "L": "#f6a35b",
@@ -102,13 +102,14 @@
     ],
     "pending": [],
     "noLagFrames": [
-      6,
-      7
+      7,
+      8
     ]
   },
   "bob": {
     "rule": "a slow breath",
     "dy": [
+      10,
       10,
       10,
       10,
@@ -129,6 +130,7 @@
       10,
       10,
       10,
+      10,
       12,
       0,
       0,
@@ -139,6 +141,7 @@
       0
     ],
     "arms": [
+      11,
       11,
       11,
       11,
@@ -162,8 +165,9 @@
         0,
         0,
         0,
-        -2,
-        -2,
+        0,
+        -3,
+        -3,
         -2,
         0,
         0,
@@ -177,8 +181,9 @@
         1,
         1,
         1,
-        -6,
-        -6,
+        1,
+        -9,
+        -9,
         -7,
         0,
         0,
@@ -193,6 +198,10 @@
   "rootMotion": {
     "rule": "in place",
     "E": [
+      [
+        0,
+        0
+      ],
       [
         0,
         0
@@ -247,6 +256,10 @@
       ]
     ],
     "W": [
+      [
+        0,
+        0
+      ],
       [
         0,
         0
@@ -692,6 +705,7 @@
       4,
       4,
       4,
+      4,
       6,
       6,
       6,
@@ -701,6 +715,7 @@
       6
     ],
     "far": [
+      5,
       5,
       5,
       5,
@@ -758,18 +773,26 @@
       },
       {
         "construction": "band",
-        "angle": -100,
+        "angle": -30,
         "elbow": {
           "at": 8,
-          "angle": -130
+          "angle": -70
         }
       },
       {
         "construction": "band",
-        "angle": -100,
+        "angle": 110,
         "elbow": {
           "at": 8,
-          "angle": -130
+          "angle": 70
+        }
+      },
+      {
+        "construction": "band",
+        "angle": 110,
+        "elbow": {
+          "at": 8,
+          "angle": 70
         }
       },
       {
@@ -864,18 +887,26 @@
       },
       {
         "construction": "band",
-        "angle": -96,
+        "angle": -36,
         "elbow": {
           "at": 8,
-          "angle": -126
+          "angle": -76
         }
       },
       {
         "construction": "band",
-        "angle": -96,
+        "angle": 100,
         "elbow": {
           "at": 8,
-          "angle": -126
+          "angle": 60
+        }
+      },
+      {
+        "construction": "band",
+        "angle": 100,
+        "elbow": {
+          "at": 8,
+          "angle": 60
         }
       },
       {
@@ -1039,6 +1070,7 @@
       "bandFollowsBody": true,
       "sway": {
         "E": [
+          -1,
           -1,
           -1,
           -1,
@@ -1710,14 +1742,15 @@
         9,
         10,
         11,
-        12
+        12,
+        13
       ],
       "fps": 10,
       "next": "mountBottom"
     }
   },
   "pair": {
-    "rule": "paired Guard sweep (Hip Bump Sweep): the guard player (W) sweeps the fighter in the guard (E); from frame 6 the roles swap and the pair ends in Mount with the sweeper on top",
+    "rule": "paired Guard sweep (Hip Bump Sweep): the guard player (W) sweeps the fighter in the guard (E); from frame 7 the roles swap and the pair ends in Mount with the sweeper on top",
     "partnerDx": 12,
     "layering": [
       "guardBottom far-arm",
@@ -1736,7 +1769,7 @@
         "guardBottom arms"
       ],
       "bottomOver": true,
-      "topSwapFrom": 6,
+      "topSwapFrom": 7,
       "orderFromSwap": [
         "swept (now bottom) far-arm, body, clothing, hair, eyes",
         "sweeper (now top) far-arm, body, clothing, hair, eyes",
@@ -1823,6 +1856,7 @@
         "squint",
         "squint",
         "squint",
+        "squint",
         "pain",
         "pain",
         "pain",
@@ -1838,12 +1872,13 @@
     "intent": "strained: eyes squeezed under the weight"
   },
   "bodyRotation": {
-    "rule": "quarter turns only: kneeling (0) to frame 5, a quarter turn backward (270) after",
+    "rule": "quarter turns only: kneeling (0) to frame 6, a quarter turn backward (270) after",
     "pivot": [
       32,
       44
     ],
     "angle": [
+      0,
       0,
       0,
       0,
@@ -1865,6 +1900,7 @@
       0,
       0,
       0,
+      0,
       10,
       10,
       10,
@@ -1874,6 +1910,7 @@
       10
     ],
     "dy": [
+      0,
       0,
       0,
       0,
@@ -1896,6 +1933,7 @@
       false,
       false,
       false,
+      false,
       true,
       true,
       true,
@@ -1908,31 +1946,31 @@
     "rule": "impact star in open space beside the struck point on the impact frame; speed lines on the fall; dust where the back lands",
     "frames": [
       {
-        "frame": 3,
-        "splash": [
-          {
-            "pattern": "hitStar",
-            "at": [
-              48,
-              30
-            ]
-          }
-        ]
-      },
-      {
         "frame": 4,
         "splash": [
           {
             "pattern": "hitStar",
             "at": [
-              48,
-              30
+              44,
+              14
             ]
           }
         ]
       },
       {
         "frame": 5,
+        "splash": [
+          {
+            "pattern": "hitStar",
+            "at": [
+              44,
+              14
+            ]
+          }
+        ]
+      },
+      {
+        "frame": 6,
         "splash": [
           {
             "pattern": "lines",
@@ -1944,7 +1982,7 @@
         ]
       },
       {
-        "frame": 7,
+        "frame": 8,
         "splash": [
           {
             "pattern": "dustBig",
@@ -2039,6 +2077,7 @@
   "cellFit": {
     "rule": "turned frames moved inside the 64 px cell by bodyRotation dx; the root step compensates (tools/cellfit.py)",
     "dx": [
+      0,
       0,
       0,
       0,
