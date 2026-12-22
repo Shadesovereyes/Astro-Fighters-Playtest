@@ -1390,5 +1390,83 @@ SG = dict(EZ, slide=[2, 2, 2, 0, 0, 0, 0, 0, 0, 0])
 SUBS['Ezequiel'] = ezequiel; INTENT['Ezequiel'] = ezequiel.__doc__
 SUBS['SodeGurumaJime'] = sodegurumajime; INTENT['SodeGurumaJime'] = sodegurumajime.__doc__
 
+
+# ------------------------------------------------ catch (2026-12-22) ---------------------------------------------------
+# Study: /mnt/project-files/balance-sheet/catch-study-v1.md. Neck Crank from the Front Headlock (user = frontHeadlockTop),
+# Double Wristlock from North-South top. Sheet damage is flat (12, not /rnd): both are built as a crank that lands once
+# (impact held, a 2-frame crank pulse the testbed can loop if they are ruled maintained) and lets go.
+PDX['NeckCrank'] = FH3['pdx']
+
+
+def neckcrank():
+    """Neck Crank (Wrestling, Catch L4, "grows from the Leg Ride"; Cripple (neck); user = frontHeadlockTop E), v1: the
+    Front Choke entry (the user walks in off the sprawl, comes up on his knees, his head clamped under the near armpit,
+    the near arm over the back of his head). The far hand cups his chin. IMPACT: the crank: the far hand drives his
+    chin up and round toward the user's far shoulder while the near arm pins the back of his head and the user leans
+    back: his face is wrenched up out of the armpit into open space, neck bent back and twisted; strain beside his neck.
+    Crank pulse, then the user lets go and he drops back down."""
+    row = 'NeckCrank'; p = Pair(row); K = NC
+    up = lambda k, dl=0, db=0, **o: F(GTOP(k), lean=(0, FC['lean'] + dl), bob=tuple(v + db for v in GTOP(k)['bob']), **o)
+    bow = lambda k, key, ex='pain', **o: F(GTOP(k), bob=tuple(a + b for a, b in zip(GTOP(k)['bob'], K[key][:3])), lean=(0, K[key][3]), expr=ex, **o)
+    fhl_start(p)
+    p.add(FHTOP(root=(FC['in'], 0)), FHBOT()); wrap(p, THROAT_FH)
+    for j, (key, dl, db, ex) in enumerate(K['seq']):
+        p.add(up(j % 4, dl, db), bow(j % 4, key, ex)); headlock(p, K['nk'][key])
+        if key.startswith('c'):
+            p.hand('a', 'af', 'b', K['chin'], bend=1, label='drives the chin round')
+    for k in K['strain_k']: strain(p, row, K['strain'], [k])
+    HOLD[row] = K['hold']
+    SPOT[row] = ('FrontHeadlock', 'top', FHLAY, 'plain')
+    XPAIR[row] = {'throwerOverFrames': [0, 1]}
+    return p.a, p.b, K['act'], 'Neck Crank', {}
+
+
+NC = dict(b1=FC['b1'], b2=FC['b2'], b3=FC['b3'], c1=(2, 4, 3, 6), c2=(2, 3, 3, 5),
+          nk=dict(b1=(9, 4), b2=(9, 4), b3=(8, 4), c1=(12, -6), c2=(12, -7)), chin=(39, 22),
+          # frames 2..: (his key, user lean, user bob, his expr)
+          seq=[('b1', 10, 4, 'squint'), ('b2', 0, 0, 'squint'), ('b3', 1, 0, 'squint'), ('c1', -4, 0, 'pain'), ('c2', -5, 0, 'pain'),
+               ('b3', 0, 0, 'pain'), ('b2', 0, 0, 'pain')],
+          act=5, hold=[5, 6], strain_k=[5, 6], strain=(46, 18))
+SUBS['NeckCrank'] = neckcrank; INTENT['NeckCrank'] = neckcrank.__doc__
+
+
+from throws_sheet import NST, NSB, NST0, NS_DX
+NEXT['NorthSouth'] = ('northSouthTop', 'northSouthBottom')
+PDX['DoubleWristlock'] = NS_DX
+NSLAY = NST0['pair']['layering']
+
+
+def doublewristlock():
+    """Double Wristlock (Wrestling, Catch L2, "Catch's signature hold, the original kimura"; Cripple (arm); from
+    North-South top, user = northSouthTop), v1: from the chest-down North-South ride the user's far hand catches his near
+    wrist as he frames and lifts it off the mat; his upper arm comes straight up from the shoulder, elbow bent 90, the
+    forearm pointing toward his feet (in the open space above both bodies, the house rule for locks). The user's near arm
+    threads behind his upper arm and grips the user's own wrist (figure-four). IMPACT: the crank: the user lifts the
+    chest and drives the wrist down toward his hip while the figure-four holds the elbow up: the shoulder turned in
+    (internal rotation); strain beside his shoulder in open space. Crank pulse, then the user lets go."""
+    row = 'DoubleWristlock'; p = Pair(row); K = DW
+    top = lambda k, dl=0, **o: F(NST(k), lean=(0, NST(k)['lean'][1] + dl), **o)
+    bot = lambda k, dy=0, **o: F(NSB(k), rot=(270, 10, K['bdy'] + dy, True), **o)
+    p.add(top(0), bot(0))
+    # (user lean, his arm stage, his dy, his expr, figure-four)
+    for j, (dl, arm, bdy, ex, f4) in enumerate(K['seq']):
+        k = 1 + j
+        p.add(top(k % 4, dl), bot(k % 2, bdy, expr=ex, an=K['arm'][arm]))
+        grip(p, 'a', 'af', 'b', 'an', label='wrist')
+        if f4 == 1: grip_elbow(p, 'a', 'an', 'b', 'an', label='behind the elbow')
+        elif f4 == 2: grip(p, 'a', 'an', 'a', 'af', off=(1, 2), bend=-1, label='figure-four')
+    for k in K['strain_k']: strain(p, row, K['strain'], [k])
+    HOLD[row] = K['hold']
+    SPOT[row] = ('NorthSouth', 'top', NSLAY, NST0['pair']['mountLayering'] and {k: v for k, v in NST0['pair']['mountLayering'].items() if k not in ('fromFrame', 'order')})
+    return p.a, p.b, K['act'], 'Double Wristlock', {}
+
+
+# his near arm (lying, his local: -90 = the sky, 180 = toward his head, 0 = toward his feet)
+DW = dict(bdy=0, arm=[band(-60, -100), band(-80, -40), band(-90, 0), band(-85, 30), band(-80, 45), band(-60, -60)],
+          seq=[(0, 0, 0, 'squint', 0), (0, 1, 0, 'squint', 0), (0, 2, 0, 'squint', 1), (0, 2, 0, 'squint', 2), (1, 2, 0, 'squint', 2),
+               (-3, 3, 0, 'pain', 2), (-3, 4, -1, 'pain', 2), (-2, 3, 0, 'pain', 2), (0, 5, 0, 'pain', 0)],
+          act=6, hold=[6, 7], strain_k=[6, 7], strain=(44, 30))
+SUBS['DoubleWristlock'] = doublewristlock; INTENT['DoubleWristlock'] = doublewristlock.__doc__
+
 if __name__ == '__main__':
     for r in sys.argv[1:] or list(SUBS): print(*emit(r))
