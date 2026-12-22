@@ -1208,5 +1208,187 @@ SUBS['MataLeao'] = mataleao; INTENT['MataLeao'] = mataleao.__doc__
 SUBS['StandingRearChoke'] = standingrearchoke; INTENT['StandingRearChoke'] = standingrearchoke.__doc__
 
 
+# ------------------------------------------------ collar chokes (2026-12-21) ------------------------------------------
+# Study: /mnt/project-files/balance-sheet/collar-chokes-study-v1.md. Okuri Eri Jime, Bow and Arrow and Jigoku-Jime start on
+# the approved Back Control idle (as the rear chokes); Ezequiel on the Mount idle, Sode-Guruma-Jime on the Guard idle
+# (the user = guardTop, inside his guard).
+PDX['OkuriEriJime'] = PDX['BowAndArrow'] = PDX['JigokuJime'] = BCT0['pair']['partnerDx']
+PDX['Ezequiel'] = PDX['Americana']; PDX['SodeGurumaJime'] = PDX['Kimura']
+
+
+def collar_arm(p, deep=0, sq=0):
+    """the choking hand: the near arm over his near shoulder, under the chin, the fist deep in the far collar beside his
+    far ear (a lapel grip, not a clasp: the hand stays a fist at the far side of his neck)"""
+    p.hand('a', 'an', 'b', lp(p.b[-1], (CC['collar'][0] + deep, CC['collar'][1] + sq)), bend=1, label='fist in the far collar')
+
+
+def lapel_pull(p, y):
+    """the far hand under his far armpit, gripping the near lapel at his chest and pulling it down"""
+    p.hand('a', 'af', 'b', lp(p.b[-1], (CC['lapel'][0], y)), bend=CC['lapbend'], label='pulls the lapel down')
+
+
+def okurierijime():
+    """Okuri Eri Jime (Judo, Kosen L4; sliding lapel choke from Back Control, user = backControlTop), v1: the far hand
+    slides under his far armpit and opens the near lapel, pulling it down; the near hand feeds over his near shoulder,
+    under the chin, and the fist goes deep into the far collar beside his far ear. His hands come up to the choking
+    wrist. IMPACT: the far hand yanks the lapel down while the choking elbow draws back (the collar slides tight across
+    the throat), the user leans back, his head pulled back; strain in open space in front of his face. Hold: pulses."""
+    row = 'OkuriEriJime'; p = Pair(row); K = CC
+    ftop = lambda k, db=0, dl=0, **o: F(BCT(k), bob=tuple(v + db for v in BCT(k)['bob']), lean=(0, BCT(k)['lean'][1] + dl), **o)
+    fbot = lambda k, db=0, dl=0, **o: F(BCB(k), bob=tuple(v + db for v in BCB(k)['bob']), lean=(BCB(k)['lean'][0], BCB(k)['lean'][1] + dl), **o)
+    p.add(ftop(0), fbot(0))                                                         # 0 seat belt idle
+    p.add(ftop(1, 0, 1), fbot(1)); lapel_pull(p, K['lap'][0])                         # 1 far hand under the armpit, opens the lapel
+    p.add(ftop(2, 0, 2), fbot(2)); lapel_pull(p, K['lap'][1]); p.hand('a', 'an', 'b', K['feed'], bend=1, label='feeds the collar')
+    p.add(ftop(3, 0, 3), fbot(3, 1, 0, expr='squint')); lapel_pull(p, K['lap'][1]); collar_arm(p)   # 3 fist deep in the far collar
+    for j, (db, dl, bdl, deep, lap, ex, hands) in enumerate(K['okseq']):
+        k = 4 + j
+        p.add(ftop(k % 4, db, dl), fbot(k % 4, 1, bdl, expr=ex)); lapel_pull(p, lap); collar_arm(p, deep, -1 if deep else 0)
+        if hands: his_pull(p)
+    strain(p, row, K['strain'], [6, 8])
+    HOLD[row] = [7, 8, 9]
+    SPOT[row] = ('BackControl', 'top', BCLAY, 'plain')
+    XPAIR[row] = {'legsOver': dict(BCT0['pair']['legsOver'], fromFrame=0), 'topFarOverFrom': 1}
+    return p.a, p.b, 6, 'Okuri Eri Jime', {}
+
+
+# receiver points (his upright local frame, facing +x)
+CC = dict(collar=(38, 15), feed=(35, 25), lapel=(38, 0), lap=(29, 31, 34), lapbend=1, strain=(45, 15),
+          # okseq frames 4..9: (user bob, user lean, his lean, choking hand deeper, lapel y, his expr, his hands on the wrist)
+          okseq=[(0, 3, 0, 0, 31, 'squint', 1), (-1, 4, 0, 0, 31, 'squint', 1), (0, -3, -4, 2, 35, 'pain', 1), (0, -2, -3, 1, 34, 'pain', 1),
+                 (0, -3, -4, 2, 35, 'pain', 1), (0, -2, -3, 1, 34, 'pain', 1)])
+SUBS['OkuriEriJime'] = okurierijime; INTENT['OkuriEriJime'] = okurierijime.__doc__
+
+
+
+def bowandarrow():
+    """Bow and Arrow (Jiu-Jitsu, Finalizador L4; "Okuri Eri with the leg hook", Back Control, user = backControlTop), v1:
+    the Okuri Eri entry (far hand opens the lapel, near fist deep in the far collar). Then the far hand lets go of the
+    lapel and drops to his near knee (the pants grip); the user slides the hips out to the W side, takes the near hook
+    out and swings that leg over his near hip, the calf across his belt (the leg hook that stops him turning in). The
+    user falls back and to the side. IMPACT: the bow: the collar hand pulls his head back and toward the user, the knee
+    hand pulls his leg the other way and the leg across his hips pushes down; his back arches over the user, his head
+    back. Strain in open space in front of his face. Hold: the user extends (draws the bow) in pulses."""
+    row = 'BowAndArrow'; p = Pair(row); K = BA2
+    ftop = lambda k, db=0, dl=0, **o: F(BCT(k), bob=tuple(v + db for v in BCT(k)['bob']), lean=(0, BCT(k)['lean'][1] + dl), **o)
+    fbot = lambda k, db=0, dl=0, **o: F(BCB(k), bob=tuple(v + db for v in BCB(k)['bob']), lean=(BCB(k)['lean'][0], BCB(k)['lean'][1] + dl), **o)
+    p.add(ftop(0), fbot(0))
+    p.add(ftop(1, 0, 1), fbot(1)); lapel_pull(p, CC['lap'][0])
+    p.add(ftop(2, 0, 2), fbot(2)); lapel_pull(p, CC['lap'][1]); p.hand('a', 'an', 'b', CC['feed'], bend=1, label='feeds the collar')
+    p.add(ftop(3, 0, 3), fbot(3, 1, 0, expr='squint')); lapel_pull(p, CC['lap'][1]); collar_arm(p)
+    # 4.. (user root step, user bob, user lean, his lean, his bob, leg over, his expr)
+    for j, (rx, db, dl, bdl, bdb, over, ex) in enumerate(K['seq']):
+        k = 4 + j
+        p.add(ftop(k % 4, db, dl, root=(rx, 0)), fbot(k % 4, bdb, bdl, expr=ex, root=(K['brx'][j], 0)))
+        collar_arm(p, 0, K['csq'][j])
+        p.hand('a', 'af', 'b', K['knee'], bend=K['kbend'], label='pants at the knee')
+        if over: p.foot('a', 'ln', 'b', K['hip'], K['uhip'], foot='levelR', bend=1, short=2, label='leg over his hip')
+        if j >= 2: grip(p, 'b', 'an', 'a', 'an', off=(-4, 1), label='grabs the collar wrist')
+    strain(p, row, K['strain'], [8, 10])
+    HOLD[row] = [9, 10, 11]
+    SPOT[row] = ('BackControl', 'top', BCLAY, 'plain')
+    XPAIR[row] = {'legsOver': dict(BCT0['pair']['legsOver'], fromFrame=0), 'topFarOverFrom': 1}
+    return p.a, p.b, 8, 'Bow and Arrow', {}
+
+
+BA2 = dict(knee=(42, 42), kbend=1, hip=(38, 40), uhip=(33, 52), grab=(34, 22), strain=(44, 12),
+           csq=[0, 0, 0, -1, -1, -2, -2, -1],
+           brx=[0, 0, 0, 0, 0, 0, 0, 0],
+           seq=[(0, 0, 2, 0, 1, 0, 'squint'), (-3, 0, -4, -1, 1, 1, 'squint'), (-2, 1, -8, -2, 1, 1, 'squint'), (-1, 2, -11, -3, 2, 1, 'squint'),
+                (0, 3, -15, -5, 2, 1, 'pain'), (0, 3, -14, -4, 2, 1, 'pain'), (0, 3, -15, -5, 2, 1, 'pain'), (0, 3, -14, -4, 2, 1, 'pain')])
+SUBS['BowAndArrow'] = bowandarrow; INTENT['BowAndArrow'] = bowandarrow.__doc__
+
+
+def jigokujime():
+    """Jigoku-Jime (Judo, Kosen L2; the hell choke, Back Control, user = backControlTop), v1: the user's near hand
+    catches his near wrist and pushes the arm straight down beside his hip; the near hook comes off his thigh and the
+    calf goes over his forearm, pinning the arm to his side (the leg trap: the arm stays visible in front of his hips).
+    The near hand then feeds over his near shoulder, under the chin, the fist deep in the far collar; the far hand opens
+    his near lapel under his armpit. IMPACT: the user rolls back (leans far back), the leg drives his trapped arm down
+    and the collar closes; his head pulled back, his free hand at the choking wrist. Strain in open space in front of
+    his face. Hold: roll-back pulses."""
+    row = 'JigokuJime'; p = Pair(row); K = JG
+    ftop = lambda k, db=0, dl=0, **o: F(BCT(k), bob=tuple(v + db for v in BCT(k)['bob']), lean=(0, BCT(k)['lean'][1] + dl), **o)
+    fbot = lambda k, db=0, dl=0, **o: F(BCB(k), bob=tuple(v + db for v in BCB(k)['bob']), lean=(BCB(k)['lean'][0], BCB(k)['lean'][1] + dl), **o)
+    trap = lambda: own_arm(p, 'b', 'an', K['wrist'], bend=K['abend'])
+    p.add(ftop(0), fbot(0))
+    # 1 the near hand catches his near wrist and pushes it down beside his hip
+    p.add(ftop(1, 0, 1), fbot(1, expr='squint')); trap(); grip(p, 'a', 'an', 'b', 'an', label='pushes the wrist down')
+    # 2 the near leg comes over his forearm (the trap)
+    p.add(ftop(2, 0, 2), fbot(2, expr='squint')); trap(); grip(p, 'a', 'an', 'b', 'an', label='wrist')
+    p.foot('a', 'ln', 'b', K['fore'], K['uhip'], foot='levelR', bend=1, short=2, label='calf over his forearm')
+    # 3.. (user bob, user lean, his lean, collar stage: 0 feed / 1 deep / 2 deep+pull, lapel, expr)
+    for j, (db, dl, bdl, st, lap, ex) in enumerate(K['seq']):
+        k = 3 + j
+        p.add(ftop(k % 4, db, dl), fbot(k % 4, 1, bdl, expr=ex)); trap()
+        p.foot('a', 'ln', 'b', K['fore'], K['uhip'], foot='levelR', bend=1, short=2, label='calf over his forearm')
+        if st == 0: p.hand('a', 'an', 'b', CC['feed'], bend=1, label='feeds the collar')
+        else: collar_arm(p, 2 if st == 2 else 0, -1 if st == 2 else 0)
+        if lap: lapel_pull(p, lap)
+        if j >= 2: grip(p, 'b', 'af', 'a', 'an', off=(-4, 1), label='free hand at the choking wrist')
+    strain(p, row, K['strain'], [7, 9])
+    HOLD[row] = [8, 9, 10]
+    SPOT[row] = ('BackControl', 'top', BCLAY, 'plain')
+    XPAIR[row] = {'legsOver': dict(BCT0['pair']['legsOver'], fromFrame=0), 'topFarOverFrom': 4}
+    return p.a, p.b, 7, 'Jigoku-Jime', {}
+
+
+JG = dict(wrist=(36, 44), abend=1, fore=(36, 40), uhip=(33, 52), strain=(44, 13),
+          seq=[(0, 2, 0, 0, 0, 'squint'), (0, 3, 0, 1, 0, 'squint'), (0, 2, 0, 1, 31, 'squint'), (-1, 3, 0, 1, 31, 'squint'),
+               (1, -9, -5, 2, 35, 'pain'), (1, -8, -4, 1, 34, 'pain'), (1, -9, -5, 2, 35, 'pain'), (1, -8, -4, 1, 34, 'pain')])
+SUBS['JigokuJime'] = jigokujime; INTENT['JigokuJime'] = jigokujime.__doc__
+
+
+def ezequiel_build(row, name, TOP, BOT, bdy0, spot, K):
+    """the sleeve choke on a lying receiver (Ezequiel from Mount, Sode-Guruma-Jime from Guard top)"""
+    p = Pair(row)
+    up = lambda k, db=0, dl=0, **o: F(TOP(k), bob=tuple(v + db for v in TOP(k)['bob']), lean=(0, TOP(k)['lean'][1] + dl), **o)
+    bot = lambda k, dy=0, cu=0, **o: F(BOT(k), rot=(270, 10, BOT_DY + bdy0 + dy, False), lean=(BOT(k)['lean'][0], BOT(k)['lean'][1] + cu), **o)
+    p.add(up(0), bot(0))
+    # (user bob, user lean, near-hand stage: 0 idle / 1 sleeve / 2 blade, his dy, expr, his hands)
+    for j, (db, dl, st, bdy, ex, hands) in enumerate(K['seq']):
+        k = 1 + j
+        p.add(up(k % 4, db, dl, root=(K['slide'][j], 0)), bot(k % 2, bdy, K['curl'][j], expr=ex))
+        p.hand('a', 'af', 'b', K['nape'], bend=1, label='behind his head')
+        if st == 1: p.hand('a', 'an', 'b', K['sleeve'], bend=1, label='inside the far sleeve')
+        elif st == 2: p.hand('a', 'an', 'b', (K['throat'][0], K['throat'][1] + (1 if ex == 'pain' and j % 2 == 0 else 0)), bend=K['bbend'], label='blade across the throat')
+        if hands:
+            grip_elbow(p, 'b', 'an', 'a', 'an', label='pushes the elbow'); grip_elbow(p, 'b', 'af', 'a', 'an', label='pushes the elbow 2')
+    strain(p, row, K['strain'], [7, 9])
+    HOLD[row] = [8, 9, 10]
+    SPOT[row] = spot
+    return p.a, p.b, 7, name, {}
+
+
+
+
+def ezequiel():
+    """Ezequiel (Jiu-Jitsu L2; the fist / sleeve choke, "mount and guard", here from Mount top, user = mountTop), v1:
+    the user leans in; the far arm slides behind his head (the hand cupping the back of his skull, the near hand gripping
+    inside the far sleeve); the near hand comes out of the sleeve and the knife edge of the forearm drops across the
+    front of his throat, elbow up, in the open space above his chest. His hands push at the user's elbow. IMPACT: the
+    user drops the weight forward through the blade while the far arm lifts his head into it; strain in open space
+    above his face. Hold: the blade pulses, his hips bridge 1 px."""
+    return ezequiel_build('Ezequiel', 'Ezequiel', MTOP, MBOT, 0, ('Mount', 'top', MLAY, None), EZ)
+
+
+def sodegurumajime():
+    """Sode-Guruma-Jime (Judo, Kosen L2; the sleeve wheel choke, the Judo name of the same grip as Ezequiel; here from
+    inside his guard, user = guardTop), v1: the user postures in, the far arm behind his head, the near hand in the far
+    sleeve, then the knife edge of the near forearm across his throat, his head lifted into it; his closed guard stays
+    locked round the user's waist, his hands push the user's elbow. IMPACT: the weight drops through the blade; strain in
+    open space above his face. Hold: pulses."""
+    return ezequiel_build('SodeGurumaJime', 'Sode-Guruma-Jime', GTOP, GBOT, -1, ('Guard', 'top', GLAY, True), SG)
+
+
+# his upright local frame (lying rot 270): the nape (behind the neck), the throat, the far sleeve at his far shoulder
+EZ = dict(curl=[0, 3, 6, 9, 11, 11, 14, 13, 14, 13], nape=(29, 17), sleeve=(33, 22), throat=(37, 21), bbend=-1, strain=(46, 13),
+          slide=[2, 2, 0, 0, 0, 0, 0, 0, 0, 0],
+          seq=[(0, 3, 0, 0, 'squint', 0), (0, 5, 1, 0, 'squint', 0), (0, 7, 1, 0, 'squint', 1), (0, 8, 2, 0, 'squint', 1),
+               (-1, 7, 2, 0, 'squint', 1), (-1, 8, 2, 0, 'squint', 1), (0, 11, 2, 0, 'pain', 1), (0, 10, 2, -1, 'pain', 1),
+               (0, 11, 2, 0, 'pain', 1), (0, 10, 2, 0, 'pain', 1)])
+SG = dict(EZ, slide=[2, 2, 2, 0, 0, 0, 0, 0, 0, 0])
+SUBS['Ezequiel'] = ezequiel; INTENT['Ezequiel'] = ezequiel.__doc__
+SUBS['SodeGurumaJime'] = sodegurumajime; INTENT['SodeGurumaJime'] = sodegurumajime.__doc__
+
 if __name__ == '__main__':
     for r in sys.argv[1:] or list(SUBS): print(*emit(r))
