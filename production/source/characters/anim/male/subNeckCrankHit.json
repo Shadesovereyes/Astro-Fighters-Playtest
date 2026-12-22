@@ -127,8 +127,8 @@
       33,
       30,
       30,
-      20,
-      18,
+      24,
+      22,
       30,
       30
     ],
@@ -138,8 +138,8 @@
       19,
       18,
       16,
+      16,
       15,
-      14,
       16,
       18
     ]
@@ -165,8 +165,8 @@
         14,
         13,
         9,
-        6,
-        5,
+        9,
+        9,
         9,
         13
       ]
@@ -177,8 +177,8 @@
       0,
       0,
       0,
+      -3,
       -4,
-      -5,
       0,
       0
     ]
@@ -1362,18 +1362,18 @@
       },
       {
         "construction": "band",
-        "angle": -30,
+        "angle": -133,
         "elbow": {
           "at": 8,
-          "angle": -70
+          "angle": 76
         }
       },
       {
         "construction": "band",
-        "angle": -30,
+        "angle": 219,
         "elbow": {
           "at": 8,
-          "angle": -70
+          "angle": 57
         }
       },
       {
@@ -1436,18 +1436,18 @@
       },
       {
         "construction": "band",
-        "angle": -35,
+        "angle": 204,
         "elbow": {
           "at": 8,
-          "angle": -76
+          "angle": 45
         }
       },
       {
         "construction": "band",
-        "angle": -36,
+        "angle": 176,
         "elbow": {
           "at": 8,
-          "angle": -76
+          "angle": 5
         }
       },
       {
@@ -2357,6 +2357,10 @@
     "throwerOverFrames": [
       0,
       1
+    ],
+    "partnerOverFrames": [
+      5,
+      6
     ]
   },
   "expressions": {
@@ -2532,7 +2536,7 @@
             "pattern": "strain",
             "at": [
               45,
-              37
+              41
             ]
           }
         ]
@@ -2544,7 +2548,7 @@
             "pattern": "strain",
             "at": [
               45,
-              35
+              39
             ]
           }
         ]

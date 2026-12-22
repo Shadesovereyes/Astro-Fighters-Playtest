@@ -192,15 +192,15 @@
         0
       ],
       [
-        8,
+        1,
         0
       ],
       [
-        3,
+        2,
         0
       ],
       [
-        -10,
+        -2,
         0
       ],
       [
@@ -230,15 +230,15 @@
         0
       ],
       [
-        -8,
+        -1,
         0
       ],
       [
-        -3,
+        -2,
         0
       ],
       [
-        10,
+        2,
         0
       ],
       [
@@ -1619,7 +1619,7 @@
       },
       {
         "construction": "band",
-        "angle": -120,
+        "angle": -101,
         "elbow": {
           "at": 8,
           "angle": 0
@@ -1627,7 +1627,7 @@
       },
       {
         "construction": "band",
-        "angle": -124,
+        "angle": -105,
         "elbow": {
           "at": 8,
           "angle": 0
@@ -1693,18 +1693,18 @@
       },
       {
         "construction": "band",
-        "angle": -52,
+        "angle": -69,
         "elbow": {
           "at": 8,
-          "angle": 167
+          "angle": -131
         }
       },
       {
         "construction": "band",
-        "angle": -50,
+        "angle": -58,
         "elbow": {
           "at": 8,
-          "angle": 148
+          "angle": -135
         }
       },
       {
@@ -2614,6 +2614,10 @@
     "throwerOverFrames": [
       0,
       1
+    ],
+    "partnerOverFrames": [
+      5,
+      6
     ]
   },
   "faceFlipRule": "frames 2-11: the holder has turned in (back to the held fighter), so the frame faces the other way; the clip ends facing the thrown fighter (the runtime facing turns with it)",
