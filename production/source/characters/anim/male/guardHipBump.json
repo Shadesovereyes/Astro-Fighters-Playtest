@@ -17,7 +17,7 @@
       "frameShift": 0
     }
   },
-  "intent": "Hip Bump Sweep: opens the guard and comes up on the far elbow and posted hand (reclined), sits up and reaches the near arm over the top's near shoulder, then drives the hips up off the mat onto the knees and bumps his chest (impact 4): the top is knocked back over his heels, tips onto his back and the sweeper follows him over into Mount.",
+  "intent": "Hip Bump Sweep: opens the guard and comes up on the far elbow and posted hand (reclined), sits up and wraps the near arm over the top's near arm (trapping it), then drives the hips up and forward off the mat into his chest (impact 4): the top is knocked back over his heels, tips onto his back and the sweeper follows him over into Mount.",
   "units": "Pixels in the 64x64 frame of the source direction. x grows toward the facing (E). Rows grow downward.",
   "palette": {
     "L": "#f6a35b",
@@ -166,8 +166,8 @@
         0,
         -6,
         0,
-        4,
-        4,
+        8,
+        8,
         3,
         4,
         -1,
@@ -182,8 +182,8 @@
         0,
         -10,
         1,
-        7,
-        7,
+        2,
+        2,
         5,
         6,
         2,
@@ -903,26 +903,26 @@
       },
       {
         "construction": "band",
-        "angle": -110,
+        "angle": -85,
         "elbow": {
           "at": 8,
-          "angle": -140
+          "angle": -30
         }
       },
       {
         "construction": "band",
-        "angle": -115,
+        "angle": -85,
         "elbow": {
           "at": 8,
-          "angle": -145
+          "angle": -30
         }
       },
       {
         "construction": "band",
-        "angle": -115,
+        "angle": -85,
         "elbow": {
           "at": 8,
-          "angle": -145
+          "angle": -30
         }
       },
       {
@@ -1025,18 +1025,18 @@
       },
       {
         "construction": "band",
-        "angle": -50,
+        "angle": 40,
         "elbow": {
           "at": 8,
-          "angle": -80
+          "angle": 20
         }
       },
       {
         "construction": "band",
-        "angle": -50,
+        "angle": 40,
         "elbow": {
           "at": 8,
-          "angle": -80
+          "angle": 20
         }
       },
       {

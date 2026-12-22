@@ -166,8 +166,8 @@
         0,
         0,
         0,
-        -3,
-        -3,
+        -5,
+        -5,
         -2,
         0,
         0,
@@ -182,8 +182,8 @@
         1,
         1,
         1,
-        -9,
-        -9,
+        -6,
+        -6,
         -7,
         0,
         0,
@@ -781,18 +781,18 @@
       },
       {
         "construction": "band",
-        "angle": 110,
+        "angle": -40,
         "elbow": {
           "at": 8,
-          "angle": 70
+          "angle": -20
         }
       },
       {
         "construction": "band",
-        "angle": 110,
+        "angle": -40,
         "elbow": {
           "at": 8,
-          "angle": 70
+          "angle": -20
         }
       },
       {
@@ -895,18 +895,18 @@
       },
       {
         "construction": "band",
-        "angle": 100,
+        "angle": 60,
         "elbow": {
           "at": 8,
-          "angle": 60
+          "angle": 30
         }
       },
       {
         "construction": "band",
-        "angle": 100,
+        "angle": 60,
         "elbow": {
           "at": 8,
-          "angle": 60
+          "angle": 30
         }
       },
       {
@@ -1951,8 +1951,8 @@
           {
             "pattern": "hitStar",
             "at": [
-              44,
-              14
+              8,
+              32
             ]
           }
         ]
@@ -1963,8 +1963,8 @@
           {
             "pattern": "hitStar",
             "at": [
-              44,
-              14
+              8,
+              32
             ]
           }
         ]

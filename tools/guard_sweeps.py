@@ -19,27 +19,27 @@ def tail():
 
 @row
 def HipBump():
-    """Hip Bump Sweep: opens the guard and comes up on the far elbow and posted hand (reclined), sits up and reaches the
-    near arm over the top's near shoulder, then drives the hips up off the mat onto the knees and bumps his chest
+    """Hip Bump Sweep: opens the guard and comes up on the far elbow and posted hand (reclined), sits up and wraps the
+    near arm over the top's near arm (trapping it), then drives the hips up and forward off the mat into his chest
     (impact 4): the top is knocked back over his heels, tips onto his back and the sweeper follows him over into Mount."""
     T, B, sw = tail(); t0, b0 = T[0], B[0]; mt = fr(MT)
     post = band(40, 20)            # far hand posted behind him on the mat (straight arm)
-    over = band(-110, -140)        # near arm reaching over the top's near shoulder
+    over = band(-85, -30)        # near arm reaching over the top's near shoulder
     sit = lambda **k: seat(**k)
     knee = lambda **k: F(mt, **{**dict(rot=(0, 0, 0, True), ln='kneel-near', lf='kneel-far'), **k})
-    hit = F(t0, lean=(-3, -9), an=band(110, 70), af=band(100, 60), expr='pain')   # knocked back, arms flung
+    hit = F(t0, lean=(-5, -6), an=band(-40, -20), af=band(60, 30), expr='pain')   # whole body tipped back from the knees   # knocked back, arms flung
     TT = [t0] * 4 + [hit, hit] + T[4:]
     BB = [b0,
           F(b0, ln='shield-near', lf='lying-far', af=band(30, 10), an=band(-60, -90), root=(-1, 0), expr='squint'),  # 1 opens, elbow down
           sit(lean=(-6, -10), an=band(-70, -100), af=post, root=(-8, 0), expr='squint'),                            # 2 up on the posted hand
           sit(lean=(0, 1), an=over, af=post, root=(1, 0), expr='squint'),                                           # 3 sits up, arm over the shoulder
-          sit(bob=(8, 8, 8), lean=(4, 7), an=band(-115, -145), af=band(-50, -80), root=(3, 0), expr='squint'),     # 4 IMPACT: hips up, chest bump
-          sit(bob=(8, 8, 8), lean=(4, 7), an=band(-115, -145), af=band(-50, -80), expr='squint'),                  # 5 held
+          sit(bob=(8, 8, 8), lean=(8, 2), an=over, af=post, root=(3, 0), expr='squint'),     # 4 IMPACT: hips up, chest bump
+          sit(bob=(8, 8, 8), lean=(8, 2), an=over, af=post, expr='squint'),                  # 5 held
           sit(lean=(3, 5), an=band(-120, -150), af=band(-40, -60), root=(3, 0)),                                     # 6 drives over after him
           sit(lean=(4, 6), an=band(-100, -140), af=band(-60, -90), root=(3, 0)),                                     # 7 follows the fall
           ] + B[6:]
     return TT, BB, 4, sw, 'Hip Bump Sweep'
-HipBump.star = (44, 14)
+HipBump.star = (8, 32)
 
 SW = [P('swing-far', 30, 40, 40, 40, 50, 37, 'pointDR'),          # flower: far leg swung high (lying frame: +x = sky)
       P('hook-near', 31, 40, 44, 46, 46, 52, 'pointDR'),          # butterfly: near hook up under his thigh
