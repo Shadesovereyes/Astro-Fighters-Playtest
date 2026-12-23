@@ -6,12 +6,12 @@
   "frames": 16,
   "fps": 6,
   "frameSize": [
-    64,
-    64
+    96,
+    96
   ],
   "pivot": [
-    32,
-    63
+    48,
+    95
   ],
   "cell": {
     "size": 96,
@@ -19,7 +19,7 @@
       16,
       32
     ],
-    "rule": "wide cell: these sheets are the 64 px frame every post tool works on; .wide/ holds the full cell render; tools/widen.py merges them into the final cell sheets"
+    "rule": "wide draw cell (Christopher 2026-12-15): the 64 px frame sits at cellOrigin; a runtime draws the cell at (pivot origin - cellOrigin); tools/widen.py"
   },
   "sheetLayout": {
     "rows": [
@@ -2371,5 +2371,9 @@
       }
     },
     "pass": false
-  }
+  },
+  "cellOrigin": [
+    16,
+    32
+  ]
 }
