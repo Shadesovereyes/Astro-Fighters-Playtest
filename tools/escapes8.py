@@ -13,7 +13,8 @@ New here:
   sideControlLaceTurn Freestyle (REMOVED), Side Control top, position kept (stamina drain 8): laces both arms round the legs,
                       pries them up and over on the impact (hips turned up off the mat, exposure), lets them drop and
                       settles back across into the Side Control idle. Impact star in open space.
-  sideControlGutWrench Greco, Side Control top, position kept (6 dmg, drain 6): locks the hands round the waist, heaves
+  (Gut Wrench dropped as Lace Turn, Christopher 2026-12-28 11:56 ET: face-down start; clips removed.)
+  sideControlGutWrench Greco (REMOVED), Side Control top, position kept (6 dmg, drain 6): locks the hands round the waist, heaves
                       the hips up and turns him on the impact, dumps him back on the mat and settles. Impact star in open
                       space, dust where his back lands.
 Rules: the target holds its idle until the impact frame; elbows band(a, e) with e <= a; arms clear of faces; quarter turns.
@@ -141,9 +142,6 @@ MOVES = [
     ('backControlSwitch', switch, 'victim', 'Switch', 'Wrestling', 'backControlBottom', 'backControlTop', 'backControlTop', 'backControlBottom',
      'Switch from the bottom of Back Control (Wrestling, engine shSwitch, takes the back): reaches back over the taker\'s near arm, sits out on the posted far hand and planted near foot, then on the impact frame 3 hip-heists round behind him (held on 4), sits in behind with the arms round the chest and hooks in: a mirrored backControlTop idle (both face W, he is the one behind).',
      'The taker, switched: holds the backControlTop idle until the impact frame 3 (the near arm is pulled through and he tips forward, held), is left sitting in front with his back to the escapee and settles into the backControlBottom idle facing W.', None, 'none'),
-    ('sideControlGutWrench', gut_wrench, 'taker', 'Gut Wrench', 'Greco', 'sideControlTop', 'sideControlTop', 'sideControlBottom', 'sideControlBottom',
-     'Gut Wrench from Side Control top (Greco, 6 damage, drain 6, position kept): arms under the far side, locks the hands round the waist, then on the impact frame 3 heaves his hips up and turns him (held on 4), drives him back down onto the mat and settles into the sideControlTop idle.',
-     'The man under the Gut Wrench: holds the sideControlBottom idle until the impact frame 3, the hips are heaved off the mat and turned (held), he is dumped back flat on the frame 5 and settles in the sideControlBottom idle.', ((56, 18), 5), '6'),
 ]
 
 def run(only=None):
