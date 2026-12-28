@@ -6,8 +6,9 @@ New here:
                       foot, sits through and turns in on the impact, comes up on the knees inside the taker's legs; the
                       taker is driven back and closes the guard (guardBottom). No fx (position transition).
   backControlSwitch   Wrestling, Back Control bottom -> Back Control top (engine shSwitch): reaches back over the taker's
-                      arm, sits out, and on the impact hip-heists round behind him; the pair ends in a mirrored Back
-                      Control (both face W, the escapee behind, east, at the same 14 px), so no cell swap. No fx.
+                      arm, hip-heists out on the impact and circles round behind him on his knees (v3.2, approved
+                      Christopher 2026-12-28 13:18 ET); the pair swaps places (midpoint kept), so the engine swaps the
+                      cells after shSwitch. No fx.
   (Lace Turn dropped, Christopher 2026-12-28: it starts from a face-down prone position the engine does not have and
   should not get; v1 Side Control and v2 Back Control clips removed.)
   sideControlLaceTurn Freestyle (REMOVED), Side Control top, position kept (stamina drain 8): laces both arms round the legs,
@@ -198,7 +199,7 @@ def run(only=None):
             if not extra: s.pop('faceFlip', None)
             if name == 'backControlSwitch' and st == name: s.setdefault('overlays', {})['noLagFrames'] = [5, 6, 7, 8]   # no hair lag across the turn round him
             s.pop('approved', None)
-            if side: s['cell'] = {'size': 96}
+            if side or st == 'backControlSitOutHit': s['cell'] = {'size': 96}   # the lying taker's hair passes the 64 px frame
             save(stamp(s), D + st + '.json'); out.append(st)
     return out
 

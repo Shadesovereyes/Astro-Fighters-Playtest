@@ -13,6 +13,8 @@ APPROVED = {  # move base name -> (time ET, version); the partner '<name>Hit' st
     'backControlEscapeToTop': ('2026-12-02 10:40 ET', 'v1'),
     'backControlShoulderWalk': ('2026-12-02 10:40 ET', 'v1'),
     'backControlStandUp': ('2026-12-02 10:40 ET', 'v1'),
+    'backControlSitOut': ('2026-12-28 13:18 ET', 'v1'),   # 'approved wire in' after Switch v3.2; Sit-Out v1 'correct for the most part'
+    'backControlSwitch': ('2026-12-28 13:18 ET', 'v3.2'),
     'backControlBackEscape': ('2026-12-02 10:40 ET', 'v1'),
     'backControlBreakFree': ('2026-12-02 10:40 ET', 'v1'),
     'mountElbowKnee': ('2026-12-02 10:40 ET', 'v1'),
