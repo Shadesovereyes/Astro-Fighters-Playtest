@@ -77,7 +77,7 @@ def switch():
          KN(bob=(7, 7, 8), lean=(4, 10), an=band(-20, -40), af=band(-10, -30), root=(16, 0), expr='squint'),         # 6 climbs up over his back, chest down on it, hands on his far hip
          KN(bob=(9, 9, 10), lean=(2, 6), an=band(-40, -60), af=band(-30, -50), root=(4, 0), expr='squint'),          # 7 slides down behind him, still on the knees
          KN(bob=(11, 11, 12), lean=(1, 3), an=band(-60, -90), af=band(-56, -86), root=(4, 0), expr='squint'),      # 8 squares up behind, arms round the chest
-         F(t[0], bob=(10, 8, 10), lean=(2, 5), ln='kneel-near', lf='hook-far', an=band(-70, -100), af=band(-66, -96), root=(2, 0), expr='squint'),  # 9 sits in behind
+         F(t[0], lean=(2, 5), an=band(-70, -100), af=band(-66, -96), root=(2, 0), expr='squint'),                 # 9 sits in behind
          F(t[0], lean=(1, 4), an=band(-66, -106), af=band(-62, -100), expr='squint'),                              # 10 hooks in
          t[0], t[1], t[2], t[3], t[0]]
     T = [t[0], t[1], t[2],
