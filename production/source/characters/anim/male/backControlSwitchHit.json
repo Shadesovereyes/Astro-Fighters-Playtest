@@ -2020,7 +2020,7 @@
     }
   },
   "pair": {
-    "rule": "paired Back Control escape; preview layering by frame: back:0-2,sep:3-5,backswap:6-",
+    "rule": "paired Back Control escape; preview layering by frame: back:0-2,sep:3-6,backswap:7-",
     "partnerDx": 14,
     "layering": [
       "backControlTop far-arm, body, clothing, hair, eyes (behind)",
@@ -2029,7 +2029,7 @@
       "backControlBottom arms",
       "backControlTop arms (seat belt, wrapped in front)"
     ],
-    "transitionLayering": "back:0-2,sep:3-5,backswap:6-",
+    "transitionLayering": "back:0-2,sep:3-6,backswap:7-",
     "legsOver": {
       "role": "self",
       "fromRow": 42,

@@ -100,7 +100,13 @@
       "brown-eyes",
       "purple-eyes"
     ],
-    "pending": []
+    "pending": [],
+    "noLagFrames": [
+      5,
+      6,
+      7,
+      8
+    ]
   },
   "bob": {
     "rule": "a slow breath",
@@ -110,9 +116,9 @@
       13,
       12,
       12,
+      12,
+      0,
       11,
-      7,
-      9,
       11,
       9,
       9,
@@ -128,9 +134,9 @@
       14,
       12,
       12,
+      12,
+      0,
       11,
-      7,
-      9,
       11,
       7,
       7,
@@ -146,9 +152,9 @@
       13,
       13,
       13,
+      13,
+      0,
       12,
-      8,
-      10,
       12,
       9,
       9,
@@ -169,8 +175,8 @@
         -1,
         1,
         1,
-        -2,
-        4,
+        2,
+        0,
         2,
         1,
         2,
@@ -187,8 +193,8 @@
         -2,
         2,
         2,
-        -5,
-        10,
+        5,
+        3,
         6,
         3,
         5,
@@ -225,19 +231,19 @@
         0
       ],
       [
-        4,
+        -6,
         0
       ],
       [
-        16,
+        21,
         0
       ],
       [
-        4,
+        7,
         0
       ],
       [
-        4,
+        6,
         0
       ],
       [
@@ -291,19 +297,19 @@
         0
       ],
       [
-        -4,
+        6,
         0
       ],
       [
-        -16,
+        -21,
         0
       ],
       [
-        -4,
+        -7,
         0
       ],
       [
-        -4,
+        -6,
         0
       ],
       [
@@ -935,7 +941,7 @@
       4,
       4,
       4,
-      4,
+      8,
       4,
       4,
       10,
@@ -953,7 +959,7 @@
       5,
       5,
       5,
-      5,
+      9,
       5,
       5,
       11,
@@ -1023,26 +1029,18 @@
       },
       {
         "construction": "band",
-        "angle": 40,
+        "angle": -50,
         "elbow": {
           "at": 8,
-          "angle": 10
+          "angle": -80
         }
       },
       {
         "construction": "band",
-        "angle": -20,
+        "angle": -100,
         "elbow": {
           "at": 8,
-          "angle": -40
-        }
-      },
-      {
-        "construction": "band",
-        "angle": -40,
-        "elbow": {
-          "at": 8,
-          "angle": -60
+          "angle": -150
         }
       },
       {
@@ -1051,6 +1049,14 @@
         "elbow": {
           "at": 8,
           "angle": -90
+        }
+      },
+      {
+        "construction": "band",
+        "angle": -66,
+        "elbow": {
+          "at": 8,
+          "angle": -96
         }
       },
       {
@@ -1153,26 +1159,18 @@
       },
       {
         "construction": "band",
-        "angle": 50,
+        "angle": -46,
         "elbow": {
           "at": 8,
-          "angle": 20
+          "angle": -76
         }
       },
       {
         "construction": "band",
-        "angle": -10,
+        "angle": -90,
         "elbow": {
           "at": 8,
-          "angle": -30
-        }
-      },
-      {
-        "construction": "band",
-        "angle": -30,
-        "elbow": {
-          "at": 8,
-          "angle": -50
+          "angle": -140
         }
       },
       {
@@ -1181,6 +1179,14 @@
         "elbow": {
           "at": 8,
           "angle": -86
+        }
+      },
+      {
+        "construction": "band",
+        "angle": -60,
+        "elbow": {
+          "at": 8,
+          "angle": -90
         }
       },
       {
@@ -2020,7 +2026,7 @@
     }
   },
   "pair": {
-    "rule": "paired Back Control escape; preview layering by frame: back:0-2,sep:3-5,backswap:6-",
+    "rule": "paired Back Control escape; preview layering by frame: back:0-2,sep:3-6,backswap:7-",
     "partnerDx": 14,
     "layering": [
       "backControlTop far-arm, body, clothing, hair, eyes (behind)",
@@ -2029,7 +2035,7 @@
       "backControlBottom arms",
       "backControlTop arms (seat belt, wrapped in front)"
     ],
-    "transitionLayering": "back:0-2,sep:3-5,backswap:6-",
+    "transitionLayering": "back:0-2,sep:3-6,backswap:7-",
     "legsOver": {
       "role": "self",
       "fromRow": 42,
@@ -2157,7 +2163,7 @@
       0,
       0,
       0,
-      0,
+      90,
       0,
       0,
       0,
@@ -2175,7 +2181,7 @@
       0,
       0,
       0,
-      0,
+      -10,
       0,
       0,
       0,
@@ -2193,7 +2199,7 @@
       0,
       0,
       0,
-      0,
+      -18,
       0,
       0,
       0,
@@ -2211,7 +2217,7 @@
       true,
       true,
       true,
-      true,
+      false,
       true,
       true,
       true,
@@ -2229,8 +2235,8 @@
     true,
     true,
     true,
-    true,
-    true,
+    false,
+    false,
     true,
     true,
     true,
