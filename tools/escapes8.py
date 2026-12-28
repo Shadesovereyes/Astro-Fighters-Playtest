@@ -57,24 +57,30 @@ def sit_out():
     return T, B, None, flipB, 'back:0-2,sep:3-5,guardswap:6-'
 
 def switch():
+    """v2 (Christopher 2026-12-28: v1 "seems lacking"; the taker spun to give his back): the real switch. The escapee
+    reaches back over the seat-belt arm and plants the hand inside the taker's thigh, then on the impact hip-heists out
+    to the side; the arm over the shoulder is a lever and the taker is pulled forward and down onto his hands. The
+    escapee swings round the far side and comes up behind him. The taker never turns: he ends seated in front facing E,
+    the escapee seated behind facing E. The pair swaps places (escapee -14 px, taker +14 px on screen, midpoint kept), so
+    the engine swaps their cells at wiring (as Berimbolo)."""
     t, b = rng(BCT), rng(BCB)
     B = [b[0],
-         F(b[0], an=band(80, 40), af=band(-40, -70), expr='squint'),                                               # 1 reaches back over the taker's near arm
-         F(b[0], ln='kneel-near', lf='sitx-far', an=band(80, 40), af=band(30, 10), bob=(11, 12, 11), lean=(1, 3), expr='squint'),  # 2 sits out: posts the far hand, plants the near foot
-         F(fr(MT), rot=UPR, bob=(12, 12, 13), lean=(1, 2), ln='kneel-near', lf='kneel-far', an=band(-25, -40), af=band(-22, -36), root=(-12, 0), expr='squint'),  # 3 IMPACT: hip heist, turns round behind him
-         F(fr(MT), rot=UPR, bob=(12, 12, 13), lean=(1, 2), ln='kneel-near', lf='kneel-far', an=band(-25, -40), af=band(-22, -36), expr='squint'),
-         F(t[0], bob=(10, 8, 10), lean=(2, 6), ln='kneel-near', lf='hook-far', an=band(-70, -100), af=band(-66, -96), root=(12, 0), expr='squint'),  # 5 sits in behind, arms round the chest
-         F(t[0], lean=(1, 4), an=band(-66, -106), af=band(-62, -100), expr='squint'),                              # 6 hooks in
-         t[0], t[1], t[2], t[3], t[0], t[1], t[2], t[3], t[0]]
-    flipB = [True] * 3 + [False] * 13
+         F(b[0], an=band(80, 40), af=band(-40, -70), expr='squint'),                                               # 1 reaches back over the seat-belt arm
+         F(b[0], lean=(-1, -2), an=band(100, 70), af=band(30, 10), expr='squint'),                                 # 2 hand inside his thigh, far hand posted
+         F(fr(MT), rot=UPR, bob=(12, 12, 13), lean=(1, 2), ln='kneel-near', lf='kneel-far', an=band(70, 40), af=band(-22, -36), root=(-16, 0), expr='squint'),  # 3 IMPACT: hip heist out to the side, the arm levers his shoulder
+         F(fr(MT), rot=UPR, bob=(12, 12, 13), lean=(1, 2), ln='kneel-near', lf='kneel-far', an=band(70, 40), af=band(-22, -36), expr='squint'),
+         F(fr(MT), rot=UPR, bob=(13, 13, 14), lean=(2, 5), ln='kneel-near', lf='kneel-far', an=band(-40, -70), af=band(-36, -66), root=(20, 0), expr='squint'),  # 5 swings round the far side of him
+         F(t[0], bob=(10, 8, 10), lean=(2, 6), ln='kneel-near', lf='hook-far', an=band(-70, -100), af=band(-66, -96), root=(10, 0), expr='squint'),  # 6 comes up behind, arms round the chest
+         F(t[0], lean=(1, 4), an=band(-66, -106), af=band(-62, -100), expr='squint'),                              # 7 hooks in
+         t[1], t[2], t[3], t[0], t[1], t[2], t[3], t[0]]
     T = [t[0], t[1], t[2],
-         F(t[0], lean=(1, 3), ln='sitx-near', lf='sitx-far', an=band(-20, -40), af=band(-60, -90), expr='pain'),  # 3 IMPACT: the near arm is pulled through, he tips forward
-         F(t[0], lean=(1, 3), ln='sitx-near', lf='sitx-far', an=band(-20, -40), af=band(-60, -90), expr='pain'),
-         F(b[0], lean=(1, 2), an=band(-30, -60), af=band(-40, -70), expr='pain'),                                  # 5 left sitting in front, now with his back to him
-         F(b[0], an=band(-36, -100), af=band(-44, -110), expr='pain'),
-         b[0], b[1], b[2], b[3], b[0], b[1], b[2], b[3], b[0]]
-    flipT = [False] * 5 + [True] * 11
-    return T, B, flipT, flipB, 'back:0-2,sep:3-4,backswap:5-'
+         F(t[0], lean=(4, 10), ln='sitx-near', lf='sitx-far', an=band(-60, -90), af=band(-56, -86), root=(4, 0), expr='pain'),  # 3 IMPACT: levered forward, the grip broken
+         F(t[0], lean=(4, 10), ln='sitx-near', lf='sitx-far', an=band(-60, -90), af=band(-56, -86), expr='pain'),
+         F(b[0], lean=(5, 12), an=band(-20, -30), af=band(-16, -26), root=(6, 0), expr='pain'),                   # 5 broken down forward onto his hands
+         F(b[0], lean=(2, 4), an=band(-30, -60), af=band(-34, -66), root=(4, 0), expr='pain'),                    # 6 sits up, the man now behind him
+         F(b[0], expr='pain'),
+         b[1], b[2], b[3], b[0], b[1], b[2], b[3], b[0]]
+    return T, B, None, [True] * 16, 'back:0-2,sep:3-4,backswap:5-'
 
 def lace_turn():
     t, b = rng(SCT), rng(SCB)
@@ -140,8 +146,8 @@ MOVES = [
      'Sit-Out from the bottom of Back Control (Wrestling, engine shSitOut, lands in the Guard on top): posts the far hand behind the hip, plants the near foot and lifts the hips, then on the impact frame 3 sits through and turns in to face the taker (held on 4), drives into him on the knees and postures in the guardTop idle.',
      'The taker, sat out on: holds the backControlTop idle until the impact frame 3 (the hooks are lost and he is pulled forward, held), is driven back, falls onto his back and wraps the legs round the waist into the guardBottom idle.', None, 'none'),
     ('backControlSwitch', switch, 'victim', 'Switch', 'Wrestling', 'backControlBottom', 'backControlTop', 'backControlTop', 'backControlBottom',
-     'Switch from the bottom of Back Control (Wrestling, engine shSwitch, takes the back): reaches back over the taker\'s near arm, sits out on the posted far hand and planted near foot, then on the impact frame 3 hip-heists round behind him (held on 4), sits in behind with the arms round the chest and hooks in: a mirrored backControlTop idle (both face W, he is the one behind).',
-     'The taker, switched: holds the backControlTop idle until the impact frame 3 (the near arm is pulled through and he tips forward, held), is left sitting in front with his back to the escapee and settles into the backControlBottom idle facing W.', None, 'none'),
+     'Switch from the bottom of Back Control (Wrestling, engine shSwitch, takes the back) v2: reaches back over the taker\'s seat-belt arm and plants the hand inside his thigh, then on the impact frame 3 hip-heists out to the side, the arm levering his shoulder (held on 4), swings round the far side of him and comes up behind with the arms round his chest and the hooks in (backControlTop idle, facing E; the pair has swapped places).',
+     'The taker, switched (v2): holds the backControlTop idle until the impact frame 3, is levered forward and the grip breaks (held), is broken down onto his hands, sits back up with the man now behind him and settles into the backControlBottom idle, still facing E.', None, 'none'),
 ]
 
 def run(only=None):
@@ -158,7 +164,7 @@ def run(only=None):
                 'partnerDx': 4 if side else 14, 'layering': LAY_S if side else LAY_B, 'transitionLayering': lay}
         if side: pair['topBehind'] = True
         else: pair['legsOver'] = dict(BCT['pair']['legsOver'], untilFrame=2)
-        if name == 'backControlSwitch': pair['throwerOverFrames'] = list(range(5, 16))   # preview: the escapee (W) is now the one behind
+        if name == 'backControlSwitch': pair['throwerOverFrames'] = list(range(5, 16))   # preview: the escapee (W) goes round the far side and is then the one behind
         tname, bname = (name + 'Hit', name) if actor == 'victim' else (name, name + 'Hit')
         tb, bb = (h0, a0) if actor == 'victim' else (a0, h0)
         tn, bn = (h1, a1) if actor == 'victim' else (a1, h1)

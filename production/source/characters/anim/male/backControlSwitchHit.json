@@ -17,7 +17,7 @@
       "frameShift": 0
     }
   },
-  "intent": "The taker, switched: holds the backControlTop idle until the impact frame 3 (the near arm is pulled through and he tips forward, held), is left sitting in front with his back to the escapee and settles into the backControlBottom idle facing W.",
+  "intent": "The taker, switched (v2): holds the backControlTop idle until the impact frame 3, is levered forward and the grip breaks (held), is broken down onto his hands, sits back up with the man now behind him and settles into the backControlBottom idle, still facing E.",
   "units": "Pixels in the 64x64 frame of the source direction. x grows toward the facing (E). Rows grow downward.",
   "palette": {
     "L": "#f6a35b",
@@ -167,10 +167,10 @@
         0,
         0,
         0,
-        1,
-        1,
-        1,
-        -1,
+        4,
+        4,
+        5,
+        2,
         -1,
         -1,
         -1,
@@ -185,10 +185,10 @@
         3,
         3,
         3,
-        3,
-        3,
-        2,
-        -3,
+        10,
+        10,
+        12,
+        4,
         -3,
         -3,
         -3,
@@ -217,7 +217,7 @@
         0
       ],
       [
-        0,
+        4,
         0
       ],
       [
@@ -225,11 +225,11 @@
         0
       ],
       [
-        0,
+        6,
         0
       ],
       [
-        0,
+        4,
         0
       ],
       [
@@ -283,7 +283,7 @@
         0
       ],
       [
-        0,
+        -4,
         0
       ],
       [
@@ -291,11 +291,11 @@
         0
       ],
       [
-        0,
+        -6,
         0
       ],
       [
-        0,
+        -4,
         0
       ],
       [
@@ -874,6 +874,58 @@
           50
         ],
         "foot": "pointDL"
+      },
+      {
+        "name": "lace-up-n",
+        "construction": "band",
+        "hipX": 32,
+        "hipRow": 42,
+        "kneeX": 43,
+        "kneeRow": 41,
+        "ankle": [
+          53,
+          39
+        ],
+        "foot": "pointDR"
+      },
+      {
+        "name": "lace-up-f",
+        "construction": "band",
+        "hipX": 31,
+        "hipRow": 42,
+        "kneeX": 42,
+        "kneeRow": 41,
+        "ankle": [
+          52,
+          38
+        ],
+        "foot": "pointDR"
+      },
+      {
+        "name": "lace-over-n",
+        "construction": "band",
+        "hipX": 32,
+        "hipRow": 42,
+        "kneeX": 42,
+        "kneeRow": 37,
+        "ankle": [
+          49,
+          30
+        ],
+        "foot": "pointDR"
+      },
+      {
+        "name": "lace-over-f",
+        "construction": "band",
+        "hipX": 31,
+        "hipRow": 42,
+        "kneeX": 41,
+        "kneeRow": 36,
+        "ankle": [
+          48,
+          29
+        ],
+        "foot": "pointDR"
       }
     ],
     "near": [
@@ -955,10 +1007,18 @@
       },
       {
         "construction": "band",
-        "angle": -20,
+        "angle": -60,
         "elbow": {
           "at": 8,
-          "angle": -40
+          "angle": -90
+        }
+      },
+      {
+        "construction": "band",
+        "angle": -60,
+        "elbow": {
+          "at": 8,
+          "angle": -90
         }
       },
       {
@@ -966,7 +1026,7 @@
         "angle": -20,
         "elbow": {
           "at": 8,
-          "angle": -40
+          "angle": -30
         }
       },
       {
@@ -975,14 +1035,6 @@
         "elbow": {
           "at": 8,
           "angle": -60
-        }
-      },
-      {
-        "construction": "band",
-        "angle": -36,
-        "elbow": {
-          "at": 8,
-          "angle": -100
         }
       },
       {
@@ -1085,34 +1137,34 @@
       },
       {
         "construction": "band",
-        "angle": -60,
+        "angle": -56,
         "elbow": {
           "at": 8,
-          "angle": -90
+          "angle": -86
         }
       },
       {
         "construction": "band",
-        "angle": -60,
+        "angle": -56,
         "elbow": {
           "at": 8,
-          "angle": -90
+          "angle": -86
         }
       },
       {
         "construction": "band",
-        "angle": -40,
+        "angle": -16,
         "elbow": {
           "at": 8,
-          "angle": -70
+          "angle": -26
         }
       },
       {
         "construction": "band",
-        "angle": -44,
+        "angle": -34,
         "elbow": {
           "at": 8,
-          "angle": -110
+          "angle": -66
         }
       },
       {
@@ -2080,7 +2132,7 @@
         "pain",
         "pain",
         "pain",
-        "squint",
+        "pain",
         "squint",
         "squint",
         "squint",
@@ -2171,23 +2223,5 @@
       true,
       true
     ]
-  },
-  "faceFlip": [
-    false,
-    false,
-    false,
-    false,
-    false,
-    true,
-    true,
-    true,
-    true,
-    true,
-    true,
-    true,
-    true,
-    true,
-    true,
-    true
-  ]
+  }
 }

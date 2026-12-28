@@ -17,7 +17,7 @@
       "frameShift": 0
     }
   },
-  "intent": "Switch from the bottom of Back Control (Wrestling, engine shSwitch, takes the back): reaches back over the taker's near arm, sits out on the posted far hand and planted near foot, then on the impact frame 3 hip-heists round behind him (held on 4), sits in behind with the arms round the chest and hooks in: a mirrored backControlTop idle (both face W, he is the one behind).",
+  "intent": "Switch from the bottom of Back Control (Wrestling, engine shSwitch, takes the back) v2: reaches back over the taker's seat-belt arm and plants the hand inside his thigh, then on the impact frame 3 hip-heists out to the side, the arm levering his shoulder (held on 4), swings round the far side of him and comes up behind with the arms round his chest and the hooks in (backControlTop idle, facing E; the pair has swapped places).",
   "units": "Pixels in the 64x64 frame of the source direction. x grows toward the facing (E). Rows grow downward.",
   "palette": {
     "L": "#f6a35b",
@@ -107,11 +107,11 @@
     "dy": [
       13,
       13,
-      11,
+      13,
       12,
       12,
+      13,
       10,
-      9,
       9,
       9,
       9,
@@ -125,11 +125,11 @@
     "head": [
       14,
       14,
+      14,
       12,
       12,
-      12,
+      13,
       8,
-      7,
       7,
       7,
       8,
@@ -143,11 +143,11 @@
     "arms": [
       13,
       13,
-      11,
       13,
       13,
+      13,
+      14,
       10,
-      9,
       9,
       10,
       10,
@@ -166,12 +166,12 @@
       "pelvis": [
         -1,
         -1,
-        1,
+        -1,
         1,
         1,
         2,
+        2,
         1,
-        0,
         0,
         0,
         0,
@@ -184,12 +184,12 @@
       "head": [
         -3,
         -3,
-        3,
+        -2,
         2,
         2,
+        5,
         6,
         4,
-        3,
         3,
         3,
         3,
@@ -217,7 +217,7 @@
         0
       ],
       [
-        -12,
+        -16,
         0
       ],
       [
@@ -225,11 +225,11 @@
         0
       ],
       [
-        12,
+        20,
         0
       ],
       [
-        0,
+        10,
         0
       ],
       [
@@ -283,7 +283,7 @@
         0
       ],
       [
-        12,
+        16,
         0
       ],
       [
@@ -291,11 +291,11 @@
         0
       ],
       [
-        -12,
+        -20,
         0
       ],
       [
-        0,
+        -10,
         0
       ],
       [
@@ -874,16 +874,68 @@
           50
         ],
         "foot": "pointDL"
+      },
+      {
+        "name": "lace-up-n",
+        "construction": "band",
+        "hipX": 32,
+        "hipRow": 42,
+        "kneeX": 43,
+        "kneeRow": 41,
+        "ankle": [
+          53,
+          39
+        ],
+        "foot": "pointDR"
+      },
+      {
+        "name": "lace-up-f",
+        "construction": "band",
+        "hipX": 31,
+        "hipRow": 42,
+        "kneeX": 42,
+        "kneeRow": 41,
+        "ankle": [
+          52,
+          38
+        ],
+        "foot": "pointDR"
+      },
+      {
+        "name": "lace-over-n",
+        "construction": "band",
+        "hipX": 32,
+        "hipRow": 42,
+        "kneeX": 42,
+        "kneeRow": 37,
+        "ankle": [
+          49,
+          30
+        ],
+        "foot": "pointDR"
+      },
+      {
+        "name": "lace-over-f",
+        "construction": "band",
+        "hipX": 31,
+        "hipRow": 42,
+        "kneeX": 41,
+        "kneeRow": 36,
+        "ankle": [
+          48,
+          29
+        ],
+        "foot": "pointDR"
       }
     ],
     "near": [
       6,
       6,
+      6,
       4,
       4,
       4,
       4,
-      10,
       10,
       10,
       10,
@@ -900,7 +952,7 @@
       7,
       5,
       5,
-      11,
+      5,
       11,
       11,
       11,
@@ -947,7 +999,15 @@
       },
       {
         "construction": "band",
-        "angle": 80,
+        "angle": 100,
+        "elbow": {
+          "at": 8,
+          "angle": 70
+        }
+      },
+      {
+        "construction": "band",
+        "angle": 70,
         "elbow": {
           "at": 8,
           "angle": 40
@@ -955,18 +1015,18 @@
       },
       {
         "construction": "band",
-        "angle": -25,
+        "angle": 70,
         "elbow": {
           "at": 8,
-          "angle": -40
+          "angle": 40
         }
       },
       {
         "construction": "band",
-        "angle": -25,
+        "angle": -40,
         "elbow": {
           "at": 8,
-          "angle": -40
+          "angle": -70
         }
       },
       {
@@ -983,14 +1043,6 @@
         "elbow": {
           "at": 8,
           "angle": -106
-        }
-      },
-      {
-        "construction": "band",
-        "angle": -66,
-        "elbow": {
-          "at": 8,
-          "angle": -112
         }
       },
       {
@@ -1101,18 +1153,18 @@
       },
       {
         "construction": "band",
-        "angle": -66,
+        "angle": -36,
         "elbow": {
           "at": 8,
-          "angle": -96
+          "angle": -66
         }
       },
       {
         "construction": "band",
-        "angle": -62,
+        "angle": -66,
         "elbow": {
           "at": 8,
-          "angle": -100
+          "angle": -96
         }
       },
       {
@@ -2176,19 +2228,19 @@
     true,
     true,
     true,
-    false,
-    false,
-    false,
-    false,
-    false,
-    false,
-    false,
-    false,
-    false,
-    false,
-    false,
-    false,
-    false
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
   ],
   "events": {
     "rule": "per-frame gameplay data per facing; frame 3 is the impact, held on frame 4",
