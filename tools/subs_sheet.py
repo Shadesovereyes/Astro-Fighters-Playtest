@@ -268,12 +268,12 @@ NEXT = {'Mount': ('mountTop', 'mountBottom'), 'Guard': ('guardTop', 'guardBottom
         'BackControl': ('backControlTop', 'backControlBottom')}
 
 
-def emit(row):
+def emit(row, prefix='sub', noun='submission', stands='Maintained Submission'):
     """a-list = the E fighter (Pair A), b-list = the W fighter. The user is A when SPOT side is 'top' (Mount/SC/BC tops),
     B when it is 'bottom' (Guard bottom subs): the state names follow the user (sub<Row>) and receiver (sub<Row>Hit)."""
     a, b, act, name_, afx = SUBS[row]()
     n = len(a); assert len(b) == n
-    name = 'sub' + row
+    name = prefix + row
     for fl in (a, b):
         dy = sum(f['root'][1] for f in fl)
         if dy: fl[-1] = F(fl[-1], root=(fl[-1]['root'][0], fl[-1]['root'][1] - dy))
@@ -281,10 +281,10 @@ def emit(row):
     user_is_a = side == 'top'
     na, nb = (name, name + 'Hit') if user_is_a else (name + 'Hit', name)
     hold = HOLD[row]
-    pair = lambda other, top: {'rule': f'paired submission from {pos} (user {side}); starts on the {pos} idle pair', 'partner': other, 'partnerDx': PDX[row],
+    pair = lambda other, top: {'rule': f'paired {noun} from {pos} (user {side}); starts on the {pos} idle pair', 'partner': other, 'partnerDx': PDX[row],
                                'top': top, 'layering': order,
                                **({} if bover == 'plain' else {'mountLayering': {'fromFrame': 0, 'order': order, **({'bottomOver': True} if bover is True else (bover or {}))}}),
-                               'position': pos, 'holdFrames': hold, 'holdRule': 'frames looped while the Maintained Submission stands',
+                               'position': pos, 'holdFrames': hold, 'holdRule': f'frames looped while the {stands} stands',
                                **XPAIR.get(row, {})}
     nxt = NEXT[pos]
     role = lambda st: ('user' if st == name else 'receiver')
@@ -292,9 +292,9 @@ def emit(row):
         r = role(st)
         s = build(tpl, st, lst, newPoses=newp, status=CAND.format(name_ + ', ' + r), intent=name_ + f' ({r}): ' + INTENT[row].strip(),
                   pair=pair(other, 'self' if lst is a else 'partner'),
-                  clips={'rule': f'plays from {idle}; the partner plays {other}; hold loops while the submission stands',
+                  clips={'rule': f'plays from {idle}; the partner plays {other}; hold loops while the {noun} stands',
                          st: {'frames': list(range(n)), 'fps': 10, 'next': 'hold'}, 'hold': {'frames': hold, 'fps': 6, 'loop': True}},
-                  events=events(n, act, name, f'{name_}: Maintained Submission from {pos} (hold frames loop)') if r == 'user' else None,
+                  events=events(n, act, name, f'{name_}: {stands} from {pos} (hold frames loop)') if r == 'user' else None,
                   fx=(bfx(row) if r == 'receiver' else (fxrec(afx, 'squeeze at the joint') if afx else None)),
                   rmRule='per-frame step (screen px)', bobRule='per frame (see intent)')
         s.pop('approved', None)

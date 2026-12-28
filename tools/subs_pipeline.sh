@@ -1,10 +1,10 @@
 # render the balance-sheet submission pairs (tools/subs_sheet.py): spec, posed render, cell fit, outline, despeckle,
 # seat fills on the user's upright frames, shear + seat checks, preview, widen to the 96 px cell, rotated-seat fill/check.
-# usage: bash tools/subs_pipeline.sh <Row> [...]
+# usage: [SHEET=holds_sheet.py] bash tools/subs_pipeline.sh <Row> [...]
 cd /home/user/astro-fighters-playtest
 mkdir -p /tmp/bx
 for r in "$@"; do
-  python3 tools/subs_sheet.py $r > /tmp/bx/subs-$r.txt || { echo SPECFAIL $r; cat /tmp/bx/subs-$r.txt; continue; }
+  python3 tools/${SHEET:-subs_sheet.py} $r > /tmp/bx/subs-$r.txt || { echo SPECFAIL $r; cat /tmp/bx/subs-$r.txt; continue; }
   read E W N <<< "$(grep -v ^FILL /tmp/bx/subs-$r.txt | tail -1)"   # E state (Pair A), W state, frames
   for s in $E $W; do
     node tools/character-posed.mjs male $s >/tmp/bx/$s.log 2>&1 || { echo RENDERFAIL $s; tail -3 /tmp/bx/$s.log; continue; }
@@ -17,6 +17,8 @@ for r in "$@"; do
       python3 tools/hipfill.py $s $run 34 50 >/dev/null; python3 tools/seatfill.py $s 36 54 $run >/dev/null; python3 tools/seatfill.py $s 36 54 $run >/dev/null
     done
   done
+  # SEATED=1: both sit on the mat (Back Control holds), seats redrawn as one clean shape
+  [ -n "$SEATED" ] && { python3 tools/seatedseat.py $E && python3 tools/seatedseat.py $W --flip; } >/dev/null
   for s in $(grep ^FILL /tmp/bx/subs-$r.txt | cut -d' ' -f2); do
     python3 tools/shear_check.py $s | grep -v "^ok"
     python3 tools/seat_check.py $s 44 54 --basic || echo "SEAT CHECK FAILED $s: fix before posting"
