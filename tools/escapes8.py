@@ -92,6 +92,27 @@ def lace_turn():
          b[3], b[0], b[1], b[2], b[3], b[0], b[1], b[2], b[3]]
     return T, B, None, None, 'side:0-'
 
+def lace_turn_back():
+    """v2 (Christopher 2026-12-28 "fix it": in Side Control he is already on his back, so the v1 turn achieved nothing):
+    from Back Control top, where the man has his back to the taker: the taker reaches down and laces the ankles, then on
+    the impact rolls back and takes him over onto his back, legs pried up (back exposure), rolls up again into the hooks."""
+    t, b, gb = rng(BCT), rng(BCB), rng(GB)
+    T = [t[0],
+         F(t[0], lean=(2, 6), an=band(-40, -60), af=band(-36, -56)),                                               # 1 reaches down his legs
+         F(t[0], lean=(1, 4), an=band(-50, -70), af=band(-46, -66), expr='squint'),                                # 2 laces the ankles, sits back
+         F(gb[0], ln='hip-near', lf='hip-far', an=band(-40, -60), af=band(-36, -56), expr='squint'),               # 3 IMPACT: rolls back (a quarter turn), the laced legs pulled over
+         F(gb[0], ln='hip-near', lf='hip-far', an=band(-40, -60), af=band(-36, -56), expr='squint'),
+         F(t[0], lean=(-2, -5), an=band(-60, -100), af=band(-56, -96), expr='squint'),                             # 5 rolls back up, arms round the waist
+         F(t[0], lean=(-1, -2), expr='squint'),
+         t[1], t[2], t[3], t[0], t[1], t[2], t[3], t[0], t[1]]
+    B = [b[0], b[1], b[2],
+         F(fr(MB), rot=(270, 10, 8, False), ln='lace-over-n', lf='lace-over-f', an=band(-50, -90), af=band(-44, -80), expr='pain'),  # 3 IMPACT: turned onto his back, legs pried up over him
+         F(fr(MB), rot=(270, 10, 8, False), ln='lace-over-n', lf='lace-over-f', an=band(-50, -90), af=band(-44, -80), expr='pain'),
+         F(b[0], lean=(-2, -4), an=band(-30, -70), af=band(-34, -76), expr='pain'),                                # 5 rolled back up to sitting
+         F(b[0], expr='pain'),
+         b[3], b[0], b[1], b[2], b[3], b[0], b[1], b[2], b[3]]
+    return T, B, None, [True] * 3 + [False] * 2 + [True] * 11, 'back:0-2,lace:3-4,back:5-'
+
 def gut_wrench():
     t, b = rng(SCT), rng(SCB)
     T = [t[0],
@@ -118,9 +139,9 @@ MOVES = [
     ('backControlSwitch', switch, 'victim', 'Switch', 'Wrestling', 'backControlBottom', 'backControlTop', 'backControlTop', 'backControlBottom',
      'Switch from the bottom of Back Control (Wrestling, engine shSwitch, takes the back): reaches back over the taker\'s near arm, sits out on the posted far hand and planted near foot, then on the impact frame 3 hip-heists round behind him (held on 4), sits in behind with the arms round the chest and hooks in: a mirrored backControlTop idle (both face W, he is the one behind).',
      'The taker, switched: holds the backControlTop idle until the impact frame 3 (the near arm is pulled through and he tips forward, held), is left sitting in front with his back to the escapee and settles into the backControlBottom idle facing W.', None, 'none'),
-    ('sideControlLaceTurn', lace_turn, 'taker', 'Lace Turn', 'Freestyle', 'sideControlTop', 'sideControlTop', 'sideControlBottom', 'sideControlBottom',
-     'Lace Turn from Side Control top (Freestyle, stamina drain 8, position kept): reaches down the legs and laces the arms round the ankles, then on the impact frame 3 pries the legs up and over (held on 4), lets them drop and slides back across into the sideControlTop idle.',
-     'The man under the Lace Turn: holds the sideControlBottom idle until the impact frame 3, the laced legs are pried up and his hips leave the mat (held), the legs come back down and he settles in the sideControlBottom idle.', ((54, 14), None), 'drain 8'),
+    ('backControlLaceTurn', lace_turn_back, 'taker', 'Lace Turn', 'Freestyle', 'backControlTop', 'backControlTop', 'backControlBottom', 'backControlBottom',
+     'Lace Turn from Back Control top (Freestyle, stamina drain 8, position kept; v2 2026-12-28, was Side Control top): reaches down his legs and laces the ankles, then on the impact frame 3 rolls back and takes him over onto his back with the legs pried up (back exposure, held on 4), rolls back up into the hooks and settles in the backControlTop idle.',
+     'The man under the Lace Turn: holds the backControlBottom idle until the impact frame 3, is turned over onto his back with the laced legs pried up over him (held), is rolled back up to sitting and settles in the backControlBottom idle.', ((14, 14), None), 'drain 8'),
     ('sideControlGutWrench', gut_wrench, 'taker', 'Gut Wrench', 'Greco', 'sideControlTop', 'sideControlTop', 'sideControlBottom', 'sideControlBottom',
      'Gut Wrench from Side Control top (Greco, 6 damage, drain 6, position kept): arms under the far side, locks the hands round the waist, then on the impact frame 3 heaves his hips up and turns him (held on 4), drives him back down onto the mat and settles into the sideControlTop idle.',
      'The man under the Gut Wrench: holds the sideControlBottom idle until the impact frame 3, the hips are heaved off the mat and turned (held), he is dumped back flat on the frame 5 and settles in the sideControlBottom idle.', ((56, 18), 5), '6'),
@@ -155,13 +176,14 @@ def run(only=None):
             spec = load(D + start + '.json')
             extra = {'faceFlip': flip} if flip and any(flip) else None
             bs = base(spec)
-            if side: bs['legs']['poses'] += copy.deepcopy(LACE)
+            bs['legs']['poses'] += copy.deepcopy(LACE)
             s = build(bs, st, frames, status=CAND.format('%s%s: %s -> %s' % (move, '' if st == name else ', partner side', start, end)), intent=texts[st],
                       pair=dict(pair, partner=tname if st == bname else bname, top='self' if st == tname else 'partner'),
                       clips={'rule': 'plays from %s; ends %s' % (start, end), st: {'frames': list(range(n)), 'fps': 10, 'next': end}},
                       events=ev if st == name else None, rmRule='per-frame step (screen px)', rotRule='quarter turns only',
                       fx=fxT if st == name else None, extra=extra)
             if not extra: s.pop('faceFlip', None)
+            if name == 'backControlLaceTurn': s.setdefault('overlays', {})['noLagFrames'] = [3, 5]   # no hair lag across the roll
             s.pop('approved', None)
             if side: s['cell'] = {'size': 96}
             save(stamp(s), D + st + '.json'); out.append(st)
