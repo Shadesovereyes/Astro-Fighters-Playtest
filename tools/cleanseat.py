@@ -25,6 +25,23 @@ def contour(left, top):
     return {y: hip + (2 if y >= 54 else 1 if y == 53 else 0) for y in range(top, Y1 + 1)}
 
 
+def bridge(L, cp, lp, at, mid, shade):
+    """sprawled with straight legs: the waist and the thigh pieces of the shorts part at the hip; the rows between them are closed
+    across the whole width, outline on both edges"""
+    solid = lambda x, y: cp[at(x, y)][3] > 0
+    gap = [y for y in range(38, 52) if not any(solid(x, y) for x in range(31, 36))]
+    if not gap or len(gap) > 6: return
+    a, b = gap[0] - 2, gap[-1] + 3                                   # whole cloth rows on either side of the two outlines
+    if sum(lp[at(x, b)][3] > 0 and not dark(lp[at(x, b)]) for x in range(20, 50)) < 4: return   # the calf, not the shorts' thigh
+    ext = lambda y: (lambda xs: (min(xs), max(xs)))([x for x in range(20, 50) if solid(x, y)])
+    (l0, r0), (l1, r1) = ext(a), ext(b)
+    for y in range(a, b + 1):
+        t = (y - a) / (b - a); l, r = round(l0 + (l1 - l0) * t), round(r0 + (r1 - r0) * t)
+        for x in range(20, 50):
+            q = at(x, y); c = (0, 0, 0, 0) if x < l or x > r else ((0, 0, 0) if x in (l, r) else shade if x == l + 1 else mid) + (255,)
+            if c[3]: lp[q] = cp[q] = c
+
+
 def turned(L, cp, bp, lp, look, belt, at):
     """a frame lying on its back or chest-down, worked in its own upright pixels: the buttock runs straight down from the hip
     and rounds into the underside of the near thigh (B); with straight legs it slopes into the back of the leg instead"""
@@ -33,6 +50,7 @@ def turned(L, cp, bp, lp, look, belt, at):
     top = 35 if look not in SHORTS else 36
     xs = [x for y in range(36, 40) for x in range(X0, 36) if solid(x, y)]
     if not xs: return 0
+    if look in SHORTS: bridge(L, cp, lp, at, mid, shade)
     hip, B = max(min(xs), 27), 38
     while B < 56 and solid(35, B + 1): B += 1
     straight = B > 51
