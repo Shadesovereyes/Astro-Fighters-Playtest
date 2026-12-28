@@ -56,6 +56,7 @@ def sit_out():
          gb[0], gb[1], gb[2], gb[3], gb[0], gb[1], gb[2], gb[3]]
     return T, B, None, flipB, 'back:0-2,sep:3-5,guardswap:6-'
 
+R5, R6, R7, R8 = -1, 8, 15, 6   # screen path of the escapee round the far side (net 14 with -16 and +2)
 def switch():
     """v2 (Christopher 2026-12-28: v1 "seems lacking"; the taker spun to give his back): the real switch. The escapee
     reaches back over the seat-belt arm and plants the hand inside the taker's thigh, then on the impact hip-heists out
@@ -73,10 +74,10 @@ def switch():
          F(b[0], lean=(-1, -2), an=band(60, 30), af=band(30, 10), expr='squint'),                                  # 2 hand inside his thigh, far hand posted
          KN(bob=(12, 12, 13), lean=(1, 2), an=band(50, 20), af=band(60, 30), root=(-16, 0), expr='squint'),        # 3 IMPACT: hip heist out to the side, both arms levering back on his shoulder
          KN(bob=(12, 12, 13), lean=(1, 2), an=band(50, 20), af=band(60, 30), expr='squint'),
-         KN(bob=(12, 12, 13), lean=(2, 5), an=band(-50, -80), af=band(-46, -76), root=(-6, 0), expr='squint'),    # 5 whips round to face him (a half turn), hands to his back
-         F(fr(SCT), rot=(90, -10, -18, False), an=band(-100, -150), af=band(-90, -140), root=(21, 0), expr='squint'),  # 6 goes chest-down over his back (a quarter turn), rotating round him
-         KN(bob=(11, 11, 12), lean=(2, 6), an=band(-60, -90), af=band(-56, -86), root=(7, 0), expr='squint'),      # 7 hips swing round behind him, up on the knees facing his back
-         KN(bob=(11, 11, 12), lean=(1, 3), an=band(-66, -96), af=band(-60, -90), root=(6, 0), expr='squint'),      # 8 squares up behind, arms round the chest
+         F(fr(MT), rot=(0, 0, -2, True), ln='kneel-near', lf='kneel-far', bob=(12, 12, 13), lean=(2, 5), an=band(-50, -80), af=band(-46, -76), root=(R5, 0), expr='squint'),  # 5 turns to circle round the far side of him, a hand on his back
+         F(fr(MT), rot=(0, 0, -3, True), ln='kneel-near', lf='kneel-far', bob=(12, 12, 13), lean=(2, 5), an=band(-50, -80), af=band(-46, -76), root=(R6, 0), expr='squint'),  # 6 on the knees behind him (far side), circling
+         F(fr(MT), rot=(0, 0, -2, True), ln='kneel-near', lf='kneel-far', bob=(12, 12, 13), lean=(2, 5), an=band(-56, -86), af=band(-52, -82), root=(R7, 0), expr='squint'),  # 7 comes round to his back and turns to face it
+         KN(bob=(11, 11, 12), lean=(1, 3), an=band(-66, -96), af=band(-60, -90), root=(R8, 0), expr='squint'),     # 8 squares up behind, arms round the chest
          F(t[0], lean=(2, 5), an=band(-70, -100), af=band(-66, -96), root=(2, 0), expr='squint'),                 # 9 sits in behind
          F(t[0], lean=(1, 4), an=band(-66, -106), af=band(-62, -100), expr='squint'),                              # 10 hooks in
          t[0], t[1], t[2], t[3], t[0]]
@@ -89,7 +90,7 @@ def switch():
          F(b[0], lean=(2, 4), an=band(-30, -60), af=band(-34, -66), root=(2, 0), expr='pain'),                    # 8 sits back up, the man now behind him
          F(b[0], expr='pain'),
          b[1], b[2], b[3], b[0], b[1], b[2]]
-    return T, B, None, [True] * 5 + [False] * 2 + [True] * 9, 'back:0-2,sep:3-6,backswap:7-'
+    return T, B, None, [True] * 5 + [False] * 2 + [True] * 9, 'back:0-2,sep:3-4,round:5-6,backswap:7-'
 
 def lace_turn():
     t, b = rng(SCT), rng(SCB)
@@ -173,7 +174,7 @@ def run(only=None):
                 'partnerDx': 4 if side else 14, 'layering': LAY_S if side else LAY_B, 'transitionLayering': lay}
         if side: pair['topBehind'] = True
         else: pair['legsOver'] = dict(BCT['pair']['legsOver'], untilFrame=2)
-        if name == 'backControlSwitch': pair['throwerOverFrames'] = [5] + list(range(7, 16))   # preview: the escapee (W) goes round the far side and is then the one behind
+        if name == 'backControlSwitch': pair['throwerOverFrames'] = list(range(5, 16))   # preview: the escapee (W) goes round the far side and is then the one behind
         tname, bname = (name + 'Hit', name) if actor == 'victim' else (name, name + 'Hit')
         tb, bb = (h0, a0) if actor == 'victim' else (a0, h0)
         tn, bn = (h1, a1) if actor == 'victim' else (a1, h1)
