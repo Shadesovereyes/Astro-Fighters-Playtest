@@ -1,5 +1,5 @@
 """kneelseat.py STATE FRAMES...: redraws a kneeling fighter's seat as one clean cloth shape (Christopher 2026-12-28 "fix the
-seat on switch"). In the seat box (rows 49-57, x 20-42) every opaque pixel that is not the red belt, not an arm and not on the
+seat on switch"). In the seat box (rows 49-57, x 20-42) every opaque pixel that is not the belt (red; blue on the blue armour), not an arm and not on the
 silhouette's edge is repainted in the outfit layer: interior pixels take the layer's mid tone, pixels next to the edge its
 shade tone, and the edge stays the outline. Belt outline pixels (dark, touching the red belt) are kept. Seams and lobes go;
 tones are read per outfit layer from its own pixels in the box. Both rows (E, W). 64 px sheets; run before widen."""
@@ -10,6 +10,8 @@ D = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'production/s
 LOOKS = ['male-gi', 'male-red-armor', 'male-blue-armor', 'male-studded-leather', 'male-scale-coat', 'male-lamellar', 'male-plate-harness']
 Y0, Y1, X0, X1 = 49, 58, 20, 43
 red = lambda p: p[3] and p[0] > p[2] + 25 and p[0] > p[1] + 25 and sum(p[:3]) < 400
+blue = lambda p: p[3] and p[2] > p[0] + 50 and p[2] > p[1] + 50   # the blue armour's belt
+RED = red
 dark = lambda p: sum(p[:3]) < 150
 st, frames = sys.argv[1], [int(a) for a in sys.argv[2:]]
 body = Image.open(f'{D}/{st}/body.png').convert('RGBA'); arms = Image.open(f'{D}/{st}/arms.png').convert('RGBA'); ap = arms.load()
@@ -17,6 +19,7 @@ R = body.height // 64
 for look in LOOKS:
     p = f'{D}/{st}/{look}.png'
     if not os.path.exists(p): continue
+    red = blue if look == 'male-blue-armor' else RED
     L = Image.open(p).convert('RGBA'); lp = L.load(); comp = body.copy(); comp.alpha_composite(L); cp = comp.load(); n = 0
     for r in range(R):
         for k in frames:
