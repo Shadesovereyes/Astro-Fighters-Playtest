@@ -301,7 +301,9 @@ def emit(row, prefix='sub', noun='submission', stands='Maintained Submission'):
         if s.get('events') is None: s.pop('events', None)
         if r == 'user': s['sheetRow'] = name_
         flips(s, lst)
-        if lst is b: nolag(s, lst)
+        if lst is b or prefix != 'sub': nolag(s, lst)   # the user's hip plates and cloth do not trail through a quarter turn either
+        if prefix != 'sub' and lst[-1].get('rot', (0,))[0] and not lst[0].get('rot', (0,))[0]:   # nor from the turned last frame into frame 0
+            ov = s.setdefault('overlays', {}); ov['noLagFrames'] = sorted({0, 1, *ov.get('noLagFrames', [])})
         if any(f.get('neck') for f in lst):     # head kinked at the neck (character-posed lean.neck)
             s['lean'] = dict(s.get('lean') or {}, neck=[f.get('neck', 0) for f in lst])
         s['cell'] = WIDE; save(s, D + st + '.json')

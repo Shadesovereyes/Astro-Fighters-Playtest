@@ -8,7 +8,8 @@ usage: python3 holds_sheet.py <Row> [...]"""
 import sys
 sys.path.insert(0, '/home/user/astro-fighters-playtest/tools')
 import subs_sheet as S
-from subs_sheet import F, Pair, band, BCT, BCB, BCT0, BCLAY, PDX, grip, lp, own_arm, strain, clasp_far
+from subs_sheet import (F, Pair, band, BCT, BCB, BCT0, BCLAY, PDX, grip, lp, own_arm, strain, clasp_far, MTOP, MBOT, MLAY,
+                        SCTOP, SCBOT, SCLAY, NST, NSB, NST0, NSLAY)
 
 HOLDS = {}
 
@@ -122,6 +123,142 @@ def legride(p):
         p.add(shift(BCT, k + 1, 0, dl), shift(BCB, k + 1, 0, bl, expr='pain')); waist(); tri_legs(p, K_('hook-far'), RIDE[st]); his(kn, an, 'pointUR' if st == 'stretch' else 'levelR')
     strain(p, p.row, (60, 30), [5, 6])
     return 5, [7, 8, 9], {}
+
+
+# ------------------------------------------------ ground pins ---------------------------------------------------------
+# The man on his back is drawn unsnapped (rot dy 15 puts his back on row 63); in his frame +x is the sky, -y is toward his
+# head, +y toward his feet.
+def posed(p, who, **legs):
+    """explicit leg poses on the last frame: ln / lf = (hip, knee, ankle, foot) or an idle pose name"""
+    fr, new = ((p.a, S.NEW_A) if who == 'a' else (p.b, S.NEW_B)); fr = fr[-1]
+    for side, q in legs.items():
+        if isinstance(q, str): fr[side] = q; continue
+        hip, knee, ankle, foot = q; nm = p.pose_name(who, side)
+        new.append({'name': nm, 'construction': 'band', 'hipX': hip[0], 'hipRow': hip[1], 'kneeX': knee[0], 'kneeRow': knee[1], 'ankle': list(ankle), 'foot': foot})
+        fr[side] = nm
+
+
+def lying(idle, k, dy=0, roll=0, **o): return F(idle(k % 2), **{'rot': (270, 10, 15 + dy, False), 'lean': (0, roll), **o})
+def bridge(p, h, sc=False):
+    """the man on his back bridges h px on the last frame: hips up, shoulders and planted feet stay on the mat"""
+    fb = p.b[-1]; fb['rot'] = (270, 10, 15 - h, False); fb['lean'] = (0, fb['lean'][1] - h)
+    kn = (44, 42) if sc else (41, 39)
+    posed(p, 'b', ln=((32, 42), (kn[0] - h // 2, 48), (36 - h, 57), 'pointDL'), lf=((31, 42), (kn[1] - h // 2, 48), (35 - h, 57), 'pointDL'))
+
+
+def kneeling(k, db=0, dl=0, **o):
+    """upright on the knees (the Mount top's own frame: its outfit layers sit on the hips; a turned-up Side Control frame's do not)"""
+    return F(MTOP(k % 4), **{**dict(bob=(10 + db, 10 + db, 11 + db), lean=(0, 4 + dl), an=SCTOP(0)['an'], af=SCTOP(0)['af']), **o})
+def dust(p, k, *xs): return {k: [('puff', (x, 62)) for x in xs], k + 1: [('speck', (x + (4 if x > 32 else -2), 60)) for x in xs]}
+
+
+KG = dict(near=(HN, (43, 49), (46, 57), 'levelR'), far=(HF, (24, 55), (15, 57), 'levelL'), slide=(HN, (42, 53), (50, 58), 'levelR'), seat=36,
+          arm=[band(-95, -100), band(-100, -115), band(-105, -125)])
+
+
+@hold('KesaGatame', 'Kesa Gatame', 'SideControl', SCLAY, {'fromFrame': 2}, dx=4)
+def kesagatame(p):
+    """Kesa Gatame (Judo; scarf hold from Side Control), v1: the user catches the arm framing at the neck and posts up on
+    the knees with it, then sits through beside his ribs, legs split front and back as a base. The near arm goes round
+    behind his head, the far arm hugs his trapped arm to the chest. IMPACT: the hip drops, the weight comes on his ribs
+    and his head is pulled up off the mat. Hold: he bridges and kicks, the user rides it and settles again."""
+    scarf = lambda: p.hand('a', 'an', 'b', (30, 15), bend=1, label='arm round the head')
+    trap = lambda: grip(p, 'a', 'af', 'b', 'an', label='his arm at the chest')
+    def sit(k, near, seat, db=0, dl=0, dy=0, roll=0, arm=0, expr='squint'):
+        p.add(kneeling(k, db, dl), lying(SCBOT, k, 0, roll, expr=expr, an=KG['arm'][arm])); bridge(p, dy, True)
+        p.place_a((32, 52), p.pt_b((32, seat))); posed(p, 'a', ln=near, lf=KG['far'])
+    p.add(F(SCTOP(0)), lying(SCBOT, 0))
+    p.add(F(SCTOP(1)), lying(SCBOT, 1, expr='squint')); p.hand('b', 'an', 'a', (33, 19), label='frame'); grip(p, 'a', 'an', 'b', 'an', label='catches the wrist')
+    p.add(kneeling(2, 0, 2, root=(-6, 0)), lying(SCBOT, 0, an=KG['arm'][0], expr='squint')); grip(p, 'a', 'an', 'b', 'an'); trap()
+    sit(3, KG['slide'], 38, 0, -2, arm=1); trap(); p.a[-1]['an'] = band(-70, -95)
+    sit(0, KG['near'], KG['seat'], 0, 4, arm=1); trap(); scarf()
+    sit(1, KG['near'], KG['seat'], -2, 3, arm=1); trap(); scarf()
+    for k, (db, dl, dy, roll, ex) in enumerate([(2, 10, 0, 5, 'pain'), (2, 10, 0, 5, 'pain'), (0, 7, 3, 5, 'pain'), (1, 9, 1, 5, 'pain'), (2, 10, 0, 5, 'pain')]):
+        sit(k, KG['near'], KG['seat'], db, dl, dy, roll, 2, ex); trap(); scarf()
+    return 6, [8, 9, 10], dust(p, 6, 8, 46)
+
+
+TS = dict(knees=((33, 42), (43, 37), (45, 49), 'pointDR'), kneesf=((31, 42), (42, 38), (44, 50), 'pointDR'))
+
+
+@hold('TateShiho', 'Tate Shiho Gatame', 'Mount', MLAY, {}, dx=2)
+def tateshiho(p):
+    """Tate Shiho Gatame (Judo; four-corner hold from the Mount), v1: he pushes at the chest. The user clears the hands,
+    walks the knees up high beside his ribs, reaches round behind his neck and folds down. IMPACT: chest drops on chest,
+    head beside his, arms locked round the neck, knees clamped at his armpits. Hold: he bridges, the user rides it flat."""
+    p.add(F(MTOP(0)), lying(MBOT, 0))
+    p.add(shift(MTOP, 1, 0, 2), lying(MBOT, 1, expr='squint')); grip(p, 'a', 'an', 'b', 'an', label='clears the hand')
+    p.add(shift(MTOP, 2, 0, 5, root=(3, 0)), lying(MBOT, 0, expr='squint', an=band(-100, -150), af=band(-95, -150))); grip(p, 'a', 'an', 'b', 'an'); grip(p, 'a', 'af', 'b', 'af')
+    p.add(shift(MTOP, 3, 1, 10, root=(2, 0)), lying(MBOT, 1, expr='squint', an=band(-120, -165), af=band(-115, -165))); p.hand('a', 'an', 'b', (33, 14), bend=1, label='reaches round the neck'); p.hand('a', 'af', 'b', (35, 15), bend=1)
+    for k, (dy, hy, ex) in enumerate([(-4, 0, 'squint'), (0, 0, 'pain'), (0, 0, 'pain'), (-3, 3, 'pain'), (-1, 1, 'pain'), (0, 0, 'pain')]):
+        p.add(F(SCTOP(k % 4), rot=(90, -10, 1 + dy, False), root=(0, 0)), lying(MBOT, k, 0, 0, expr=ex, an=band(-20, -60), af=band(-15, -50))); bridge(p, hy)
+        if k == 0: p.a[-1]['root'] = (-9, 0); p.oa = (p.oa[0] - 9, p.oa[1])
+        posed(p, 'a', ln=TS['knees'], lf=TS['kneesf'])
+        p.hand('a', 'an', 'b', (30, 15), bend=1, label='round the neck'); p.hand('a', 'af', 'b', (31, 14), bend=1)
+    return 5, [7, 8, 9], dust(p, 5, 6, 54)
+
+
+KS = dict(legs=[((33, 42), (38, 48), (43, 54), 'toe30k'), ((31, 42), (35, 48), (41, 55), 'toe30k')])
+NSM = {k: v for k, v in NST0['pair']['mountLayering'].items() if k not in ('fromFrame', 'order')}
+
+
+@hold('KamiShiho', 'Kami Shiho Gatame', 'NorthSouth', NSLAY, NSM, dx=NST0['pair']['partnerDx'])
+def kamishiho(p):
+    """Kami Shiho Gatame (Judo; upper four-corner hold from North-South), v1: he frames and lifts the user's chest. The user
+    raises the hips, slides both arms under his shoulders and takes the belt on each side. IMPACT: the legs shoot back,
+    the hips drop to the mat and the chest flattens him. Hold: he bridges and pedals, the belt grip pulls him back down."""
+    belt = lambda y=40: (p.hand('a', 'an', 'b', (37, y), bend=1 if y < 40 else -1, label='belt'), p.hand('a', 'af', 'b', (39, y), bend=1 if y < 40 else -1, label='belt 2'))
+    top = lambda k, dy=0, dl=0, **o: F(NST(k % 4), rot=(270, 10, 1 + dy, False), lean=(0, 7 + dl), **o)
+    p.add(top(0), lying(NSB, 0))
+    p.add(top(1, -3, -2), lying(NSB, 1, an=band(-85, -100), af=band(-80, -95)))
+    p.add(top(2, -5, -4, an=band(-60, -110), af=band(-55, -105)), lying(NSB, 0, an=band(-80, -95), af=band(-75, -90)))
+    p.add(top(3, -4, -2), lying(NSB, 1, an=band(-60, -80), af=band(-55, -75))); belt(34)
+    p.add(top(0, -3, 0), lying(NSB, 0)); belt()
+    for k, (dy, hy, sprawl) in enumerate([(1, 0, 1), (1, 0, 1), (-2, 3, 1), (0, 1, 1), (1, 0, 1)]):
+        p.add(top(k, dy, 0), lying(NSB, k, an=band(-30, -60), af=band(-25, -55))); bridge(p, hy, True); belt(); posed(p, 'a', ln=KS['legs'][0], lf=KS['legs'][1])
+    return 5, [7, 8, 9], dust(p, 5, 40, 58)
+
+
+@hold('MountControl', 'Mount Control', 'Mount', MLAY, {}, dx=2)
+def mountcontrol(p):
+    """Mount Control (Jiu-Jitsu; the base of the Mount), v1: he bridges and the user is tipped forward. The user catches
+    both wrists out of the air and rides the bridge with the knees clamped. IMPACT: the hips sink and both wrists are
+    driven to the mat above his head. Hold: he bucks, the user's weight stays over the pinned wrists."""
+    def wrists(an, af): p.b[-1]['an'], p.b[-1]['af'] = an, af; grip(p, 'a', 'an', 'b', 'an', label='pins the wrist'); grip(p, 'a', 'af', 'b', 'af', label='pins the wrist 2')
+    p.add(F(MTOP(0)), lying(MBOT, 0))
+    p.add(shift(MTOP, 1, -3, 3), lying(MBOT, 1, expr='squint')); bridge(p, 4)
+    p.add(shift(MTOP, 2, -4, 5), lying(MBOT, 0, expr='squint')); bridge(p, 5); wrists(band(-80, -110), band(-72, -102))
+    p.add(shift(MTOP, 3, -2, 5), lying(MBOT, 1, expr='squint')); bridge(p, 3); wrists(band(-95, -130), band(-88, -122))
+    p.add(shift(MTOP, 0, -1, 7), lying(MBOT, 0, expr='squint')); bridge(p, 1); wrists(band(-120, -160), band(-112, -152))
+    for k, (db, dl, dy, a) in enumerate([(3, 14, 0, 0), (3, 14, 0, 0), (3, 13, 2, 0), (3, 14, 1, 0), (3, 14, 0, 0)]):
+        p.add(shift(MTOP, k, db, dl, expr='squint'), lying(MBOT, k, expr='pain')); bridge(p, dy); wrists(band(-150, -185), band(-142, -180))
+    return 5, [7, 8, 9], dust(p, 5, 50)
+
+
+CR = dict(half=[(HL := (32, 42), (44, 38), (49, 45), 'levelR'), (HL2 := (31, 42), (43, 39), (48, 46), 'levelR')], fold=[(HL, (46, 32), (51, 39), 'levelR'), (HL2, (45, 33), (50, 40), 'levelR')],
+          tight=[(HL, (47, 27), (51, 34), 'levelR'), (HL2, (46, 28), (50, 35), 'levelR')], arms=(band(45, 25), band(-10, -25)))
+
+
+@hold('Cradle', 'Cradle', 'SideControl', SCLAY, {'fromFrame': 99, 'aArmsLastFrom': 2}, dx=4)
+def cradle(p):
+    """Cradle (Catch; from Side Control), v1: the user posts up on the knees beside him, one arm hooks under the crook of his
+    knee and the other goes round behind his neck. The knee is walked up toward his face until the hands meet and lock.
+    IMPACT: the elbows close, knee to forehead, his back rounds and the hips come off the mat. Hold: he tries to kick the
+    leg straight and is folded again."""
+    def fold(legs, knee_dx=0):
+        posed(p, 'b', ln=CR[legs][0], lf=CR[legs][1]); fb = p.b[-1]
+        fb['an'], fb['af'] = CR['arms']
+        k = CR[legs][0][1]
+        p.hand('a', 'af', 'b', lp(p.b[-1], (31, 16)), bend=1, label='round the neck'); p.hand('a', 'an', 'b', (k[0] - 1, k[1] + 3), bend=1, label='under the knee')
+    p.add(F(SCTOP(0)), lying(SCBOT, 0))
+    p.add(F(SCTOP(1)), lying(SCBOT, 1, expr='squint'))
+    p.add(kneeling(2, 0, 6, root=(-13, 0)), lying(SCBOT, 0, expr='squint')); fold('half')
+    p.add(kneeling(3, 0, 6, root=(3, 0)), lying(SCBOT, 1, expr='squint')); fold('half')
+    p.add(kneeling(0, 0, 8, root=(4, 0)), lying(SCBOT, 0, 0, 5, expr='squint')); fold('fold')
+    p.add(kneeling(1, -1, 9), lying(SCBOT, 1, 0, 7, expr='squint')); fold('fold')
+    for k, (db, dl, roll, lg) in enumerate([(1, 11, 13, 'tight'), (1, 11, 13, 'tight'), (0, 9, 8, 'fold'), (0, 10, 10, 'fold'), (1, 11, 13, 'tight')]):
+        p.add(kneeling(k, db, dl), lying(SCBOT, k, 0, roll, expr='pain')); fold(lg)
+    return 6, [8, 9, 10], dust(p, 6, 2)
 
 
 if __name__ == '__main__':
