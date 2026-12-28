@@ -110,11 +110,11 @@
       13,
       12,
       12,
-      13,
+      11,
+      7,
+      9,
+      11,
       10,
-      9,
-      9,
-      9,
       9,
       9,
       9,
@@ -128,10 +128,10 @@
       14,
       12,
       12,
-      13,
-      8,
+      11,
       7,
-      7,
+      9,
+      11,
       8,
       7,
       7,
@@ -146,12 +146,12 @@
       13,
       13,
       13,
-      14,
+      12,
+      8,
+      10,
+      12,
       10,
       9,
-      10,
-      10,
-      10,
       9,
       10,
       10,
@@ -169,12 +169,12 @@
         -1,
         1,
         1,
-        2,
+        -2,
+        4,
         2,
         1,
-        0,
-        0,
-        0,
+        2,
+        1,
         0,
         0,
         0,
@@ -187,12 +187,12 @@
         -2,
         2,
         2,
-        5,
+        -5,
+        10,
         6,
+        3,
+        5,
         4,
-        3,
-        3,
-        3,
         3,
         3,
         3,
@@ -225,23 +225,23 @@
         0
       ],
       [
-        20,
+        4,
         0
       ],
       [
-        10,
+        16,
         0
       ],
       [
-        0,
+        4,
         0
       ],
       [
-        0,
+        4,
         0
       ],
       [
-        0,
+        2,
         0
       ],
       [
@@ -291,23 +291,23 @@
         0
       ],
       [
-        -20,
+        -4,
         0
       ],
       [
-        -10,
+        -16,
         0
       ],
       [
-        0,
+        -4,
         0
       ],
       [
-        0,
+        -4,
         0
       ],
       [
-        0,
+        -2,
         0
       ],
       [
@@ -936,9 +936,9 @@
       4,
       4,
       4,
-      10,
-      10,
-      10,
+      4,
+      4,
+      4,
       10,
       10,
       10,
@@ -953,9 +953,9 @@
       5,
       5,
       5,
-      11,
-      11,
-      11,
+      5,
+      5,
+      5,
       11,
       11,
       11,
@@ -991,22 +991,6 @@
       },
       {
         "construction": "band",
-        "angle": 80,
-        "elbow": {
-          "at": 8,
-          "angle": 40
-        }
-      },
-      {
-        "construction": "band",
-        "angle": 100,
-        "elbow": {
-          "at": 8,
-          "angle": 70
-        }
-      },
-      {
-        "construction": "band",
         "angle": 70,
         "elbow": {
           "at": 8,
@@ -1015,10 +999,42 @@
       },
       {
         "construction": "band",
-        "angle": 70,
+        "angle": 60,
         "elbow": {
           "at": 8,
-          "angle": 40
+          "angle": 30
+        }
+      },
+      {
+        "construction": "band",
+        "angle": 50,
+        "elbow": {
+          "at": 8,
+          "angle": 20
+        }
+      },
+      {
+        "construction": "band",
+        "angle": 50,
+        "elbow": {
+          "at": 8,
+          "angle": 20
+        }
+      },
+      {
+        "construction": "band",
+        "angle": 40,
+        "elbow": {
+          "at": 8,
+          "angle": 10
+        }
+      },
+      {
+        "construction": "band",
+        "angle": -20,
+        "elbow": {
+          "at": 8,
+          "angle": -40
         }
       },
       {
@@ -1026,7 +1042,15 @@
         "angle": -40,
         "elbow": {
           "at": 8,
-          "angle": -70
+          "angle": -60
+        }
+      },
+      {
+        "construction": "band",
+        "angle": -60,
+        "elbow": {
+          "at": 8,
+          "angle": -90
         }
       },
       {
@@ -1043,30 +1067,6 @@
         "elbow": {
           "at": 8,
           "angle": -106
-        }
-      },
-      {
-        "construction": "band",
-        "angle": -66,
-        "elbow": {
-          "at": 8,
-          "angle": -112
-        }
-      },
-      {
-        "construction": "band",
-        "angle": -66,
-        "elbow": {
-          "at": 8,
-          "angle": -112
-        }
-      },
-      {
-        "construction": "band",
-        "angle": -66,
-        "elbow": {
-          "at": 8,
-          "angle": -112
         }
       },
       {
@@ -1137,26 +1137,50 @@
       },
       {
         "construction": "band",
-        "angle": -22,
+        "angle": 60,
         "elbow": {
           "at": 8,
-          "angle": -36
+          "angle": 30
         }
       },
       {
         "construction": "band",
-        "angle": -22,
+        "angle": 60,
         "elbow": {
           "at": 8,
-          "angle": -36
+          "angle": 30
         }
       },
       {
         "construction": "band",
-        "angle": -36,
+        "angle": 50,
         "elbow": {
           "at": 8,
-          "angle": -66
+          "angle": 20
+        }
+      },
+      {
+        "construction": "band",
+        "angle": -10,
+        "elbow": {
+          "at": 8,
+          "angle": -30
+        }
+      },
+      {
+        "construction": "band",
+        "angle": -30,
+        "elbow": {
+          "at": 8,
+          "angle": -50
+        }
+      },
+      {
+        "construction": "band",
+        "angle": -56,
+        "elbow": {
+          "at": 8,
+          "angle": -86
         }
       },
       {
@@ -1165,30 +1189,6 @@
         "elbow": {
           "at": 8,
           "angle": -96
-        }
-      },
-      {
-        "construction": "band",
-        "angle": -62,
-        "elbow": {
-          "at": 8,
-          "angle": -100
-        }
-      },
-      {
-        "construction": "band",
-        "angle": -62,
-        "elbow": {
-          "at": 8,
-          "angle": -100
-        }
-      },
-      {
-        "construction": "band",
-        "angle": -62,
-        "elbow": {
-          "at": 8,
-          "angle": -100
         }
       },
       {
@@ -2020,7 +2020,7 @@
     }
   },
   "pair": {
-    "rule": "paired Back Control escape; preview layering by frame: back:0-2,sep:3-4,backswap:5-",
+    "rule": "paired Back Control escape; preview layering by frame: back:0-2,sep:3-5,backswap:6-",
     "partnerDx": 14,
     "layering": [
       "backControlTop far-arm, body, clothing, hair, eyes (behind)",
@@ -2029,7 +2029,7 @@
       "backControlBottom arms",
       "backControlTop arms (seat belt, wrapped in front)"
     ],
-    "transitionLayering": "back:0-2,sep:3-4,backswap:5-",
+    "transitionLayering": "back:0-2,sep:3-5,backswap:6-",
     "legsOver": {
       "role": "self",
       "fromRow": 42,
@@ -2038,7 +2038,6 @@
     },
     "throwerOverFrames": [
       5,
-      6,
       7,
       8,
       9,

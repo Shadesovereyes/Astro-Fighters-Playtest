@@ -131,14 +131,14 @@
       14,
       14,
       14,
-      15,
-      15,
       14,
       14,
       15,
       15,
       14,
-      14
+      14,
+      15,
+      15
     ],
     "arms": [
       9,
@@ -150,13 +150,13 @@
       13,
       13,
       13,
-      14,
-      14,
       13,
       13,
       14,
       14,
-      13
+      13,
+      13,
+      14
     ]
   },
   "lean": {
@@ -169,10 +169,10 @@
         0,
         4,
         4,
-        5,
+        7,
+        7,
+        4,
         2,
-        -1,
-        -1,
         -1,
         -1,
         -1,
@@ -187,10 +187,10 @@
         3,
         10,
         10,
-        12,
+        16,
+        16,
+        9,
         4,
-        -3,
-        -3,
         -3,
         -3,
         -3,
@@ -217,27 +217,27 @@
         0
       ],
       [
+        2,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
         4,
         0
       ],
       [
-        0,
+        3,
         0
       ],
       [
-        6,
+        3,
         0
       ],
       [
-        4,
-        0
-      ],
-      [
-        0,
-        0
-      ],
-      [
-        0,
+        2,
         0
       ],
       [
@@ -283,27 +283,27 @@
         0
       ],
       [
+        -2,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
         -4,
         0
       ],
       [
-        0,
+        -3,
         0
       ],
       [
-        -6,
+        -3,
         0
       ],
       [
-        -4,
-        0
-      ],
-      [
-        0,
-        0
-      ],
-      [
-        0,
+        -2,
         0
       ],
       [
@@ -1023,10 +1023,26 @@
       },
       {
         "construction": "band",
-        "angle": -20,
+        "angle": 0,
         "elbow": {
           "at": 8,
-          "angle": -30
+          "angle": -5
+        }
+      },
+      {
+        "construction": "band",
+        "angle": 0,
+        "elbow": {
+          "at": 8,
+          "angle": -5
+        }
+      },
+      {
+        "construction": "band",
+        "angle": -10,
+        "elbow": {
+          "at": 8,
+          "angle": -20
         }
       },
       {
@@ -1092,22 +1108,6 @@
           "at": 8,
           "angle": -170
         }
-      },
-      {
-        "construction": "band",
-        "angle": -40,
-        "elbow": {
-          "at": 8,
-          "angle": -170
-        }
-      },
-      {
-        "construction": "band",
-        "angle": -40,
-        "elbow": {
-          "at": 8,
-          "angle": -170
-        }
       }
     ],
     "far": [
@@ -1153,10 +1153,26 @@
       },
       {
         "construction": "band",
-        "angle": -16,
+        "angle": 2,
         "elbow": {
           "at": 8,
-          "angle": -26
+          "angle": -3
+        }
+      },
+      {
+        "construction": "band",
+        "angle": 2,
+        "elbow": {
+          "at": 8,
+          "angle": -3
+        }
+      },
+      {
+        "construction": "band",
+        "angle": -8,
+        "elbow": {
+          "at": 8,
+          "angle": -18
         }
       },
       {
@@ -1218,22 +1234,6 @@
       {
         "construction": "band",
         "angle": -43,
-        "elbow": {
-          "at": 8,
-          "angle": -160
-        }
-      },
-      {
-        "construction": "band",
-        "angle": -43,
-        "elbow": {
-          "at": 8,
-          "angle": -160
-        }
-      },
-      {
-        "construction": "band",
-        "angle": -46,
         "elbow": {
           "at": 8,
           "angle": -160
@@ -2020,7 +2020,7 @@
     }
   },
   "pair": {
-    "rule": "paired Back Control escape; preview layering by frame: back:0-2,sep:3-4,backswap:5-",
+    "rule": "paired Back Control escape; preview layering by frame: back:0-2,sep:3-5,backswap:6-",
     "partnerDx": 14,
     "layering": [
       "backControlTop far-arm, body, clothing, hair, eyes (behind)",
@@ -2029,7 +2029,7 @@
       "backControlBottom arms",
       "backControlTop arms (seat belt, wrapped in front)"
     ],
-    "transitionLayering": "back:0-2,sep:3-4,backswap:5-",
+    "transitionLayering": "back:0-2,sep:3-5,backswap:6-",
     "legsOver": {
       "role": "self",
       "fromRow": 42,
@@ -2038,7 +2038,6 @@
     },
     "throwerOverFrames": [
       5,
-      6,
       7,
       8,
       9,
@@ -2133,8 +2132,8 @@
         "pain",
         "pain",
         "pain",
-        "squint",
-        "squint",
+        "pain",
+        "pain",
         "squint",
         "squint",
         "squint",
