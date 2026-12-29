@@ -3,7 +3,7 @@
   "body": "male",
   "state": "holdChinStrapHit",
   "status": "E/W candidate v1 2026-12-17 (Chin Strap, receiver), awaiting user approval; S/N to author",
-  "frames": 10,
+  "frames": 13,
   "fps": 12,
   "sourceDirection": "E",
   "directions": [
@@ -17,7 +17,7 @@
       "frameShift": 0
     }
   },
-  "intent": "Chin Strap (receiver): Chin Strap (Catch; the front headlock grip), v1: he posts on his hands and starts to push up. The user's near hand\nslides from the neck and cups the chin, the far hand hooks behind his upper arm. IMPACT: the chest drops on the back\nof his head, the chin is pulled in and the posted arm buckles; he is flattened to his elbows. Hold: he pushes up again\nand is sat on.",
+  "intent": "Chin Strap (receiver): Chin Strap (Catch; the front headlock grip), v2: he posts on straight arms and pushes up, the user rides it. The near hand\nslides down the jaw and cups the chin, the far hand hooks behind the upper arm, and the user walks the feet in and piles\nthe hips up high. IMPACT: the user sprawls, the chest drops on the back of his head and the chin is dragged in: his arms\nbuckle and he is pulled forward onto his elbows. Hold: he pushes up again and is sat back down.",
   "units": "Pixels in the 64x64 frame of the source direction. x grows toward the facing (E). Rows grow downward.",
   "palette": {
     "L": "#f6a35b",
@@ -116,6 +116,9 @@
       0,
       0,
       0,
+      0,
+      0,
+      0,
       0
     ],
     "head": [
@@ -128,9 +131,15 @@
       0,
       0,
       0,
+      0,
+      0,
+      0,
       0
     ],
     "arms": [
+      0,
+      0,
+      0,
       0,
       0,
       0,
@@ -157,9 +166,15 @@
         0,
         0,
         0,
+        0,
+        0,
+        0,
         0
       ],
       "head": [
+        0,
+        0,
+        0,
         0,
         0,
         0,
@@ -205,6 +220,18 @@
         0
       ],
       [
+        3,
+        0
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
         0,
         0
       ],
@@ -240,6 +267,18 @@
       ],
       [
         0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        -3,
+        0
+      ],
+      [
+        -1,
         0
       ],
       [
@@ -1277,30 +1316,244 @@
           55
         ],
         "foot": "levelR"
+      },
+      {
+        "name": "v2-ChinStrap-b-2-ln",
+        "construction": "band",
+        "hipX": 33,
+        "hipRow": 42,
+        "kneeX": 42,
+        "kneeRow": 43,
+        "ankle": [
+          43,
+          54
+        ],
+        "foot": "levelR"
+      },
+      {
+        "name": "v2-ChinStrap-b-2-lf",
+        "construction": "band",
+        "hipX": 31,
+        "hipRow": 42,
+        "kneeX": 40,
+        "kneeRow": 44,
+        "ankle": [
+          41,
+          55
+        ],
+        "foot": "levelR"
+      },
+      {
+        "name": "v2-ChinStrap-b-3-ln",
+        "construction": "band",
+        "hipX": 33,
+        "hipRow": 42,
+        "kneeX": 44,
+        "kneeRow": 43,
+        "ankle": [
+          45,
+          54
+        ],
+        "foot": "levelR"
+      },
+      {
+        "name": "v2-ChinStrap-b-3-lf",
+        "construction": "band",
+        "hipX": 31,
+        "hipRow": 42,
+        "kneeX": 42,
+        "kneeRow": 44,
+        "ankle": [
+          43,
+          55
+        ],
+        "foot": "levelR"
+      },
+      {
+        "name": "v2-ChinStrap-b-4-ln",
+        "construction": "band",
+        "hipX": 33,
+        "hipRow": 42,
+        "kneeX": 44,
+        "kneeRow": 43,
+        "ankle": [
+          45,
+          54
+        ],
+        "foot": "levelR"
+      },
+      {
+        "name": "v2-ChinStrap-b-4-lf",
+        "construction": "band",
+        "hipX": 31,
+        "hipRow": 42,
+        "kneeX": 42,
+        "kneeRow": 44,
+        "ankle": [
+          43,
+          55
+        ],
+        "foot": "levelR"
+      },
+      {
+        "name": "v2-ChinStrap-b-5-ln",
+        "construction": "band",
+        "hipX": 33,
+        "hipRow": 42,
+        "kneeX": 45,
+        "kneeRow": 43,
+        "ankle": [
+          46,
+          54
+        ],
+        "foot": "levelR"
+      },
+      {
+        "name": "v2-ChinStrap-b-5-lf",
+        "construction": "band",
+        "hipX": 31,
+        "hipRow": 42,
+        "kneeX": 43,
+        "kneeRow": 44,
+        "ankle": [
+          44,
+          55
+        ],
+        "foot": "levelR"
+      },
+      {
+        "name": "v2-ChinStrap-b-6-ln",
+        "construction": "band",
+        "hipX": 33,
+        "hipRow": 42,
+        "kneeX": 45,
+        "kneeRow": 43,
+        "ankle": [
+          46,
+          54
+        ],
+        "foot": "levelR"
+      },
+      {
+        "name": "v2-ChinStrap-b-6-lf",
+        "construction": "band",
+        "hipX": 31,
+        "hipRow": 42,
+        "kneeX": 43,
+        "kneeRow": 44,
+        "ankle": [
+          44,
+          55
+        ],
+        "foot": "levelR"
+      },
+      {
+        "name": "v2-ChinStrap-b-7-ln",
+        "construction": "band",
+        "hipX": 33,
+        "hipRow": 42,
+        "kneeX": 45,
+        "kneeRow": 43,
+        "ankle": [
+          46,
+          54
+        ],
+        "foot": "levelR"
+      },
+      {
+        "name": "v2-ChinStrap-b-7-lf",
+        "construction": "band",
+        "hipX": 31,
+        "hipRow": 42,
+        "kneeX": 43,
+        "kneeRow": 44,
+        "ankle": [
+          44,
+          55
+        ],
+        "foot": "levelR"
+      },
+      {
+        "name": "v2-ChinStrap-b-11-ln",
+        "construction": "band",
+        "hipX": 33,
+        "hipRow": 42,
+        "kneeX": 43,
+        "kneeRow": 43,
+        "ankle": [
+          44,
+          54
+        ],
+        "foot": "levelR"
+      },
+      {
+        "name": "v2-ChinStrap-b-11-lf",
+        "construction": "band",
+        "hipX": 31,
+        "hipRow": 42,
+        "kneeX": 41,
+        "kneeRow": 44,
+        "ankle": [
+          42,
+          55
+        ],
+        "foot": "levelR"
+      },
+      {
+        "name": "v2-ChinStrap-b-12-ln",
+        "construction": "band",
+        "hipX": 33,
+        "hipRow": 42,
+        "kneeX": 44,
+        "kneeRow": 43,
+        "ankle": [
+          45,
+          54
+        ],
+        "foot": "levelR"
+      },
+      {
+        "name": "v2-ChinStrap-b-12-lf",
+        "construction": "band",
+        "hipX": 31,
+        "hipRow": 42,
+        "kneeX": 42,
+        "kneeRow": 44,
+        "ankle": [
+          43,
+          55
+        ],
+        "foot": "levelR"
       }
     ],
     "near": [
       41,
+      57,
+      59,
+      61,
+      63,
+      65,
+      67,
       41,
       41,
       41,
-      41,
-      41,
-      41,
-      41,
-      41,
+      69,
+      71,
       41
     ],
     "far": [
       42,
+      58,
+      60,
+      62,
+      64,
+      66,
+      68,
       42,
       42,
       42,
-      42,
-      42,
-      42,
-      42,
-      42,
+      70,
+      72,
       42
     ]
   },
@@ -1330,10 +1583,10 @@
       },
       {
         "construction": "band",
-        "angle": -88,
+        "angle": -86,
         "elbow": {
           "at": 8,
-          "angle": -90
+          "angle": -92
         }
       },
       {
@@ -1362,23 +1615,47 @@
       },
       {
         "construction": "band",
-        "angle": -70,
+        "angle": -90,
         "elbow": {
           "at": 8,
-          "angle": -130
+          "angle": -90
         }
       },
       {
         "construction": "band",
-        "angle": -70,
+        "angle": -90,
         "elbow": {
           "at": 8,
-          "angle": -130
+          "angle": -90
         }
       },
       {
         "construction": "band",
-        "angle": -80,
+        "angle": -66,
+        "elbow": {
+          "at": 8,
+          "angle": -134
+        }
+      },
+      {
+        "construction": "band",
+        "angle": -66,
+        "elbow": {
+          "at": 8,
+          "angle": -134
+        }
+      },
+      {
+        "construction": "band",
+        "angle": -74,
+        "elbow": {
+          "at": 8,
+          "angle": -118
+        }
+      },
+      {
+        "construction": "band",
+        "angle": -82,
         "elbow": {
           "at": 8,
           "angle": -100
@@ -1386,18 +1663,18 @@
       },
       {
         "construction": "band",
-        "angle": -80,
+        "angle": -90,
         "elbow": {
           "at": 8,
-          "angle": -100
+          "angle": -90
         }
       },
       {
         "construction": "band",
-        "angle": -70,
+        "angle": -66,
         "elbow": {
           "at": 8,
-          "angle": -130
+          "angle": -134
         }
       }
     ],
@@ -1412,10 +1689,10 @@
       },
       {
         "construction": "band",
-        "angle": -92,
+        "angle": -90,
         "elbow": {
           "at": 8,
-          "angle": -92
+          "angle": -94
         }
       },
       {
@@ -1423,7 +1700,7 @@
         "angle": -94,
         "elbow": {
           "at": 8,
-          "angle": -92
+          "angle": -94
         }
       },
       {
@@ -1431,7 +1708,7 @@
         "angle": -94,
         "elbow": {
           "at": 8,
-          "angle": -92
+          "angle": -94
         }
       },
       {
@@ -1439,23 +1716,47 @@
         "angle": -94,
         "elbow": {
           "at": 8,
-          "angle": -92
+          "angle": -94
         }
       },
       {
         "construction": "band",
-        "angle": -76,
+        "angle": -94,
         "elbow": {
           "at": 8,
-          "angle": -130
+          "angle": -94
         }
       },
       {
         "construction": "band",
-        "angle": -76,
+        "angle": -94,
         "elbow": {
           "at": 8,
-          "angle": -130
+          "angle": -94
+        }
+      },
+      {
+        "construction": "band",
+        "angle": -72,
+        "elbow": {
+          "at": 8,
+          "angle": -134
+        }
+      },
+      {
+        "construction": "band",
+        "angle": -72,
+        "elbow": {
+          "at": 8,
+          "angle": -134
+        }
+      },
+      {
+        "construction": "band",
+        "angle": -80,
+        "elbow": {
+          "at": 8,
+          "angle": -118
         }
       },
       {
@@ -1463,23 +1764,23 @@
         "angle": -86,
         "elbow": {
           "at": 8,
-          "angle": -102
+          "angle": -100
         }
       },
       {
         "construction": "band",
-        "angle": -86,
+        "angle": -94,
         "elbow": {
           "at": 8,
-          "angle": -102
+          "angle": -94
         }
       },
       {
         "construction": "band",
-        "angle": -76,
+        "angle": -72,
         "elbow": {
           "at": 8,
-          "angle": -130
+          "angle": -134
         }
       }
     ],
@@ -1583,6 +1884,9 @@
       "bandFollowsBody": true,
       "sway": {
         "E": [
+          -1,
+          -1,
+          -1,
           -1,
           -1,
           -1,
@@ -2367,9 +2671,9 @@
     ],
     "position": "FrontHeadlock",
     "holdFrames": [
-      7,
-      8,
-      9
+      10,
+      11,
+      12
     ],
     "holdRule": "frames looped while the hold stands",
     "throwerOverFrames": [
@@ -2382,7 +2686,10 @@
       6,
       7,
       8,
-      9
+      9,
+      10,
+      11,
+      12
     ]
   },
   "expressions": {
@@ -2467,6 +2774,9 @@
         "pain",
         "pain",
         "pain",
+        "pain",
+        "pain",
+        "pain",
         "pain"
       ]
     },
@@ -2488,9 +2798,15 @@
       90,
       90,
       90,
+      90,
+      90,
+      90,
       90
     ],
     "dx": [
+      -12,
+      -12,
+      -12,
       -12,
       -12,
       -12,
@@ -2506,15 +2822,21 @@
       9,
       8,
       6,
-      5,
-      5,
-      9,
-      9,
       6,
+      5,
+      5,
+      5,
+      9,
+      9,
+      9,
       7,
+      6,
       9
     ],
     "groundSnap": [
+      false,
+      false,
+      false,
       false,
       false,
       false,
@@ -2540,16 +2862,19 @@
         6,
         7,
         8,
-        9
+        9,
+        10,
+        11,
+        12
       ],
       "fps": 10,
       "next": "hold"
     },
     "hold": {
       "frames": [
-        7,
-        8,
-        9
+        10,
+        11,
+        12
       ],
       "fps": 6,
       "loop": true
@@ -2561,6 +2886,9 @@
   "cellFit": {
     "rule": "turned frames moved inside the 64 px cell by bodyRotation dx; the root step compensates (tools/cellfit.py)",
     "dx": [
+      -12,
+      -12,
+      -12,
       -12,
       -12,
       -12,

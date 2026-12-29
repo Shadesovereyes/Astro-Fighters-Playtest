@@ -11,7 +11,7 @@ for r in "$@"; do
     python3 tools/cellfit.py $s >/tmp/bx/$s.fit; tail -1 /tmp/bx/$s.fit | grep -q fits || echo "CELL $(tail -1 /tmp/bx/$s.fit)"
     python3 tools/stances.py --outline $s >/dev/null 2>&1 || echo OUTLINEFAIL $s
     python3 tools/despeckle.py $s >/dev/null
-    # (CLEANSEAT=1: no nearest-colour fills, tools/cleanseat.py redraws every seat instead; CLEANSEAT=no: standing pairs, seats left as rendered)
+    # (CLEANSEAT=1: no nearest-colour fills, tools/cleanseat.py redraws every seat instead; CLEANSEAT=no: standing pairs, tools/standseat.py)
     # the kneeling/sitting fighter's seat (mountTop/guardTop show skin there): hip + seat fill on its upright frames, twice
     # (a filled notch can expose a crease); runs come from subs_sheet.py (FILL lines)
     [ -n "$CLEANSEAT" ] || for run in $(grep "^FILL $s " /tmp/bx/subs-$r.txt | cut -d' ' -f3-); do
@@ -19,6 +19,7 @@ for r in "$@"; do
     done
   done
   [ "$CLEANSEAT" = 1 ] && { for s in $E $W; do python3 tools/cleanseat.py $s >/tmp/bx/$s.seat || echo CLEANSEATFAIL $s; done; }
+  [ "$CLEANSEAT" = no ] && { for s in $E $W; do python3 tools/standseat.py $s || echo STANDSEATFAIL $s; done; }   # standing pairs: trousers redrawn belt to hem
   # SEATED=1: both sit on the mat (Back Control holds), seats redrawn as one clean shape
   [ -n "$SEATED" ] && { python3 tools/seatedseat.py $E && python3 tools/seatedseat.py $W --flip; } >/dev/null
   for s in $(grep ^FILL /tmp/bx/subs-$r.txt | cut -d' ' -f2); do

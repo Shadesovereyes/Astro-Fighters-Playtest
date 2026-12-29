@@ -175,7 +175,9 @@
         3,
         3
       ]
-    }
+    },
+    "bend": "hip",
+    "pelvisUpright": true
   },
   "rootMotion": {
     "rule": "per-frame step (screen px)",
@@ -1762,26 +1764,26 @@
       },
       {
         "construction": "band",
-        "angle": -29,
+        "angle": -32,
         "elbow": {
           "at": 8,
-          "angle": -29
+          "angle": -32
         }
       },
       {
         "construction": "band",
-        "angle": -25,
+        "angle": -15,
         "elbow": {
           "at": 8,
-          "angle": -25
+          "angle": -66
         }
       },
       {
         "construction": "band",
-        "angle": -5,
+        "angle": -24,
         "elbow": {
           "at": 8,
-          "angle": -5
+          "angle": -24
         }
       },
       {
@@ -1852,18 +1854,18 @@
       },
       {
         "construction": "band",
-        "angle": -23,
+        "angle": -9,
         "elbow": {
           "at": 8,
-          "angle": -23
+          "angle": -69
         }
       },
       {
         "construction": "band",
-        "angle": -3,
+        "angle": -24,
         "elbow": {
           "at": 8,
-          "angle": -3
+          "angle": -24
         }
       },
       {

@@ -176,7 +176,9 @@
         10,
         13
       ]
-    }
+    },
+    "bend": "hip",
+    "pelvisUpright": true
   },
   "rootMotion": {
     "rule": "per-frame step (screen px)",
@@ -2638,7 +2640,9 @@
         "sideControlBottom far-arm, body, clothing, hair, eyes (its bent knees in front of the top fighter's hips)",
         "sideControlBottom arms (the near arm wrapped over the top fighter's shoulder)"
       ],
-      "aArmsLastFrom": 2
+      "aArmsLastFrom": 2,
+      "topUpperOverFrom": 2,
+      "topUpperOverRow": 46
     },
     "position": "SideControl",
     "holdFrames": [

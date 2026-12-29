@@ -105,6 +105,8 @@ function pinchFill(out) {
     if ((out.has(key(x - 1, y)) && out.has(key(x + 1, y))) || (out.has(key(x, y - 1)) && out.has(key(x, y + 1)))) out.set(key(x, y), 'o');
   }
 }
+const LR_WRAP_OF = (l) => (l.legRows?.wrap ?? 56) - 1;
+const SLANT_WRAP = (+(process.env.SLANT_WRAP ?? 45)) * Math.PI / 180;
 function buildLeg(p) {
   const out = new Map();
   thigh(out, p);
@@ -147,21 +149,29 @@ function buildLeg(p) {
     const kx = p.kneeX + 2.5, ky = p.kneeRow + 0.5;
     const th = band(p.hipX + 2.5, p.hipRow + 0.5, kx, ky), sh = band(p.kneeX + 2, ky, p.footX + 1.5, bot + 0.5);
     // the wrap is cut by rows (wrapRow to the last shin row), as in 'line', so it reads as a level band at the ankle
-    const shinPat = (u, y) => (y >= p.wrapRow ? L.wrap : u < 3 ? L.shinRows4[Math.max(0, Math.min(2, Math.floor(u)))] : L.shinRow3);
+    // a slanted shin (more than SLANT_WRAP from vertical) cuts its wrap across the limb instead (the last 3 px along
+    // the shin), so the wrap keeps its width and meets the trouser hem square; level row cuts on a slanted shin made a
+    // long white bar (Christopher 2026-11-19: clean up the leg wraps / Gi transition)
+    const slanted = Math.atan2(Math.abs(p.footX + 1.5 - kx + 0.5), bot - p.kneeRow) > SLANT_WRAP && !p.rowWrap;
+    const isWrap = (u, y) => (slanted ? u >= sh.len - 3 : y >= p.wrapRow);
+    const shinPat = (u, y) => (isWrap(u, y) ? L.wrap : u < 3 ? L.shinRows4[Math.max(0, Math.min(2, Math.floor(u)))] : L.shinRow3);
+    const seg = new Map();
     const pick = (pat, v) => pat[Math.max(0, Math.min(pat.length - 1, Math.floor(v + pat.length / 2)))];
     for (let y = 0; y < FRAME; y++) for (let x = 0; x < FRAME; x++) {
       const [su, sv] = sh.uv(x, y), [tu, tv] = th.uv(x, y);
       const sp = shinPat(su, y), inShin = y <= bot && su >= 0 && su <= sh.len + 1.5 && Math.abs(sv + 0.5 - 0.5) <= sp.length / 2 && sv >= -sp.length / 2 && sv < sp.length / 2;
       const inThigh = tu >= -2 && tu <= th.len && tv >= -2.5 && tv < 2.5;
       const inKnee = Math.hypot(x + 0.5 - kx + 0.25, y + 0.5 - ky) <= 2.3;
-      if (inThigh) out.set(key(x, y), pick(L.thighRows[Math.max(0, Math.min(3, Math.floor(tu * 4 / th.len)))], tv));
-      else if (inShin) out.set(key(x, y), pick(sp, sv));
-      else if (inKnee) out.set(key(x, y), pick(L.shinRows4[0], sv));
+      if (inThigh) { out.set(key(x, y), pick(L.thighRows[Math.max(0, Math.min(3, Math.floor(tu * 4 / th.len)))], tv)); seg.set(key(x, y), 'thigh'); }
+      else if (inShin) { out.set(key(x, y), pick(sp, sv)); seg.set(key(x, y), isWrap(su, y) ? 'wrap' : 'shin'); }
+      else if (inKnee) { out.set(key(x, y), pick(L.shinRows4[0], sv)); seg.set(key(x, y), 'knee'); }
     }
     // the foot hangs under the wrap; where the slanted wrap end overlaps it, the wrap stays on top
     const ft = L.feet[p.foot];
-    ft.rows.forEach((row, r) => [...row].forEach((c, j) => { const q = key(p.footX - 1 + (ft.dx || 0) + j, bot + 1 + r); if (c !== '.' && !out.has(q)) out.set(q, c); }));
+    ft.rows.forEach((row, r) => [...row].forEach((c, j) => { const q = key(p.footX - 1 + (ft.dx || 0) + j, bot + 1 + r); if (c !== '.' && !out.has(q)) { out.set(q, c); seg.set(q, 'foot'); } }));
     closeLeg(out, true);
+    // a slanted shin's garment is drawn along the limb too (kickGarment), with the same wrap length
+    if (slanted) { pinchFill(out); out.limb = { th, sh, kx, ky, wrapLen: 3, seg, band: true, shinRows: bot - p.kneeRow }; return out; }
   } else throw new Error(`unknown leg construction ${p.construction}`);
   pinchFill(out);
   return out;
@@ -427,6 +437,79 @@ const viewLeanY = (d, group, y) => {
 const restGroup = new Map();
 for (const p of bodyRest.keys()) { const [x, y] = unkey(p); restGroup.set(p, leanGroup(bodyPart(x, y), y)); }
 
+// ---- hip bend (lean.bend "hip", or HIP_BEND=1 for a sheared spec) ---------------------------------------------
+// In place of the torso shear the upper body tilts as one rigid piece: the trunk curves over the pelvis rows (from the
+// hip joint at the hem row up to the waist) and the torso above is straight, so it keeps its width across its own
+// axis and its length (the shoulders drop as it tilts). The tilt angle per frame is the one that brings the shoulder
+// point as far forward as the sheared spec put it (head lean minus pelvis lean). The head stays upright and moves with
+// the neck point; arms move with the shoulder point. Profile (source direction) only; the front/back views keep their
+// row edits. Pixels are placed by a supersampled forward map (each destination pixel takes the nearest source sample).
+const BEND = TORSO_SHEAR && (spec.lean?.bend === 'hip' || process.env.HIP_BEND === '1') && spec.lean?.bend !== 'none';
+const BEND_MAX = (+(spec.lean?.bendMax ?? process.env.HIP_BEND_MAX ?? 72)) * Math.PI / 180;
+const PY = R.hemRow, BEND_H = PY - (R.torsoMaxRow + 1);
+const PX = (() => { const xs = [...bodyRest.keys()].map(unkey).filter(([, y]) => y === PY - 1).map(([x]) => x); return (Math.min(...xs) + Math.max(...xs) + 1) / 2; })();
+// spine point at height h above the hip joint for tilt th. The pelvis tilts only part of the way (PELVIS_SHARE of the
+// tilt, at most PELVIS_MAX) over the pelvis rows, so the belt stays close to level; the lower back (LUMBAR_H torso rows
+// above the waist) takes the rest; the chest and shoulders above are straight. Integrated numerically, cached per tilt.
+// Forward leans (th > 0): the pelvis stays upright, so the belt stays level and the jacket skirt stays on the
+// trousers (a tilted pelvis opened a seam over the thighs: Christopher 2026-11-19 "pants are coming off"); the lower
+// back (LUMBAR_H torso rows above the waist) takes the whole bend. Backward leans keep v1 (approved on Hip Toss
+// 2026-11-19): the tilt ramps up over the pelvis rows. lean.pelvisShare overrides the forward share.
+const PELVIS_SHARE = +(spec.lean?.pelvisShare ?? process.env.HIP_BEND_PELVIS ?? 0), LUMBAR_H = +(spec.lean?.lumbarRows ?? 4);
+const phiAt = (th, t) => {
+  if (th < 0 && !spec.lean?.pelvisUpright) return th * Math.min(1, t / BEND_H);   // pelvisUpright: a backward arch keeps the belt level too
+  const tp = th * PELVIS_SHARE;
+  if (t <= BEND_H) return tp * t / BEND_H;
+  if (t <= BEND_H + LUMBAR_H) return tp + (th - tp) * (t - BEND_H) / LUMBAR_H;
+  return th;
+};
+const SPINE_STEP = 0.02, spineCache = new Map();
+const spineAt = (th, h) => {
+  let tab = spineCache.get(th);
+  if (!tab) {
+    tab = [[0, 0, 0]];
+    let X = 0, Y = 0;
+    for (let i = 1; i * SPINE_STEP <= 64; i++) { const ph = phiAt(th, (i - 0.5) * SPINE_STEP); X += Math.sin(ph) * SPINE_STEP; Y += Math.cos(ph) * SPINE_STEP; tab.push([X, Y, phiAt(th, i * SPINE_STEP)]); }
+    if (spineCache.size > 4096) spineCache.clear();
+    spineCache.set(th, tab);
+  }
+  const f = h / SPINE_STEP, i = Math.min(Math.floor(f), tab.length - 2), r = f - i, A = tab[i], B = tab[i + 1];
+  return [A[0] + (B[0] - A[0]) * r, A[1] + (B[1] - A[1]) * r, A[2] + (B[2] - A[2]) * r];
+};
+const SHOULDER_H = PY - (AR.shoulder + 0.5);
+if (process.env.BEND_DEBUG) console.log("BEND", { PX, PY, BEND_H, SHOULDER_H, LUMBAR_H });
+const bendTheta = [];
+for (let k = 0; k < F; k++) {
+  const want = TORSO_SHEAR ? leanVal('head', k) - leanVal('pelvis', k) : 0;
+  let lo = -BEND_MAX, hi = BEND_MAX;
+  for (let i = 0; i < 60; i++) { const m = (lo + hi) / 2; if (spineAt(m, SHOULDER_H)[0] < want) lo = m; else hi = m; }
+  bendTheta[k] = (lo + hi) / 2;
+}
+// forward map of a (sub)pixel position (centre coordinates) for frame k, pelvis lean included
+const bendFwd = (k, fx, fy) => {
+  const pv = leanVal('pelvis', k), h = PY - fy;
+  if (h <= 0) return [fx + pv, fy];
+  const [X, Y, phi] = spineAt(bendTheta[k], h), u = fx - PX;
+  return [PX + pv + X + u * Math.cos(phi), PY - Y + u * Math.sin(phi)];
+};
+// rigid moves (whole pixels) of the neck point (head, hair, eyes) and the shoulder point (arms) at frame k
+const bendPoint = (k, x, y) => { const [fx, fy] = bendFwd(k, x + 0.5, y + 0.5); return [roundHalfEven(fx - x - 0.5), roundHalfEven(fy - y - 0.5)]; };
+const NECK_X = (() => { const xs = [...bodyRest.keys()].map(unkey).filter(([, y]) => y === AR.shoulder).map(([x]) => x); return Math.round((Math.min(...xs) + Math.max(...xs)) / 2); })();
+if (process.env.BEND_DEBUG) console.log("NECK_X", NECK_X);
+const bendHead = (k) => bendPoint(k, NECK_X, AR.shoulder - 1);
+const bendShoulder = (k) => bendPoint(k, NECK_X, AR.shoulder);
+// bends a list of [x, y, value] source pixels (torso / pelvis / rest-arm pixels) at frame k: returns [x, y, value, srcX, srcY]
+const BEND_SS = 4;
+function bendList(k, list) {
+  const best = new Map();
+  for (const [x, y, v] of list) for (let i = 0; i < BEND_SS; i++) for (let j = 0; j < BEND_SS; j++) {
+    const [fx, fy] = bendFwd(k, x + (i + 0.5) / BEND_SS, y + (j + 0.5) / BEND_SS), dx = Math.floor(fx), dy = Math.floor(fy);
+    const d = (fx - dx - 0.5) ** 2 + (fy - dy - 0.5) ** 2, q = key(dx, dy), cur = best.get(q);
+    if (!cur || d < cur[0]) best.set(q, [d, v, x, y]);
+  }
+  return [...best].map(([q, [, v, sx, sy]]) => { const [x, y] = unkey(q); return [x, y, v, sx, sy]; });
+}
+
 // ---- overlays (hair, eyes) ------------------------------------------------------------------------------
 const overlayLayers = spec.overlays.layers.map((name) => {
   const l = overlays.layers.find((o) => path.basename(o.partMap, '.png') === name);
@@ -445,16 +528,36 @@ const report = { cleanupRemoved: [], cleanupMerged: [], frontalOutlineAdded: {},
 const headDelta = (k) => (spec.bob.head ? spec.bob.head[k] - bob[k] : 0);
 const armDelta = (k) => (spec.bob.arms ? spec.bob.arms[k] - bob[k] : 0);
 for (const t of ['head', 'arms']) if (spec.bob[t] && spec.bob[t].length !== F) throw new Error(`bob.${t} needs ${F} entries`);
+// the body without the near limbs at frame k, hip-bent: torso and pelvis pixels above the hip joint bend, the head
+// moves with the neck point and is drawn over the torso; where the bend opens an edge the reference had covered,
+// outline is added
+function bendRest(k, HD) {
+  const torsoPx = [], other = [], [hx, hy] = bendHead(k), pv = leanVal('pelvis', k);
+  for (const [p, c] of bodyRest) {
+    const [x, y] = unkey(p), g = restGroup.get(p);
+    if (g === 'head') other.push([x + hx, y + hy + HEAD_DY + HD, c]);
+    else if (g === 'torso' || (g === 'pelvis' && y < PY)) torsoPx.push([x, y, c]);
+    else other.push([x + (g ? pv : 0), y, c]);
+  }
+  const m = new Map(), bent = bendList(k, torsoPx);
+  for (const [x, y, c] of bent) m.set(key(x, y), c);
+  for (const [x, y, c] of other) m.set(key(x, y), c);
+  for (const [x, y, c, sx, sy] of bent) {
+    if (c === '#' || c === 'o') continue;
+    for (const [dx, dy] of N4) if (!m.has(key(x + dx, y + dy)) && N4.every(([ax, ay]) => bodyRest.has(key(sx + ax, sy + ay)))) m.set(key(x + dx, y + dy), 'o');
+  }
+  return m;
+}
 function frame(k) {
   const b = bob[k], HD = headDelta(k), AD = armDelta(k);
   const bodyL = new Map(), armsL = new Map();
   const far = legPoses[L.far[k]], near = legPoses[L.near[k]];
-  const T = leanOf('torso', k, AR.shoulder);
-  const shifted = (m) => new Map([...m].map(([p, c]) => { const [x, y] = unkey(p); return [key(x + T, y + DROP), c]; }));
-  const rest = new Map([...bodyRest].sort(([p], [q]) => (restGroup.get(p) === 'head') - (restGroup.get(q) === 'head')).flatMap(([p, c]) => { const [x, y] = unkey(p), g = restGroup.get(p), ny = leanY(g, y); return ny === null ? [] : [[key(x + leanOf(g, k, y), ny + (g === 'head' ? HD : 0)), c]]; }));
+  const [T, PD] = BEND ? bendShoulder(k) : [leanOf('torso', k, AR.shoulder), DROP];
+  const shifted = (m) => new Map([...m].map(([p, c]) => { const [x, y] = unkey(p); return [key(x + T, y + PD), c]; }));
+  const rest = BEND ? bendRest(k, HD) : new Map([...bodyRest].sort(([p], [q]) => (restGroup.get(p) === 'head') - (restGroup.get(q) === 'head')).flatMap(([p, c]) => { const [x, y] = unkey(p), g = restGroup.get(p), ny = leanY(g, y); return ny === null ? [] : [[key(x + leanOf(g, k, y), ny + (g === 'head' ? HD : 0)), c]]; }));
   // where the lean slides one block past the next (torso over pelvis, head over neck), an edge that was covered in the
   // reference is now open and gets outline
-  if (LEAN) for (const [p, c] of bodyRest) {
+  if (LEAN && !BEND) for (const [p, c] of bodyRest) {
     if (c === '#' || c === 'o') continue;
     const [x, y] = unkey(p), g = restGroup.get(p), lx = x + leanOf(g, k, y), ly0 = leanY(g, y);
     if (ly0 === null) continue;
@@ -469,10 +572,10 @@ function frame(k) {
   // (forearm and fist over the face) is outlined there too, except at the shoulder joint itself (within the arm's
   // thickness of its pivot), so overlapping parts keep reading (outlineRule, user 2026-10-14)
   const joint = (p) => (x, y) => {
-    if (y >= AR.shoulder + DROP) return false;
+    if (y >= AR.shoulder + PD) return false;
     if (p.construction !== 'band') return true;
     const B = { ...A.band, ...(p.band || {}) };
-    const atJoint = Math.hypot(x + 0.5 - T - B.pivot[0], y + 0.5 - DROP - B.pivot[1]) <= B.thickness / 2 + 1.5;
+    const atJoint = Math.hypot(x + 0.5 - T - B.pivot[0], y + 0.5 - PD - B.pivot[1]) <= B.thickness / 2 + 1.5;
     if (OUTLINE_RAISED) return atJoint;
     // against empty space a band arm is always outlined, also above the shoulder row: an extended arm's top edge
     // there was left open (Christopher 2026-11-17: top outline missing on extended arms and the bare fist)
@@ -548,7 +651,8 @@ function frame(k) {
       if (!opaque(l.img, ox + x, y)) continue;
       const part = colourToPart.get(hexAt(l.map, ox + x, y)), lag = lagOf(part);
       if (lag === undefined) throw new Error(`${l.name}: pixel ${x},${y} has part ${part}, which has no walk motion`);
-      m.set(key(x + leanOf(leanGroup(part), k, y), leanY(leanGroup(part), y) + dyOf[lag]), hexAt(l.img, ox + x, y));
+      if (BEND) { const [hx, hy] = bendHead(k); m.set(key(x + hx, y + hy + HEAD_DY + dyOf[lag]), hexAt(l.img, ox + x, y)); }
+      else m.set(key(x + leanOf(leanGroup(part), k, y), leanY(leanGroup(part), y) + dyOf[lag]), hexAt(l.img, ox + x, y));
     }
     ov[l.name] = m;
   }
@@ -1160,7 +1264,13 @@ function legGarment(l, items, byRow, isFar, z, pose, legMap) {
 // margins (back/front), shaded across the limb back to front like a profile trouser row, ending in a hem line one
 // pixel before the wrap; the wrap/boot shaft and the shoe take the leg's own wrap and foot pixels.
 function kickGarment(l, items, isFar, z, legMap, col) {
-  const T = l.trouser, Wp = l.wrap, { th, sh, kx, ky, wrapLen, seg, section } = legMap.limb, hemU = sh.len - wrapLen - 1;
+  // a slanted band leg (buildLeg) takes the garment's own shaft length (rows legRows.wrap to the last wrap row in the
+  // row cut), so a boot keeps its height on a slanted shin
+  const T = l.trouser, Wp = l.wrap, { th, sh, kx, ky, seg, section } = legMap.limb;
+  // (a boot shaft, trouser.none, scales with the slanted shin's length per row, so it still reaches the shorts' hem)
+  const shaftRows = 59 - (l.legRows?.wrap ?? 56), perRow = legMap.limb.band ? sh.len / Math.max(1, legMap.limb.shinRows) : 1;
+  const wrapLen = legMap.limb.band ? Math.max(legMap.limb.wrapLen, T.none ? Math.round(shaftRows * perRow) : shaftRows) : legMap.limb.wrapLen, hemU = sh.len - wrapLen - 1;
+  const segOf = (q, x, y) => { const g0 = seg.get(q); if (!legMap.limb.band || !g0 || g0 === 'foot' || g0 === 'thigh') return g0; return sh.uv(x, y)[0] >= sh.len - wrapLen ? 'wrap' : g0 === 'wrap' ? 'shin' : g0; };
   // the trouser's back margin tapers from the reference margin at the hip to 1 px at the knee, so a raised or folded
   // thigh is not a block
   const across = (v, half, front, back = T.back) => {
@@ -1185,7 +1295,7 @@ function kickGarment(l, items, isFar, z, legMap, col) {
     return;
   }
   for (let y = 0; y < FRAME; y++) for (let x = 0; x < FRAME; x++) {
-    const q = key(x, y), sg = seg.get(q);
+    const q = key(x, y), sg = segOf(q, x, y);
     if (sg === 'wrap') { const [, sv] = sh.uv(x, y); items.push([z, x, y, col(Wp.colours[sv < -0.5 ? Wp.pattern : Wp.fill] ?? Wp.colours[Wp.fill]), null]); continue; }
     if (sg === 'foot') { const c = legMap.get(q); items.push([z, x, y, col(c === '#' || c === 'o' ? l.outline : l.shoe), null]); continue; }
     if (T.none) continue;   // boots: shaft and shoe only
@@ -1232,7 +1342,7 @@ function posedClothing(l, px, k) {
   // base colour (the pixel against the jacket's own outline keeps the edge shade).
   const sway = sashSway(spec.sourceDirection, px, k, l);
   const under = CL[l.name].underArm && Object.fromEntries(Object.entries(CL[l.name].underArm).map(([k2, v]) => [k2, v.slice(1).toLowerCase()])), at = new Map(px.map((p) => [key(p.x, p.y), p]));
-  const T = leanOf('torso', k, AR.shoulder), nearArm = (y) => armShift(A.near[k])(y) + T, farArm = (y) => armShift(A.far[k])(y) + T;
+  const [T, PD] = BEND ? bendShoulder(k) : [leanOf('torso', k, AR.shoulder), DROP], nearArm = (y) => armShift(A.near[k])(y) + T, farArm = (y) => armShift(A.far[k])(y) + T;
   // accessories on a band arm: each band pixel takes the accessory pixel of the reference arm at the same place
   // along and across the arm (provisional placement until per-pose accessory variants are authored)
   const armAt = new Map(px.filter((p) => LIMB[p.part]?.[0] === 'arm').map((p) => [key(p.x, p.y), p]));
@@ -1243,29 +1353,42 @@ function posedClothing(l, px, k) {
     for (const q of bandArm(ap).keys()) {
       const [x, y] = unkey(q), [rx, ry] = ref(x, y), hit = armAt.get(key(rx, ry));
       if (!hit || !nearSide.arm.includes(hit.part)) continue;
-      if (which === 'near') items.push([z, x + T, y + DROP + b + armDelta(k), hit.c, hit.src]);
-      else items.push([z, x + T, y + DROP + b + armDelta(k), l.shade[hit.c] ?? hit.c, null, 'farArm']);
+      if (which === 'near') items.push([z, x + T, y + PD + b + armDelta(k), hit.c, hit.src]);
+      else items.push([z, x + T, y + PD + b + armDelta(k), l.shade[hit.c] ?? hit.c, null, 'farArm']);
     }
   }
+  const bendBatch = [], bendMeta = [];
   for (const p of px) {
     if (LIMB[p.part]?.[0] === 'leg') continue;
     if (LIMB[p.part]?.[0] === 'arm') {
       const near = nearSide.arm.includes(p.part), nr = armRow(A.near[k])(p.y), fr = armRow(A.far[k])(p.y);
       const ny = near ? nr : fr;
       const bandNear = A.near[k].construction === 'band', bandFar = A.far[k].construction === 'band';
-      if (ny !== null && !(near ? bandNear : bandFar)) items.push([near ? 4 : -1, p.x + (near ? nearArm : farArm)(p.y), ny + DROP + b + armDelta(k), p.c, p.src]);
+      if (ny !== null && !(near ? bandNear : bandFar)) items.push([near ? 4 : -1, p.x + (near ? nearArm : farArm)(p.y), ny + PD + b + armDelta(k), p.c, p.src]);
       // the far arm is hidden in the profile reference, so its pieces are the near ones on the far arm, shaded
       // darker and kept only where the far arm itself shows
-      if (near && fr !== null && !bandFar) items.push([-1, p.x + farArm(p.y), fr + DROP + b + armDelta(k), l.shade[p.c] ?? p.c, null, 'farArm']);
+      if (near && fr !== null && !bandFar) items.push([-1, p.x + farArm(p.y), fr + PD + b + armDelta(k), l.shade[p.c] ?? p.c, null, 'farArm']);
       continue;
     }
     let c = p.c;
     if (under && p.part === 'torso' && refArm.has(key(p.x, p.y)) && c !== l.outline) c = at.get(key(p.x + 1, p.y))?.c === l.outline ? under.edge : under.base;
     const lag = p.part === 'sash' && !isBand(p, l) ? lagOf('sash') : 0;
-    const g = leanGroup(p.part, p.y), ln = leanOf(g, k, p.y), ly = leanY(g, p.y);
+    const g = leanGroup(p.part, p.y);
+    if (BEND && g) {
+      const z = p.part === 'sash' ? 3 : 1, ex = sway(p), ey = dyOf[lag];
+      if (g === 'head') { const [hx, hy] = bendHead(k); items.push([z, p.x + ex + hx, p.y + hy + HEAD_DY + ey, c, p.src]); }
+      else if (g === 'pelvis' && p.y >= PY) items.push([z, p.x + ex + leanVal('pelvis', k), p.y + ey, c, p.src]);
+      else bendBatch.push([p.x, p.y, bendMeta.push([z, ex, ey, c, p.src]) - 1]);
+      continue;
+    }
+    const ln = leanOf(g, k, p.y), ly = leanY(g, p.y);
     if (ly === null) continue;
     items.push([p.part === 'sash' ? 3 : 1, p.x + sway(p) + ln, ly + dyOf[lag], c, p.src]);
     if (p.part === 'sash' && !isBand(p, l) && l.gapFill) items.push([-2, p.x + ln, ly + dyOf[lag], l.gapFill, null, 'backing']);
+  }
+  // hip bend: the garment's torso and upper pelvis pixels bend together (sorted by depth so the nearest sample wins per layer)
+  for (const z of [...new Set(bendMeta.map((m) => m[0]))]) for (const [x, y, i] of bendList(k, bendBatch.filter((e) => bendMeta[e[2]][0] === z))) {
+    const [zz, ex, ey, c, s0] = bendMeta[i]; items.push([zz, x + ex, y + ey, c, s0]);
   }
   return items;
 }
@@ -1371,6 +1494,49 @@ function clothingFrame(l, dir, k, fr) {
       const [x, y] = unkey(p);
       if (y < CL[l.name].gapFill.fromRow) continue;
       if (N4.some(([dx, dy]) => layer.has(key(x + dx, y + dy)) && layer.get(key(x + dx, y + dy)) !== l.outline)) { layer.set(p, l.gapFill); filled++; }
+    }
+  }
+  // Trousers cover the whole leg down to the wrap: in the profile, leg skin (thigh, knee, shin above the wrap) that
+  // no garment pixel covers (a kneeling thigh under the jacket skirt, a folded knee) takes the trouser colour of the
+  // nearest cloth on its row, or the trouser mid tone (Christopher 2026-11-19: the leg/hip transition exposed the legs)
+  const TR = l.trouser;
+  if (TR && !TR.none && TR.hem === undefined && geom === spec.sourceDirection) {
+    const skinHex = new Set(Object.entries(pal).filter(([sy]) => 'LmsdD'.includes(sy)).map(([, h]) => h));
+    for (const [which, pi] of [['far', L.far[kk]], ['near', L.near[kk]]]) {
+      const pose = L.poses[pi], lm = legPoses[pi], seg = lm.limb?.seg;
+      for (const q of lm.keys()) {
+        const [x0, y] = unkey(q);
+        if (seg ? !['thigh', 'shin', 'knee'].includes(seg.get(q)) : y >= (pose.wrapRow ?? FRAME)) continue;
+        const X = flip ? FRAME - 1 - x0 : x0, P = key(X, y), c = fr.body.get(P);
+        if (!skinHex.has(c) || layer.has(P) || fr.arms.has(P)) continue;
+        let fill = null;
+        for (let r = 1; r <= 3 && !fill; r++) for (const dx of [-r, r]) { const n = layer.get(key(X + dx, y)); if (n && n !== l.outline && n !== BLACK) { fill = n; break; } }
+        if (!fill) fill = which === 'far' ? (l.shade[TR.colours.c] ?? TR.colours.c) : TR.colours.c;
+        layer.set(P, fill); filled++;
+      }
+    }
+  }
+  // ...and the leg's own outline and seam pixels left between that cloth and the rest of the garment are closed with
+  // cloth too, so the trouser reads as one piece of fabric over the gap instead of a patch inside the body's leg
+  // outline (Christopher 2026-11-19 16:14: the gi or the trousers must fill the gap, not just hide the legs). Only
+  // pixels inside the figure are closed (every 4-neighbour drawn); silhouette edges keep their outline.
+  if (TR && !TR.none && TR.hem === undefined && geom === spec.sourceDirection) {
+    const cloth = (q) => { const v = layer.get(q); return v !== undefined && v !== l.outline && v !== BLACK; };
+    const drawn = (q) => layer.has(q) || fr.body.has(q) || fr.arms.has(q);
+    const legTop = Math.min(...[L.near[kk], L.far[kk]].map((pi) => L.poses[pi].hipRow ?? FRAME));
+    for (let pass = 0; pass < 3; pass++) {
+      const add = [];
+      for (const [P] of fr.body) {
+        if (layer.has(P) || fr.arms.has(P)) continue;
+        const [x, y] = unkey(P);
+        if (y < legTop - 4 || y >= LR_WRAP_OF(l)) continue;
+        const nb = N4.map(([dx, dy]) => key(x + dx, y + dy));
+        if (!nb.every(drawn)) continue;
+        const c = nb.map(cloth), n = c.filter(Boolean).length;
+        if (n >= 3 || (c[0] && c[1]) || (c[2] && c[3])) add.push([P, layer.get(nb[c.indexOf(true)])]);
+      }
+      if (!add.length) break;
+      for (const [P, v] of add) { layer.set(P, v); filled++; }
     }
   }
   report.clothingGapFill[`${l.name} ${dir}:${k}`] = filled;

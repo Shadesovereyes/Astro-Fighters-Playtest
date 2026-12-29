@@ -176,7 +176,9 @@
         3,
         0
       ]
-    }
+    },
+    "bend": "hip",
+    "pelvisUpright": true
   },
   "rootMotion": {
     "rule": "per-frame step (screen px)",
@@ -1633,34 +1635,50 @@
       },
       {
         "construction": "band",
+        "angle": -46,
+        "elbow": {
+          "at": 8,
+          "angle": -119
+        }
+      },
+      {
+        "construction": "band",
+        "angle": -39,
+        "elbow": {
+          "at": 8,
+          "angle": -84
+        }
+      },
+      {
+        "construction": "band",
         "angle": -32,
         "elbow": {
           "at": 8,
-          "angle": -107
+          "angle": -81
         }
       },
       {
         "construction": "band",
-        "angle": -52,
+        "angle": -69,
         "elbow": {
           "at": 8,
-          "angle": -52
+          "angle": -69
         }
       },
       {
         "construction": "band",
-        "angle": -47,
+        "angle": -70,
         "elbow": {
           "at": 8,
-          "angle": -47
+          "angle": -70
         }
       },
       {
         "construction": "band",
-        "angle": -55,
+        "angle": -59,
         "elbow": {
           "at": 8,
-          "angle": -55
+          "angle": -59
         }
       },
       {
@@ -1673,26 +1691,10 @@
       },
       {
         "construction": "band",
-        "angle": -56,
+        "angle": -61,
         "elbow": {
           "at": 8,
-          "angle": -56
-        }
-      },
-      {
-        "construction": "band",
-        "angle": -56,
-        "elbow": {
-          "at": 8,
-          "angle": -56
-        }
-      },
-      {
-        "construction": "band",
-        "angle": -54,
-        "elbow": {
-          "at": 8,
-          "angle": -54
+          "angle": -61
         }
       }
     ],
@@ -1707,14 +1709,6 @@
       },
       {
         "construction": "band",
-        "angle": -59,
-        "elbow": {
-          "at": 8,
-          "angle": -59
-        }
-      },
-      {
-        "construction": "band",
         "angle": -55,
         "elbow": {
           "at": 8,
@@ -1723,42 +1717,10 @@
       },
       {
         "construction": "band",
-        "angle": -47,
+        "angle": -48,
         "elbow": {
           "at": 8,
-          "angle": -47
-        }
-      },
-      {
-        "construction": "band",
-        "angle": -43,
-        "elbow": {
-          "at": 8,
-          "angle": -43
-        }
-      },
-      {
-        "construction": "band",
-        "angle": -37,
-        "elbow": {
-          "at": 8,
-          "angle": -37
-        }
-      },
-      {
-        "construction": "band",
-        "angle": -45,
-        "elbow": {
-          "at": 8,
-          "angle": -45
-        }
-      },
-      {
-        "construction": "band",
-        "angle": -47,
-        "elbow": {
-          "at": 8,
-          "angle": -47
+          "angle": -48
         }
       },
       {
@@ -1771,18 +1733,58 @@
       },
       {
         "construction": "band",
-        "angle": -46,
+        "angle": -36,
         "elbow": {
           "at": 8,
-          "angle": -46
+          "angle": -64
         }
       },
       {
         "construction": "band",
-        "angle": -44,
+        "angle": -22,
         "elbow": {
           "at": 8,
-          "angle": -44
+          "angle": -71
+        }
+      },
+      {
+        "construction": "band",
+        "angle": -59,
+        "elbow": {
+          "at": 8,
+          "angle": -59
+        }
+      },
+      {
+        "construction": "band",
+        "angle": -60,
+        "elbow": {
+          "at": 8,
+          "angle": -60
+        }
+      },
+      {
+        "construction": "band",
+        "angle": -49,
+        "elbow": {
+          "at": 8,
+          "angle": -49
+        }
+      },
+      {
+        "construction": "band",
+        "angle": -47,
+        "elbow": {
+          "at": 8,
+          "angle": -47
+        }
+      },
+      {
+        "construction": "band",
+        "angle": -51,
+        "elbow": {
+          "at": 8,
+          "angle": -51
         }
       }
     ],

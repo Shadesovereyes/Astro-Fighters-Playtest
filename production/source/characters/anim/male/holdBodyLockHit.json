@@ -3,7 +3,7 @@
   "body": "male",
   "state": "holdBodyLockHit",
   "status": "E/W candidate v1 2026-12-17 (Body Lock, receiver), awaiting user approval; S/N to author",
-  "frames": 10,
+  "frames": 13,
   "fps": 12,
   "sourceDirection": "E",
   "directions": [
@@ -17,7 +17,7 @@
       "frameShift": 0
     }
   },
-  "intent": "Body Lock (receiver): Body Lock (Wrestling; from the Clinch), v1: the user lets go of the head, drops the level and steps in between his\nfeet, both arms shooting round the waist. The hands lock at the small of his back. IMPACT: the hips drive in and the\narms cinch: he is lifted off his feet, back arched. Hold: his toes find the mat, he pushes at the shoulders and is lifted again.",
+  "intent": "Body Lock (receiver): Body Lock (Wrestling; from the Clinch), v2: the user lets go of the head, folds at the hip and drops the level. The lead\nfoot steps between his feet, the arms shoot past his ribs, the rear foot is dragged up under the hips and the hands lock at\nthe small of his back. The user sinks, then IMPACT: the hips drive up and in, he is lifted off the mat with the back\narched and the arms thrown up. He comes down on his toes. Hold: he pushes at the shoulders, the lock squeezes and lifts.",
   "units": "Pixels in the 64x64 frame of the source direction. x grows toward the facing (E). Rows grow downward.",
   "palette": {
     "L": "#f6a35b",
@@ -112,11 +112,14 @@
       2,
       3,
       2,
-      0,
-      0,
-      0,
-      0,
-      0
+      2,
+      3,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
     ],
     "head": [
       4,
@@ -124,11 +127,14 @@
       4,
       5,
       4,
-      2,
-      2,
       4,
-      2,
-      2
+      5,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4
     ],
     "arms": [
       2,
@@ -136,11 +142,14 @@
       2,
       3,
       2,
-      0,
-      0,
       2,
-      0,
-      0
+      3,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
     ]
   },
   "lean": {
@@ -157,21 +166,29 @@
         0,
         0,
         0,
+        0,
+        0,
+        0,
         0
       ],
       "head": [
         5,
         5,
+        5,
+        5,
         3,
-        2,
-        2,
-        -6,
-        -6,
         -2,
+        -3,
+        -6,
+        -5,
+        -5,
         -4,
-        -6
+        -2,
+        -7
       ]
-    }
+    },
+    "bend": "hip",
+    "pelvisUpright": true
   },
   "rootMotion": {
     "rule": "per-frame step (screen px)",
@@ -194,6 +211,18 @@
       ],
       [
         0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        4,
         0
       ],
       [
@@ -236,6 +265,18 @@
       ],
       [
         0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        -4,
         0
       ],
       [
@@ -1279,112 +1320,134 @@
         "foot": "levelR"
       },
       {
-        "name": "v2-BodyLock-b-6-toes-ln",
-        "construction": "band",
-        "hipX": 33,
-        "hipRow": 42,
-        "kneeX": 35,
-        "kneeRow": 50,
-        "footX": 36,
-        "wrapRow": 54,
-        "foot": "toe60"
-      },
-      {
-        "name": "v2-BodyLock-b-6-toes-lf",
+        "name": "v2-BodyLock-b-8-hang-ln",
         "construction": "band",
         "hipX": 31,
         "hipRow": 42,
         "kneeX": 30,
-        "kneeRow": 50,
+        "kneeRow": 49,
         "footX": 27,
         "wrapRow": 54,
         "foot": "toe60"
       },
       {
-        "name": "v2-BodyLock-b-7-toes-ln",
+        "name": "v2-BodyLock-b-8-hang-lf",
         "construction": "band",
-        "hipX": 33,
+        "hipX": 32,
         "hipRow": 42,
-        "kneeX": 35,
-        "kneeRow": 50,
-        "footX": 36,
+        "kneeX": 34,
+        "kneeRow": 49,
+        "footX": 34,
         "wrapRow": 54,
         "foot": "toe60"
       },
       {
-        "name": "v2-BodyLock-b-7-toes-lf",
+        "name": "v2-BodyLock-b-9-hang-ln",
         "construction": "band",
         "hipX": 31,
         "hipRow": 42,
         "kneeX": 30,
-        "kneeRow": 50,
+        "kneeRow": 49,
         "footX": 27,
         "wrapRow": 54,
         "foot": "toe60"
       },
       {
-        "name": "v2-BodyLock-b-8-toes-ln",
+        "name": "v2-BodyLock-b-9-hang-lf",
         "construction": "band",
-        "hipX": 33,
+        "hipX": 32,
         "hipRow": 42,
-        "kneeX": 35,
-        "kneeRow": 50,
-        "footX": 36,
+        "kneeX": 34,
+        "kneeRow": 49,
+        "footX": 34,
         "wrapRow": 54,
         "foot": "toe60"
       },
       {
-        "name": "v2-BodyLock-b-8-toes-lf",
+        "name": "v2-BodyLock-b-10-hang-ln",
         "construction": "band",
         "hipX": 31,
         "hipRow": 42,
         "kneeX": 30,
-        "kneeRow": 50,
+        "kneeRow": 49,
         "footX": 27,
         "wrapRow": 54,
         "foot": "toe60"
       },
       {
-        "name": "v2-BodyLock-b-9-toes-ln",
+        "name": "v2-BodyLock-b-10-hang-lf",
         "construction": "band",
-        "hipX": 33,
+        "hipX": 32,
         "hipRow": 42,
-        "kneeX": 35,
-        "kneeRow": 50,
-        "footX": 36,
+        "kneeX": 34,
+        "kneeRow": 49,
+        "footX": 34,
         "wrapRow": 54,
         "foot": "toe60"
       },
       {
-        "name": "v2-BodyLock-b-9-toes-lf",
+        "name": "v2-BodyLock-b-11-hang-ln",
         "construction": "band",
         "hipX": 31,
         "hipRow": 42,
         "kneeX": 30,
-        "kneeRow": 50,
+        "kneeRow": 49,
         "footX": 27,
         "wrapRow": 54,
         "foot": "toe60"
       },
       {
-        "name": "v2-BodyLock-b-10-toes-ln",
+        "name": "v2-BodyLock-b-11-hang-lf",
         "construction": "band",
-        "hipX": 33,
+        "hipX": 32,
         "hipRow": 42,
-        "kneeX": 35,
-        "kneeRow": 50,
-        "footX": 36,
+        "kneeX": 34,
+        "kneeRow": 49,
+        "footX": 34,
         "wrapRow": 54,
         "foot": "toe60"
       },
       {
-        "name": "v2-BodyLock-b-10-toes-lf",
+        "name": "v2-BodyLock-b-12-hang-ln",
         "construction": "band",
         "hipX": 31,
         "hipRow": 42,
         "kneeX": 30,
-        "kneeRow": 50,
+        "kneeRow": 49,
         "footX": 27,
+        "wrapRow": 54,
+        "foot": "toe60"
+      },
+      {
+        "name": "v2-BodyLock-b-12-hang-lf",
+        "construction": "band",
+        "hipX": 32,
+        "hipRow": 42,
+        "kneeX": 34,
+        "kneeRow": 49,
+        "footX": 34,
+        "wrapRow": 54,
+        "foot": "toe60"
+      },
+      {
+        "name": "v2-BodyLock-b-13-hang-ln",
+        "construction": "band",
+        "hipX": 31,
+        "hipRow": 42,
+        "kneeX": 30,
+        "kneeRow": 49,
+        "footX": 27,
+        "wrapRow": 54,
+        "foot": "toe60"
+      },
+      {
+        "name": "v2-BodyLock-b-13-hang-lf",
+        "construction": "band",
+        "hipX": 32,
+        "hipRow": 42,
+        "kneeX": 34,
+        "kneeRow": 49,
+        "footX": 34,
         "wrapRow": 54,
         "foot": "toe60"
       }
@@ -1395,13 +1458,18 @@
       3,
       3,
       3,
+      3,
+      3,
       57,
       59,
       61,
       63,
-      65
+      65,
+      67
     ],
     "far": [
+      2,
+      2,
       2,
       2,
       2,
@@ -1411,7 +1479,8 @@
       60,
       62,
       64,
-      66
+      66,
+      68
     ]
   },
   "arms": {
@@ -1456,18 +1525,58 @@
       },
       {
         "construction": "band",
-        "angle": -18,
+        "angle": -62,
         "elbow": {
           "at": 8,
-          "angle": -105
+          "angle": -100
         }
       },
       {
         "construction": "band",
-        "angle": -25,
+        "angle": -62,
         "elbow": {
           "at": 8,
-          "angle": -102
+          "angle": -100
+        }
+      },
+      {
+        "construction": "band",
+        "angle": -65,
+        "elbow": {
+          "at": 8,
+          "angle": -65
+        }
+      },
+      {
+        "construction": "band",
+        "angle": -61,
+        "elbow": {
+          "at": 8,
+          "angle": -61
+        }
+      },
+      {
+        "construction": "band",
+        "angle": 132,
+        "elbow": {
+          "at": 8,
+          "angle": 108
+        }
+      },
+      {
+        "construction": "band",
+        "angle": 132,
+        "elbow": {
+          "at": 8,
+          "angle": 108
+        }
+      },
+      {
+        "construction": "band",
+        "angle": 100,
+        "elbow": {
+          "at": 8,
+          "angle": 70
         }
       },
       {
@@ -1480,34 +1589,18 @@
       },
       {
         "construction": "band",
-        "angle": -64,
+        "angle": -43,
         "elbow": {
           "at": 8,
-          "angle": -64
+          "angle": -73
         }
       },
       {
         "construction": "band",
-        "angle": -30,
+        "angle": -79,
         "elbow": {
           "at": 8,
-          "angle": -119
-        }
-      },
-      {
-        "construction": "band",
-        "angle": -41,
-        "elbow": {
-          "at": 8,
-          "angle": -90
-        }
-      },
-      {
-        "construction": "band",
-        "angle": -67,
-        "elbow": {
-          "at": 8,
-          "angle": -67
+          "angle": -79
         }
       }
     ],
@@ -1538,58 +1631,82 @@
       },
       {
         "construction": "band",
-        "angle": -6,
+        "angle": -58,
         "elbow": {
           "at": 8,
-          "angle": -99
+          "angle": -96
         }
       },
       {
         "construction": "band",
-        "angle": -12,
+        "angle": -58,
         "elbow": {
           "at": 8,
-          "angle": -98
+          "angle": -96
         }
       },
       {
         "construction": "band",
-        "angle": -61,
+        "angle": -60,
         "elbow": {
           "at": 8,
-          "angle": -61
+          "angle": -60
         }
       },
       {
         "construction": "band",
-        "angle": -57,
+        "angle": -56,
         "elbow": {
           "at": 8,
-          "angle": -57
+          "angle": -56
         }
       },
       {
         "construction": "band",
-        "angle": -15,
+        "angle": -168,
         "elbow": {
           "at": 8,
-          "angle": -117
+          "angle": -195
         }
       },
       {
         "construction": "band",
-        "angle": -26,
+        "angle": -168,
         "elbow": {
           "at": 8,
-          "angle": -92
+          "angle": -195
         }
       },
       {
         "construction": "band",
-        "angle": -61,
+        "angle": -150,
         "elbow": {
           "at": 8,
-          "angle": -61
+          "angle": -180
+        }
+      },
+      {
+        "construction": "band",
+        "angle": -46,
+        "elbow": {
+          "at": 8,
+          "angle": -86
+        }
+      },
+      {
+        "construction": "band",
+        "angle": -25,
+        "elbow": {
+          "at": 8,
+          "angle": -82
+        }
+      },
+      {
+        "construction": "band",
+        "angle": -78,
+        "elbow": {
+          "at": 8,
+          "angle": -78
         }
       }
     ],
@@ -1693,6 +1810,9 @@
       "bandFollowsBody": true,
       "sway": {
         "E": [
+          -1,
+          -1,
+          -1,
           -1,
           -1,
           -1,
@@ -2478,11 +2598,24 @@
     ],
     "position": "Clinch",
     "holdFrames": [
+      10,
+      11,
+      12
+    ],
+    "holdRule": "frames looped while the hold stands",
+    "throwerOverFrames": [
+      2,
+      3,
+      4,
+      5,
+      6,
       7,
       8,
-      9
-    ],
-    "holdRule": "frames looped while the hold stands"
+      9,
+      10,
+      11,
+      12
+    ]
   },
   "expressions": {
     "rule": "facial expression per frame, drawn in the eye layers (eye, lid, brow and mouth lines only, no skin): coordinates from the top-left of the frame's eye block, x toward the facing; '@dx,dy' keeps the layer's own pixel (the iris colour)",
@@ -2560,12 +2693,15 @@
         null,
         null,
         null,
+        null,
+        "squint",
         "squint",
         "squint",
         "pain",
         "pain",
-        "squint",
         "pain",
+        "squint",
+        "squint",
         "pain"
       ]
     },
@@ -2587,9 +2723,15 @@
       0,
       0,
       0,
+      0,
+      0,
+      0,
       0
     ],
     "dx": [
+      0,
+      0,
+      0,
       0,
       0,
       0,
@@ -2607,13 +2749,19 @@
       0,
       0,
       0,
-      -2,
+      0,
+      0,
+      -5,
+      -4,
       -2,
       0,
       0,
       -2
     ],
     "groundSnap": [
+      false,
+      false,
+      false,
       false,
       false,
       false,
@@ -2639,16 +2787,19 @@
         6,
         7,
         8,
-        9
+        9,
+        10,
+        11,
+        12
       ],
       "fps": 10,
       "next": "hold"
     },
     "hold": {
       "frames": [
-        7,
-        8,
-        9
+        10,
+        11,
+        12
       ],
       "fps": 6,
       "loop": true

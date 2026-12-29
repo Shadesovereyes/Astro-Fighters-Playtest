@@ -171,7 +171,9 @@
         18,
         18
       ]
-    }
+    },
+    "bend": "hip",
+    "pelvisUpright": true
   },
   "rootMotion": {
     "rule": "per-frame step (screen px)",
@@ -1610,66 +1612,66 @@
       },
       {
         "construction": "band",
+        "angle": 15,
+        "elbow": {
+          "at": 8,
+          "angle": -51
+        }
+      },
+      {
+        "construction": "band",
         "angle": -13,
         "elbow": {
           "at": 8,
-          "angle": -13
+          "angle": -74
         }
       },
       {
         "construction": "band",
-        "angle": -29,
+        "angle": -46,
         "elbow": {
           "at": 8,
-          "angle": -29
+          "angle": -46
         }
       },
       {
         "construction": "band",
-        "angle": -32,
+        "angle": -49,
         "elbow": {
           "at": 8,
-          "angle": -32
+          "angle": -49
         }
       },
       {
         "construction": "band",
-        "angle": -20,
+        "angle": -47,
         "elbow": {
           "at": 8,
-          "angle": -20
+          "angle": -47
         }
       },
       {
         "construction": "band",
-        "angle": -19,
+        "angle": -48,
         "elbow": {
           "at": 8,
-          "angle": -19
+          "angle": -48
         }
       },
       {
         "construction": "band",
-        "angle": -23,
+        "angle": -51,
         "elbow": {
           "at": 8,
-          "angle": -23
+          "angle": -51
         }
       },
       {
         "construction": "band",
-        "angle": -22,
+        "angle": -49,
         "elbow": {
           "at": 8,
-          "angle": -22
-        }
-      },
-      {
-        "construction": "band",
-        "angle": -20,
-        "elbow": {
-          "at": 8,
-          "angle": -20
+          "angle": -49
         }
       }
     ],
@@ -1692,66 +1694,66 @@
       },
       {
         "construction": "band",
-        "angle": -7,
+        "angle": 25,
         "elbow": {
           "at": 8,
-          "angle": -7
+          "angle": -44
         }
       },
       {
         "construction": "band",
-        "angle": -25,
+        "angle": 1,
         "elbow": {
           "at": 8,
-          "angle": -25
+          "angle": -81
         }
       },
       {
         "construction": "band",
-        "angle": -31,
+        "angle": -46,
         "elbow": {
           "at": 8,
-          "angle": -31
+          "angle": -46
         }
       },
       {
         "construction": "band",
-        "angle": -20,
+        "angle": -51,
         "elbow": {
           "at": 8,
-          "angle": -20
+          "angle": -51
         }
       },
       {
         "construction": "band",
-        "angle": -19,
+        "angle": -49,
         "elbow": {
           "at": 8,
-          "angle": -19
+          "angle": -49
         }
       },
       {
         "construction": "band",
-        "angle": -23,
+        "angle": -49,
         "elbow": {
           "at": 8,
-          "angle": -23
+          "angle": -49
         }
       },
       {
         "construction": "band",
-        "angle": -21,
+        "angle": -53,
         "elbow": {
           "at": 8,
-          "angle": -21
+          "angle": -53
         }
       },
       {
         "construction": "band",
-        "angle": -20,
+        "angle": -51,
         "elbow": {
           "at": 8,
-          "angle": -20
+          "angle": -51
         }
       }
     ],
@@ -2871,7 +2873,7 @@
           {
             "pattern": "puff",
             "at": [
-              50,
+              0,
               62
             ]
           }
@@ -2883,7 +2885,7 @@
           {
             "pattern": "speck",
             "at": [
-              54,
+              -2,
               60
             ]
           }

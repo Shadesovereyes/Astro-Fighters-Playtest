@@ -22,13 +22,16 @@ for look in LOOKS:
     path = f'{D}/{st}/{look}.png'
     if not os.path.exists(path): continue
     belt = blue if look == 'male-blue-armor' else red if look not in PLATES + SHORTS else (lambda p: False)
-    L = Image.open(path).convert('RGBA'); lp = L.load(); comp = body.copy(); comp.alpha_composite(L); cp = comp.load(); n = 0
+    L = Image.open(path).convert('RGBA'); lp = L.load(); comp = body.copy(); comp.alpha_composite(L); cp = comp.load(); n = 0; tones = {}
     # the trousers' tones: the two commonest cloth tones of the thigh in front of the belt tail
     for r in (0, 1):
         for k in frames:
             at = lambda x, y: (k * 64 + (x if r == flip else 63 - x), r * 64 + y)
-            thigh = Counter(lp[at(x, y)][:3] for y in range(48, 62) for x in (range(28, 36) if look in SHORTS else range(37, 46)) if lp[at(x, y)][3] and not dark(lp[at(x, y)]) and not belt(lp[at(x, y)]))
-            two = sorted((c for c, _ in thigh.most_common(2)), key=sum); shade, mid = two[0], two[-1]
+            if (r, 'tones') not in tones:   # the outfit's two commonest thigh tones over ALL frames (a lifted leg shows its shaded side)
+                A = lambda f, x, y: (f * 64 + (x if r == flip else 63 - x), r * 64 + y)
+                thigh = Counter(lp[A(f, x, y)][:3] for f in range(L.width // 64) for y in range(48, 62) for x in (range(28, 36) if look in SHORTS else range(37, 46)) if lp[A(f, x, y)][3] and not dark(lp[A(f, x, y)]) and not belt(lp[A(f, x, y)]))
+                two = sorted((c for c, _ in thigh.most_common(2)), key=sum); tones[r, 'tones'] = two[0], two[-1]
+            shade, mid = tones[r, 'tones']
             top = 57 if look in SHORTS else Y0
             if look in PLATES:   # below the plates: the last full dark row under them
                 rows = [y for y in range(54, 60) if sum(dark(cp[at(x, y)]) and cp[at(x, y)][3] > 0 for x in range(28, 34)) >= 5]

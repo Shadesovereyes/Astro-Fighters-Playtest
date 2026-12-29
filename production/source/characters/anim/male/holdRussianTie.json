@@ -3,7 +3,7 @@
   "body": "male",
   "state": "holdRussianTie",
   "status": "E/W candidate v1 2026-12-17 (Russian Tie, user), awaiting user approval; S/N to author",
-  "frames": 10,
+  "frames": 13,
   "fps": 12,
   "sourceDirection": "E",
   "directions": [
@@ -17,7 +17,7 @@
       "frameShift": 0
     }
   },
-  "intent": "Russian Tie (user): Russian Tie (Wrestling; two-on-one from the Clinch), v1: the user's near hand catches the wrist of his near arm and\nstrips it off the chest, the far hand slides under it and clamps the upper arm. IMPACT: the user drops the weight on\nthe arm and drags it down to the hip, so his shoulder dips and he is bent over it. Hold: he tries to pull the arm out,\nthe user walks him back down by it.",
+  "intent": "Russian Tie (user): Russian Tie (Wrestling; two-on-one from the Clinch), v2: the user's near hand catches the wrist of his near arm and strips\nit off the neck, the far hand slides under it and clamps above the elbow. The user steps in chest to shoulder and stands\ntall. IMPACT: a drop step back with the whole weight on the arm: it is dragged down to the user's hip, he folds at the hip\nover it and his lead foot stumbles in. Hold: he heaves up to free the arm and is sat back down by it.",
   "units": "Pixels in the 64x64 frame of the source direction. x grows toward the facing (E). Rows grow downward.",
   "palette": {
     "L": "#f6a35b",
@@ -110,37 +110,46 @@
       1,
       2,
       2,
+      3,
       4,
-      2,
-      5,
+      4,
+      1,
+      8,
+      9,
+      7,
       6,
-      4,
-      5,
-      5
+      7,
+      9
     ],
     "head": [
       1,
       2,
       2,
+      3,
       4,
-      2,
-      5,
+      4,
+      1,
+      8,
+      9,
+      7,
       6,
-      4,
-      5,
-      5
+      7,
+      9
     ],
     "arms": [
       2,
       3,
       3,
+      4,
       5,
-      3,
-      6,
+      5,
+      2,
+      9,
+      10,
+      8,
       7,
-      5,
-      6,
-      6
+      8,
+      10
     ]
   },
   "lean": {
@@ -157,21 +166,29 @@
         1,
         1,
         1,
+        1,
+        1,
+        1,
         1
       ],
       "head": [
         4,
         4,
-        3,
+        1,
         4,
         3,
-        0,
-        0,
         2,
-        1,
-        0
+        0,
+        4,
+        4,
+        2,
+        5,
+        4,
+        2
       ]
-    }
+    },
+    "bend": "hip",
+    "pelvisUpright": true
   },
   "rootMotion": {
     "rule": "per-frame step (screen px)",
@@ -185,7 +202,15 @@
         0
       ],
       [
-        -2,
+        -1,
+        0
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        1,
         0
       ],
       [
@@ -202,6 +227,10 @@
       ],
       [
         0,
+        0
+      ],
+      [
+        -2,
         0
       ],
       [
@@ -227,7 +256,15 @@
         0
       ],
       [
-        2,
+        1,
+        0
+      ],
+      [
+        -1,
+        0
+      ],
+      [
+        -1,
         0
       ],
       [
@@ -244,6 +281,10 @@
       ],
       [
         0,
+        0
+      ],
+      [
+        2,
         0
       ],
       [
@@ -1551,162 +1592,249 @@
         "foot": "levelL"
       },
       {
-        "name": "v2-RussianTie-a-4-plant-ln",
+        "name": "v2-RussianTie-a-3-feet-ln",
         "construction": "band",
-        "hipX": 33,
-        "hipRow": 46,
-        "kneeX": 39,
-        "kneeRow": 52,
+        "hipX": 31,
+        "hipRow": 44,
+        "kneeX": 29,
+        "kneeRow": 51,
+        "footX": 26,
+        "wrapRow": 56,
+        "foot": "flat"
+      },
+      {
+        "name": "v2-RussianTie-a-3-feet-lf",
+        "construction": "band",
+        "hipX": 32,
+        "hipRow": 44,
+        "kneeX": 36,
+        "kneeRow": 51,
         "footX": 38,
         "wrapRow": 56,
         "foot": "flat"
       },
       {
-        "name": "v2-RussianTie-a-4-plant-lf",
+        "name": "v2-RussianTie-a-4-feet-ln",
         "construction": "band",
         "hipX": 31,
-        "hipRow": 46,
-        "kneeX": 27,
-        "kneeRow": 52,
+        "hipRow": 45,
+        "kneeX": 30,
+        "kneeRow": 51,
         "footX": 25,
         "wrapRow": 56,
         "foot": "flat"
       },
       {
-        "name": "v2-RussianTie-a-5-plant-ln",
+        "name": "v2-RussianTie-a-4-feet-lf",
         "construction": "band",
-        "hipX": 33,
-        "hipRow": 44,
-        "kneeX": 39,
-        "kneeRow": 50,
-        "footX": 38,
+        "hipX": 32,
+        "hipRow": 45,
+        "kneeX": 36,
+        "kneeRow": 51,
+        "footX": 37,
         "wrapRow": 56,
         "foot": "flat"
       },
       {
-        "name": "v2-RussianTie-a-5-plant-lf",
+        "name": "v2-RussianTie-a-5-feet-ln",
         "construction": "band",
         "hipX": 31,
-        "hipRow": 44,
+        "hipRow": 46,
+        "kneeX": 30,
+        "kneeRow": 52,
+        "footX": 24,
+        "wrapRow": 56,
+        "foot": "flat"
+      },
+      {
+        "name": "v2-RussianTie-a-5-feet-lf",
+        "construction": "band",
+        "hipX": 32,
+        "hipRow": 46,
+        "kneeX": 39,
+        "kneeRow": 49,
+        "footX": 39,
+        "wrapRow": 52,
+        "foot": "toe60"
+      },
+      {
+        "name": "v2-RussianTie-a-6-feet-ln",
+        "construction": "band",
+        "hipX": 31,
+        "hipRow": 46,
+        "kneeX": 30,
+        "kneeRow": 51,
+        "footX": 24,
+        "wrapRow": 54,
+        "foot": "toe60"
+      },
+      {
+        "name": "v2-RussianTie-a-6-feet-lf",
+        "construction": "band",
+        "hipX": 32,
+        "hipRow": 46,
+        "kneeX": 38,
+        "kneeRow": 52,
+        "footX": 40,
+        "wrapRow": 56,
+        "foot": "flat"
+      },
+      {
+        "name": "v2-RussianTie-a-7-feet-ln",
+        "construction": "band",
+        "hipX": 31,
+        "hipRow": 43,
+        "kneeX": 29,
+        "kneeRow": 51,
+        "footX": 24,
+        "wrapRow": 56,
+        "foot": "flat"
+      },
+      {
+        "name": "v2-RussianTie-a-7-feet-lf",
+        "construction": "band",
+        "hipX": 32,
+        "hipRow": 43,
+        "kneeX": 37,
+        "kneeRow": 51,
+        "footX": 40,
+        "wrapRow": 56,
+        "foot": "flat"
+      },
+      {
+        "name": "v2-RussianTie-a-8-feet-ln",
+        "construction": "band",
+        "hipX": 31,
+        "hipRow": 48,
         "kneeX": 27,
-        "kneeRow": 50,
-        "footX": 25,
+        "kneeRow": 53,
+        "footX": 17,
         "wrapRow": 56,
         "foot": "flat"
       },
       {
-        "name": "v2-RussianTie-a-6-plant-ln",
+        "name": "v2-RussianTie-a-8-feet-lf",
         "construction": "band",
-        "hipX": 33,
-        "hipRow": 47,
-        "kneeX": 39,
-        "kneeRow": 52,
-        "footX": 39,
-        "wrapRow": 56,
-        "foot": "flat"
-      },
-      {
-        "name": "v2-RussianTie-a-6-plant-lf",
-        "construction": "band",
-        "hipX": 31,
-        "hipRow": 47,
-        "kneeX": 26,
-        "kneeRow": 52,
-        "footX": 23,
-        "wrapRow": 56,
-        "foot": "flat"
-      },
-      {
-        "name": "v2-RussianTie-a-7-plant-ln",
-        "construction": "band",
-        "hipX": 33,
+        "hipX": 32,
         "hipRow": 48,
-        "kneeX": 39,
-        "kneeRow": 52,
-        "footX": 39,
+        "kneeX": 36,
+        "kneeRow": 53,
+        "footX": 34,
         "wrapRow": 56,
         "foot": "flat"
       },
       {
-        "name": "v2-RussianTie-a-7-plant-lf",
+        "name": "v2-RussianTie-a-9-feet-ln",
         "construction": "band",
         "hipX": 31,
         "hipRow": 48,
-        "kneeX": 26,
-        "kneeRow": 52,
-        "footX": 23,
+        "kneeX": 27,
+        "kneeRow": 53,
+        "footX": 17,
         "wrapRow": 56,
         "foot": "flat"
       },
       {
-        "name": "v2-RussianTie-a-8-plant-ln",
+        "name": "v2-RussianTie-a-9-feet-lf",
         "construction": "band",
-        "hipX": 33,
-        "hipRow": 46,
-        "kneeX": 39,
-        "kneeRow": 52,
-        "footX": 39,
+        "hipX": 32,
+        "hipRow": 48,
+        "kneeX": 36,
+        "kneeRow": 53,
+        "footX": 34,
         "wrapRow": 56,
         "foot": "flat"
       },
       {
-        "name": "v2-RussianTie-a-8-plant-lf",
-        "construction": "band",
-        "hipX": 31,
-        "hipRow": 46,
-        "kneeX": 26,
-        "kneeRow": 52,
-        "footX": 23,
-        "wrapRow": 56,
-        "foot": "flat"
-      },
-      {
-        "name": "v2-RussianTie-a-9-plant-ln",
-        "construction": "band",
-        "hipX": 33,
-        "hipRow": 47,
-        "kneeX": 39,
-        "kneeRow": 52,
-        "footX": 39,
-        "wrapRow": 56,
-        "foot": "flat"
-      },
-      {
-        "name": "v2-RussianTie-a-9-plant-lf",
+        "name": "v2-RussianTie-a-10-feet-ln",
         "construction": "band",
         "hipX": 31,
-        "hipRow": 47,
-        "kneeX": 26,
-        "kneeRow": 52,
-        "footX": 23,
+        "hipRow": 48,
+        "kneeX": 28,
+        "kneeRow": 53,
+        "footX": 19,
         "wrapRow": 56,
         "foot": "flat"
       },
       {
-        "name": "v2-RussianTie-a-10-plant-ln",
+        "name": "v2-RussianTie-a-10-feet-lf",
         "construction": "band",
-        "hipX": 33,
-        "hipRow": 47,
-        "kneeX": 39,
-        "kneeRow": 52,
-        "footX": 39,
+        "hipX": 32,
+        "hipRow": 48,
+        "kneeX": 36,
+        "kneeRow": 53,
+        "footX": 34,
         "wrapRow": 56,
         "foot": "flat"
       },
       {
-        "name": "v2-RussianTie-a-10-plant-lf",
+        "name": "v2-RussianTie-a-11-feet-ln",
         "construction": "band",
         "hipX": 31,
-        "hipRow": 47,
-        "kneeX": 26,
-        "kneeRow": 52,
-        "footX": 23,
+        "hipRow": 48,
+        "kneeX": 28,
+        "kneeRow": 53,
+        "footX": 19,
+        "wrapRow": 56,
+        "foot": "flat"
+      },
+      {
+        "name": "v2-RussianTie-a-11-feet-lf",
+        "construction": "band",
+        "hipX": 32,
+        "hipRow": 48,
+        "kneeX": 36,
+        "kneeRow": 53,
+        "footX": 34,
+        "wrapRow": 56,
+        "foot": "flat"
+      },
+      {
+        "name": "v2-RussianTie-a-12-feet-ln",
+        "construction": "band",
+        "hipX": 31,
+        "hipRow": 48,
+        "kneeX": 28,
+        "kneeRow": 53,
+        "footX": 19,
+        "wrapRow": 56,
+        "foot": "flat"
+      },
+      {
+        "name": "v2-RussianTie-a-12-feet-lf",
+        "construction": "band",
+        "hipX": 32,
+        "hipRow": 48,
+        "kneeX": 36,
+        "kneeRow": 53,
+        "footX": 34,
+        "wrapRow": 56,
+        "foot": "flat"
+      },
+      {
+        "name": "v2-RussianTie-a-13-feet-ln",
+        "construction": "band",
+        "hipX": 31,
+        "hipRow": 48,
+        "kneeX": 28,
+        "kneeRow": 53,
+        "footX": 19,
+        "wrapRow": 56,
+        "foot": "flat"
+      },
+      {
+        "name": "v2-RussianTie-a-13-feet-lf",
+        "construction": "band",
+        "hipX": 32,
+        "hipRow": 48,
+        "kneeX": 36,
+        "kneeRow": 53,
+        "footX": 34,
         "wrapRow": 56,
         "foot": "flat"
       }
     ],
     "near": [
-      1,
       1,
       1,
       79,
@@ -1715,10 +1843,13 @@
       85,
       87,
       89,
-      91
+      91,
+      93,
+      95,
+      97,
+      99
     ],
     "far": [
-      0,
       0,
       0,
       80,
@@ -1727,7 +1858,11 @@
       86,
       88,
       90,
-      92
+      92,
+      94,
+      96,
+      98,
+      100
     ]
   },
   "arms": {
@@ -1756,58 +1891,82 @@
       },
       {
         "construction": "band",
-        "angle": -11,
+        "angle": 2,
         "elbow": {
           "at": 8,
-          "angle": -161
+          "angle": -135
         }
       },
       {
         "construction": "band",
-        "angle": -24,
+        "angle": -23,
         "elbow": {
           "at": 8,
-          "angle": -161
+          "angle": -135
         }
       },
       {
         "construction": "band",
-        "angle": -14,
+        "angle": 21,
         "elbow": {
           "at": 8,
-          "angle": -164
+          "angle": -109
         }
       },
       {
         "construction": "band",
-        "angle": -28,
+        "angle": 10,
         "elbow": {
           "at": 8,
-          "angle": -176
+          "angle": -134
         }
       },
       {
         "construction": "band",
-        "angle": -24,
+        "angle": 9,
         "elbow": {
           "at": 8,
-          "angle": -24
+          "angle": -120
         }
       },
       {
         "construction": "band",
-        "angle": -24,
+        "angle": 16,
         "elbow": {
           "at": 8,
-          "angle": -24
+          "angle": -96
         }
       },
       {
         "construction": "band",
-        "angle": 4,
+        "angle": -10,
         "elbow": {
           "at": 8,
-          "angle": -92
+          "angle": -63
+        }
+      },
+      {
+        "construction": "band",
+        "angle": -10,
+        "elbow": {
+          "at": 8,
+          "angle": -63
+        }
+      },
+      {
+        "construction": "band",
+        "angle": -37,
+        "elbow": {
+          "at": 8,
+          "angle": -37
+        }
+      },
+      {
+        "construction": "band",
+        "angle": 7,
+        "elbow": {
+          "at": 8,
+          "angle": -83
         }
       },
       {
@@ -1815,15 +1974,15 @@
         "angle": -6,
         "elbow": {
           "at": 8,
-          "angle": -48
+          "angle": -68
         }
       },
       {
         "construction": "band",
-        "angle": -24,
+        "angle": -40,
         "elbow": {
           "at": 8,
-          "angle": -24
+          "angle": -40
         }
       }
     ],
@@ -1854,18 +2013,10 @@
       },
       {
         "construction": "band",
-        "angle": -47,
+        "angle": -26,
         "elbow": {
           "at": 8,
-          "angle": -142
-        }
-      },
-      {
-        "construction": "band",
-        "angle": -50,
-        "elbow": {
-          "at": 8,
-          "angle": -138
+          "angle": -120
         }
       },
       {
@@ -1873,39 +2024,71 @@
         "angle": -34,
         "elbow": {
           "at": 8,
-          "angle": -68
+          "angle": -136
         }
       },
       {
         "construction": "band",
-        "angle": -34,
+        "angle": -35,
         "elbow": {
           "at": 8,
-          "angle": -68
+          "angle": -120
         }
       },
       {
         "construction": "band",
-        "angle": -37,
+        "angle": -27,
         "elbow": {
           "at": 8,
-          "angle": -104
+          "angle": -101
         }
       },
       {
         "construction": "band",
-        "angle": -29,
+        "angle": -40,
         "elbow": {
           "at": 8,
-          "angle": -79
+          "angle": -87
         }
       },
       {
         "construction": "band",
-        "angle": -34,
+        "angle": -40,
         "elbow": {
           "at": 8,
-          "angle": -68
+          "angle": -87
+        }
+      },
+      {
+        "construction": "band",
+        "angle": -61,
+        "elbow": {
+          "at": 8,
+          "angle": -61
+        }
+      },
+      {
+        "construction": "band",
+        "angle": -30,
+        "elbow": {
+          "at": 8,
+          "angle": -109
+        }
+      },
+      {
+        "construction": "band",
+        "angle": -38,
+        "elbow": {
+          "at": 8,
+          "angle": -91
+        }
+      },
+      {
+        "construction": "band",
+        "angle": -63,
+        "elbow": {
+          "at": 8,
+          "angle": -63
         }
       }
     ],
@@ -2009,6 +2192,9 @@
       "bandFollowsBody": true,
       "sway": {
         "E": [
+          -1,
+          -1,
+          -1,
           -1,
           -1,
           -1,
@@ -2794,9 +2980,9 @@
     ],
     "position": "Clinch",
     "holdFrames": [
-      7,
-      8,
-      9
+      10,
+      11,
+      12
     ],
     "holdRule": "frames looped while the hold stands"
   },
@@ -2814,16 +3000,19 @@
         6,
         7,
         8,
-        9
+        9,
+        10,
+        11,
+        12
       ],
       "fps": 10,
       "next": "hold"
     },
     "hold": {
       "frames": [
-        7,
-        8,
-        9
+        10,
+        11,
+        12
       ],
       "fps": 6,
       "loop": true
@@ -2854,18 +3043,18 @@
       },
       {
         "frame": 5,
+        "type": "startup"
+      },
+      {
+        "frame": 6,
+        "type": "startup"
+      },
+      {
+        "frame": 7,
         "type": "active",
         "move": "holdRussianTie",
         "damage": "throw",
         "effect": "Russian Tie: hold from Clinch (hold frames loop)"
-      },
-      {
-        "frame": 6,
-        "type": "recovery"
-      },
-      {
-        "frame": 7,
-        "type": "recovery"
       },
       {
         "frame": 8,
@@ -2873,6 +3062,18 @@
       },
       {
         "frame": 9,
+        "type": "recovery"
+      },
+      {
+        "frame": 10,
+        "type": "recovery"
+      },
+      {
+        "frame": 11,
+        "type": "recovery"
+      },
+      {
+        "frame": 12,
         "type": "recovery"
       }
     ],
@@ -2899,18 +3100,18 @@
       },
       {
         "frame": 5,
+        "type": "startup"
+      },
+      {
+        "frame": 6,
+        "type": "startup"
+      },
+      {
+        "frame": 7,
         "type": "active",
         "move": "holdRussianTie",
         "damage": "throw",
         "effect": "Russian Tie: hold from Clinch (hold frames loop)"
-      },
-      {
-        "frame": 6,
-        "type": "recovery"
-      },
-      {
-        "frame": 7,
-        "type": "recovery"
       },
       {
         "frame": 8,
@@ -2918,6 +3119,18 @@
       },
       {
         "frame": 9,
+        "type": "recovery"
+      },
+      {
+        "frame": 10,
+        "type": "recovery"
+      },
+      {
+        "frame": 11,
+        "type": "recovery"
+      },
+      {
+        "frame": 12,
         "type": "recovery"
       }
     ]
@@ -2999,6 +3212,9 @@
         null,
         null,
         null,
+        null,
+        null,
+        "squint",
         "squint",
         "squint",
         "squint",
@@ -3013,24 +3229,24 @@
     "rule": "squeeze at the joint",
     "frames": [
       {
-        "frame": 5,
+        "frame": 7,
         "splash": [
           {
             "pattern": "puff",
             "at": [
-              16,
+              1,
               62
             ]
           }
         ]
       },
       {
-        "frame": 6,
+        "frame": 8,
         "splash": [
           {
             "pattern": "speck",
             "at": [
-              14,
+              -1,
               60
             ]
           }

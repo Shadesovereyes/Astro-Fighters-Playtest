@@ -171,7 +171,9 @@
         -3,
         -4
       ]
-    }
+    },
+    "bend": "hip",
+    "pelvisUpright": true
   },
   "rootMotion": {
     "rule": "per-frame step (screen px)",
@@ -1714,10 +1716,10 @@
       },
       {
         "construction": "band",
-        "angle": -44,
+        "angle": -45,
         "elbow": {
           "at": 8,
-          "angle": -44
+          "angle": -45
         }
       },
       {
@@ -1738,42 +1740,42 @@
       },
       {
         "construction": "band",
-        "angle": -53,
+        "angle": -59,
         "elbow": {
           "at": 8,
-          "angle": -53
+          "angle": -59
         }
       },
       {
         "construction": "band",
-        "angle": -53,
+        "angle": -59,
         "elbow": {
           "at": 8,
-          "angle": -53
+          "angle": -59
         }
       },
       {
         "construction": "band",
-        "angle": -51,
+        "angle": -54,
         "elbow": {
           "at": 8,
-          "angle": -51
+          "angle": -54
         }
       },
       {
         "construction": "band",
-        "angle": -50,
+        "angle": -54,
         "elbow": {
           "at": 8,
-          "angle": -50
+          "angle": -54
         }
       },
       {
         "construction": "band",
-        "angle": -53,
+        "angle": -59,
         "elbow": {
           "at": 8,
-          "angle": -53
+          "angle": -59
         }
       }
     ],
@@ -1796,10 +1798,10 @@
       },
       {
         "construction": "band",
-        "angle": -36,
+        "angle": -37,
         "elbow": {
           "at": 8,
-          "angle": -36
+          "angle": -37
         }
       },
       {
@@ -1820,42 +1822,42 @@
       },
       {
         "construction": "band",
-        "angle": -45,
+        "angle": -51,
         "elbow": {
           "at": 8,
-          "angle": -45
+          "angle": -51
         }
       },
       {
         "construction": "band",
-        "angle": -45,
+        "angle": -51,
         "elbow": {
           "at": 8,
-          "angle": -45
+          "angle": -51
         }
       },
       {
         "construction": "band",
-        "angle": -43,
+        "angle": -46,
         "elbow": {
           "at": 8,
-          "angle": -43
+          "angle": -46
         }
       },
       {
         "construction": "band",
-        "angle": -42,
+        "angle": -46,
         "elbow": {
           "at": 8,
-          "angle": -42
+          "angle": -46
         }
       },
       {
         "construction": "band",
-        "angle": -45,
+        "angle": -51,
         "elbow": {
           "at": 8,
-          "angle": -45
+          "angle": -51
         }
       }
     ],

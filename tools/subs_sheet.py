@@ -71,6 +71,7 @@ BOT_DY = 15  # the lying bottom, not ground-snapped (contacts need its real plac
 
 def lp(fr, pt):
     """a body point moved by the frame's lean (shear): rows above the hip shift by lean[1] in proportion up to the shoulder"""
+    if CT.BEND: return CT.bent(fr, pt)
     l = (fr.get('lean') or (0, 0))[1]
     nk = fr.get('neck', 0) if pt[1] <= 22 else 0          # the head kinked at the neck (lean.neck): head points only
     return (pt[0] + l * max(0.0, min(1.0, (44 - pt[1]) / 21)) + nk, pt[1])
@@ -306,6 +307,7 @@ def emit(row, prefix='sub', noun='submission', stands='Maintained Submission'):
             ov = s.setdefault('overlays', {}); ov['noLagFrames'] = sorted({0, 1, *ov.get('noLagFrames', [])})
         if any(f.get('neck') for f in lst):     # head kinked at the neck (character-posed lean.neck)
             s['lean'] = dict(s.get('lean') or {}, neck=[f.get('neck', 0) for f in lst])
+        if CT.BEND and s.get('lean'): s['lean'].update(bend='hip', pelvisUpright=True)      # rigid trunk: never a sheared torso (Christopher 2026-12-29)
         s['cell'] = WIDE; save(s, D + st + '.json')
     # upright runs per state (the kneeling/sitting fighter's seat gets hipfill + seatfill there)
     for lst, st in ((a, na), (b, nb)):

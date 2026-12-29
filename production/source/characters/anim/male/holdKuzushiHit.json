@@ -3,7 +3,7 @@
   "body": "male",
   "state": "holdKuzushiHit",
   "status": "E/W candidate v1 2026-12-17 (Kuzushi, receiver), awaiting user approval; S/N to author",
-  "frames": 10,
+  "frames": 13,
   "fps": 12,
   "sourceDirection": "E",
   "directions": [
@@ -17,7 +17,7 @@
       "frameShift": 0
     }
   },
-  "intent": "Kuzushi (receiver): Kuzushi (Judo; breaking the balance from the Clinch), v1: the user takes the lapel and the sleeve and gives a small\npush; he pushes back. The user steps back with it and pulls. IMPACT: the lapel hand lifts, the sleeve hand opens out,\nand he is tipped forward onto his toes with his weight past his feet. Hold: he teeters, the grips keep him there.",
+  "intent": "Kuzushi (receiver): Kuzushi (Judo; breaking the balance from the Clinch), v2: the user takes the lapel, then the sleeve, and steps in with a\npush that rocks him onto his heels. He pushes back. The user gives way with a long step back until both arms are taut.\nIMPACT: the user sits back and pulls, his hips come out in front of his feet and he hangs forward on his toes, held up only\nby the grips. A hop of the lead foot does not catch up. Hold: he teeters, the user keeps him there.",
   "units": "Pixels in the 64x64 frame of the source direction. x grows toward the facing (E). Rows grow downward.",
   "palette": {
     "L": "#f6a35b",
@@ -109,37 +109,46 @@
     "dy": [
       2,
       3,
+      2,
+      3,
       3,
       4,
+      4,
       2,
-      0,
-      0,
-      0,
-      0,
-      0
+      2,
+      2,
+      2,
+      2,
+      2
     ],
     "head": [
       4,
       5,
+      4,
       5,
+      5,
+      6,
       6,
       4,
       4,
       4,
-      5,
-      5,
+      4,
+      4,
       4
     ],
     "arms": [
       2,
       3,
+      2,
       3,
+      3,
+      4,
       4,
       2,
       2,
       2,
-      3,
-      3,
+      2,
+      2,
       2
     ]
   },
@@ -157,21 +166,29 @@
         0,
         0,
         0,
+        0,
+        0,
+        0,
         0
       ],
       "head": [
         5,
-        3,
-        1,
-        8,
-        10,
-        17,
-        17,
+        5,
+        5,
+        0,
+        -3,
+        7,
+        9,
+        11,
         12,
-        15,
-        17
+        11,
+        9,
+        11,
+        13
       ]
-    }
+    },
+    "bend": "hip",
+    "pelvisUpright": true
   },
   "rootMotion": {
     "rule": "per-frame step (screen px)",
@@ -193,11 +210,27 @@
         0
       ],
       [
+        -1,
+        0
+      ],
+      [
         1,
         0
       ],
       [
-        7,
+        1,
+        0
+      ],
+      [
+        5,
+        0
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        1,
         0
       ],
       [
@@ -205,11 +238,7 @@
         0
       ],
       [
-        -4,
-        0
-      ],
-      [
-        4,
+        0,
         0
       ],
       [
@@ -235,11 +264,27 @@
         0
       ],
       [
+        1,
+        0
+      ],
+      [
         -1,
         0
       ],
       [
-        -7,
+        -1,
+        0
+      ],
+      [
+        -5,
+        0
+      ],
+      [
+        -1,
+        0
+      ],
+      [
+        -1,
         0
       ],
       [
@@ -247,11 +292,7 @@
         0
       ],
       [
-        4,
-        0
-      ],
-      [
-        -4,
+        0,
         0
       ],
       [
@@ -1279,112 +1320,200 @@
         "foot": "levelR"
       },
       {
-        "name": "v2-Kuzushi-b-6-toes-ln",
-        "construction": "band",
-        "hipX": 33,
-        "hipRow": 42,
-        "kneeX": 34,
-        "kneeRow": 50,
-        "footX": 33,
-        "wrapRow": 54,
-        "foot": "toe60"
-      },
-      {
-        "name": "v2-Kuzushi-b-6-toes-lf",
+        "name": "v2-Kuzushi-b-5-feet-ln",
         "construction": "band",
         "hipX": 31,
-        "hipRow": 42,
-        "kneeX": 28,
-        "kneeRow": 50,
-        "footX": 23,
-        "wrapRow": 54,
-        "foot": "toe60"
+        "hipRow": 45,
+        "kneeX": 30,
+        "kneeRow": 51,
+        "footX": 26,
+        "wrapRow": 56,
+        "foot": "flat"
       },
       {
-        "name": "v2-Kuzushi-b-7-toes-ln",
+        "name": "v2-Kuzushi-b-5-feet-lf",
         "construction": "band",
-        "hipX": 33,
-        "hipRow": 42,
-        "kneeX": 34,
-        "kneeRow": 50,
-        "footX": 33,
-        "wrapRow": 54,
-        "foot": "toe60"
+        "hipX": 32,
+        "hipRow": 45,
+        "kneeX": 37,
+        "kneeRow": 51,
+        "footX": 38,
+        "wrapRow": 56,
+        "foot": "flat"
       },
       {
-        "name": "v2-Kuzushi-b-7-toes-lf",
-        "construction": "band",
-        "hipX": 31,
-        "hipRow": 42,
-        "kneeX": 28,
-        "kneeRow": 50,
-        "footX": 23,
-        "wrapRow": 54,
-        "foot": "toe60"
-      },
-      {
-        "name": "v2-Kuzushi-b-8-toes-ln",
-        "construction": "band",
-        "hipX": 33,
-        "hipRow": 42,
-        "kneeX": 34,
-        "kneeRow": 50,
-        "footX": 33,
-        "wrapRow": 54,
-        "foot": "toe60"
-      },
-      {
-        "name": "v2-Kuzushi-b-8-toes-lf",
+        "name": "v2-Kuzushi-b-6-feet-ln",
         "construction": "band",
         "hipX": 31,
-        "hipRow": 42,
-        "kneeX": 28,
-        "kneeRow": 50,
-        "footX": 23,
+        "hipRow": 46,
+        "kneeX": 30,
+        "kneeRow": 51,
+        "footX": 25,
         "wrapRow": 54,
         "foot": "toe60"
       },
       {
-        "name": "v2-Kuzushi-b-9-toes-ln",
+        "name": "v2-Kuzushi-b-6-feet-lf",
         "construction": "band",
-        "hipX": 33,
-        "hipRow": 42,
-        "kneeX": 34,
-        "kneeRow": 50,
-        "footX": 33,
-        "wrapRow": 54,
-        "foot": "toe60"
+        "hipX": 32,
+        "hipRow": 46,
+        "kneeX": 36,
+        "kneeRow": 52,
+        "footX": 37,
+        "wrapRow": 56,
+        "foot": "flat"
       },
       {
-        "name": "v2-Kuzushi-b-9-toes-lf",
-        "construction": "band",
-        "hipX": 31,
-        "hipRow": 42,
-        "kneeX": 28,
-        "kneeRow": 50,
-        "footX": 23,
-        "wrapRow": 54,
-        "foot": "toe60"
-      },
-      {
-        "name": "v2-Kuzushi-b-10-toes-ln",
-        "construction": "band",
-        "hipX": 33,
-        "hipRow": 42,
-        "kneeX": 34,
-        "kneeRow": 50,
-        "footX": 33,
-        "wrapRow": 54,
-        "foot": "toe60"
-      },
-      {
-        "name": "v2-Kuzushi-b-10-toes-lf",
+        "name": "v2-Kuzushi-b-7-feet-ln",
         "construction": "band",
         "hipX": 31,
-        "hipRow": 42,
-        "kneeX": 28,
+        "hipRow": 46,
+        "kneeX": 30,
+        "kneeRow": 51,
+        "footX": 24,
+        "wrapRow": 54,
+        "foot": "toe60"
+      },
+      {
+        "name": "v2-Kuzushi-b-7-feet-lf",
+        "construction": "band",
+        "hipX": 32,
+        "hipRow": 46,
+        "kneeX": 36,
+        "kneeRow": 52,
+        "footX": 36,
+        "wrapRow": 56,
+        "foot": "flat"
+      },
+      {
+        "name": "v2-Kuzushi-b-8-feet-ln",
+        "construction": "band",
+        "hipX": 31,
+        "hipRow": 44,
+        "kneeX": 27,
         "kneeRow": 50,
-        "footX": 23,
+        "footX": 20,
+        "wrapRow": 54,
+        "foot": "toe60"
+      },
+      {
+        "name": "v2-Kuzushi-b-8-feet-lf",
+        "construction": "band",
+        "hipX": 32,
+        "hipRow": 44,
+        "kneeX": 33,
+        "kneeRow": 50,
+        "footX": 31,
+        "wrapRow": 54,
+        "foot": "toe60"
+      },
+      {
+        "name": "v2-Kuzushi-b-9-feet-ln",
+        "construction": "band",
+        "hipX": 31,
+        "hipRow": 44,
+        "kneeX": 26,
+        "kneeRow": 50,
+        "footX": 19,
+        "wrapRow": 54,
+        "foot": "toe60"
+      },
+      {
+        "name": "v2-Kuzushi-b-9-feet-lf",
+        "construction": "band",
+        "hipX": 32,
+        "hipRow": 44,
+        "kneeX": 32,
+        "kneeRow": 50,
+        "footX": 30,
+        "wrapRow": 54,
+        "foot": "toe60"
+      },
+      {
+        "name": "v2-Kuzushi-b-10-feet-ln",
+        "construction": "band",
+        "hipX": 31,
+        "hipRow": 44,
+        "kneeX": 26,
+        "kneeRow": 50,
+        "footX": 19,
+        "wrapRow": 54,
+        "foot": "toe60"
+      },
+      {
+        "name": "v2-Kuzushi-b-10-feet-lf",
+        "construction": "band",
+        "hipX": 32,
+        "hipRow": 44,
+        "kneeX": 35,
+        "kneeRow": 48,
+        "footX": 34,
+        "wrapRow": 52,
+        "foot": "toe60"
+      },
+      {
+        "name": "v2-Kuzushi-b-11-feet-ln",
+        "construction": "band",
+        "hipX": 31,
+        "hipRow": 44,
+        "kneeX": 26,
+        "kneeRow": 50,
+        "footX": 19,
+        "wrapRow": 54,
+        "foot": "toe60"
+      },
+      {
+        "name": "v2-Kuzushi-b-11-feet-lf",
+        "construction": "band",
+        "hipX": 32,
+        "hipRow": 44,
+        "kneeX": 34,
+        "kneeRow": 50,
+        "footX": 34,
+        "wrapRow": 54,
+        "foot": "toe60"
+      },
+      {
+        "name": "v2-Kuzushi-b-12-feet-ln",
+        "construction": "band",
+        "hipX": 31,
+        "hipRow": 44,
+        "kneeX": 26,
+        "kneeRow": 50,
+        "footX": 19,
+        "wrapRow": 54,
+        "foot": "toe60"
+      },
+      {
+        "name": "v2-Kuzushi-b-12-feet-lf",
+        "construction": "band",
+        "hipX": 32,
+        "hipRow": 44,
+        "kneeX": 34,
+        "kneeRow": 50,
+        "footX": 34,
+        "wrapRow": 54,
+        "foot": "toe60"
+      },
+      {
+        "name": "v2-Kuzushi-b-13-feet-ln",
+        "construction": "band",
+        "hipX": 31,
+        "hipRow": 44,
+        "kneeX": 26,
+        "kneeRow": 50,
+        "footX": 19,
+        "wrapRow": 54,
+        "foot": "toe60"
+      },
+      {
+        "name": "v2-Kuzushi-b-13-feet-lf",
+        "construction": "band",
+        "hipX": 32,
+        "hipRow": 44,
+        "kneeX": 34,
+        "kneeRow": 50,
+        "footX": 34,
         "wrapRow": 54,
         "foot": "toe60"
       }
@@ -1394,15 +1523,17 @@
       3,
       3,
       3,
-      3,
       57,
       59,
       61,
       63,
-      65
+      65,
+      67,
+      69,
+      71,
+      73
     ],
     "far": [
-      2,
       2,
       2,
       2,
@@ -1411,7 +1542,11 @@
       60,
       62,
       64,
-      66
+      66,
+      68,
+      70,
+      72,
+      74
     ]
   },
   "arms": {
@@ -1448,10 +1583,26 @@
       },
       {
         "construction": "band",
-        "angle": -62,
+        "angle": -66,
         "elbow": {
           "at": 8,
-          "angle": -100
+          "angle": -92
+        }
+      },
+      {
+        "construction": "band",
+        "angle": -44,
+        "elbow": {
+          "at": 8,
+          "angle": -70
+        }
+      },
+      {
+        "construction": "band",
+        "angle": -44,
+        "elbow": {
+          "at": 8,
+          "angle": -72
         }
       },
       {
@@ -1459,55 +1610,63 @@
         "angle": -62,
         "elbow": {
           "at": 8,
-          "angle": -100
+          "angle": -92
         }
       },
       {
         "construction": "band",
-        "angle": -62,
+        "angle": -72,
         "elbow": {
           "at": 8,
-          "angle": -100
+          "angle": -86
         }
       },
       {
         "construction": "band",
-        "angle": -62,
+        "angle": -50,
         "elbow": {
           "at": 8,
-          "angle": -100
+          "angle": -50
         }
       },
       {
         "construction": "band",
-        "angle": -62,
+        "angle": -43,
         "elbow": {
           "at": 8,
-          "angle": -100
+          "angle": -43
         }
       },
       {
         "construction": "band",
-        "angle": -62,
+        "angle": -48,
         "elbow": {
           "at": 8,
-          "angle": -100
+          "angle": -48
         }
       },
       {
         "construction": "band",
-        "angle": -62,
+        "angle": -51,
         "elbow": {
           "at": 8,
-          "angle": -100
+          "angle": -51
         }
       },
       {
         "construction": "band",
-        "angle": -62,
+        "angle": -48,
         "elbow": {
           "at": 8,
-          "angle": -100
+          "angle": -48
+        }
+      },
+      {
+        "construction": "band",
+        "angle": -45,
+        "elbow": {
+          "at": 8,
+          "angle": -45
         }
       }
     ],
@@ -1554,42 +1713,66 @@
       },
       {
         "construction": "band",
-        "angle": -95,
+        "angle": -58,
         "elbow": {
           "at": 8,
-          "angle": -105
+          "angle": -96
         }
       },
       {
         "construction": "band",
-        "angle": -95,
+        "angle": -58,
         "elbow": {
           "at": 8,
-          "angle": -105
+          "angle": -96
         }
       },
       {
         "construction": "band",
-        "angle": -95,
+        "angle": -58,
         "elbow": {
           "at": 8,
-          "angle": -105
+          "angle": -96
         }
       },
       {
         "construction": "band",
-        "angle": -95,
+        "angle": -58,
         "elbow": {
           "at": 8,
-          "angle": -105
+          "angle": -96
         }
       },
       {
         "construction": "band",
-        "angle": -95,
+        "angle": -58,
         "elbow": {
           "at": 8,
-          "angle": -105
+          "angle": -96
+        }
+      },
+      {
+        "construction": "band",
+        "angle": -58,
+        "elbow": {
+          "at": 8,
+          "angle": -96
+        }
+      },
+      {
+        "construction": "band",
+        "angle": -58,
+        "elbow": {
+          "at": 8,
+          "angle": -96
+        }
+      },
+      {
+        "construction": "band",
+        "angle": -58,
+        "elbow": {
+          "at": 8,
+          "angle": -96
         }
       }
     ],
@@ -1693,6 +1876,9 @@
       "bandFollowsBody": true,
       "sway": {
         "E": [
+          -1,
+          -1,
+          -1,
           -1,
           -1,
           -1,
@@ -2478,9 +2664,9 @@
     ],
     "position": "Clinch",
     "holdFrames": [
-      7,
-      8,
-      9
+      10,
+      11,
+      12
     ],
     "holdRule": "frames looped while the hold stands"
   },
@@ -2559,9 +2745,12 @@
       "E": [
         null,
         null,
+        null,
         "squint",
         "squint",
         "squint",
+        "squint",
+        "pain",
         "pain",
         "pain",
         "squint",
@@ -2584,16 +2773,19 @@
         6,
         7,
         8,
-        9
+        9,
+        10,
+        11,
+        12
       ],
       "fps": 10,
       "next": "hold"
     },
     "hold": {
       "frames": [
-        7,
-        8,
-        9
+        10,
+        11,
+        12
       ],
       "fps": 6,
       "loop": true
@@ -2601,76 +2793,5 @@
   },
   "cell": {
     "size": 96
-  },
-  "bodyRotation": {
-    "rule": "quarter turns only",
-    "pivot": [
-      32,
-      44
-    ],
-    "angle": [
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0
-    ],
-    "dx": [
-      0,
-      0,
-      0,
-      0,
-      0,
-      -4,
-      -4,
-      0,
-      -4,
-      -4
-    ],
-    "dy": [
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0
-    ],
-    "groundSnap": [
-      false,
-      false,
-      false,
-      false,
-      false,
-      false,
-      false,
-      false,
-      false,
-      false
-    ]
-  },
-  "cellFit": {
-    "rule": "turned frames moved inside the 64 px cell by bodyRotation dx; the root step compensates (tools/cellfit.py)",
-    "dx": [
-      0,
-      0,
-      0,
-      0,
-      0,
-      -4,
-      -4,
-      0,
-      -4,
-      -4
-    ],
-    "start": 0
   }
 }

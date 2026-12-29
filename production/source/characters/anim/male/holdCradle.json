@@ -180,7 +180,9 @@
         14,
         15
       ]
-    }
+    },
+    "bend": "hip",
+    "pelvisUpright": true
   },
   "rootMotion": {
     "rule": "per-frame step (screen px)",
@@ -1629,34 +1631,10 @@
       },
       {
         "construction": "band",
-        "angle": 4,
+        "angle": 31,
         "elbow": {
           "at": 8,
-          "angle": 4
-        }
-      },
-      {
-        "construction": "band",
-        "angle": 16,
-        "elbow": {
-          "at": 8,
-          "angle": 16
-        }
-      },
-      {
-        "construction": "band",
-        "angle": 40,
-        "elbow": {
-          "at": 8,
-          "angle": -11
-        }
-      },
-      {
-        "construction": "band",
-        "angle": 26,
-        "elbow": {
-          "at": 8,
-          "angle": 14
+          "angle": -58
         }
       },
       {
@@ -1669,18 +1647,10 @@
       },
       {
         "construction": "band",
-        "angle": 47,
+        "angle": 44,
         "elbow": {
           "at": 8,
-          "angle": -40
-        }
-      },
-      {
-        "construction": "band",
-        "angle": 42,
-        "elbow": {
-          "at": 8,
-          "angle": -3
+          "angle": -68
         }
       },
       {
@@ -1688,15 +1658,47 @@
         "angle": 41,
         "elbow": {
           "at": 8,
-          "angle": 7
+          "angle": -61
         }
       },
       {
         "construction": "band",
-        "angle": 47,
+        "angle": 5,
         "elbow": {
           "at": 8,
-          "angle": -40
+          "angle": -109
+        }
+      },
+      {
+        "construction": "band",
+        "angle": 5,
+        "elbow": {
+          "at": 8,
+          "angle": -109
+        }
+      },
+      {
+        "construction": "band",
+        "angle": 44,
+        "elbow": {
+          "at": 8,
+          "angle": -68
+        }
+      },
+      {
+        "construction": "band",
+        "angle": 44,
+        "elbow": {
+          "at": 8,
+          "angle": -68
+        }
+      },
+      {
+        "construction": "band",
+        "angle": 5,
+        "elbow": {
+          "at": 8,
+          "angle": -109
         }
       }
     ],
@@ -1719,34 +1721,10 @@
       },
       {
         "construction": "band",
-        "angle": -43,
+        "angle": -50,
         "elbow": {
           "at": 8,
-          "angle": -43
-        }
-      },
-      {
-        "construction": "band",
-        "angle": -38,
-        "elbow": {
-          "at": 8,
-          "angle": -38
-        }
-      },
-      {
-        "construction": "band",
-        "angle": -36,
-        "elbow": {
-          "at": 8,
-          "angle": -36
-        }
-      },
-      {
-        "construction": "band",
-        "angle": -33,
-        "elbow": {
-          "at": 8,
-          "angle": -33
+          "angle": -50
         }
       },
       {
@@ -1759,6 +1737,14 @@
       },
       {
         "construction": "band",
+        "angle": -48,
+        "elbow": {
+          "at": 8,
+          "angle": -48
+        }
+      },
+      {
+        "construction": "band",
         "angle": -43,
         "elbow": {
           "at": 8,
@@ -1767,26 +1753,42 @@
       },
       {
         "construction": "band",
-        "angle": -38,
+        "angle": -49,
         "elbow": {
           "at": 8,
-          "angle": -38
+          "angle": -49
         }
       },
       {
         "construction": "band",
-        "angle": -37,
+        "angle": -49,
         "elbow": {
           "at": 8,
-          "angle": -37
+          "angle": -49
         }
       },
       {
         "construction": "band",
-        "angle": -45,
+        "angle": -47,
         "elbow": {
           "at": 8,
-          "angle": -45
+          "angle": -47
+        }
+      },
+      {
+        "construction": "band",
+        "angle": -47,
+        "elbow": {
+          "at": 8,
+          "angle": -47
+        }
+      },
+      {
+        "construction": "band",
+        "angle": -49,
+        "elbow": {
+          "at": 8,
+          "angle": -49
         }
       }
     ],
@@ -2680,7 +2682,9 @@
         "sideControlBottom far-arm, body, clothing, hair, eyes (its bent knees in front of the top fighter's hips)",
         "sideControlBottom arms (the near arm wrapped over the top fighter's shoulder)"
       ],
-      "aArmsLastFrom": 2
+      "aArmsLastFrom": 2,
+      "topUpperOverFrom": 2,
+      "topUpperOverRow": 46
     },
     "position": "SideControl",
     "holdFrames": [

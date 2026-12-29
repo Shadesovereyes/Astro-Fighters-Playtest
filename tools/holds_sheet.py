@@ -13,6 +13,7 @@ from subs_sheet import (F, Pair, band, BCT, BCB, BCT0, BCLAY, PDX, grip, lp, own
                         FHTOP3, FHLAY, wrap, fhl_start, THROAT_FH)
 from throws_sheet import T, U, HT0, FHBOT, LAPEL, SLEEVE
 
+S.CT.BEND = True                  # rigid trunk tilted at the hip in every hold (renderer lean.bend 'hip')
 HOLDS = {}
 
 
@@ -20,6 +21,7 @@ def hold(row, name, pos, order, spot='plain', dx=None, **xpair):
     """register a builder: fn(p) fills the pair and returns (impact frame, hold frames, user fx)"""
     def deco(fn):
         def run():
+            S.CT.BEND = row != 'ChinStrap'     # the front headlock keeps its approved flat back
             p = Pair(row); act, loop, afx = fn(p); S.HOLD[row] = loop
             return p.a, p.b, act, name, afx
         S.SUBS[row] = run; S.INTENT[row] = fn.__doc__; S.SPOT[row] = (pos, 'top', order, spot)
@@ -172,7 +174,7 @@ def kesagatame(p):
     p.add(F(SCTOP(0)), lying(SCBOT, 0))
     p.add(F(SCTOP(1)), lying(SCBOT, 1, expr='squint')); p.hand('b', 'an', 'a', (33, 19), label='frame'); grip(p, 'a', 'an', 'b', 'an', label='catches the wrist')
     p.add(kneeling(2, 0, 2, root=(-6, 0)), lying(SCBOT, 0, an=KG['arm'][0], expr='squint')); grip(p, 'a', 'an', 'b', 'an'); trap()
-    sit(3, KG['slide'], 38, 0, -2, arm=1); trap(); p.a[-1]['an'] = band(-70, -95)
+    sit(3, KG['slide'], 38, 0, -2, arm=1); trap(); p.a[-1]['an'] = band(-38, -62)
     sit(0, KG['near'], KG['seat'], 0, 4, arm=1); trap(); scarf()
     sit(1, KG['near'], KG['seat'], -2, 3, arm=1); trap(); scarf()
     for k, (db, dl, dy, roll, ex) in enumerate([(2, 10, 0, 5, 'pain'), (2, 10, 0, 5, 'pain'), (0, 7, 3, 5, 'pain'), (1, 9, 1, 5, 'pain'), (2, 10, 0, 5, 'pain')]):
@@ -241,7 +243,7 @@ CR = dict(half=[(HL := (32, 42), (44, 38), (49, 45), 'levelR'), (HL2 := (31, 42)
           tight=[(HL, (47, 27), (51, 34), 'levelR'), (HL2, (46, 28), (50, 35), 'levelR')], arms=(band(45, 25), band(-10, -25)))
 
 
-@hold('Cradle', 'Cradle', 'SideControl', SCLAY, {'fromFrame': 99, 'aArmsLastFrom': 2}, dx=4)
+@hold('Cradle', 'Cradle', 'SideControl', SCLAY, {'fromFrame': 99, 'aArmsLastFrom': 2, 'topUpperOverFrom': 2, 'topUpperOverRow': 46}, dx=4)
 def cradle(p):
     """Cradle (Catch; from Side Control), v1: the user posts up on the knees beside him, one arm hooks under the crook of his
     knee and the other goes round behind his neck. The knee is walked up toward his face until the hands meet and lock.
@@ -268,94 +270,128 @@ def cradle(p):
 S.NEXT['Clinch'] = ('clinchHold', 'clinchHeld'); CL = HT0['pair']['layering']
 def tie(k, db=0, dl=0, **o): return shift(T, 0, db + k % 2, dl, **{'root': (0, 0), **o})
 def held(k, db=0, dl=0, **o): return shift(U, 0, db + k % 2, dl, **{'root': (0, 0), **o})
-def toes(p, near, far):
-    """he is on the balls of his feet (bob 0) or lifted off the mat: the raise in his bob becomes a whole-body lift (the trousers stay one
-    piece) and the heels come off the mat (foot x of the near and the far leg)"""
-    fb = p.b[-1]; bob = fb['bob']; up = max(0, -bob[0]); fb['bob'] = (0, bob[1] + up, bob[2] + up); fb['rot'] = (0, 0, -up, False)
-    for side, hx, fx in (('ln', 33, near), ('lf', 31, far)):
-        nm = p.pose_name('b', 'toes-' + side)
-        S.NEW_B.append({'name': nm, 'construction': 'band', 'hipX': hx, 'hipRow': 42, 'kneeX': round((hx + fx) / 2) + 1, 'kneeRow': 50, 'footX': fx, 'wrapRow': 54, 'foot': 'toe60'}); fb[side] = nm
-def plant(p, who, near, far):
-    """both feet flat on the mat, wide apart, knees bent as far as the hips have sunk (foot x of the near and the far leg)"""
+def feet(p, who, near, far):
+    """both feet by their place on the mat (pair x of the ankle), so a planted foot stays put while the body travels. The near
+    leg is the REAR leg of both stances and the far leg the lead, as in the clinch idles (swapped, the thighs cross and the
+    seat breaks up). A foot is x, or (x, 'toe') on the ball of the foot, or (x, 'air') in mid-step."""
     fr, new = (p.a[-1], S.NEW_A) if who == 'a' else (p.b[-1], S.NEW_B)
-    hip = 42 + min(fr['bob'][0], 6)
-    for side, hx, fx in (('ln', 33, near), ('lf', 31, far)):
-        nm = p.pose_name(who, 'plant-' + side); kx = round((hx + fx) / 2) + (3 if fx >= hx else -1)
-        new.append({'name': nm, 'construction': 'band', 'hipX': hx, 'hipRow': hip, 'kneeX': kx, 'kneeRow': round((hip + 57) / 2), 'footX': fx, 'wrapRow': 56, 'foot': 'flat'}); fr[side] = nm
-def step(p, near, far): plant(p, 'a', near[0], far[0])
+    sink = max(0, min(fr['bob'][0], 8)); hip = 42 + min(sink, 6)
+    for side, hx, w in (('ln', 31, near), ('lf', 32, far)):
+        w, how = w if isinstance(w, tuple) else (w, 'flat')
+        fx = round(w - p.oa[0] - 2) if who == 'a' else round(61 - (w - p.ob[0]))
+        row, foot = {'flat': (56, 'flat'), 'toe': (54, 'toe60'), 'air': (52, 'toe60')}[how]
+        nm = p.pose_name(who, 'feet-' + side)
+        new.append({'name': nm, 'construction': 'band', 'hipX': hx, 'hipRow': hip, 'kneeX': round((hx + fx) / 2) + 1 + sink // 3 + (1 if how == 'air' else 0),
+                    'kneeRow': round((hip + row) / 2) + (0 if how == 'air' else 1), 'footX': fx, 'wrapRow': row, 'foot': foot}); fr[side] = nm
+def lifted(p, up, near=27, far=34):
+    """he is off the mat: the whole body rises `up` px, legs hanging with the toes down (local foot x)"""
+    fb = p.b[-1]; fb['rot'] = (0, 0, -up, False)
+    for side, hx, fx in (('ln', 31, near), ('lf', 32, far)):
+        nm = p.pose_name('b', 'hang-' + side)
+        S.NEW_B.append({'name': nm, 'construction': 'band', 'hipX': hx, 'hipRow': 42, 'kneeX': round((hx + fx) / 2) + 1, 'kneeRow': 49, 'footX': fx, 'wrapRow': 54, 'foot': 'toe60'}); fb[side] = nm
+RF, LF, RB, LB = 27, 39, 63, 51      # the idle feet on the mat: user rear and lead, his rear and lead
 
 
-@hold('BodyLock', 'Body Lock', 'Clinch', CL, dx=27)
+@hold('BodyLock', 'Body Lock', 'Clinch', CL, dx=27, throwerOverFrames=list(range(2, 13)))
 def bodylock(p):
-    """Body Lock (Wrestling; from the Clinch), v1: the user lets go of the head, drops the level and steps in between his
-    feet, both arms shooting round the waist. The hands lock at the small of his back. IMPACT: the hips drive in and the
-    arms cinch: he is lifted off his feet, back arched. Hold: his toes find the mat, he pushes at the shoulders and is lifted again."""
-    lock = lambda y=37: (p.hand('a', 'an', 'b', lp(p.b[-1], (25, y)), bend=1, label='locks at the small of the back'), p.hand('a', 'af', 'b', lp(p.b[-1], (26, y - 1)), bend=1))
-    push = lambda: (p.hand('b', 'an', 'a', lp(p.a[-1], (33, 24)), bend=1, label='pushes at the shoulder'), p.hand('b', 'af', 'a', lp(p.a[-1], (35, 25)), bend=1))
+    """Body Lock (Wrestling; from the Clinch), v2: the user lets go of the head, folds at the hip and drops the level. The lead
+    foot steps between his feet, the arms shoot past his ribs, the rear foot is dragged up under the hips and the hands lock at
+    the small of his back. The user sinks, then IMPACT: the hips drive up and in, he is lifted off the mat with the back
+    arched and the arms thrown up. He comes down on his toes. Hold: he pushes at the shoulders, the lock squeezes and lifts."""
+    lock = lambda: (p.hand('a', 'an', 'b', lp(p.b[-1], (27, 36)), bend=1, label='locks at the small of the back'), p.hand('a', 'af', 'b', lp(p.b[-1], (28, 35)), bend=1))
+    push = lambda: (p.hand('b', 'an', 'a', lp(p.a[-1], (31, 28)), bend=1, label='pushes at the shoulder'), p.hand('b', 'af', 'a', lp(p.a[-1], (33, 28)), bend=1))
     p.add(T(0), U(0, root=(0, 0)))
-    p.add(tie(1, 3, 2, an=band(-60, -85), af=band(-65, -90)), held(1))
-    p.add(tie(2, 6, 4, root=(3, 0), an=band(-55, -80), af=band(-60, -85)), held(2, 0, -2)); step(p, (40, 56), (27, 56))
-    p.add(tie(3, 6, 4, root=(4, 0), expr='squint'), held(3, 0, -3, expr='squint')); step(p, (39, 56), (26, 56)); lock(); push()
-    p.add(tie(0, 6, 2, root=(1, 0), expr='squint'), held(0, 0, -3, expr='squint')); step(p, (38, 56), (25, 56)); lock(); push()
-    for k, (db, dl, bb, bl, ex) in enumerate([(2, 0, -4, -11, 'pain'), (2, 0, -4, -11, 'pain'), (4, 1, 0, -7, 'squint'), (3, 1, -2, -9, 'pain'), (2, 0, -4, -11, 'pain')]):
-        p.add(tie(k, db, dl, root=(5 if k == 0 else 0, 0), expr='squint'), held(0, bb, bl, expr=ex)); step(p, (38, 56), (25, 56)); toes(p, 36, 27); lock(); push()
-    return 5, [7, 8, 9], dust(p, 5, 20)
+    p.add(tie(1, 2, 2, an=band(-52, -88), af=band(-58, -94)), held(1)); feet(p, 'a', RF, LF)
+    p.add(tie(0, 5, 7, root=(2, 0), an=band(-18, -72), af=band(-26, -80)), held(0)); feet(p, 'a', RF, (44, 'air'))
+    p.add(tie(0, 7, 7, root=(3, 0), expr='squint'), held(1)); feet(p, 'a', (RF, 'toe'), 48)
+    p.hand('a', 'an', 'b', (33, 37), label='past the ribs'); p.hand('a', 'af', 'b', (34, 36))
+    p.add(tie(0, 6, 5, root=(3, 0), expr='squint'), held(0, 0, -2, expr='squint')); feet(p, 'a', (33, 'air'), 48)
+    p.hand('a', 'an', 'b', lp(p.b[-1], (28, 37)), label='round the waist'); p.hand('a', 'af', 'b', lp(p.b[-1], (29, 36)))
+    p.add(tie(0, 5, 0, root=(3, 0), expr='squint'), held(0, 0, -7, expr='squint')); feet(p, 'a', 36, 47); lock(); push()
+    p.add(tie(0, 8, 0, expr='squint'), held(0, 1, -8, expr='squint')); feet(p, 'a', 36, 47); lock(); push()
+    for k, (up, bl) in enumerate([(5, -11), (4, -10)]):
+        p.add(tie(0, 0 if k == 0 else 1, -5, root=(1 - k, 0), expr='squint'), held(0, 0, bl, root=(4 * (1 - k), 0), expr='pain', an=band(132, 108), af=band(-168, -195))); feet(p, 'a', 36, 47); lifted(p, up); lock()
+    p.add(tie(0, 3, -2, expr='squint'), held(0, 0, -10, expr='pain', an=band(100, 70), af=band(-150, -180))); feet(p, 'a', 36, 47); lifted(p, 2); lock()
+    for db, dl, bb, bl, ex in [(4, -2, 0, -9, 'squint'), (5, -1, 0, -7, 'squint'), (2, -4, 0, -12, 'pain')]:
+        p.add(tie(0, db, dl, expr='squint'), held(0, bb, bl, expr=ex)); feet(p, 'a', 36, 47); lifted(p, 2 if ex == 'pain' else 0); lock(); push()
+    return 7, [10, 11, 12], dust(p, 7, 14)
 
 
 @hold('RussianTie', 'Russian Tie', 'Clinch', CL, dx=27)
 def russiantie(p):
-    """Russian Tie (Wrestling; two-on-one from the Clinch), v1: the user's near hand catches the wrist of his near arm and
-    strips it off the chest, the far hand slides under it and clamps the upper arm. IMPACT: the user drops the weight on
-    the arm and drags it down to the hip, so his shoulder dips and he is bent over it. Hold: he tries to pull the arm out,
-    the user walks him back down by it."""
-    def two(arm):
-        p.b[-1]['an'] = arm; grip(p, 'a', 'an', 'b', 'an', label='wrist'); S.grip_elbow(p, 'a', 'af', 'b', 'an', label='clamps the upper arm')
+    """Russian Tie (Wrestling; two-on-one from the Clinch), v2: the user's near hand catches the wrist of his near arm and strips
+    it off the neck, the far hand slides under it and clamps above the elbow. The user steps in chest to shoulder and stands
+    tall. IMPACT: a drop step back with the whole weight on the arm: it is dragged down to the user's hip, he folds at the hip
+    over it and his lead foot stumbles in. Hold: he heaves up to free the arm and is sat back down by it."""
+    def two(): grip(p, 'a', 'an', 'b', 'an', label='wrist'); S.grip_elbow(p, 'a', 'af', 'b', 'an', label='clamps above the elbow')
+    def tohip(pt=(37, 40)): p.hand('b', 'an', 'a', pt, bend=1, label='the wrist at the hip'); two()
+    free = dict(af=band(-14, -30))
     p.add(T(0), U(0, root=(0, 0)))
-    p.add(tie(1, 0, 0), held(1, an=band(-70, -95))); grip(p, 'a', 'an', 'b', 'an', label='catches the wrist')
-    p.add(tie(2, 1, -1, root=(-2, 0)), held(2, 0, 1, an=band(-75, -85), expr='squint')); grip(p, 'a', 'an', 'b', 'an')
-    p.add(tie(3, 2, 0), held(3, 0, 2, expr='squint')); two(band(-70, -78)); step(p, (38, 56), (25, 56))
-    p.add(tie(0, 1, -1, expr='squint'), held(0, 0, 2, expr='squint')); two(band(-78, -86)); step(p, (38, 56), (25, 56))
-    for k, (db, dl, bb, bl, a, ex) in enumerate([(4, -4, 6, 12, (-30, -40), 'pain'), (4, -4, 6, 12, (-30, -40), 'pain'), (3, -2, 3, 7, (-52, -62), 'squint'), (3, -3, 5, 10, (-40, -50), 'pain'), (4, -4, 6, 12, (-30, -40), 'pain')]):
-        p.add(tie(k, db, dl, root=(-4, 0) if k == 0 else (0, 0), expr='squint'), held(k, bb, bl, expr=ex, root=(1, 0) if k == 0 else (0, 0))); two(band(*a)); step(p, (39, 56), (23, 56))
-        plant(p, 'b', 40, 24)
-    return 5, [7, 8, 9], dust(p, 5, 16)
+    p.add(tie(1), held(1)); grip(p, 'a', 'an', 'b', 'an', label='catches the wrist')
+    p.add(tie(0, 1, -3, root=(-1, 0)), held(0, 0, 0, an=band(-72, -84), expr='squint')); grip(p, 'a', 'an', 'b', 'an'); feet(p, 'a', RF, LF)
+    p.add(tie(0, 2, 0, root=(1, 0)), held(1, 0, 1, an=band(-66, -78), expr='squint')); two(); feet(p, 'a', RF, LF)
+    p.add(tie(0, 3, -1, root=(1, 0)), held(0, 0, 1, an=band(-66, -76), expr='squint')); two(); feet(p, 'a', RF, (42, 'air'))
+    p.add(tie(0, 3, -2, root=(0, 0)), held(1, 0, 1, an=band(-64, -76), expr='squint')); two(); feet(p, 'a', (RF, 'toe'), 43)
+    p.add(tie(0, 0, -4, expr='squint'), held(0, 0, 2, an=band(-68, -80), expr='squint')); two(); feet(p, 'a', RF, 43)
+    p.add(tie(0, 7, 0, root=(-4, 0), expr='squint'), held(0, 4, 9, expr='pain', **free)); tohip(); feet(p, 'a', 16, 33); feet(p, 'b', (RB, 'toe'), 47)
+    p.add(tie(0, 8, 0, expr='squint'), held(0, 5, 10, expr='pain', **free)); tohip(); feet(p, 'a', 16, 33); feet(p, 'b', (RB, 'toe'), 47)
+    p.add(tie(0, 6, -2, root=(-2, 0), expr='squint'), held(0, 4, 8, expr='pain', root=(2, 0), **free)); tohip(); feet(p, 'a', 16, 31); feet(p, 'b', (60, 'air'), 47)
+    for db, dl, bb, bl, ex, pt in [(5, 1, 2, 4, 'squint', (39, 36)), (6, 0, 3, 7, 'squint', (38, 38)), (8, -2, 5, 10, 'pain', (37, 41))]:
+        p.add(tie(0, db, dl, expr='squint'), held(0, bb, bl, expr=ex, **free)); tohip(pt); feet(p, 'a', 16, 31); feet(p, 'b', 58, 47)
+    return 7, [10, 11, 12], dust(p, 7, 1)
 
 
 @hold('Kuzushi', 'Kuzushi', 'Clinch', CL, dx=27)
 def kuzushi(p):
-    """Kuzushi (Judo; breaking the balance from the Clinch), v1: the user takes the lapel and the sleeve and gives a small
-    push; he pushes back. The user steps back with it and pulls. IMPACT: the lapel hand lifts, the sleeve hand opens out,
-    and he is tipped forward onto his toes with his weight past his feet. Hold: he teeters, the grips keep him there."""
-    grips = lambda ly=0: (p.hand('a', 'an', 'b', lp(p.b[-1], (LAPEL[0], LAPEL[1] + ly)), label='lapel'), grip(p, 'a', 'af', 'b', 'af', label='sleeve'))
+    """Kuzushi (Judo; breaking the balance from the Clinch), v2: the user takes the lapel, then the sleeve, and steps in with a
+    push that rocks him onto his heels. He pushes back. The user gives way with a long step back until both arms are taut.
+    IMPACT: the user sits back and pulls, his hips come out in front of his feet and he hangs forward on his toes, held up only
+    by the grips. A hop of the lead foot does not catch up. Hold: he teeters, the user keeps him there."""
+    def grips(sl=None):
+        if sl: p.hand('b', 'an', 'a', sl, bend=1, label='the sleeve arm is drawn out')
+        p.hand('a', 'af', 'b', lp(p.b[-1], (LAPEL[0], LAPEL[1])), label='lapel'); grip(p, 'a', 'an', 'b', 'an', label='sleeve')
     p.add(T(0), U(0, root=(0, 0)))
-    p.add(tie(1, 0, 0), held(1, 0, -2)); grips()
-    p.add(tie(2, 1, 3, root=(2, 0)), held(2, 1, -4, expr='squint')); grips(); step(p, (39, 56), (27, 56))
-    p.add(tie(3, 2, 0, root=(-3, 0)), held(3, 1, 3, expr='squint')); grips(); step(p, (36, 56), (26, 56))
-    p.add(tie(0, 3, -4, root=(-4, 0), expr='squint'), held(0, 0, 5, root=(1, 0), expr='squint')); grips(-1); step(p, (38, 56), (24, 56))
-    for k, (dl, bb, bl, ex) in enumerate([(-9, 0, 12, 'pain'), (-9, 0, 12, 'pain'), (-6, 1, 7, 'squint'), (-8, 1, 10, 'pain'), (-9, 0, 12, 'pain')]):
-        p.add(tie(k, 3, dl, root=(-3, 0) if k == 0 else (0, 0), expr='squint'), held(0, bb, bl, expr=ex, root=(3, 0) if k == 0 else (0, 0), af=band(-95, -105)))
-        toes(p, 33, 23); grips(-2); step(p, (39, 56), (22, 56))
-    return 5, [7, 8, 9], dust(p, 5, 14)
+    p.add(tie(1, 0, -1), held(1)); p.hand('a', 'af', 'b', lp(p.b[-1], LAPEL), label='takes the lapel')
+    p.add(tie(0, 1, -1), held(0, an=band(-66, -92))); grips(); feet(p, 'a', RF, LF)
+    p.add(tie(0, 2, 3, root=(2, 0)), held(0, 1, -5, expr='squint', an=band(-44, -70))); grips(); feet(p, 'a', (RF, 'toe'), (43, 'air'))
+    p.add(tie(0, 3, 3, root=(1, 0)), held(0, 1, -8, root=(-1, 0), expr='squint', an=band(-44, -72))); grips(); feet(p, 'a', (RF, 'toe'), 44); feet(p, 'b', RB, LB)
+    p.add(tie(0, 3, -3, root=(-3, 0)), held(0, 2, 2, root=(1, 0), expr='squint', an=band(-62, -92))); grips(); feet(p, 'a', RF, 44); feet(p, 'b', (RB, 'toe'), LB)
+    p.add(tie(0, 4, -3, root=(-4, 0)), held(0, 2, 4, root=(1, 0), expr='squint', an=band(-72, -86))); grips(); feet(p, 'a', (20, 'air'), 40); feet(p, 'b', (RB, 'toe'), LB)
+    p.add(tie(0, 6, -7, root=(-4, 0), expr='squint'), held(0, 0, 6, root=(5, 0), expr='pain')); grips((40, 32)); feet(p, 'a', 14, 32); feet(p, 'b', (RB - 1, 'toe'), (LB, 'toe'))
+    p.add(tie(0, 7, -8, expr='squint'), held(0, 0, 7, root=(1, 0), expr='pain')); grips((40, 33)); feet(p, 'a', 14, 32); feet(p, 'b', (RB - 1, 'toe'), (LB, 'toe'))
+    p.add(tie(0, 6, -7, root=(-1, 0), expr='squint'), held(0, 0, 6, root=(1, 0), expr='pain')); grips((40, 32)); feet(p, 'a', 14, 32); feet(p, 'b', (RB - 2, 'toe'), (46, 'air'))
+    for db, dl, bl, ex in [(5, -6, 4, 'squint'), (6, -7, 6, 'pain'), (7, -9, 8, 'pain')]:
+        p.add(tie(0, db, dl, expr='squint'), held(0, 0, bl, expr=ex)); grips((40, 32)); feet(p, 'a', 14, 32); feet(p, 'b', (RB - 2, 'toe'), (46, 'toe'))
+    return 7, [10, 11, 12], dust(p, 7, 8)
 
 
-@hold('ChinStrap', 'Chin Strap', 'FrontHeadlock', FHLAY, dx=54, throwerOverFrames=list(range(10)))
+@hold('ChinStrap', 'Chin Strap', 'FrontHeadlock', FHLAY, dx=54, throwerOverFrames=list(range(13)))
 def chinstrap(p):
-    """Chin Strap (Catch; the front headlock grip), v1: he posts on his hands and starts to push up. The user's near hand
-    slides from the neck and cups the chin, the far hand hooks behind his upper arm. IMPACT: the chest drops on the back
-    of his head, the chin is pulled in and the posted arm buckles; he is flattened to his elbows. Hold: he pushes up again
-    and is sat on."""
+    """Chin Strap (Catch; the front headlock grip), v2: he posts on straight arms and pushes up, the user rides it. The near hand
+    slides down the jaw and cups the chin, the far hand hooks behind the upper arm, and the user walks the feet in and piles
+    the hips up high. IMPACT: the user sprawls, the chest drops on the back of his head and the chin is dragged in: his arms
+    buckle and he is pulled forward onto his elbows. Hold: he pushes up again and is sat back down."""
+    def legs(up, up_b, walk=0):      # knees and toes stay on the mat while the bodies rise
+        posed(p, 'a', ln=((33, 44), (36 + (up + walk) // 2, 51), (min(40 + up, 45), 58 - walk), 'levelR'), lf=((31, 44), (35 + (up + walk) // 2, 52), (min(38 + up, 44), 60 - walk // 2), 'levelR'))
+        if up_b > 0: posed(p, 'b', ln=((33, 42), (41 + up_b, 43), (42 + up_b, 54), 'levelR'), lf=((31, 42), (39 + up_b, 44), (40 + up_b, 55), 'levelR'))
     fhl_start(p)
     top = lambda k, up=0, **o: F(FHTOP3(), rot=(90, 0, 6 - up, False), **{'root': (0, 0), **o})
-    bot = lambda up=0, **o: F(FHBOT(), rot=(90, 0, 9 - up, False), **o)
+    bot = lambda up=0, **o: F(FHBOT(), rot=(90, 0, 9 - up, False), **{'root': (0, 0), **o})
+    post = dict(an=band(-90, -90), af=band(-94, -94)); fold = dict(an=band(-66, -134), af=band(-72, -134))
     chin = lambda: wrap(p, (THROAT_FH[0] + 2, THROAT_FH[1] - 4))
     tri = lambda: S.grip_elbow(p, 'a', 'af', 'b', 'an', label='behind the upper arm')
-    p.add(top(1, 1), bot(1, an=band(-88, -90), af=band(-92, -92)))
-    p.add(top(2, 2), bot(3, an=band(-90, -90), af=band(-94, -92))); chin()
-    p.add(top(3, 3), bot(4, an=band(-90, -90), af=band(-94, -92))); chin(); tri()
-    p.add(top(0, 3, root=(1, 0)), bot(4, an=band(-90, -90), af=band(-94, -92))); chin(); tri()
-    for k, up in enumerate([0, 0, 3, 2, 0]):
-        p.add(top(k, up), bot(up, an=band(-70, -130) if up < 1 else band(-80, -100), af=band(-76, -130) if up < 1 else band(-86, -102), lean=(0, 0))); chin(); tri()
-    return 5, [7, 8, 9], dust(p, 5, 0)
+    p.add(top(1, 1), bot(1, an=band(-86, -92), af=band(-90, -94))); legs(1, 1)
+    p.add(top(2, 3), bot(3, **post)); legs(3, 3)
+    p.add(top(3, 3), bot(3, **post)); chin(); legs(3, 3)
+    p.add(top(0, 4), bot(4, **post)); chin(); tri(); legs(4, 4, 3)
+    p.add(top(0, 5, root=(1, 0)), bot(4, **post)); chin(); tri(); legs(5, 4, 6)
+    p.add(top(0, 6, root=(1, 0), expr='squint'), bot(4, **post)); chin(); tri(); legs(6, 4, 8)
+    p.add(top(0, 0, root=(-4, 0), expr='squint'), bot(0, root=(3, 0), **fold)); chin(); tri()
+    p.add(top(0, 0, root=(-1, 0), expr='squint'), bot(0, root=(1, 0), **fold)); chin(); tri()
+    p.add(top(0, 0), bot(0, an=band(-74, -118), af=band(-80, -118))); chin(); tri()
+    for up, arms in [(2, dict(an=band(-82, -100), af=band(-86, -100))), (3, post), (0, fold)]:
+        p.add(top(0, up, **({} if up else dict(expr='squint'))), bot(up, **arms)); chin(); tri(); legs(up, up)
+    return 7, [10, 11, 12], dust(p, 7, -6)
 
 
 if __name__ == '__main__':
