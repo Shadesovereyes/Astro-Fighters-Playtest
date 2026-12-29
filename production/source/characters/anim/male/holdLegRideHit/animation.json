@@ -2,7 +2,7 @@
   "schema": "astro-fighters-character-animation-output/v1",
   "body": "male",
   "state": "holdLegRideHit",
-  "status": "E/W candidate v1 2026-12-17 (Leg Ride, receiver), awaiting user approval; S/N to author",
+  "status": "E/W approved by user 2026-12-29 14:26 ET (v2) (Leg Ride, receiver); S/N to author",
   "frames": 10,
   "fps": 12,
   "frameSize": [

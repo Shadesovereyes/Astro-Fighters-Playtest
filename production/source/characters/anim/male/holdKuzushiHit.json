@@ -2,7 +2,7 @@
   "schema": "astro-fighters-character-posed-animation/v1",
   "body": "male",
   "state": "holdKuzushiHit",
-  "status": "E/W candidate v1 2026-12-17 (Kuzushi, receiver), awaiting user approval; S/N to author",
+  "status": "E/W approved by user 2026-12-29 14:26 ET (v2) (Kuzushi, receiver); S/N to author",
   "frames": 13,
   "fps": 12,
   "sourceDirection": "E",

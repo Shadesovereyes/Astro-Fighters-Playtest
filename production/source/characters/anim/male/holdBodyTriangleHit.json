@@ -2,7 +2,7 @@
   "schema": "astro-fighters-character-posed-animation/v1",
   "body": "male",
   "state": "holdBodyTriangleHit",
-  "status": "E/W candidate v1 2026-12-17 (Body Triangle, receiver), awaiting user approval; S/N to author",
+  "status": "E/W approved by user 2026-12-29 14:26 ET (v2) (Body Triangle, receiver); S/N to author",
   "frames": 11,
   "fps": 12,
   "sourceDirection": "E",
