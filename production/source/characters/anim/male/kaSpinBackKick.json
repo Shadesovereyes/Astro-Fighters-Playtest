@@ -2,7 +2,7 @@
   "schema": "astro-fighters-character-posed-animation/v1",
   "body": "male",
   "state": "kaSpinBackKick",
-  "status": "E/W approved by user 2026-12-30 11:47 ET (v1, balance sheet Karate; from and back to karateGuard; limb-synced smear before impact, whole-body onion on travel; E/W; W mirrors E; S/N after approval)",
+  "status": "E/W approved by user 2026-12-30 11:47 ET (v1, balance sheet Karate; from and back to karateGuard; limb-synced smear before impact, whole-body onion on travel; E/W; W mirrors E; S/N CANDIDATE 2026-12-30 (v1))",
   "frames": 9,
   "fps": 12,
   "sourceDirection": "E",
@@ -3259,6 +3259,62 @@
           33
         ],
         "foot": "bladeL"
+      },
+      {
+        "name": "S-kbackhi-R-d-1",
+        "construction": "band",
+        "hipX": 30,
+        "hipRow": 38,
+        "kneeX": 29,
+        "kneeRow": 42,
+        "ankle": [
+          29,
+          44
+        ],
+        "foot": "sFoot",
+        "section": "S"
+      },
+      {
+        "name": "S-kbackch-R-d-1",
+        "construction": "band",
+        "hipX": 30,
+        "hipRow": 38,
+        "kneeX": 29,
+        "kneeRow": 44,
+        "ankle": [
+          29,
+          48
+        ],
+        "foot": "sFoot",
+        "section": "S"
+      },
+      {
+        "name": "N-kbackhi-R-d-1",
+        "construction": "band",
+        "hipX": 34,
+        "hipRow": 38,
+        "kneeX": 33,
+        "kneeRow": 34,
+        "ankle": [
+          33,
+          36
+        ],
+        "foot": "sSole",
+        "section": "N"
+      },
+      {
+        "name": "N-kbackch-R-d-1",
+        "construction": "band",
+        "hipX": 34,
+        "hipRow": 38,
+        "kneeX": 35,
+        "kneeRow": 44,
+        "ankle": [
+          35,
+          48
+        ],
+        "foot": "sFoot",
+        "section": "N"
       }
     ],
     "near": [
@@ -3535,17 +3591,17 @@
       "bentFistDy": -1,
       "bentFistRule": "on a bent arm (guard, recoil, wind-up, recover) the fist sits 1 px higher on the wrist",
       "fistFront": {
-        "use": "fist seen knuckles-on, punching toward the viewer: wider than the profile fist because the arm behind it is foreshortened",
+        "use": "karate lead fist seen knuckles-on, held out toward the viewer in the middle of the chest (S view)",
         "anchor": [
           2,
           2
         ],
         "rows": [
-          ".mLLm.",
-          "mLLLLm",
-          "LLmLLs",
-          "mLLLms",
-          ".sDDs."
+          ".mLm.",
+          "mLLLm",
+          "mLLLs",
+          "sLLms",
+          ".sDs."
         ]
       },
       "palmUp": {
@@ -4989,6 +5045,21 @@
     ],
     "to": "N"
   },
+  "faceFlip": [
+    false,
+    false,
+    false,
+    true,
+    true,
+    true,
+    true,
+    true,
+    false
+  ],
+  "stance": "Karate Stance",
+  "cell": {
+    "size": 96
+  },
   "frontal": {
     "rule": "S and N are built from their reference frames: legs keep their rows (every leg drops the frame's bob rows so the feet stay down); the arms are authored band arms from each shoulder (bent guard arms with the fists up at the chin; a punch toward or away from the viewer is a short, foreshortened straight arm). In S the arms are in front of the body; in N they are behind it.",
     "legLift": {
@@ -5020,15 +5091,15 @@
       "S": {
         "legPose": {
           "R": [
+            "far",
+            "far",
+            "far",
             "plant",
             "plant",
             "plant",
             "plant",
             "plant",
-            "plant",
-            "plant",
-            "plant",
-            "plant"
+            "far"
           ],
           "L": [
             "plant",
@@ -5044,12 +5115,29 @@
         },
         "legPoseRows": {
           "plant": [],
-          "far": []
+          "far": [
+            47,
+            52,
+            45,
+            54
+          ]
         },
-        "bobRows": [
-          49,
-          53
-        ],
+        "bobRows": {
+          "L": [
+            47,
+            45,
+            49,
+            43,
+            48
+          ],
+          "R": [
+            49,
+            53,
+            47,
+            52,
+            45
+          ]
+        },
         "legRows": {
           "R": [
             41
@@ -5113,64 +5201,64 @@
               24
             ],
             "angle": [
-              10,
-              10,
-              10,
-              10,
-              10,
-              10,
-              10,
-              10,
-              10
+              14,
+              14,
+              14,
+              20,
+              20,
+              20,
+              20,
+              20,
+              14
             ],
             "elbow": [
               {
                 "at": 7,
-                "angle": 192
+                "angle": -12
               },
               {
                 "at": 7,
-                "angle": 192
+                "angle": -12
               },
               {
                 "at": 7,
-                "angle": 192
+                "angle": -12
               },
               {
                 "at": 7,
-                "angle": 192
+                "angle": 195
               },
               {
                 "at": 7,
-                "angle": 192
+                "angle": 195
               },
               {
                 "at": 7,
-                "angle": 192
+                "angle": 195
               },
               {
                 "at": 7,
-                "angle": 192
+                "angle": 195
               },
               {
                 "at": 7,
-                "angle": 192
+                "angle": 195
               },
               {
                 "at": 7,
-                "angle": 192
+                "angle": -12
               }
             ],
             "scale": [
+              0.85,
+              0.85,
+              0.85,
               1,
               1,
               1,
               1,
               1,
-              1,
-              1,
-              1,
-              1
+              0.85
             ],
             "fist": [
               "up",
@@ -5202,75 +5290,63 @@
               24
             ],
             "angle": [
-              -10,
-              -10,
-              -10,
-              -10,
-              -10,
-              -10,
-              -10,
-              -10,
-              -10
+              68,
+              68,
+              68,
+              -20,
+              -20,
+              -20,
+              -20,
+              -20,
+              68
             ],
             "elbow": [
+              null,
+              null,
+              null,
               {
                 "at": 7,
-                "angle": 168
+                "angle": 165
               },
               {
                 "at": 7,
-                "angle": 168
+                "angle": 165
               },
               {
                 "at": 7,
-                "angle": 168
+                "angle": 165
               },
               {
                 "at": 7,
-                "angle": 168
+                "angle": 165
               },
               {
                 "at": 7,
-                "angle": 168
+                "angle": 165
               },
-              {
-                "at": 7,
-                "angle": 168
-              },
-              {
-                "at": 7,
-                "angle": 168
-              },
-              {
-                "at": 7,
-                "angle": 168
-              },
-              {
-                "at": 7,
-                "angle": 168
-              }
+              null
             ],
             "scale": [
+              0.42,
+              0.42,
+              0.42,
               1,
               1,
               1,
               1,
               1,
-              1,
-              1,
-              1,
-              1
+              0.42
             ],
             "fist": [
+              "front",
+              "front",
+              "front",
               "up",
               "up",
               "up",
               "up",
               "up",
-              "up",
-              "up",
-              "up",
-              "up"
+              "front"
             ],
             "z": 4,
             "pivotDx": [
@@ -5291,7 +5367,7 @@
         "twist": {
           "pelvis": [
             0,
-            0,
+            -2,
             0,
             0,
             0,
@@ -5301,33 +5377,33 @@
             0
           ],
           "shoulders": [
-            0,
-            0,
-            0,
-            0,
-            0,
-            0,
-            0,
-            0,
-            0
+            -1,
+            -4,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1
           ],
           "head": [
-            0,
-            0,
-            0,
-            0,
-            0,
-            0,
-            0,
-            0,
-            0
+            -1,
+            -3,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1
           ]
         },
         "twistRule": "the body rotates into each punch: hips, shoulders and head shift sideways (shoulders most, torso sheared between hips and shoulders), toward the punching side's centre on the jab and further on the cross; the legs swing from the hip to the planted feet with the hips (hipDx), and the punching shoulder moves 1 px further in",
         "hipDx": {
           "R": [
             0,
-            0,
+            -2,
             0,
             0,
             0,
@@ -5338,7 +5414,7 @@
           ],
           "L": [
             0,
-            0,
+            -2,
             0,
             0,
             0,
@@ -5349,18 +5425,18 @@
           ]
         },
         "footDx": {
-          "R": [
-            0,
-            0,
-            0,
-            0,
-            0,
-            0,
-            0,
-            0,
-            0
-          ],
           "L": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "R": [
             0,
             0,
             0,
@@ -5377,16 +5453,127 @@
           "R": 56,
           "L": 56
         },
+        "crouch": 0,
         "variants": {
-          "0": [],
-          "1": [],
-          "2": [],
-          "3": [],
-          "4": [],
-          "5": [],
-          "6": [],
-          "7": [],
-          "8": []
+          "0": [
+            "S-karateGuard-kneeL"
+          ],
+          "1": [
+            "S-karateGuard-kneeL"
+          ],
+          "2": [
+            "S-karateGuard-kneeL"
+          ],
+          "3": [
+            "air0",
+            "S-hikeR1",
+            "bend1",
+            "S-plantL1"
+          ],
+          "4": [
+            "S-hikeR",
+            "bend2",
+            "S-kneeL",
+            "S-plantL"
+          ],
+          "5": [
+            "S-hikeR",
+            "bend2",
+            "S-kneeL",
+            "S-plantL"
+          ],
+          "6": [
+            "S-hikeR",
+            "bend2",
+            "S-kneeL",
+            "S-plantL"
+          ],
+          "7": [
+            "S-hikeR1",
+            "bend1",
+            "S-plantL1"
+          ],
+          "8": [
+            "S-karateGuard-kneeL"
+          ]
+        },
+        "legBand": {
+          "sides": {
+            "R": [
+              false,
+              false,
+              false,
+              true,
+              true,
+              true,
+              true,
+              true,
+              false
+            ],
+            "L": [
+              false,
+              false,
+              false,
+              false,
+              false,
+              false,
+              false,
+              false,
+              false
+            ]
+          },
+          "pose": {
+            "R": [
+              null,
+              null,
+              null,
+              "S-kbackch-R-d-1",
+              "S-kbackhi-R-d-1",
+              "S-kbackhi-R-d-1",
+              "S-kbackhi-R-d-1",
+              "S-kbackch-R-d-1",
+              null
+            ],
+            "L": [
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null
+            ]
+          },
+          "z": {
+            "R": [
+              3.5,
+              3.5,
+              3.5,
+              0,
+              0,
+              0,
+              0,
+              0,
+              3.5
+            ],
+            "L": [
+              3.5,
+              3.5,
+              3.5,
+              3.5,
+              3.5,
+              3.5,
+              3.5,
+              3.5,
+              3.5
+            ]
+          },
+          "offset": {
+            "R": 0,
+            "L": 0
+          }
         }
       },
       "N": {
@@ -5403,25 +5590,42 @@
             "plant"
           ],
           "L": [
-            "plant",
-            "plant",
-            "plant",
-            "plant",
-            "plant",
-            "plant",
-            "plant",
-            "plant",
-            "plant"
+            "far",
+            "far",
+            "far",
+            "far",
+            "far",
+            "far",
+            "far",
+            "far",
+            "far"
           ]
         },
         "legPoseRows": {
           "plant": [],
-          "far": []
+          "far": [
+            47,
+            52,
+            45,
+            54
+          ]
         },
-        "bobRows": [
-          49,
-          53
-        ],
+        "bobRows": {
+          "R": [
+            47,
+            45,
+            49,
+            43,
+            48
+          ],
+          "L": [
+            49,
+            53,
+            47,
+            52,
+            45
+          ]
+        },
         "legRows": {
           "R": [
             50
@@ -5485,15 +5689,15 @@
               24
             ],
             "angle": [
-              -12,
-              -12,
-              -12,
-              -12,
-              -12,
-              -12,
-              -12,
-              -12,
-              -12
+              -18,
+              -18,
+              -18,
+              -20,
+              -20,
+              -20,
+              -20,
+              -20,
+              -18
             ],
             "elbow": [
               null,
@@ -5529,7 +5733,17 @@
               "up"
             ],
             "z": -1,
-            "showTo": 7,
+            "showTo": [
+              7,
+              7,
+              7,
+              7,
+              7,
+              7,
+              7,
+              7,
+              7
+            ],
             "pivotDx": [
               0,
               0,
@@ -5548,15 +5762,15 @@
               24
             ],
             "angle": [
-              12,
-              12,
-              12,
-              12,
-              12,
-              12,
-              12,
-              12,
-              12
+              10,
+              10,
+              10,
+              20,
+              20,
+              20,
+              20,
+              20,
+              10
             ],
             "elbow": [
               null,
@@ -5592,7 +5806,17 @@
               "up"
             ],
             "z": -1,
-            "showTo": 7,
+            "showTo": [
+              7,
+              7,
+              7,
+              7,
+              7,
+              7,
+              7,
+              7,
+              7
+            ],
             "pivotDx": [
               0,
               0,
@@ -5611,7 +5835,7 @@
         "twist": {
           "pelvis": [
             0,
-            0,
+            2,
             0,
             0,
             0,
@@ -5621,33 +5845,33 @@
             0
           ],
           "shoulders": [
-            0,
-            0,
-            0,
-            0,
-            0,
-            0,
-            0,
-            0,
-            0
+            1,
+            4,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
           ],
           "head": [
-            0,
-            0,
-            0,
-            0,
-            0,
-            0,
-            0,
-            0,
-            0
+            1,
+            3,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
           ]
         },
         "twistRule": "the body rotates into each punch: hips, shoulders and head shift sideways (shoulders most, torso sheared between hips and shoulders), toward the punching side's centre on the jab and further on the cross; the legs swing from the hip to the planted feet with the hips (hipDx), and the punching shoulder moves 1 px further in",
         "hipDx": {
           "R": [
             0,
-            0,
+            2,
             0,
             0,
             0,
@@ -5658,7 +5882,7 @@
           ],
           "L": [
             0,
-            0,
+            2,
             0,
             0,
             0,
@@ -5670,15 +5894,15 @@
         },
         "footDx": {
           "R": [
-            0,
-            0,
-            0,
-            0,
-            0,
-            0,
-            0,
-            0,
-            0
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
           ],
           "L": [
             0,
@@ -5697,34 +5921,260 @@
           "R": 56,
           "L": 56
         },
+        "crouch": 0,
         "variants": {
-          "0": [],
-          "1": [],
-          "2": [],
-          "3": [],
-          "4": [],
-          "5": [],
-          "6": [],
-          "7": [],
-          "8": []
+          "0": [
+            "N-karateGuard-kneeR"
+          ],
+          "1": [
+            "N-karateGuard-kneeR"
+          ],
+          "2": [
+            "N-karateGuard-kneeR"
+          ],
+          "3": [
+            "air0",
+            "N-hikeR1",
+            "bend1",
+            "N-plantL1"
+          ],
+          "4": [
+            "N-hikeR",
+            "bend2",
+            "N-kneeL",
+            "N-plantL"
+          ],
+          "5": [
+            "N-hikeR",
+            "bend2",
+            "N-kneeL",
+            "N-plantL"
+          ],
+          "6": [
+            "N-hikeR",
+            "bend2",
+            "N-kneeL",
+            "N-plantL"
+          ],
+          "7": [
+            "N-hikeR1",
+            "bend1",
+            "N-plantL1"
+          ],
+          "8": [
+            "N-karateGuard-kneeR"
+          ]
+        },
+        "legBand": {
+          "sides": {
+            "R": [
+              false,
+              false,
+              false,
+              true,
+              true,
+              true,
+              true,
+              true,
+              false
+            ],
+            "L": [
+              false,
+              false,
+              false,
+              false,
+              false,
+              false,
+              false,
+              false,
+              false
+            ]
+          },
+          "pose": {
+            "R": [
+              null,
+              null,
+              null,
+              "N-kbackch-R-d-1",
+              "N-kbackhi-R-d-1",
+              "N-kbackhi-R-d-1",
+              "N-kbackhi-R-d-1",
+              "N-kbackch-R-d-1",
+              null
+            ],
+            "L": [
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null
+            ]
+          },
+          "z": {
+            "R": [
+              1.5,
+              1.5,
+              1.5,
+              3.5,
+              3.5,
+              3.5,
+              3.5,
+              3.5,
+              1.5
+            ],
+            "L": [
+              1.5,
+              1.5,
+              1.5,
+              1.5,
+              1.5,
+              1.5,
+              1.5,
+              1.5,
+              1.5
+            ]
+          },
+          "offset": {
+            "R": 0,
+            "L": 0
+          }
         }
       }
     },
-    "partVariants": {}
-  },
-  "faceFlip": [
-    false,
-    false,
-    false,
-    true,
-    true,
-    true,
-    true,
-    true,
-    false
-  ],
-  "stance": "Karate Stance",
-  "cell": {
-    "size": 96
+    "partVariants": {
+      "S-karateGuard-kneeL": {
+        "knee": {
+          "side": "L",
+          "dx": 1,
+          "rows": [
+            41,
+            47,
+            56
+          ]
+        }
+      },
+      "N-karateGuard-kneeR": {
+        "knee": {
+          "side": "R",
+          "dx": 1,
+          "rows": [
+            41,
+            47,
+            56
+          ]
+        }
+      },
+      "air0": {
+        "bob": 0
+      },
+      "S-hikeR1": {
+        "span": [
+          25,
+          37
+        ],
+        "headX": 31,
+        "hike": [
+          -1,
+          0
+        ]
+      },
+      "bend1": {
+        "bob": 1
+      },
+      "S-plantL1": {
+        "plant": {
+          "side": "L",
+          "dx": -1
+        }
+      },
+      "S-hikeR": {
+        "span": [
+          25,
+          37
+        ],
+        "headX": 31,
+        "hike": [
+          -2,
+          0
+        ],
+        "tilt": [
+          0,
+          1
+        ]
+      },
+      "bend2": {
+        "bob": 2
+      },
+      "S-kneeL": {
+        "knee": {
+          "side": "L",
+          "dx": 1,
+          "rows": [
+            41,
+            48,
+            58
+          ]
+        }
+      },
+      "S-plantL": {
+        "plant": {
+          "side": "L",
+          "dx": -2
+        }
+      },
+      "N-hikeR1": {
+        "span": [
+          25,
+          37
+        ],
+        "headX": 31,
+        "hike": [
+          0,
+          -1
+        ]
+      },
+      "N-plantL1": {
+        "plant": {
+          "side": "L",
+          "dx": 1
+        }
+      },
+      "N-hikeR": {
+        "span": [
+          25,
+          37
+        ],
+        "headX": 31,
+        "hike": [
+          0,
+          -2
+        ],
+        "tilt": [
+          1,
+          0
+        ]
+      },
+      "N-kneeL": {
+        "knee": {
+          "side": "L",
+          "dx": -1,
+          "rows": [
+            41,
+            48,
+            58
+          ]
+        }
+      },
+      "N-plantL": {
+        "plant": {
+          "side": "L",
+          "dx": 2
+        }
+      }
+    }
   }
 }
