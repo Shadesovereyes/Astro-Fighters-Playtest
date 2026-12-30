@@ -144,7 +144,7 @@ def sn(state):
     from gen import load, save
     spec = load(B.D + state + '.json')
     if 'frontal' in spec: spec.pop('frontal'); save(spec, B.D + state + '.json')
-    spec['status'] = spec['status'].replace('S/N after approval', 'S/N CANDIDATE 2026-12-30 (v1)'); save(spec, B.D + state + '.json')
+    spec['status'] = spec['status'].replace('S/N after approval', 'S/N approved by user 2026-12-30 12:53 ET (v1)'); save(spec, B.D + state + '.json')
     B.sn(state, SN[state], 'karateGuard', stances.CHAMBER_N if hasattr(stances, 'CHAMBER_N') else None)
 
 def fx(state):

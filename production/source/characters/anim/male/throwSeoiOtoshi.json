@@ -2,7 +2,7 @@
   "schema": "astro-fighters-character-posed-animation/v1",
   "body": "male",
   "state": "throwSeoiOtoshi",
-  "status": "E/W candidate v1 2026-12-14 (Seoi-Otoshi, thrower), awaiting user approval; S/N to author",
+  "status": "E/W approved by user 2026-12-30 12:53 ET (v1)",
   "frames": 13,
   "fps": 12,
   "sourceDirection": "E",
