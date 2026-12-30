@@ -3095,7 +3095,7 @@
         "kneeRow": 41,
         "ankle": [
           49,
-          39
+          40
         ],
         "foot": "pointUR"
       },
@@ -5819,5 +5819,8 @@
     },
     "partVariants": {}
   },
-  "stance": "Karate Stance"
+  "stance": "Karate Stance",
+  "cell": {
+    "size": 96
+  }
 }

@@ -19,4 +19,5 @@ A=Path('production/source/characters/anim/male');hand_masks.run('$s');glove_stat
   if [ -n "$nf" ] || ! python3 tools/seat_check.py $s 44 54 --basic >/dev/null; then python3 tools/seatfill.py $s 38 47 $nf >/dev/null || echo SEATFILLFAIL $s; fi
   python3 tools/shear_check.py $s | grep -v "^ok"
   python3 tools/seat_check.py $s 44 54 --basic
+  python3 -c "import sys;sys.path.insert(0,'tools');import ka_sheet as b;sys.exit(0 if '$s' in b.WIDE else 1)" 2>/dev/null && python3 tools/widen.py $s
 done

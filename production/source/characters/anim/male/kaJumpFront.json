@@ -2942,7 +2942,7 @@
         "kneeRow": 41,
         "ankle": [
           49,
-          39
+          40
         ],
         "foot": "pointUR"
       },
@@ -3055,11 +3055,11 @@
         "construction": "band",
         "hipX": 31,
         "hipRow": 41,
-        "kneeX": 26,
-        "kneeRow": 46,
+        "kneeX": 27,
+        "kneeRow": 47,
         "ankle": [
-          19,
-          50
+          20,
+          51
         ],
         "foot": "pointDL"
       },
@@ -4690,5 +4690,8 @@
     "rule": "Jumping Front Kick: on the impact frame (3) and not before, the target plays hitReact once, then its idle; before it the target holds its plain guard",
     "state": "hitReact"
   },
-  "stance": "Karate Stance"
+  "stance": "Karate Stance",
+  "cell": {
+    "size": 96
+  }
 }

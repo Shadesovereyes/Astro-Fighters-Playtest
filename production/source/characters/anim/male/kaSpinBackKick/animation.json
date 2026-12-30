@@ -6,13 +6,21 @@
   "frames": 10,
   "fps": 12,
   "frameSize": [
-    64,
-    64
+    96,
+    96
   ],
   "pivot": [
-    32,
-    63
+    48,
+    95
   ],
+  "cell": {
+    "size": 96,
+    "origin": [
+      16,
+      32
+    ],
+    "rule": "wide draw cell (Christopher 2026-12-15): the 64 px frame sits at cellOrigin; a runtime draws the cell at (pivot origin - cellOrigin); tools/widen.py"
+  },
   "sheetLayout": {
     "rows": [
       "S",
@@ -20,7 +28,7 @@
       "N",
       "W"
     ],
-    "columns": "frames 0\u00e2\u0080\u00939"
+    "columns": "frames 0â9"
   },
   "layers": {
     "body": "body.png",
@@ -3249,5 +3257,9 @@
       ],
       "rule": "smear in-between inserted before the impact frame (tools/smear.py --insert)"
     }
+  ],
+  "cellOrigin": [
+    16,
+    32
   ]
 }

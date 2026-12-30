@@ -211,6 +211,8 @@ FAMILIES = {'straights': ['kaLeadPunch', 'kaReversePunch', 'kaLungePunch', 'kaPa
             'spins-jumps': ['kaBackKick', 'kaSpinBackKick', 'kaSpinHookKick', 'kaJumpFront', 'kaFlyingSide'],
             'defence': ['kaTaiSabaki', 'kaIrimi', 'kaBlocks', 'kaCrescentParry']}
 
+WIDE = ('kaTobikomi', 'kaJumpFront', 'kaFlyingSide', 'kaSpinBackKick', 'kaSpinHookKick')   # gap closer, jumps and turned clips draw in the 96 px cell (ruling 2026-12-15)
+
 def spec(st):
     f_ = astro.D + st + '.json'
     os.makedirs(astro.D + st, exist_ok=True)
@@ -221,6 +223,7 @@ def spec(st):
     for c in s['clips'].values():
         if isinstance(c, dict): c['next'] = 'karateGuard'
     s['clips']['rule'] = 'starts and ends in the approved karateGuard frame and returns to that idle (next: karateGuard)'; s['stance'] = 'Karate Stance'
+    if st in WIDE: s['cell'] = {'size': 96}
     astro.save(s, f_)
 
 if __name__ == '__main__':
