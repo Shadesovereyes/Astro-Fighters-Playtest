@@ -201,7 +201,7 @@ for s_, c_ in CLIPS.items():
     fl = [bool(f.pop('flip', 0)) for f in c_[3]]
     if any(fl): FLIP[s_] = fl
 CLIPS['kaTobikomi'][6]['extra'] = dict(CLIPS['kaTobikomi'][6]['extra'], travel={'rule': 'gap closer (sheet reach 2): the fighter ends the clip 18 px further forward (sum of rootMotion); the game moves the fighter by that distance', 'E': 18})
-STAT = 'CANDIDATE 2026-12-30 v1 (balance sheet Karate; from and back to karateGuard; limb-synced smear before impact, whole-body onion on travel; E/W; W mirrors E; S/N after approval)'
+STAT = 'E/W approved by user 2026-12-30 11:47 ET (v1, balance sheet Karate; from and back to karateGuard; limb-synced smear before impact, whole-body onion on travel; E/W; W mirrors E; S/N after approval)'
 APPROVED = {}
 astro.CLIPS.update(CLIPS)
 astro.APPROVED.update({q: APPROVED.get(q, STAT) for q in CLIPS})
