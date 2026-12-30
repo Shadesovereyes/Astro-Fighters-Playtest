@@ -10,7 +10,7 @@ G={};seq={}
 for r in LAB:
   s=json.load(open(D+f'throw{r}.json'));n=s['frames'];print(r,s['pair'].get('throwerOverFrames'))
   i=Image.open(f'/tmp/bx/throw{r}-E-candidate.png').convert('RGB');w=i.width//n;h=i.height
-  c=G[r]=[i.crop((k*w+100,0,k*w+500,h)) for k in range(n)];assert len(LAB[r])==n
+  c=G[r]=[i.crop((k*w+112,0,k*w+512,h)) for k in range(n)];assert len(LAB[r])==n
   o=Image.new('RGB',(4*404,34+-(-n//4)*(h+30)),(40,40,46));d=ImageDraw.Draw(o);d.text((8,5),EN[r]+' '+V,fill='white',font=F)
   for k,x in enumerate(c):
     X,Y=k%4*404,34+k//4*(h+30);d.text((X+6,Y+3),f'{k}  {LAB[r][k]}',fill=(255,220,80),font=F);o.paste(x,(X,Y+28))
