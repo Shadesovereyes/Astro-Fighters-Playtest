@@ -2,7 +2,7 @@
  "schema": "astro-fighters-character-posed-animation/v1",
  "body": "male",
  "state": "strikeBottom",
- "status": "E/W candidate v1 2026-12-17 (Bottom Strikes, user), awaiting user approval; S/N to author",
+ "status": "APPROVED Christopher 2026-12-30 10:55 ET (\"approved wire in and continue\"); E/W; S/N to author",
  "frames": 14,
  "fps": 12,
  "sourceDirection": "E",
@@ -2843,5 +2843,6 @@
    }
   ]
  },
- "sheetRow": "Bottom Strikes"
+ "sheetRow": "Bottom Strikes",
+ "approved": true
 }

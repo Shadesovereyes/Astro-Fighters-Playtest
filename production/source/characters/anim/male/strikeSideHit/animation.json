@@ -2,7 +2,7 @@
   "schema": "astro-fighters-character-animation-output/v1",
   "body": "male",
   "state": "strikeSideHit",
-  "status": "E/W candidate v1 2026-12-17 (Side Strikes, receiver), awaiting user approval; S/N to author",
+  "status": "APPROVED Christopher 2026-12-30 10:55 ET (\"approved wire in and continue\"); E/W; S/N to author",
   "frames": 14,
   "fps": 12,
   "frameSize": [
@@ -26,7 +26,7 @@
       "E",
       "W"
     ],
-    "columns": "frames 0–13"
+    "columns": "frames 0\u201313"
   },
   "layers": {
     "body": "body.png",
@@ -2422,5 +2422,6 @@
   "cellOrigin": [
     16,
     32
-  ]
+  ],
+  "approved": true
 }
