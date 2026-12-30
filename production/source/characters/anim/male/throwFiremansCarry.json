@@ -3,7 +3,7 @@
   "body": "male",
   "state": "throwFiremansCarry",
   "status": "E/W candidate v1 2026-12-14 (Fireman's Carry, thrower), awaiting user approval; S/N to author",
-  "frames": 11,
+  "frames": 12,
   "fps": 12,
   "sourceDirection": "E",
   "directions": [
@@ -17,7 +17,7 @@
       "frameShift": 0
     }
   },
-  "intent": "Fireman's Carry (thrower): Fireman's Carry (wrestling) / Kata Guruma (judo shoulder wheel): pulls his near arm, ducks the head under it, near arm\nround his thigh; he is loaded belly-down across the back of the shoulders, belt behind the thrower's head, head hanging on\nthe front side. Fireman's: from the knees, tips him off the front. Kata Guruma: from a deep upright squat (back straight,\nlegs do the work), STANDS UP with him, then bows and wheels him over the shoulder to the front. Both land Side Control top.",
+  "intent": "Fireman's Carry (thrower): Fireman's Carry (wrestling): pulls the near arm, drops onto both knees side-on under him, head under the armpit, one hand\nkeeping the arm down on the chest, the other round the thigh; he lies across the shoulders, belly down, belt behind the\nthrower's head, trunk and legs hanging; the thrower bows and rolls him over the front, back to the viewer, flat onto the\nmat, going down with him chest on chest into Side Control. Never stands up",
   "units": "Pixels in the 64x64 frame of the source direction. x grows toward the facing (E). Rows grow downward.",
   "palette": {
     "L": "#f6a35b",
@@ -108,11 +108,12 @@
     "rule": "per frame (see intent)",
     "dy": [
       1,
-      2,
-      8,
-      8,
-      8,
-      8,
+      5,
+      1,
+      1,
+      1,
+      1,
+      0,
       0,
       0,
       0,
@@ -121,11 +122,12 @@
     ],
     "head": [
       1,
-      2,
-      8,
-      8,
-      8,
-      8,
+      6,
+      1,
+      1,
+      1,
+      1,
+      0,
       0,
       0,
       0,
@@ -134,11 +136,12 @@
     ],
     "arms": [
       2,
+      5,
       2,
-      8,
-      8,
-      8,
-      8,
+      2,
+      2,
+      2,
+      0,
       0,
       0,
       0,
@@ -152,11 +155,12 @@
     "dx": {
       "pelvis": [
         1,
+        0,
+        1,
+        1,
         1,
         1,
         0,
-        0,
-        1,
         0,
         0,
         0,
@@ -165,18 +169,21 @@
       ],
       "head": [
         4,
-        6,
-        7,
-        1,
-        1,
-        10,
+        5,
+        4,
+        4,
+        4,
+        4,
+        3,
         3,
         3,
         3,
         3,
         3
       ]
-    }
+    },
+    "bend": "hip",
+    "pelvisUpright": true
   },
   "rootMotion": {
     "rule": "per-frame step (screen px)",
@@ -186,15 +193,11 @@
         0
       ],
       [
-        4,
+        7,
         0
       ],
       [
-        8,
-        0
-      ],
-      [
-        2,
+        10,
         0
       ],
       [
@@ -202,11 +205,19 @@
         0
       ],
       [
-        4,
+        0,
         0
       ],
       [
-        5,
+        0,
+        0
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        0,
         0
       ],
       [
@@ -232,15 +243,11 @@
         0
       ],
       [
-        -4,
+        -7,
         0
       ],
       [
-        -8,
-        0
-      ],
-      [
-        -2,
+        -10,
         0
       ],
       [
@@ -248,11 +255,19 @@
         0
       ],
       [
-        -4,
+        0,
         0
       ],
       [
-        -5,
+        0,
+        0
+      ],
+      [
+        -1,
+        0
+      ],
+      [
+        0,
         0
       ],
       [
@@ -1258,15 +1273,255 @@
           58
         ],
         "foot": "levelR"
+      },
+      {
+        "name": "hook-near",
+        "construction": "band",
+        "hipX": 33,
+        "hipRow": 52,
+        "kneeX": 45,
+        "kneeRow": 43,
+        "ankle": [
+          52,
+          51
+        ],
+        "foot": "pointDR"
+      },
+      {
+        "name": "hook-far",
+        "construction": "band",
+        "hipX": 31,
+        "hipRow": 52,
+        "kneeX": 44,
+        "kneeRow": 44,
+        "ankle": [
+          51,
+          51
+        ],
+        "foot": "pointDR"
+      },
+      {
+        "name": "ns-near",
+        "construction": "band",
+        "hipX": 33,
+        "hipRow": 42,
+        "kneeX": 41,
+        "kneeRow": 43,
+        "ankle": [
+          42,
+          54
+        ],
+        "foot": "levelR"
+      },
+      {
+        "name": "ns-far",
+        "construction": "band",
+        "hipX": 31,
+        "hipRow": 42,
+        "kneeX": 39,
+        "kneeRow": 44,
+        "ankle": [
+          40,
+          55
+        ],
+        "foot": "levelR"
+      },
+      {
+        "name": "rl-trail-n",
+        "construction": "band",
+        "hipX": 33,
+        "hipRow": 42,
+        "kneeX": 34,
+        "kneeRow": 49,
+        "ankle": [
+          35,
+          56
+        ],
+        "foot": "levelR"
+      },
+      {
+        "name": "rl-trail-f",
+        "construction": "band",
+        "hipX": 31,
+        "hipRow": 42,
+        "kneeX": 32,
+        "kneeRow": 49,
+        "ankle": [
+          33,
+          56
+        ],
+        "foot": "levelR"
+      },
+      {
+        "name": "rl-swing-n",
+        "construction": "band",
+        "hipX": 33,
+        "hipRow": 42,
+        "kneeX": 36,
+        "kneeRow": 48,
+        "ankle": [
+          39,
+          55
+        ],
+        "foot": "levelR"
+      },
+      {
+        "name": "rl-swing-f",
+        "construction": "band",
+        "hipX": 31,
+        "hipRow": 42,
+        "kneeX": 34,
+        "kneeRow": 48,
+        "ankle": [
+          37,
+          55
+        ],
+        "foot": "levelR"
+      },
+      {
+        "name": "fht-n",
+        "construction": "band",
+        "hipX": 33,
+        "hipRow": 44,
+        "kneeX": 37,
+        "kneeRow": 51,
+        "ankle": [
+          40,
+          58
+        ],
+        "foot": "levelR"
+      },
+      {
+        "name": "fht-f",
+        "construction": "band",
+        "hipX": 31,
+        "hipRow": 44,
+        "kneeX": 35,
+        "kneeRow": 52,
+        "ankle": [
+          38,
+          60
+        ],
+        "foot": "levelR"
+      },
+      {
+        "name": "fh-sprawl-n",
+        "construction": "band",
+        "hipX": 33,
+        "hipRow": 48,
+        "kneeX": 29,
+        "kneeRow": 53,
+        "ankle": [
+          22,
+          57
+        ],
+        "foot": "toe30k"
+      },
+      {
+        "name": "fh-sprawl-f",
+        "construction": "band",
+        "hipX": 31,
+        "hipRow": 48,
+        "kneeX": 36,
+        "kneeRow": 53,
+        "ankle": [
+          34,
+          58
+        ],
+        "foot": "levelR"
+      },
+      {
+        "name": "fh-sink-n",
+        "construction": "band",
+        "hipX": 33,
+        "hipRow": 55,
+        "kneeX": 26,
+        "kneeRow": 57,
+        "ankle": [
+          19,
+          57
+        ],
+        "foot": "toe30k"
+      },
+      {
+        "name": "fh-sink-f",
+        "construction": "band",
+        "hipX": 31,
+        "hipRow": 55,
+        "kneeX": 34,
+        "kneeRow": 59,
+        "ankle": [
+          27,
+          60
+        ],
+        "foot": "levelR"
+      },
+      {
+        "name": "rd-back-n",
+        "construction": "band",
+        "hipX": 33,
+        "hipRow": 43,
+        "kneeX": 30,
+        "kneeRow": 50,
+        "footX": 25,
+        "wrapRow": 56,
+        "foot": "flat"
+      },
+      {
+        "name": "rd-brace-f",
+        "construction": "band",
+        "hipX": 30,
+        "hipRow": 43,
+        "kneeX": 33,
+        "kneeRow": 50,
+        "footX": 31,
+        "wrapRow": 56,
+        "foot": "flat"
+      },
+      {
+        "name": "rd-lunge-n",
+        "construction": "band",
+        "hipX": 33,
+        "hipRow": 44,
+        "kneeX": 38,
+        "kneeRow": 50,
+        "footX": 37,
+        "wrapRow": 56,
+        "foot": "flat"
+      },
+      {
+        "name": "rd-out-f",
+        "construction": "band",
+        "hipX": 30,
+        "hipRow": 44,
+        "kneeX": 25,
+        "kneeRow": 51,
+        "footX": 19,
+        "wrapRow": 56,
+        "foot": "flat"
+      },
+      {
+        "name": "so-bar",
+        "construction": "band",
+        "hipX": 31,
+        "hipRow": 52,
+        "kneeX": 23,
+        "kneeRow": 54,
+        "ankle": [
+          14,
+          57
+        ],
+        "foot": "toe30k"
       }
     ],
     "near": [
       1,
+      16,
       1,
-      18,
-      18,
-      18,
-      18,
+      1,
+      1,
+      1,
+      37,
       37,
       37,
       37,
@@ -1275,11 +1530,12 @@
     ],
     "far": [
       0,
+      17,
       0,
-      19,
-      19,
-      19,
-      19,
+      0,
+      0,
+      0,
+      38,
       38,
       38,
       38,
@@ -1313,42 +1569,50 @@
       },
       {
         "construction": "band",
-        "angle": -70,
+        "angle": -36,
         "elbow": {
           "at": 8,
-          "angle": -100
+          "angle": -36
         }
       },
       {
         "construction": "band",
-        "angle": -25,
+        "angle": -82,
         "elbow": {
           "at": 8,
-          "angle": -45
+          "angle": -118
         }
       },
       {
         "construction": "band",
-        "angle": -170,
+        "angle": -82,
         "elbow": {
           "at": 8,
-          "angle": -80
+          "angle": -118
         }
       },
       {
         "construction": "band",
-        "angle": -170,
+        "angle": -82,
         "elbow": {
           "at": 8,
-          "angle": -80
+          "angle": -118
         }
       },
       {
         "construction": "band",
-        "angle": -170,
+        "angle": -82,
         "elbow": {
           "at": 8,
-          "angle": -80
+          "angle": -118
+        }
+      },
+      {
+        "construction": "band",
+        "angle": -100,
+        "elbow": {
+          "at": 8,
+          "angle": -175
         }
       },
       {
@@ -1403,42 +1667,50 @@
       },
       {
         "construction": "band",
-        "angle": -80,
+        "angle": -8,
         "elbow": {
           "at": 8,
-          "angle": -110
+          "angle": -99
         }
       },
       {
         "construction": "band",
-        "angle": -70,
+        "angle": -90,
         "elbow": {
           "at": 8,
-          "angle": -30
+          "angle": -126
         }
       },
       {
         "construction": "band",
-        "angle": -60,
+        "angle": -90,
         "elbow": {
           "at": 8,
-          "angle": -20
+          "angle": -126
         }
       },
       {
         "construction": "band",
-        "angle": -60,
+        "angle": -90,
         "elbow": {
           "at": 8,
-          "angle": -20
+          "angle": -126
         }
       },
       {
         "construction": "band",
-        "angle": -60,
+        "angle": -90,
         "elbow": {
           "at": 8,
-          "angle": -20
+          "angle": -126
+        }
+      },
+      {
+        "construction": "band",
+        "angle": -95,
+        "elbow": {
+          "at": 8,
+          "angle": -170
         }
       },
       {
@@ -1582,6 +1854,7 @@
       "bandFollowsBody": true,
       "sway": {
         "E": [
+          -1,
           -1,
           -1,
           -1,
@@ -2378,10 +2651,26 @@
       "bottomOver": true
     },
     "throwerOverFrames": [
-      2
+      2,
+      3,
+      4
     ],
     "throwerOverRule": "on these frames the thrower (turned in, the receiver on his back) is drawn over the receiver: held far arm, holder far arm, held body, holder body, holder arms, held arms"
   },
+  "faceFlip": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+  ],
   "faceFlipRule": "frames 2-11: the holder has turned in (back to the held fighter), so the frame faces the other way; the clip ends facing the thrown fighter (the runtime facing turns with it)",
   "clips": {
     "rule": "plays from clinchHold; the partner plays throwFiremansCarryHit (next: sideControlTop)",
@@ -2397,7 +2686,8 @@
         7,
         8,
         9,
-        10
+        10,
+        11
       ],
       "fps": 12,
       "next": "sideControlTop"
@@ -2452,6 +2742,10 @@
       {
         "frame": 10,
         "type": "recovery"
+      },
+      {
+        "frame": 11,
+        "type": "recovery"
       }
     ],
     "W": [
@@ -2500,6 +2794,10 @@
       },
       {
         "frame": 10,
+        "type": "recovery"
+      },
+      {
+        "frame": 11,
         "type": "recovery"
       }
     ]
@@ -2587,6 +2885,7 @@
         "squint",
         "squint",
         "squint",
+        "squint",
         "squint"
       ]
     },
@@ -2605,11 +2904,12 @@
       0,
       0,
       0,
-      90,
-      90,
-      90,
-      90,
-      90
+      270,
+      270,
+      270,
+      270,
+      270,
+      270
     ],
     "dx": [
       0,
@@ -2618,11 +2918,12 @@
       0,
       0,
       0,
-      -10,
-      -10,
-      -10,
-      -10,
-      -10
+      10,
+      10,
+      10,
+      10,
+      10,
+      10
     ],
     "dy": [
       0,
@@ -2635,9 +2936,11 @@
       1,
       1,
       1,
+      1,
       1
     ],
     "groundSnap": [
+      false,
       false,
       false,
       false,
@@ -2660,8 +2963,15 @@
           {
             "pattern": "puff",
             "at": [
-              40,
-              61
+              22,
+              62
+            ]
+          },
+          {
+            "pattern": "puff",
+            "at": [
+              44,
+              62
             ]
           }
         ]

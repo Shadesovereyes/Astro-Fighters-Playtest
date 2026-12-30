@@ -24,6 +24,8 @@ for r in "$@"; do
   python3 tools/shear_check.py throw$r | grep -v "^ok"
   # seat gate: skin/holes on every frame; creases and notches on the kneeling/mount frames (all frames when none are listed)
   { python3 tools/seat_check.py throw$r 44 54 --basic && python3 tools/seat_check.py throw$r 44 54 ${SEAT[$r]:+--frames ${SEAT[$r]}}; } || echo "SEAT CHECK FAILED throw$r: fix before posting"
+  # carries: the thrower's front view under the load and the man's roll (tools/carry_front.py; helper state carryFront)
+  case $r in FiremansCarry|KataGuruma) python3 tools/carry_front.py --splice $r || echo SPLICEFAIL $r;; esac
   python3 -I /mnt/project-files/hex-sprites/tools/pp.py production/source/characters/anim/male throw$r throw${r}Hit /tmp/bx/throw$r --cell 128 --x0 40 >/dev/null 2>&1 || echo PREVIEWFAIL $r
   # last: merge the 64 px frame sheets into the 96 px draw cell (Christopher 2026-12-15; tools/widen.py)
   python3 tools/widen.py throw$r throw${r}Hit >/dev/null || echo WIDENFAIL $r

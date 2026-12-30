@@ -1326,6 +1326,66 @@ def seoiotoshi():
 ROWS['SeoiOtoshi'] = seoiotoshi; INTENT['SeoiOtoshi'] = seoiotoshi.__doc__; PDX['SeoiOtoshi'] = 47; OVER['SeoiOtoshi'] = [4]
 COUNTER['SeoiOtoshi'] = 'level-change throw from range (guard vs guard, partnerDx 47)'
 
+# ---- carries v3 (2026-12-30, "Lets fix those"): the thrower turns side-on under the man, so he faces the camera (front view
+# spliced in by tools/carry_front.py) and the man lies across his shoulders, belly down, belt behind the head, trunk and legs
+# hanging. He rolls off over the front onto his back; the pair ends mirrored (the fighters have changed sides) in Side Control.
+def _mir(f, **o):    # a Side Control frame seen from the other side: faceFlip, quarter turn the other way
+    d = F(f); a, dx, dy, sn = d['rot']; d['rot'] = ((360 - a) % 360, -dx, dy, sn); d['flip'] = True; d.update(o); return d
+CARRY3 = dict(ax=17, neck=dict(kneel=30, squat=27, stand=17), belt=3)
+
+def carry3(stand):
+    row = 'KataGuruma' if stand else 'FiremansCarry'
+    p = Pair(row); sp = {'A': {0: ['clinchHold', 'E', 0]}, 'B': {0: ['clinchHeld', 'W', 0]}}; low = 'squat' if stand else 'kneel'; ax = CARRY3['ax']
+    def front(h, kneel, fb, x=None):       # thrower from the front (helper frame h), centred at pair x ax + 32
+        p.add(F(T(0), root=((ax if x is None else x) - p.oa[0], 0)), fb); sp['A'][len(p.a) - 1] = [h, kneel, 0]
+    hang = lambda: dict(ln=p.leg('b', 'hang-n', (32, 42), (40, 54), 'toe30k', -1), lf=p.leg('b', 'hang-f', (31, 42), (38, 55), 'toe30k', -1))
+    def drape(y, h, kneel, expr='squint'):
+        front(h, kneel, DIVE(U(0), 90, 0, root=(0, 0), expr=expr, lean=(0, 6), an=band(-85, -80), af=band(-70, -75), **hang()))
+        p.place_b((33, 40), (ax + 32 + CARRY3['belt'], y))
+    neck = CARRY3['neck']
+    p.add(T(0), U(0, root=(0, 0)))                                                                       # 0 the tie
+    p.add(F(T(0), **KNEE_DROP, bob=(5, 6, 5), lean=(0, 5), root=(7, 0)), F(U(0), lean=(0, 5), root=(0, 0)))    # 1 level change, pulls the arm
+    p.hand('a', 'af', 'b', SLEEVE, bend=1, label='sleeve'); p.hand('a', 'an', 'b', (33, 44), bend=1, label='thigh')
+    front(1 if stand else 9, 0 if stand else 1, F(U(0), lean=(0, 9), bob=(2, 3, 2), root=(1, 0), an=band(-95, -80), af=band(-70, -60), expr='squint'))   # 2 turned in under him
+    drape(neck[low], 2 if stand else 7, not stand); drape(neck[low] - 1, 3 if stand else 8, not stand)                                    # 3-4 loaded
+    if stand: drape(neck['stand'], 0, False); drape(neck['stand'], 4, False)                          # 5-6 stands up with him
+    k = len(p.a)                                                                                       # bows: he rolls off over the front, back to the camera
+    front(5 if stand else 6, not stand, F(U(0), root=(0, 0))); sp['B'][k] = [34, 38 if stand else 47]
+    p.place_b((32, 42), (ax + 32, 42)); p.b[-1]['root'] = (p.b[-1]['root'][0], -p.ob[1] + p.b[-1]['root'][1]); p.ob = (p.ob[0], 0)
+    if stand:                                                                                          # falling, on his back
+        front(5, False, F(U(0), flip=True, rot=(90, 0, 4, False), root=(0, 0), expr='pain', an=band(-120, -150), af=band(-130, -160), **hang())); p.place_b((32, 42), (ax + 30, 50))
+    act = len(p.a); bx = CARRY3.get('bx', 14)
+    def pin(k, **o): p.add(_mir(SCTOP(k)), _mir(SCBOT(k), **o))
+    if stand:                                                                                          # IMPACT from standing height, held; then kneels to him
+        front(5, False, _mir(SCBOT(0), expr='pain', root=(0, 0))); r = p.ob[0] - bx; p.b[-1]['root'] = (r, -p.ob[1]); p.ob = (bx, 0)
+        front(5, False, _mir(SCBOT(0), root=(0, 0))); front(6, True, _mir(SCBOT(1), root=(0, 0)))
+        LAYFROM[row] = len(p.a); pin(0); f = p.a[-1]; f['root'] = (bx + 4 - p.oa[0], 0); p.oa = (bx + 4, 0)
+    else:
+        LAYFROM[row] = act; pin(0, expr='pain'); p.a[-1]['root'] = (bx + 4 - p.oa[0], 0); p.oa = (bx + 4, 0)
+        p.b[-1]['root'] = (p.ob[0] - bx, -p.ob[1]); p.ob = (bx, 0)
+        pin(0)
+    for k in range(1 if stand else 0, 4): pin(k)
+    OVER[row] = [k for k in sp['A'] if 0 < k < act - (2 if stand else 1)]
+    import json as _j, os as _o
+    f = _o.path.join(_o.path.dirname(_o.path.abspath(__file__)), 'carry_splice-%s.json' % row); open(f, 'w').write(_j.dumps(sp) + '\n')
+    return p.a, p.b, act, 'Kata Guruma' if stand else "Fireman's Carry", 'SideControl', {2: [('puff', (22, 62)), ('puff', (44, 62))]}, []
+CARRY_ROWS = ('FiremansCarry', 'KataGuruma')
+def _carry_fx(k):   # dust driven out at his head and his feet: a cloud over the body hid him
+    return fxrec({k: [('puff', (5, 62)), ('puff', (58, 62)), ('lines', (10, 40))], k + 1: [('speck', (5, 57)), ('speck', (59, 57))]}, 'the landing drives dust out at his head and feet, which breaks up')
+def firemanscarry_v3():
+    """Fireman's Carry (wrestling): pulls the near arm, drops onto both knees side-on under him, head under the armpit, one hand
+    keeping the arm down on the chest, the other round the thigh; he lies across the shoulders, belly down, belt behind the
+    thrower's head, trunk and legs hanging; the thrower bows and rolls him over the front, back to the viewer, flat onto the
+    mat, going down with him chest on chest into Side Control. Never stands up"""
+    return carry3(False)
+def kataguruma_v3():
+    """Kata Guruma (judo shoulder wheel): side-on under him in a deep squat, back straight; stands up with him across the
+    shoulders, belt behind the head (held); bows and wheels him off the shoulders; he falls from standing height flat on his
+    back while the thrower stays on his feet over him, then the thrower kneels down across him into Side Control"""
+    return carry3(True)
+ROWS.update({'FiremansCarry': firemanscarry_v3, 'KataGuruma': kataguruma_v3})
+INTENT.update({'FiremansCarry': firemanscarry_v3.__doc__, 'KataGuruma': kataguruma_v3.__doc__})
+
 WIDE = {'size': 96}
 LANDX = {}   # row -> receiver landing dust x (frame-local) where the default 18 misses his body
 
@@ -1351,11 +1411,15 @@ def emit(row):
               pair=pair(name + 'Hit'), clips={'rule': ('plays from the guard at range; ' if row == 'SeoiOtoshi' else 'plays as a counter to the shot; ' if row in COUNTER else 'plays from clinchHold; ') + f'the partner plays {name}Hit (next: {nxt[0]})', name: {'frames': list(range(n)), 'fps': 12, 'next': nxt[0]}},
               events=events(n, act, name, eff), fx=fxrec(afx, 'dust where the feet drive') if afx else None,
               rmRule='per-frame step (screen px)', bobRule='per frame (see intent)')
-    s.pop('approved', None); s['sheetRow'] = name_; flips(s, a); s['cell'] = WIDE; save(s, D + name + '.json')
+    s.pop('approved', None); s['sheetRow'] = name_; flips(s, a); s['cell'] = WIDE
+    if row in CARRY_ROWS: s['lean'].update(bend='hip', pelvisUpright=True)      # rigid trunk, no sheared torso
+    save(s, D + name + '.json')
     t = build(HB, name + 'Hit', b, newPoses=NEW_B, status=CAND.format(name_ + ', receiver'), intent=name_ + ' (receiver): ' + INTENT[row].strip(),
               pair=pair(name), clips={'rule': f'plays on the held fighter; ends {nxt[1]}', name + 'Hit': {'frames': list(range(n)), 'fps': 12, 'next': nxt[1]}},
-              fx=land_fx(act, LANDX.get(row, 18)), rmRule='per-frame step (screen px)', bobRule='per frame (see intent)')
-    t.pop('approved', None); flips(t, b); nolag(t, b); t['cell'] = WIDE; save(t, D + name + 'Hit.json')
+              fx=_carry_fx(act) if row in CARRY_ROWS else land_fx(act, LANDX.get(row, 18)), rmRule='per-frame step (screen px)', bobRule='per frame (see intent)')
+    t.pop('approved', None); flips(t, b); nolag(t, b); t['cell'] = WIDE
+    if row in CARRY_ROWS: t['lean'].update(bend='hip', pelvisUpright=True)
+    save(t, D + name + 'Hit.json')
     ONION[name + 'Hit'] = onion
     return name, n
 
