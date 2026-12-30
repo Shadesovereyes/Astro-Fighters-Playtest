@@ -1292,6 +1292,40 @@ def reardrag():
     return p.a, p.b, 5, 'Rear Drag', 'Guard', {2: [('puff', (24, 62))]}, []
 ROWS['RearDrag'] = reardrag; INTENT['RearDrag'] = reardrag.__doc__
 
+# ======================= Seoi-Otoshi (2026-12-30): the level-change shoulder drop, one pair for the Judo and the Karate row =====
+# Starts at range like a shot (guard vs guard, partnerDx 47), not from the clinch.
+NEW_A += [P('so-bar', 31, 52, 23, 54, 14, 57, 'toe30k')]       # Seoi-Otoshi: leg stretched back along the mat across his shins, below his knees
+def seoiotoshi():
+    """drop shoulder throw: a level change and a deep step in from range, both fists taking his sleeve and lapel; the
+    thrower spins under him and falls onto one knee, the other leg stretched back along the mat as a bar across his
+    shins; he is pulled DOWN over the shoulder (no lift), a low tight wheel past the thrower's head, flat on his back in
+    front (Prone); the thrower, still on the knee, draws the leg in and rises"""
+    p = Pair('SeoiOtoshi')
+    G = lambda **o: F(dict(fr(SDLH0, 0), root=(0, 0), flip=False), **o)
+    p.add(dict(fr(SDL0, 0), root=(0, 0), flip=False), G())
+    p.add(dict(fr(SDL0, 1), root=(5, 0), flip=False), G())                                             # 1 level change
+    p.add(F(T(1), flip=False, bob=(5, 6, 5), lean=(1, 6), root=(12, 0), ln='guard-low-rear', lf='guard-low-lead'), G())   # 2 deep step in, both grips
+    p.hand('a', 'an', 'b', (36, 24), bend=1, label='lapel'); p.hand('a', 'af', 'b', (38, 28), bend=1, label='sleeve')
+    # 3 spins under him, sinking; he is drawn up onto his toes over the shoulder
+    p.add(F(T(3), bob=(5, 6, 5), lean=(0, 5), root=(7, 0), ln='to-bar', lf='to-sup', an=band(-60, -160), af=band(-70, -165)),
+          G(lean=(1, 8), bob=(2, 4, 3), root=(3, 0), expr='squint', an=band(-60, -85), af=band(-55, -80)))
+    # 4 on one knee, the other leg barring his shins; he tips over the shoulder
+    p.add(F(T(3), bob=(10, 12, 11), lean=(0, 9), ln='kneel-near', lf='so-bar', an=band(-70, -115), af=band(-65, -110), expr='squint'),
+          DIVE(U(3), 90, -18, root=(18, 0), an=band(-80, -85), af=band(-75, -80), expr='pain'))
+    # 5 pulled down past the head, upside down and low (no ghost: it covered the thrower's face)
+    p.add(F(T(4), bob=(10, 13, 11), lean=(0, 10), ln='kneel-near', lf='so-bar', an=band(-35, -60), af=band(-30, -55), expr='squint'),
+          DIVE(U(4), 180, -23, root=(30, 0), expr='pain'))
+    # 6 IMPACT (held): flat in front, both fists driven down to the mat over him
+    p.add(F(T(6), bob=(10, 13, 11), lean=(0, 10), ln='kneel-near', lf='so-bar', an=band(-25, -35), af=band(-30, -40)), F(U(6), root=(0, 0), expr='pain'))
+    want = p.oa[0] - 43; r = p.ob[0] - want; p.b[-1]['root'] = (r, 0); p.ob = (want, 0)
+    p.add(F(T(6), bob=(10, 13, 11), lean=(0, 10), ln='kneel-near', lf='so-bar', an=band(-25, -35), af=band(-30, -40)), F(U(7), root=(0, 0), expr='pain'))
+    p.add(F(T(8), bob=(10, 11, 11), lean=(0, 6), ln='kneel-near', lf='kneel-far', an=band(-25, -50), af=band(-35, -60)), F(U(8), root=(0, 0)))   # 8 draws the leg in
+    p.add(F(T(9), bob=(6, 7, 6), lean=(0, 5), ln='kneel-near', lf='sup-far'), F(U(9), root=(0, 0)))               # 9 up off the knee
+    for k in (10, 11, 12): p.add(T(k), F(U(k), root=(0, 0)))
+    return p.a, p.b, 6, 'Seoi-Otoshi', 'Prone', {4: [('puff', (24, 62))]}, []
+ROWS['SeoiOtoshi'] = seoiotoshi; INTENT['SeoiOtoshi'] = seoiotoshi.__doc__; PDX['SeoiOtoshi'] = 47; OVER['SeoiOtoshi'] = [4]
+COUNTER['SeoiOtoshi'] = 'level-change throw from range (guard vs guard, partnerDx 47)'
+
 WIDE = {'size': 96}
 LANDX = {}   # row -> receiver landing dust x (frame-local) where the default 18 misses his body
 
@@ -1314,7 +1348,7 @@ def emit(row):
     nxt = {'Prone': ('guard', 'prone'), 'BothProne': ('prone', 'prone'), 'ArmbarChain': ('prone', 'prone'), 'Mount': ('mountTop', 'mountBottom'), 'Guard': ('guardTop', 'guardBottom'), 'SideControl': ('sideControlTop', 'sideControlBottom'), 'BackControl': ('backControlTop', 'backControlBottom'), 'NorthSouth': ('northSouthTop', 'northSouthBottom'), 'FrontHeadlock': ('frontHeadlockTop', 'frontHeadlockBottom')}[land]
     eff = {'Prone': 'prone 1rd; breaks the hold', 'ArmbarChain': 'Arm bar chained from Yoko Wakare: Maintained Submission (frames 6-9 loop), Cripple', 'BothProne': 'both prone 1rd; breaks the hold; the thrower may chain Arm bar (throwYokoWakareArmbar)', 'Mount': 'takedown to Mount (user Mounting, target Mounted)', 'Guard': 'takedown to Guard (user Guard top, target Guard bottom)', 'SideControl': 'takedown to Side Control (user Side Control top, target Side Control bottom)', 'BackControl': 'lift to Back Control (user Back Control top, target Back Control bottom)', 'NorthSouth': 'lift to North-South (user North-South top, target North-South bottom)', 'FrontHeadlock': 'snap down to the Front Headlock (user FrontHeadlock, target FrontHeadlocked)'}[land]
     s = build(HT, name, a, newPoses=NEW_A, status=CAND.format(name_ + ', thrower'), intent=name_ + ' (thrower): ' + INTENT[row].strip(),
-              pair=pair(name + 'Hit'), clips={'rule': ('plays as a counter to the shot; ' if row in COUNTER else 'plays from clinchHold; ') + f'the partner plays {name}Hit (next: {nxt[0]})', name: {'frames': list(range(n)), 'fps': 12, 'next': nxt[0]}},
+              pair=pair(name + 'Hit'), clips={'rule': ('plays from the guard at range; ' if row == 'SeoiOtoshi' else 'plays as a counter to the shot; ' if row in COUNTER else 'plays from clinchHold; ') + f'the partner plays {name}Hit (next: {nxt[0]})', name: {'frames': list(range(n)), 'fps': 12, 'next': nxt[0]}},
               events=events(n, act, name, eff), fx=fxrec(afx, 'dust where the feet drive') if afx else None,
               rmRule='per-frame step (screen px)', bobRule='per frame (see intent)')
     s.pop('approved', None); s['sheetRow'] = name_; flips(s, a); s['cell'] = WIDE; save(s, D + name + '.json')
