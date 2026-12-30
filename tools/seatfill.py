@@ -18,7 +18,7 @@ D = '/home/user/astro-fighters-playtest/production/source/characters/anim/male/'
 st, y0, y1 = sys.argv[1], int(sys.argv[2]), int(sys.argv[3])
 NF = {k for part in sys.argv[4].split(',') for k in (lambda q: range(int(q[0]), int(q[-1]) + 1))(part.split('-'))} if len(sys.argv) > 4 else set()   # '9-14' or '2,11' or '2-3,11'
 import json
-FLIP = json.load(open(D + st + '.json')).get('faceFlip') or []
+FLIP = json.load(open(D + st + '.json')).get('faceFlip') or []; DIRS = json.load(open(D + st + '.json')).get('directions') or ['E', 'W']   # 4-row sheets are S E N W
 B = Image.open(D + st + '/body.png').convert('RGBA'); A = Image.open(D + st + '/arms.png').convert('RGBA')
 skin = lambda c: c[3] and c[0] > 150 and c[0] > c[2] + 40
 dark = lambda c: sum(c[:3]) < 90
@@ -41,13 +41,13 @@ for L in sorted(D + st + '/' + n for n in seat_layers()):
     for f in range(G.width // 64):
         for r in range(G.height // 64):
             ox, oy = f * 64, r * 64
-            back_low = (r == 0) != bool(FLIP[f] if f < len(FLIP) else False)   # turned-in frames: back on the other side
+            back_low = (DIRS[r] != 'W') != bool(FLIP[f] if f < len(FLIP) else False)   # turned-in frames: back on the other side
             mx = (lambda x: x) if back_low else (lambda x: 63 - x)
             def hem(y):   # a belt row or jacket-hem line runs across most of the row: never a crease
                 xs = [x for x in range(64) if G.getpixel((ox + x, oy + y))[3]]
                 cs = [G.getpixel((ox + x, oy + y)) for x in xs]
                 return xs and (sum(map(dark, cs)) >= 0.6 * len(xs) or sum(c[0] > c[1] + 60 for c in cs) >= 0.5 * len(xs))   # or the belt
-            if f in NF:   # 3. notch on the back edge
+            if f in NF and DIRS[r] in 'EW':   # 3. notch on the back edge
                 left = {}
                 for y in range(y0 - 4, y1 + 5):
                     xs = [x for x in range(64) if G.getpixel((ox + mx(x), oy + y))[3]]

@@ -322,6 +322,7 @@ function bandArm(p) {
     else if (p.fistKind === 'gun' && B.fingerGun) F = B.fingerGun;   // finger gun: index finger pointing along the arm, thumb up (Chakra Bullet)
     else if (p.fistKind === 'point' && B.fingerPoint) F = B.fingerPoint;   // pointing hand: index finger along the arm, thumb tucked (Shadow Possession)
     else if (p.fistKind === 'up' && B.fistUp) F = B.fistUp;
+    else if (p.fistKind && B['ka' + p.fistKind]?.rows) F = B['ka' + p.fistKind];   // Karate hands (tools/ka_sheet.py): Spear, Knife, Ridge, Knuckle
     else if (p.fistKind === 'forward') F = mir;
     else if (p.fistKind === 'back') F = B.fist;
     else if (a < -45 && a >= fwdTo) F = { anchor: [B.fist.rows[0].length - 1 - B.fist.anchor[0], B.fist.anchor[1]], rows: B.fist.rows.map((r) => [...r].reverse().join('')) };

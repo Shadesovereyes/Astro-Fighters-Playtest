@@ -18,6 +18,7 @@ y0, y1 = (int(a[1]), int(a[2])) if len(a) > 2 and a[1].isdigit() else (44, 54)
 fr = None
 if '--frames' in a: fr = sorted({k for part in a[a.index('--frames') + 1].split(',') for k in (lambda q: range(int(q[0]), int(q[-1]) + 1))(part.split('-'))})
 import json
+DIRS = json.load(open(D + st + '.json')).get('directions') or ['E', 'W']   # 4-row sheets are S E N W
 FLIP = json.load(open(D + st + '/animation.json')).get('faceFlip') or json.load(open(D + st + '.json')).get('faceFlip') or []
 ROT = (json.load(open(D + st + '.json')).get('bodyRotation') or {}).get('angle') or []   # rotated (lying) frames have no seat at rows 44-54: skipped
 B = Image.open(D + st + '/body.png').convert('RGBA'); A = Image.open(D + st + '/arms.png').convert('RGBA')
@@ -30,7 +31,7 @@ for L in sorted(D + st + '/' + n for n in seat_layers()):
         if f < len(ROT) and ROT[f]: continue
         for r in range(G.height // 64):
             ox, oy = f * 64, r * 64
-            back_low = (r == 0) != bool(FLIP[f] if f < len(FLIP) else False)   # turned-in (faceFlip) frames have the back on the other side
+            back_low = (DIRS[r] != 'W') != bool(FLIP[f] if f < len(FLIP) else False)   # turned-in (faceFlip) frames have the back on the other side
             mx = (lambda x: x) if back_low else (lambda x: 63 - x)
             plain = name == 'male-gi' and '--basic' not in a   # armour skirts/plates have designed steps and double lines: skin/hole only
             P = lambda x, y: G.getpixel((ox + mx(x), oy + y))
@@ -49,5 +50,5 @@ for L in sorted(D + st + '/' + n for n in seat_layers()):
                 up = [left[y - k] for k in (1, 2, 3) if left.get(y - k) is not None]
                 dn = [left[y + k] for k in (1, 2, 3) if left.get(y + k) is not None]
                 if plain and left[y] is not None and up and dn and abs(min(up) - min(dn)) <= 2 and left[y] - max(min(up), min(dn)) >= 2: out.append(f'notch@{mx(left[y])},{y}')
-            if out: bad += 1; print(f'SEAT {st} {name} frame {f} {"EW"[r] if r < 2 else r}:', ' '.join(out[:6]))
+            if out: bad += 1; print(f'SEAT {st} {name} frame {f} {DIRS[r]}:', ' '.join(out[:6]))
 sys.exit(1 if bad else 0)
