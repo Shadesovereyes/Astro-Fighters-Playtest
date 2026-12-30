@@ -1334,7 +1334,8 @@ function posedClothing(l, px, k) {
     const farFrom = items.length;
     legGarment(l, items, byRow, true, 0, L.poses[L.far[k]], legPoses[L.far[k]]);
     const farTo = items.length;
-    legGarment(l, items, byRow, false, 2, L.poses[L.near[k]], legPoses[L.near[k]]);
+    // spec.overlays.nearLegOver: frames whose near thigh swings in front of the hanging belt ends (z 3); hip plates stay over the thigh
+    legGarment(l, items, byRow, false, spec.overlays?.nearLegOver?.includes(k) && ['male-gi', 'male-red-armor', 'male-blue-armor'].includes(l.name) ? 3.5 : 2, L.poses[L.near[k]], legPoses[L.near[k]]);
     hideFarGarmentUnderNearLeg(items, farFrom, farTo, legPoses[L.near[k]]);
     seatPatch(l, items, byRow, L.poses[L.near[k]]);
   }

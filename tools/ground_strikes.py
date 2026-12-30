@@ -54,7 +54,7 @@ def back(p):
         p.hand('a', 'an', 'b', lp(p.b[-1], (38, 15)), bend=1, label='hook to the cheek')
     cover = dict(an=band(-75, -165), af=band(-80, -165))
     p.add(shift(BCT, 1, 0, 0, an=band(10, -110)), shift(BCB, 1, 0, 6, **cover, expr='squint')); under()      # 6 he covers up
-    p.add(shift(BCT, 2, 0, -4, an=band(70, -30), expr='squint'), shift(BCB, 2, 0, 5, **cover, expr='squint')); under()  # 7 drops the fist
+    p.add(shift(BCT, 2, 0, -4, an=band(70, -30), expr='squint'), shift(BCB, 2, 0, 5, **cover, expr='squint')); under()  # 8 drops the fist
     for j in range(2):                                                       # 8 IMPACT 2, 9 held
         p.add(shift(BCT, 3, 0, 2, expr='squint'), shift(BCB, 3, 0, 8, an=band(-60, -150), af=band(-65, -150), expr='pain')); under()
         p.hand('a', 'an', 'b', lp(p.b[-1], (37, 31)), bend=1, label='hook to the ribs')
@@ -64,34 +64,39 @@ def back(p):
     return 4, 8, {4: (47, 10), 5: (47, 10), 8: (48, 42), 9: (48, 42)}
 
 
-KNEE = dict(back=((33, 42), (34, 52), (29, 57), 'levelR'), drive=((33, 42), (46, 34), (49, 44), 'pointDR'))
+# chest-down legs (hip 33,42; +x is the mat, +y the feet). near = the camera-side leg, the one that strikes; far stays planted
+KNEE = dict(back=((33, 42), (38, 53), (33, 57), 'pointDR'), swing=((33, 42), (44, 46), (39, 55), 'pointDR'), drive=((33, 42), (46, 34), (49, 44), 'pointDR'),
+            post=((31, 42), (39, 51), (45, 57), 'pointDR'))
 
 
 @strike('Side', 'Side Strikes', 'SideControl', 'top', SCLAY, {'fromFrame': 0}, dx=4)
 def side(p):
-    """Side Strikes (Universal; knee and elbow from Side Control), v1: the arms stay clamped round his head and near arm
-    while the user lifts the hips and swings the near leg back and up. IMPACT 1: the knee drives into his ribs. He curls round it
+    """Side Strikes (Universal; knee and elbow from Side Control), v2: the arms stay clamped round his head and near arm
+    while the user lifts the hips and draws the camera-side leg back past the planted far leg. It swings through in front of the far leg
+    and IMPACT 1: the camera-side knee drives into his ribs. He curls round it
     and his arms drop to the ribs, which opens the head. The user posts up on the knees with the elbow cocked by the ear,
     then drops the whole trunk behind it. IMPACT 2: the point of the elbow lands on his cheek. The user settles again."""
     down = lambda k, dy=0, **o: F(SCTOP(k % 4), rot=(90, -10, 1 + dy, False), **o)
     chest = lambda: p.hand('a', 'af', 'b', (37, 28), bend=1, label='posts on the chest')
     p.add(F(SCTOP(0)), lying(SCBOT, 0))
     p.add(down(1, -1, expr='squint'), lying(SCBOT, 1))
-    p.add(down(2, -4, expr='squint'), lying(SCBOT, 0))                # 2 the hips lift, the near leg swings back
+    p.add(down(2, -4, expr='squint'), lying(SCBOT, 0))                       # 2 the hips lift, the near leg draws back
     posed(p, 'a', ln=KNEE['back'])
-    for j in range(2):                                                       # 3 IMPACT knee, 4 held
+    p.add(down(3, -5, expr='squint'), lying(SCBOT, 1))                       # 3 the near knee swings through in front
+    posed(p, 'a', ln=KNEE['swing'], lf=KNEE['post'])
+    for j in range(2):                                                       # 4 IMPACT knee, 5 held
         p.add(down(3, -5, root=((3, 0) if not j else (0, 0)), expr='squint'), lying(SCBOT, 1, 0, 5, expr='pain'))
-        posed(p, 'a', ln=KNEE['drive'])
+        posed(p, 'a', ln=KNEE['drive'], lf=KNEE['post'])
     guard = dict(an=band(-10, -50), af=band(-5, -45))                        # his arms are down round the ribs
     p.add(kneeling(0, 0, 2, root=(-5, 0), an=band(-20, -60)), lying(SCBOT, 0, 0, 5, **guard, expr='squint')); chest()
-    p.add(kneeling(1, -2, -4, expr='squint'), lying(SCBOT, 1, 0, 2, **guard, expr='squint')); chest(); elbow(p, 'a', 'an', 170, 120)   # 6 cocked
-    p.add(kneeling(2, 1, 14, root=(3, 0), expr='squint'), lying(SCBOT, 0, 0, 1, **guard, expr='squint')); chest(); elbow(p, 'a', 'an', -60, 115)   # 7 drops
-    for j in range(2):                                                       # 8 IMPACT elbow, 9 held
+    p.add(kneeling(1, -2, -4, expr='squint'), lying(SCBOT, 1, 0, 2, **guard, expr='squint')); chest(); elbow(p, 'a', 'an', 170, 120)   # 7 cocked
+    p.add(kneeling(2, 1, 14, root=(3, 0), expr='squint'), lying(SCBOT, 0, 0, 1, **guard, expr='squint')); chest(); elbow(p, 'a', 'an', -60, 115)   # 8 drops
+    for j in range(2):                                                       # 9 IMPACT elbow, 10 held
         p.add(down(0, -3, root=((3, 0) if not j else (0, 0)), expr='squint'), lying(SCBOT, 0, 0, 0, an=band(-30, -70), af=band(-25, -60), expr='pain')); elbow(p, 'a', 'an', -108, 130)
     p.add(down(1, -3, root=(-2, 0)), lying(SCBOT, 1, expr='squint'))
     p.add(F(SCTOP(2), root=(-2, 0)), lying(SCBOT, 0, expr='squint'))
     p.add(F(SCTOP(3)), lying(SCBOT, 1))
-    return 3, 8, {3: (62, 28), 4: (62, 28), 8: (52, 3), 9: (52, 3)}
+    return 4, 9, {4: (62, 28), 5: (62, 28), 9: (52, 3), 10: (52, 3)}
 
 
 @strike('Bottom', 'Bottom Strikes', 'Guard', 'bottom', GLAY, True, dx=12)
@@ -136,6 +141,7 @@ def finish(names):
                     if ev['frame'] == SECOND[row]: ev.update(type='active', secondBeat=True, impactHold=2)
             s['events']['rule'] = 'first impact resolves the attack; the second beat is visual (same resolution)'
         s.setdefault('overlays', {})['noLagFrames'] = list(range(n))        # no trailing cloth pixels when the trunk moves fast
+        if st == 'strikeSide': s['overlays']['nearLegOver'] = [2, 3, 4, 5]          # the striking leg is in front of the belt ends
         json.dump(s, open(f, 'w'), indent=1)
     return names
 

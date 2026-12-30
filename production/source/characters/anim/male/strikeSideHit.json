@@ -3,7 +3,7 @@
  "body": "male",
  "state": "strikeSideHit",
  "status": "E/W candidate v1 2026-12-17 (Side Strikes, receiver), awaiting user approval; S/N to author",
- "frames": 13,
+ "frames": 14,
  "fps": 12,
  "sourceDirection": "E",
  "directions": [
@@ -17,7 +17,7 @@
    "frameShift": 0
   }
  },
- "intent": "Side Strikes (receiver): Side Strikes (Universal; knee and elbow from Side Control), v1: the arms stay clamped round his head and near arm\nwhile the user lifts the hips and swings the near leg back and up. IMPACT 1: the knee drives into his ribs. He curls round it\nand his arms drop to the ribs, which opens the head. The user posts up on the knees with the elbow cocked by the ear,\nthen drops the whole trunk behind it. IMPACT 2: the point of the elbow lands on his cheek. The user settles again.",
+ "intent": "Side Strikes (receiver): Side Strikes (Universal; knee and elbow from Side Control), v2: the arms stay clamped round his head and near arm\nwhile the user lifts the hips and draws the camera-side leg back past the planted far leg. It swings through in front of the far leg\nand IMPACT 1: the camera-side knee drives into his ribs. He curls round it\nand his arms drop to the ribs, which opens the head. The user posts up on the knees with the elbow cocked by the ear,\nthen drops the whole trunk behind it. IMPACT 2: the point of the elbow lands on his cheek. The user settles again.",
  "units": "Pixels in the 64x64 frame of the source direction. x grows toward the facing (E). Rows grow downward.",
  "palette": {
   "L": "#f6a35b",
@@ -116,12 +116,14 @@
    9,
    10,
    11,
-   12
+   12,
+   13
   ]
  },
  "bob": {
   "rule": "per frame (see intent)",
   "dy": [
+   0,
    0,
    0,
    0,
@@ -142,6 +144,7 @@
    0,
    1,
    1,
+   1,
    0,
    1,
    0,
@@ -152,6 +155,7 @@
    1
   ],
   "arms": [
+   0,
    0,
    0,
    0,
@@ -184,9 +188,11 @@
     0,
     0,
     0,
+    0,
     0
    ],
    "head": [
+    0,
     0,
     0,
     0,
@@ -259,9 +265,17 @@
    [
     0,
     0
+   ],
+   [
+    0,
+    0
    ]
   ],
   "W": [
+   [
+    0,
+    0
+   ],
    [
     0,
     0
@@ -1348,9 +1362,11 @@
    20,
    20,
    20,
+   20,
    20
   ],
   "far": [
+   21,
    21,
    21,
    21,
@@ -1401,6 +1417,14 @@
    {
     "construction": "band",
     "angle": -72,
+    "elbow": {
+     "at": 8,
+     "angle": -160
+    }
+   },
+   {
+    "construction": "band",
+    "angle": -70,
     "elbow": {
      "at": 8,
      "angle": -160
@@ -1488,6 +1512,14 @@
    }
   ],
   "far": [
+   {
+    "construction": "band",
+    "angle": -45,
+    "elbow": {
+     "at": 8,
+     "angle": -100
+    }
+   },
    {
     "construction": "band",
     "angle": -45,
@@ -1693,6 +1725,7 @@
    "bandFollowsBody": true,
    "sway": {
     "E": [
+     -1,
      -1,
      -1,
      -1,
@@ -2564,6 +2597,7 @@
     "squint",
     "squint",
     "squint",
+    "squint",
     "pain",
     "pain",
     "squint",
@@ -2597,9 +2631,11 @@
    270,
    270,
    270,
+   270,
    270
   ],
   "dx": [
+   10,
    10,
    10,
    10,
@@ -2627,9 +2663,11 @@
    15,
    15,
    15,
+   15,
    15
   ],
   "groundSnap": [
+   false,
    false,
    false,
    false,
@@ -2661,7 +2699,8 @@
     9,
     10,
     11,
-    12
+    12,
+    13
    ],
    "fps": 12,
    "next": "sideControlBottom"
@@ -2670,18 +2709,6 @@
  "fx": {
   "rule": "hit star in open space beside the contact on both impact frames and their held frames",
   "frames": [
-   {
-    "frame": 3,
-    "splash": [
-     {
-      "pattern": "hitStar",
-      "at": [
-       26,
-       29
-      ]
-     }
-    ]
-   },
    {
     "frame": 4,
     "splash": [
@@ -2695,7 +2722,19 @@
     ]
    },
    {
-    "frame": 8,
+    "frame": 5,
+    "splash": [
+     {
+      "pattern": "hitStar",
+      "at": [
+       26,
+       29
+      ]
+     }
+    ]
+   },
+   {
+    "frame": 9,
     "splash": [
      {
       "pattern": "hitStar",
@@ -2707,7 +2746,7 @@
     ]
    },
    {
-    "frame": 9,
+    "frame": 10,
     "splash": [
      {
       "pattern": "hitStar",

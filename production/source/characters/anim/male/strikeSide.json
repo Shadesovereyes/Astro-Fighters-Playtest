@@ -3,7 +3,7 @@
  "body": "male",
  "state": "strikeSide",
  "status": "E/W candidate v1 2026-12-17 (Side Strikes, user), awaiting user approval; S/N to author",
- "frames": 13,
+ "frames": 14,
  "fps": 12,
  "sourceDirection": "E",
  "directions": [
@@ -17,7 +17,7 @@
    "frameShift": 0
   }
  },
- "intent": "Side Strikes (user): Side Strikes (Universal; knee and elbow from Side Control), v1: the arms stay clamped round his head and near arm\nwhile the user lifts the hips and swings the near leg back and up. IMPACT 1: the knee drives into his ribs. He curls round it\nand his arms drop to the ribs, which opens the head. The user posts up on the knees with the elbow cocked by the ear,\nthen drops the whole trunk behind it. IMPACT 2: the point of the elbow lands on his cheek. The user settles again.",
+ "intent": "Side Strikes (user): Side Strikes (Universal; knee and elbow from Side Control), v2: the arms stay clamped round his head and near arm\nwhile the user lifts the hips and draws the camera-side leg back past the planted far leg. It swings through in front of the far leg\nand IMPACT 1: the camera-side knee drives into his ribs. He curls round it\nand his arms drop to the ribs, which opens the head. The user posts up on the knees with the elbow cocked by the ear,\nthen drops the whole trunk behind it. IMPACT 2: the point of the elbow lands on his cheek. The user settles again.",
  "units": "Pixels in the 64x64 frame of the source direction. x grows toward the facing (E). Rows grow downward.",
  "palette": {
   "L": "#f6a35b",
@@ -116,12 +116,20 @@
    9,
    10,
    11,
-   12
+   12,
+   13
+  ],
+  "nearLegOver": [
+   2,
+   3,
+   4,
+   5
   ]
  },
  "bob": {
   "rule": "per frame (see intent)",
   "dy": [
+   0,
    0,
    0,
    0,
@@ -142,6 +150,7 @@
    0,
    0,
    0,
+   0,
    10,
    8,
    11,
@@ -154,6 +163,7 @@
   "arms": [
    0,
    0,
+   1,
    1,
    1,
    1,
@@ -184,9 +194,11 @@
     0,
     0,
     0,
+    0,
     0
    ],
    "head": [
+    3,
     3,
     3,
     3,
@@ -208,6 +220,10 @@
  "rootMotion": {
   "rule": "per-frame step (screen px)",
   "E": [
+   [
+    0,
+    0
+   ],
    [
     0,
     0
@@ -262,6 +278,10 @@
    ]
   ],
   "W": [
+   [
+    0,
+    0
+   ],
    [
     0,
     0
@@ -1611,24 +1631,37 @@
     "construction": "band",
     "hipX": 33,
     "hipRow": 42,
-    "kneeX": 34,
-    "kneeRow": 52,
+    "kneeX": 38,
+    "kneeRow": 53,
     "ankle": [
-     29,
+     33,
      57
     ],
-    "foot": "levelR"
+    "foot": "pointDR"
    },
    {
     "name": "v2-Side-a-4-ln",
     "construction": "band",
     "hipX": 33,
     "hipRow": 42,
-    "kneeX": 46,
-    "kneeRow": 34,
+    "kneeX": 44,
+    "kneeRow": 46,
     "ankle": [
-     49,
-     44
+     39,
+     55
+    ],
+    "foot": "pointDR"
+   },
+   {
+    "name": "v2-Side-a-4-lf",
+    "construction": "band",
+    "hipX": 31,
+    "hipRow": 42,
+    "kneeX": 39,
+    "kneeRow": 51,
+    "ankle": [
+     45,
+     57
     ],
     "foot": "pointDR"
    },
@@ -1644,6 +1677,45 @@
      44
     ],
     "foot": "pointDR"
+   },
+   {
+    "name": "v2-Side-a-5-lf",
+    "construction": "band",
+    "hipX": 31,
+    "hipRow": 42,
+    "kneeX": 39,
+    "kneeRow": 51,
+    "ankle": [
+     45,
+     57
+    ],
+    "foot": "pointDR"
+   },
+   {
+    "name": "v2-Side-a-6-ln",
+    "construction": "band",
+    "hipX": 33,
+    "hipRow": 42,
+    "kneeX": 46,
+    "kneeRow": 34,
+    "ankle": [
+     49,
+     44
+    ],
+    "foot": "pointDR"
+   },
+   {
+    "name": "v2-Side-a-6-lf",
+    "construction": "band",
+    "hipX": 31,
+    "hipRow": 42,
+    "kneeX": 39,
+    "kneeRow": 51,
+    "ankle": [
+     45,
+     57
+    ],
+    "foot": "pointDR"
    }
   ],
   "near": [
@@ -1651,7 +1723,8 @@
    37,
    79,
    80,
-   81,
+   82,
+   84,
    18,
    18,
    18,
@@ -1665,8 +1738,9 @@
    38,
    38,
    38,
-   38,
-   38,
+   81,
+   83,
+   85,
    19,
    19,
    19,
@@ -1704,6 +1778,14 @@
    {
     "construction": "band",
     "angle": -100,
+    "elbow": {
+     "at": 8,
+     "angle": -175
+    }
+   },
+   {
+    "construction": "band",
+    "angle": -102,
     "elbow": {
      "at": 8,
      "angle": -175
@@ -1799,6 +1881,14 @@
    }
   ],
   "far": [
+   {
+    "construction": "band",
+    "angle": -95,
+    "elbow": {
+     "at": 8,
+     "angle": -170
+    }
+   },
    {
     "construction": "band",
     "angle": -95,
@@ -2004,6 +2094,7 @@
    "bandFollowsBody": true,
    "sway": {
     "E": [
+     -1,
      -1,
      -1,
      -1,
@@ -2816,7 +2907,8 @@
     9,
     10,
     11,
-    12
+    12,
+    13
    ],
    "fps": 12,
    "next": "sideControlTop"
@@ -2839,15 +2931,15 @@
    },
    {
     "frame": 3,
+    "type": "startup"
+   },
+   {
+    "frame": 4,
     "type": "active",
     "move": "Side Strikes",
     "damage": "strike",
     "effect": "two strikes on one resolution; position unchanged",
     "impactHold": 2
-   },
-   {
-    "frame": 4,
-    "type": "recovery"
    },
    {
     "frame": 5,
@@ -2863,13 +2955,13 @@
    },
    {
     "frame": 8,
-    "type": "active",
-    "secondBeat": true,
-    "impactHold": 2
+    "type": "recovery"
    },
    {
     "frame": 9,
-    "type": "recovery"
+    "type": "active",
+    "secondBeat": true,
+    "impactHold": 2
    },
    {
     "frame": 10,
@@ -2881,6 +2973,10 @@
    },
    {
     "frame": 12,
+    "type": "recovery"
+   },
+   {
+    "frame": 13,
     "type": "recovery"
    }
   ],
@@ -2899,15 +2995,15 @@
    },
    {
     "frame": 3,
+    "type": "startup"
+   },
+   {
+    "frame": 4,
     "type": "active",
     "move": "Side Strikes",
     "damage": "strike",
     "effect": "two strikes on one resolution; position unchanged",
     "impactHold": 2
-   },
-   {
-    "frame": 4,
-    "type": "recovery"
    },
    {
     "frame": 5,
@@ -2923,13 +3019,13 @@
    },
    {
     "frame": 8,
-    "type": "active",
-    "secondBeat": true,
-    "impactHold": 2
+    "type": "recovery"
    },
    {
     "frame": 9,
-    "type": "recovery"
+    "type": "active",
+    "secondBeat": true,
+    "impactHold": 2
    },
    {
     "frame": 10,
@@ -2941,6 +3037,10 @@
    },
    {
     "frame": 12,
+    "type": "recovery"
+   },
+   {
+    "frame": 13,
     "type": "recovery"
    }
   ]
@@ -3023,6 +3123,7 @@
     "squint",
     "squint",
     "squint",
+    "squint",
     null,
     "squint",
     "squint",
@@ -3047,6 +3148,7 @@
    90,
    90,
    90,
+   90,
    0,
    0,
    0,
@@ -3057,6 +3159,7 @@
    90
   ],
   "dx": [
+   -10,
    -10,
    -10,
    -10,
@@ -3077,6 +3180,7 @@
    -3,
    -4,
    -4,
+   -4,
    0,
    0,
    0,
@@ -3087,6 +3191,7 @@
    1
   ],
   "groundSnap": [
+   false,
    false,
    false,
    false,
