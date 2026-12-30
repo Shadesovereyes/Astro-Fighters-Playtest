@@ -1793,6 +1793,7 @@ if (BR || FF) {
         let low = -1;
         for (let i = 0; i < C * C; i++) if (map[i] >= 0 && sheets.body[idx(map[i] % C, Math.floor(map[i] / C)) + 3]) low = Math.floor(i / C);
         if (low >= 0) shift = C - 1 - low;
+        if (dir === 'E') console.log(`SNAP ${k} ${shift}`); // read by tools/cleanseat.py --turned
       }
       for (const nm of names) {
         const b = sheets[nm], cell = Buffer.alloc(C * C * 4);

@@ -4,6 +4,7 @@ and splices its S cells into the thrower's E/W rows; the man's roll frame is the
 usage: carry_front.py --build            write carryFront.json (then character-posed.mjs, stances.py --outline)
        carry_front.py --splice ROW       replace the frames named in carry_splice-ROW.json (64 px sheets, before widen.py)"""
 import copy, json, os, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from PIL import Image
 D = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'production/source/characters/anim/male') + '/'
 UP = lambda a, e, sc=1, at=7: (a, e, sc, 'up', at)
@@ -14,6 +15,8 @@ DUMP = dict(R=UP(35, -20, .9), L=UP(-35, 20, .9))         # both hands guide him
 # helper frame -> (karateHorseStance frame it stands on, arms, extra head drop, body drop)
 FRAMES = [(1, WRAP, 0, 2), (3, ENTRY, 0, 10), (3, WRAP, 0, 11), (3, WRAP, 0, 10), (1, WRAP, 0, 1), (1, DUMP, 5, 3),   # 0-5 on his feet: stand, squats, stand, bow
           (1, DUMP, 5, 2), (1, WRAP, 0, 3), (1, WRAP, 0, 2), (1, ENTRY, 0, 2)]                                          # 6-9 on both knees (KNEEL cut): bow, load, load, entry
+ORDER = [4, 4, 0, 0, 6, 8, 9, 5, 5, 7, 1, 1, 3, 2, 2]      # drawn by height, a pose twice where the height changes: cloth trails the frame before, so the last of each pose is at rest
+AT = {h: k for k, h in enumerate(ORDER)}; FRAMES = [FRAMES[h] for h in ORDER]      # AT: pose -> helper frame that is spliced
 KNEEL_CUT, KNEEL_DROP = 52, 12    # kneeling: rows below the knee are cut (the shins are behind him), the rest goes down onto the mat
 
 def build():
@@ -29,6 +32,7 @@ def build():
     s.update(state='carryFront', frames=n, status="helper: front view of the thrower under the load, spliced into throwFiremansCarry / throwKataGuruma (tools/carry_front.py)",
              intent='front view of a man carrying another across his shoulders; not a clip of its own')
     s['clips'] = {'rule': 'helper frames, not played', 'carryFront': {'frames': list(range(n)), 'fps': 1, 'next': 'judoGuard'}}
+    s['overlays']['noLagFrames'] = list(range(n))      # separate poses, not a motion: cloth must not trail the frame before (skirts hung at the waist over bare thighs)
     b = s['bob']; b['dy'] = [f[3] for f in FRAMES]; b['head'] = [b['dy'][k] + FRAMES[k][2] for k in range(n)]; b['arms'] = list(b['dy'])
     for d in 'SN':
         v = s['frontal']['views'][d]; v['variants'] = {str(k): copy.deepcopy(var[d].get(str(src[k]), [])) for k in range(n)}
@@ -50,6 +54,17 @@ def cell64(state, layer, row, k):
     if im.width != a['frames'] * C: return Image.new('RGBA', (64, 64))
     return im.crop((k * C + ox, r * C + oy, k * C + ox + 64, r * C + oy + 64))
 
+def trousers(c, f):
+    """the plated outfits leave bare skin beside and under the skirt in the back view: it takes the trouser tone (tools/cleanseat.py TONES)"""
+    from cleanseat import TONES, PLATES
+    if f[:-4] not in PLATES: return c
+    b = cell64('earthWall', 'body.png', 'N', 1).load(); p = c.load(); mid, shade = TONES[f[:-4]]
+    for y in range(40, 56):
+        for x in range(64):
+            if not p[x, y][3] and b[x, y][3] and sum(b[x, y][:3]) >= 60 and b[x, y][0] > b[x, y][2] + 30:
+                p[x, y] = (shade if sum(b[x, y][:3]) < 380 else mid) + (255,)
+    return c
+
 def kneel(c, dark):
     """front view on both knees: the shins are behind him, so the leg ends at the knee, closed with an outline on the mat"""
     o = Image.new('RGBA', (64, 64)); top = c.crop((0, 0, 64, KNEEL_CUT)); o.paste(top, (0, KNEEL_DROP)); px = o.load(); y = KNEEL_CUT + KNEEL_DROP - 1
@@ -70,11 +85,16 @@ def splice(row):
                     for r, w in ((0, 'E'), (1, 'W')): im.paste(c if w == v[1] else c.transpose(Image.FLIP_LEFT_RIGHT), (k * 64, r * 64))
                     continue
                 if who == 'A':
-                    h, kn, dx = v; c = cell64('carryFront', f, 'S', h)
+                    h, kn, dx = v; c = cell64('carryFront', f, 'S', AT[h])
+                    if f == 'male-gi.png':          # the brown shadow on the outside of the hip read as skin through the trousers
+                        q = c.load()
+                        for y in range(40, 55):
+                            for x in range(64):
+                                if q[x, y][:3] == (0x3b, 0x20, 0x14) and q[x, y][3]: q[x, y] = (0xa9, 0x97, 0x7d, 255)
                     if kn: c = kneel(c, f)
                     o = Image.new('RGBA', (64, 64)); o.paste(c, (dx, 0)); face = 'E'
                 else:
-                    cx, cy = v; c = cell64('earthWall', f, 'N', 1).rotate(90)      # head to the left, back to the camera
+                    cx, cy = v; c = trousers(cell64('earthWall', f, 'N', 1), f).rotate(90)      # head to the left, back to the camera
                     o = Image.new('RGBA', (64, 64)); o.paste(c, (cx - 32, cy - 32)); face = 'W'
                 m = o.transpose(Image.FLIP_LEFT_RIGHT)
                 for r, q in ((0, o if face == 'E' else m), (1, m if face == 'E' else o)): im.paste(q, (k * 64, r * 64))

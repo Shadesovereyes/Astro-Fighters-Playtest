@@ -108,7 +108,7 @@ def crumbs(L, body, k, r):
         for x, y in loose: p[ox + x, oy + y] = (0, 0, 0, 0)
 
 
-def main(st):
+def main(st, only_turned=False, snap={}):
     spec = json.load(open(f'{D}/{st}.json')); N = spec['frames']
     ang = (spec.get('bodyRotation') or {}).get('angle') or [0] * N
     bob = (spec.get('bob') or {}).get('dy')
@@ -125,14 +125,15 @@ def main(st):
         for r in (0, 1):
             for k in range(N):
                 if ang[k] % 360:
-                    if (rot.get('groundSnap') or [False] * N)[k]: print(f'{st} frame {k}: ground-snapped, seat not redrawn'); continue
+                    if (rot.get('groundSnap') or [False] * N)[k] and k not in snap: print(f'{st} frame {k}: ground-snapped, seat not redrawn'); continue
                     def at(x, y, k=k, r=r):
                         u, v = (63 - x if flip[k] else x) - 32, y - 44
                         for _ in range(ang[k] // 90 % 4): u, v = -v, u
-                        X, Y = u + 32 + rot['dx'][k], v + 44 + rot['dy'][k]
+                        X, Y = u + 32 + rot['dx'][k], v + 44 + rot['dy'][k] + snap.get(k, 0)
                         X, Y = min(max(X, 0), 63), min(max(Y, 0), 63)
                         return k * 64 + (63 - X if r else X), r * 64 + Y
                     n += turned(L, cp, bp, lp, look, belt, at); continue
+                if only_turned: continue
                 mirror = (r == 1) != bool(flip[k])
                 at = lambda x, y: (k * 64 + (63 - x if mirror else x), r * 64 + y)
                 inbelt = lambda x, y: lp[at(x, y)][3] and belt(lp[at(x, y)])
@@ -166,4 +167,8 @@ def main(st):
     body.save(f'{D}/{st}/body.png')
 
 
-for s in sys.argv[1:]: main(s)
+if __name__ != '__main__': pass
+elif sys.argv[1] == '--turned':      # --turned STATE RENDERLOG: the turned frames only; ground-snapped ones too, their drop read from the render log
+    main(sys.argv[2], True, {int(l.split()[1]): int(l.split()[2]) for l in open(sys.argv[3]) if l.startswith('SNAP ')})
+else:
+    for s in sys.argv[1:]: main(s)

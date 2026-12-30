@@ -1,7 +1,7 @@
 # render the balance-sheet throw pairs (tools/throws_sheet.py): spec, posed render, outline, despeckle, onion, shear check
 cd /home/user/astro-fighters-playtest
 # frames whose seat notch is closed by seatfill.py (the kneeling mount drop)
-declare -A SEAT=([HaraiGoshi]=9-14 [UtsuriGoshi]=11-15 [IpponSeoiNage]=9-14 [MoroteSeoiNage]=8-13 [ArmThrow]=6-11 [OSotoGari]=8-12 [OUchiGari]=7-11 [KoUchiGari]=5-9 [FiremansCarry]=2-5 [KataGuruma]=2-4 [GatorRoll]=6-12 [TomoeNage]=2,10-12 [TaniOtoshi]=1,7 [TawaraGaeshi]=10-11 [GrecoSuplex]=8-14 [UraNage]=8-9 [ReverseLift]=7 [AnklePick]=2-9 [SnapDown]=2-8 [ArmSpin]=3-11 [RearDrag]=1-6 [SeoiOtoshi]=4-9)
+declare -A SEAT=([HaraiGoshi]=9-14 [UtsuriGoshi]=11-15 [IpponSeoiNage]=9-14 [MoroteSeoiNage]=8-13 [ArmThrow]=6-11 [OSotoGari]=8-12 [OUchiGari]=7-11 [KoUchiGari]=5-9 [FiremansCarry]=1 [KataGuruma]=1 [GatorRoll]=6-12 [TomoeNage]=2,10-12 [TaniOtoshi]=1,7 [TawaraGaeshi]=10-11 [GrecoSuplex]=8-14 [UraNage]=8-9 [ReverseLift]=7 [AnklePick]=2-9 [SnapDown]=2-8 [ArmSpin]=3-11 [RearDrag]=1-6 [SeoiOtoshi]=4-9)
 # a chain clip that opens on another clip's last frame inherits its cell offset
 ROTSEAT_HIT='SnapDown RearDrag'
 declare -A CHAIN_FROM=([throwYokoWakareArmbar]=throwYokoWakare [throwYokoWakareArmbarHit]=throwYokoWakareHit)
@@ -15,7 +15,8 @@ for r in "$@"; do
     python3 tools/stances.py --outline $s >/dev/null 2>&1 || echo OUTLINEFAIL $s
     python3 tools/despeckle.py $s >/dev/null
     # close any bare-skin notch at the back of the seat (kneeling/lunging frames; Christopher 2026-12-14 Harai Goshi)
-    case $s in *Hit) ;; *) n=$(python3 -c "import json;print(json.load(open('production/source/characters/anim/male/$s.json'))['frames']-1)"); python3 tools/hipfill.py $s 0-$n 34 50 >/dev/null; python3 tools/seatfill.py $s 36 54 ${SEAT[$r]} >/dev/null; python3 tools/seatfill.py $s 36 54 ${SEAT[$r]} >/dev/null;; esac   # seatfill twice: a filled notch can expose a crease
+    case $s in throwFiremansCarry*|throwKataGuruma*) case $s in *Hit) ;; *) python3 tools/hipfill.py $s 0-1 34 50 >/dev/null; python3 tools/seatfill.py $s 36 54 1 >/dev/null;; esac
+      python3 tools/cleanseat.py --turned $s /tmp/bx/$s.log >/tmp/bx/$s.seat || echo CLEANSEATFAIL $s;; *Hit) ;; *) n=$(python3 -c "import json;print(json.load(open('production/source/characters/anim/male/$s.json'))['frames']-1)"); python3 tools/hipfill.py $s 0-$n 34 50 >/dev/null; python3 tools/seatfill.py $s 36 54 ${SEAT[$r]} >/dev/null; python3 tools/seatfill.py $s 36 54 ${SEAT[$r]} >/dev/null;; esac   # seatfill twice: a filled notch can expose a crease
   done
   # the ONION list comes from emit, which rewrites the specs: keep the cellfit-adjusted specs (bodyRotation dx + root
   # compensation) or the shifted pixels are drawn without their compensation (bug found 2026-12-16, Snap Down v3)

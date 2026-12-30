@@ -1,7 +1,7 @@
 # Deliverables of the two carries: numbered, labelled frame sheets and one GIF (12 fps, impact held 3 ticks). Run after throws_pipeline.sh.
 from PIL import Image,ImageDraw,ImageFont
 import json
-D='production/source/characters/anim/male/';O='/mnt/project-files/hex-sprites/martial/balance-sheet/throws/';V='v3'
+D='production/source/characters/anim/male/';O='/mnt/project-files/hex-sprites/martial/balance-sheet/throws/';V='v3.1'
 F=ImageFont.load_default(20)
 LAB={'FiremansCarry':['Clinch','Ducks under the arm','Both knees down, turns in','Man across the shoulders','Load held','Tips him off the front','IMPACT: goes down with him']+['Side Control']*5,
 'KataGuruma':['Clinch','Ducks under the arm','Squats, turns in','Man across the shoulders','Load held in the squat','Stands up with him','Held standing','Rolls him off the front','Falling','IMPACT: flat on his back','Settles','Kneels down to him']+['Side Control']*4}
