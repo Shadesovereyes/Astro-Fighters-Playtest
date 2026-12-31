@@ -1350,7 +1350,7 @@ def carry3(stand):
     drape(neck[low], 2 if stand else 7, not stand); drape(neck[low] - 1, 3 if stand else 8, not stand)                                    # 3-4 loaded
     if stand: drape(neck['stand'], 0, False); drape(neck['stand'], 4, False)                          # 5-6 stands up with him
     k = len(p.a)                                                                                       # bows: he rolls off over the front, back to the camera
-    front(5 if stand else 6, not stand, F(U(0), root=(0, 0))); sp['B'][k] = [32, 38 if stand else 47]
+    front(10 if stand else 6, not stand, F(U(0), root=(0, 0))); sp['B'][k] = [32, 38 if stand else 47]
     p.place_b((32, 42), (ax + 34, 42)); p.b[-1]['root'] = (p.b[-1]['root'][0], -p.ob[1] + p.b[-1]['root'][1]); p.ob = (p.ob[0], 0)
     if stand:                                                                                          # falling, on his back
         front(5, False, F(U(0), flip=True, rot=(90, 0, 4, False), root=(0, 0), expr='pain', an=band(-120, -150), af=band(-130, -160), **hang())); p.place_b((32, 42), (ax + 30, 50))

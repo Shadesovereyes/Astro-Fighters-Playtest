@@ -13,10 +13,11 @@ WRAP = dict(R=UP(48, 32, .95), L=UP(-52, 178, .95))      # left hand keeps his a
 ENTRY = dict(R=UP(120, 172, .95), L=UP(-50, -75, .95))    # left hand pulls his arm over, right hand going between his legs
 DUMP = dict(R=UP(35, -20, .9), L=UP(-35, 20, .9))         # both hands guide him down over the front
 # helper frame -> (karateHorseStance frame it stands on, arms, extra head drop, body drop)
-FRAMES = [(1, WRAP, 0, 2), (3, ENTRY, 0, 10), (3, WRAP, 0, 11), (3, WRAP, 0, 10), (1, WRAP, 0, 1), (1, DUMP, 5, 3),   # 0-5 on his feet: stand, squats, stand, bow
-          (1, DUMP, 5, 2), (1, WRAP, 0, 3), (1, WRAP, 0, 2), (1, ENTRY, 0, 2)]                                          # 6-9 on both knees (KNEEL cut): bow, load, load, entry
-ORDER = [4, 4, 0, 0, 6, 8, 9, 5, 5, 7, 1, 1, 3, 2, 2]      # drawn by height, a pose twice where the height changes: cloth trails the frame before, so the last of each pose is at rest
-AT = {h: k for k, h in enumerate(ORDER)}; FRAMES = [FRAMES[h] for h in ORDER]      # AT: pose -> helper frame that is spliced
+FRAMES = [(1, WRAP, 0, 2), (3, ENTRY, 0, 10), (3, WRAP, 0, 11), (3, WRAP, 0, 10), (1, WRAP, 0, 1), (1, DUMP, 0, 3),   # 0-5 on his feet: stand, squats, stand, bow
+          (1, DUMP, 0, 2), (1, WRAP, 0, 3), (1, WRAP, 0, 2), (1, ENTRY, 0, 2),
+          (1, DUMP, 0, 6)]   # 6-9 on both knees (KNEEL cut): tips him off, load, load, entry; 10 tips him off standing: the knees bend; the head never drops on its own (Christopher 2026-12-30: "head shrinking into their torso")
+ORDER = [4, 4, 0, 0, 6, 9, 5, 5, 7, 10, 10, 1, 1, 3, 2, 2]      # drawn by height, a pose twice where the height changes: cloth trails the frame before, so the last of each pose is at rest
+AT = {h: k for k, h in enumerate(ORDER)}; AT[8] = AT[0]; FRAMES = [FRAMES[h] for h in ORDER]      # AT: pose -> helper frame that is spliced
 KNEEL_CUT, KNEEL_DROP = 52, 12    # kneeling: rows below the knee are cut (the shins are behind him), the rest goes down onto the mat
 
 def build():
